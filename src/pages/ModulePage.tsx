@@ -51,7 +51,7 @@ export default function ModulePage({ module: m }: { module: SuiteModule }) {
           title={m.headline}
           intro={m.plain}
         >
-          <PageActions secondary={{ href: "#price", label: "See the price" }} />
+          <PageActions secondary={{ href: "#price", label: "Price and grant" }} />
           <StatusNote long />
         </PageIntro>
 
@@ -95,7 +95,7 @@ export default function ModulePage({ module: m }: { module: SuiteModule }) {
       </Section>
 
       <Section id="price">
-        <SectionHead label="Price and grant" title={`What StarTech ${m.name} costs`} />
+        <SectionHead label="Price and grant" title={`How StarTech ${m.name} is priced`} />
         <div className="mt-8 max-w-4xl">
           <PriceList lines={m.prices} />
           {m.priceNotes.length > 0 && <Bullets items={m.priceNotes} className="mt-6" />}

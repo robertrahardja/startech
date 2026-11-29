@@ -589,7 +589,7 @@ export const es: Messages = {
         name: "Programa de Transformación y Sostenibilidad de NCSS (Green Lane)",
         points: [
           "Hasta el 80% del coste, durante un máximo de 3 años.",
-          "Herramientas de reservas, gestión de eventos, gestión de casos y productividad con IA: una subvención de hasta S$30.000 para cada una.",
+          "Herramientas de reservas, gestión de eventos, gestión de casos y productividad con IA: hasta el 80% de cada una, dentro del límite del programa por herramienta.",
           "Basta un solo presupuesto: el nuestro, en la plantilla de NCSS. No hay lista de proveedores aprobados.",
           "Para agencias con al menos 2 años de actividad y una evaluación OHFSS de los últimos 12 meses.",
         ],
@@ -599,16 +599,16 @@ export const es: Messages = {
         who: "Otras organizaciones benéficas registradas e IPC",
         name: "Fondo de Capacidades para Organizaciones Benéficas (Charities Capability Fund)",
         points: [
-          "El 80% el primer año y el 50% los años 2 y 3, hasta S$40.000 por organización.",
+          "El 80% el primer año y el 50% los años 2 y 3, dentro del límite del fondo.",
           "Sistemas de reservas, voluntariado, donantes y gestión de casos, y herramientas de productividad con IA. Basta un solo presupuesto: el nuestro.",
-          "Un sitio web nuevo: el 80%, hasta S$3.000, para organizaciones con ingresos inferiores a S$10 millones.",
+          "Un sitio web nuevo: el 80%, dentro del límite del fondo, para organizaciones por debajo de su límite de tamaño.",
           "Las solicitudes cierran el 31 de enero de 2027.",
         ],
         source: "El fondo en charities.gov.sg",
       },
     ],
-    examplesEyebrow: "Lo que le cuesta",
-    examplesTitle: "Tres ejemplos, a 3 años",
+    examplesEyebrow: "Lo que paga la subvención",
+    examplesTitle: "Tres ejemplos",
     examples: [
       {
         name: "Reservas y asistencia en línea",
@@ -626,8 +626,7 @@ export const es: Messages = {
         detail: "Las personas se inscriben en línea y reciben recordatorios, y usted puede descargar una lista de quién vino.",
       },
     ],
-    priceLabel: "Total a 3 años",
-    netLabel: "Usted paga tras la subvención",
+    shareLabel: "La subvención paga hasta",
     examplesNote: "StarTech no está registrada para el GST, así que no se añade GST. Los precios incluyen alojamiento y soporte. NCSS decide el importe final de la subvención. Cada factura se paga en un plazo de 7 días.",
     stepsEyebrow: "Cómo funciona",
     stepsTitle: "De su primer mensaje a un sistema que su equipo usa",
@@ -653,7 +652,7 @@ export const es: Messages = {
     rulesTitle: "Cuatro reglas antes de solicitar",
     rules: [
       "Solicite al menos 2 meses antes de que empiece el trabajo. Para el Charities Capability Fund, envíe la solicitud antes de mediados de enero de 2027.",
-      "En el Charities Capability Fund, las herramientas de reservas, eventos, voluntariado, gestión de casos e IA solo necesitan un presupuesto: el nuestro. Solo unos pocos elementos de más de S$6.000 necesitan tres presupuestos: trabajo remoto, inicio de sesión con Singpass y Singpass myInfo.",
+      "En el Charities Capability Fund, las herramientas de reservas, eventos, voluntariado, gestión de casos e IA solo necesitan un presupuesto: el nuestro. Solo unos pocos elementos de mayor importe necesitan tres presupuestos: trabajo remoto, inicio de sesión con Singpass y Singpass myInfo.",
       "En Green Lane, los sistemas de voluntariado y de donantes solo cuentan como mejoras de uno que ya usa.",
       "Empezar o pagar antes de la aprobación puede hacerle perder la subvención.",
     ],

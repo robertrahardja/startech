@@ -41,18 +41,7 @@ export default function GrantsPage() {
                 <div className="text-[11px] font-medium tracking-[0.16em] uppercase text-st-text-muted/80">
                   {GRANTS_PAGE.examplesLabel}
                 </div>
-                <ul className="mt-3 space-y-3">
-                  {grant.examples.map((example) => (
-                    <li key={example.name} className="text-[13px] leading-[1.5]">
-                      <div className="text-st-text-muted">{example.name}</div>
-                      <div className="mt-0.5 text-st-text tabular-nums">
-                        {example.price}
-                        <span className="text-st-text-muted"> · {GRANTS_PAGE.netLabel.toLowerCase()}: </span>
-                        <span className="font-display text-lg">{example.net}</span>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
+                <Bullets items={grant.examples} className="mt-3 text-[13.5px]" />
               </div>
 
               <p className="mt-5 text-[13px] text-st-text-muted">

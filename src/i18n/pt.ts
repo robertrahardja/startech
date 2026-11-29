@@ -588,7 +588,7 @@ export const pt: Messages = {
         name: "Programa de Transformação e Sustentabilidade do NCSS (Green Lane)",
         points: [
           "Até 80% do custo, por até 3 anos.",
-          "Ferramentas de reservas, gestão de eventos, gestão de casos e produtividade com IA: um subsídio de até S$30.000 cada.",
+          "Ferramentas de reservas, gestão de eventos, gestão de casos e produtividade com IA: até 80% de cada uma, dentro do limite do programa por ferramenta.",
           "Basta um orçamento: o nosso, no modelo do próprio NCSS. Não há lista de fornecedores aprovados.",
           "Para agências com pelo menos 2 anos de atividade e uma avaliação OHFSS dos últimos 12 meses.",
         ],
@@ -598,16 +598,16 @@ export const pt: Messages = {
         who: "Outras instituições de caridade registradas e IPCs",
         name: "Fundo de Capacitação de Instituições de Caridade (Charities Capability Fund)",
         points: [
-          "80% no primeiro ano e 50% nos anos 2 e 3, até S$40.000 por instituição.",
+          "80% no primeiro ano e 50% nos anos 2 e 3, dentro do limite do fundo.",
           "Sistemas de reservas, voluntariado, doadores e gestão de casos, e ferramentas de produtividade com IA. Basta um orçamento: o nosso.",
-          "Um novo site: 80%, até S$3.000, para instituições com receitas abaixo de S$10 milhões.",
+          "Um novo site: 80%, dentro do limite do fundo, para instituições abaixo do seu limite de porte.",
           "As candidaturas encerram em 31 de janeiro de 2027.",
         ],
         source: "O fundo em charities.gov.sg",
       },
     ],
-    examplesEyebrow: "Quanto custa para você",
-    examplesTitle: "Três exemplos, ao longo de 3 anos",
+    examplesEyebrow: "Quanto o subsídio paga",
+    examplesTitle: "Três exemplos",
     examples: [
       {
         name: "Reservas e presenças online",
@@ -625,8 +625,7 @@ export const pt: Messages = {
         detail: "As pessoas se inscrevem online e recebem lembretes, e você pode baixar uma lista de quem compareceu.",
       },
     ],
-    priceLabel: "Total em 3 anos",
-    netLabel: "Você paga após o subsídio",
+    shareLabel: "O subsídio paga até",
     examplesNote: "A StarTech não está registada para o GST, por isso não é acrescentado GST. Os preços incluem hospedagem e suporte. O NCSS decide o valor final do subsídio. Cada fatura deve ser paga em até 7 dias.",
     stepsEyebrow: "Como funciona",
     stepsTitle: "Da sua primeira mensagem a um sistema que a sua equipe usa",
@@ -652,7 +651,7 @@ export const pt: Messages = {
     rulesTitle: "Quatro regras antes de se candidatar",
     rules: [
       "Candidate-se pelo menos 2 meses antes de o trabalho começar. Para o Charities Capability Fund, envie a candidatura até meados de janeiro de 2027.",
-      "No Charities Capability Fund, ferramentas de reservas, eventos, voluntariado, gestão de casos e IA precisam de um só orçamento: o nosso. Três orçamentos só são exigidos para alguns itens acima de S$6.000: trabalho remoto, login com Singpass e Singpass myInfo.",
+      "No Charities Capability Fund, ferramentas de reservas, eventos, voluntariado, gestão de casos e IA precisam de um só orçamento: o nosso. Três orçamentos só são exigidos para alguns itens de valor mais alto: trabalho remoto, login com Singpass e Singpass myInfo.",
       "No Green Lane, sistemas de voluntariado e de doadores só contam como melhorias de um que já usa.",
       "Começar ou pagar antes da aprovação pode fazer perder o subsídio.",
     ],

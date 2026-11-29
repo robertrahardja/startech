@@ -594,7 +594,7 @@ export const en = {
         name: "NCSS Transformation Sustainability Scheme, Green Lane",
         points: [
           "Up to 80% of the cost, for up to 3 years.",
-          "Booking, event management, case management and AI productivity tools: a grant of up to S$30,000 each.",
+          "Booking, event management, case management and AI productivity tools: up to 80% of each, within the scheme's limit per tool.",
           "One quote is enough: ours, on NCSS's own template. There is no list of approved vendors.",
           "For agencies running at least 2 years, with an OHFSS assessment from the last 12 months.",
         ],
@@ -604,16 +604,16 @@ export const en = {
         who: "Other registered charities and IPCs",
         name: "Charities Capability Fund",
         points: [
-          "80% in the first year, 50% in years 2 and 3, up to S$40,000 per charity.",
+          "80% in the first year and 50% in years 2 and 3, within the fund's limit.",
           "Booking, volunteer, donor and case management systems, and AI productivity tools. One quote is enough: ours.",
-          "A new website: 80%, up to S$3,000, for charities with receipts under S$10 million.",
+          "A new website: 80%, within the fund's limit, for charities below the fund's size limit.",
           "Applications close on 31 January 2027.",
         ],
         source: "The fund on charities.gov.sg",
       },
     ],
-    examplesEyebrow: "What it costs you",
-    examplesTitle: "Three examples, over 3 years",
+    examplesEyebrow: "What the grant pays",
+    examplesTitle: "Three examples",
     examples: [
       {
         name: "Online booking and attendance",
@@ -632,8 +632,7 @@ export const en = {
         detail: "People sign up online and get reminders, and you can download a list of who came.",
       },
     ],
-    priceLabel: "Total over 3 years",
-    netLabel: "You pay after the grant",
+    shareLabel: "The grant pays up to",
     examplesNote:
       "StarTech is not GST-registered, so no GST is added. Prices include hosting and support. NCSS decides the final grant amount. Each invoice is due within 7 days.",
     stepsEyebrow: "How it works",
@@ -660,7 +659,7 @@ export const en = {
     rulesTitle: "Four rules to know before you apply",
     rules: [
       "Apply at least 2 months before the work starts. For the Charities Capability Fund, send your application by mid-January 2027.",
-      "Under the Charities Capability Fund, booking, event, volunteer, case management and AI tools need only one quote: ours. Three quotes are needed only for a few items over S$6,000: remote working, Singpass login and Singpass myInfo.",
+      "Under the Charities Capability Fund, booking, event, volunteer, case management and AI tools need only one quote: ours. Three quotes are needed only for a few larger items: remote working, Singpass login and Singpass myInfo.",
       "Under Green Lane, volunteer and donor systems count only as upgrades to one you already use.",
       "Starting or paying before approval can cost you the grant.",
     ],

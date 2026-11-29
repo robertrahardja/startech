@@ -168,15 +168,9 @@ export function GrantsSummary() {
               </span>
               <span className="mt-4 text-[15px] font-medium leading-[1.4] text-st-text">{grant.name}</span>
               <p className="mt-2 flex-1 text-[13.5px] leading-[1.65] text-st-text-muted">{grant.body}</p>
-              <dl className="mt-6 border-t border-st-border pt-4 text-[13px] leading-[1.5]">
-                <dt className="text-st-text-muted">{example.name}</dt>
-                <dd className="mt-1 text-st-text tabular-nums">
-                  {example.price}
-                  <span className="text-st-text-muted">, or </span>
-                  <span className="font-display text-xl">{example.net}</span>
-                  <span className="text-st-text-muted"> after the grant</span>
-                </dd>
-              </dl>
+              <p className="mt-6 border-t border-st-border pt-4 text-[13px] leading-[1.5] text-st-text-muted">
+                For example: <span className="text-st-text">{example}</span>
+              </p>
             </Reveal>
           );
         })}

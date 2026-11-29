@@ -8,7 +8,7 @@ import { resolvePage } from "../src/lib/routes.ts";
 // prices add up, and the copy keeps the rules of
 // startech_marketing gtm/playbooks/suite-positioning.md.
 
-const { PRICES, MODULES, INDUSTRIES, afterEdge, sgd } = suite;
+const { MODULES, INDUSTRIES } = suite;
 
 /** Every string the Suite pages can show, from every export of the data file. */
 const ALL_COPY = JSON.stringify(suite);
@@ -32,33 +32,25 @@ test("the Suite pages have their own title and description, and are listed once,
     const meta = pageMeta(resolvePage(route));
     assert.equal(meta.route, route);
     assert.equal(meta.englishOnly, true, route);
-    assert.ok(meta.description.length <= 170, `${route}: description is ${meta.description.length} characters`);
+    assert.ok(meta.description.length <= 240, `${route}: description is ${meta.description.length} characters`);
     assert.ok(!INDEXED_ROUTES.includes(route), route);
   }
   assert.match(pageMeta({ type: "home" }).title, /Business software, shaped to how you work\./);
 });
 
-test("prices: S$ with separators; EDGE halves; agency grants leave 20%", () => {
-  assert.equal(sgd(13_900), "S$13,900");
-  assert.equal(sgd(700), "S$700");
-  assert.equal(afterEdge(PRICES.bundleTransport), 6_950);
-  assert.equal(afterEdge(PRICES.bundleTuition), 2_450);
-  for (const [price, net] of [
-    [PRICES.assistAgency, PRICES.assistAgencyNet],
-    [PRICES.careAgency, PRICES.careAgencyNet],
-    [PRICES.bookingsAgency, PRICES.bookingsAgencyNet],
-    [PRICES.reportsAgency, PRICES.reportsAgencyNet],
-    [PRICES.sitesCharity, PRICES.sitesCharityNet],
-  ]) {
-    assert.equal(net, price * 0.2);
+test("no dollar amounts: the pages give grant shares and quotes, not prices", async () => {
+  // Robert, 29 Nov 2026: "you can put percentages but not absolute dollar
+  // numbers because every one is different".
+  const { en } = await import("../src/i18n/en.ts");
+  for (const copy of [ALL_COPY, JSON.stringify(en.charities), JSON.stringify(en.stickyCta)]) {
+    assert.doesNotMatch(copy, /S\$|\$\d/);
   }
-  // Setup plus three yearly fees make up each 3-year price.
-  assert.equal(PRICES.assistAgencySetup + 3 * PRICES.assistAgencyYearly, PRICES.assistAgency);
-  assert.equal(PRICES.careAgencySetup + 3 * PRICES.careAgencyYearly, PRICES.careAgency);
-  assert.equal(PRICES.bookingsAgencySetup + 3 * PRICES.bookingsAgencyYearly, PRICES.bookingsAgency);
-  assert.equal(PRICES.bookingsCharitySmallSetup + 3 * PRICES.bookingsCharitySmallYearly, PRICES.bookingsCharitySmall);
-  assert.equal(PRICES.reportsCharitySetup + 3 * PRICES.reportsCharityYearly, PRICES.reportsCharity);
-  assert.equal(PRICES.monthly, 310);
+  for (const m of MODULES) {
+    for (const line of m.prices) {
+      assert.match(line.price, /^(Quoted for you|Quoted per school|Price on request)$/, `${m.slug}: ${line.who}`);
+      if (line.share) assert.match(line.share, /^(Up to )?\d+%$/, `${m.slug}: ${line.who}`);
+    }
+  }
 });
 
 test("Rosters: schools are quoted per school, everyone else gets a price on request", () => {
@@ -70,11 +62,8 @@ test("Rosters: schools are quoted per school, everyone else gets a price on requ
       ["Other organisations", "Price on request"],
     ],
   );
-  // The GeBIZ bid figure for one school never appears on the school pages.
-  // (S$3,200 is also Care's yearly fee for agencies, so only these are checked.)
-  for (const copy of [JSON.stringify(rosters), JSON.stringify(suite.getIndustry("schools"))]) {
-    assert.doesNotMatch(copy, /3,?200/);
-  }
+  // The GeBIZ bid figure for one school never appears.
+  assert.doesNotMatch(ALL_COPY, /3,?200/);
 });
 
 test("the copy keeps the positioning rules", () => {

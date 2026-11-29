@@ -221,8 +221,9 @@ export function ModulePills({ slugs }: { slugs: ModuleSlug[] }) {
 }
 
 /**
- * A price list: who, what it covers, the price, and what the client pays
- * after a grant. Every figure comes from data/suite.ts.
+ * A price list: who, what it covers, how it is priced, and the most a grant
+ * pays. No dollar amounts on the website (data/suite.ts): every client gets
+ * a quote.
  */
 export function PriceList({ lines }: { lines: PriceLine[] }) {
   return (
@@ -240,15 +241,11 @@ export function PriceList({ lines }: { lines: PriceLine[] }) {
             )}
           </div>
           <div className="min-w-0 sm:text-right">
-            <div className="text-[15px] leading-[1.4] text-st-text tabular-nums">{line.price}</div>
-            {line.breakdown && (
-              <p className="mt-1 text-[12.5px] leading-[1.5] text-st-text-muted tabular-nums">{line.breakdown}</p>
-            )}
-            {line.net && (
+            <div className="text-[15px] leading-[1.4] text-st-text">{line.price}</div>
+            {line.share && (
               <p className="mt-2 text-[12.5px] leading-[1.4] text-st-text-muted">
-                You pay{" "}
-                <span className="font-display text-2xl text-st-text tabular-nums">{line.net}</span>
-                <span className="block sm:inline"> after the grant</span>
+                <span className="gradient-text font-display text-2xl">{line.share}</span>
+                <span className="block sm:inline"> paid by the grant</span>
               </p>
             )}
           </div>

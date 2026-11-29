@@ -134,8 +134,8 @@ function GrantsCallout() {
             </h4>
             <p className="text-[12px] font-normal leading-relaxed text-st-text-muted">
               Budget 2026 added AI spending to the scheme: a 400%
-              deduction on the first S$50,000 of qualifying AI
-              expenditure a year, for YA 2027 and YA 2028. It is a
+              deduction on qualifying AI expenditure, up to a yearly
+              limit, for YA 2027 and YA 2028. It is a
               deduction, not a cash payout. Your tax adviser can tell
               you what qualifies.
             </p>
@@ -150,7 +150,7 @@ function GrantsCallout() {
           <div className="grid grid-cols-1 gap-2 text-[12px] font-normal text-st-text-muted">
             <div className="flex items-start gap-2">
               <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-st-gold-light/40" />
-              <span><span className="text-st-text/80">SkillsFuture Enterprise Credit (SFEC)</span> — the current credit ends on 30 November 2026 and a redesigned S$10,000 credit starts on 1 December 2026. SFEC cannot be used for projects supported by EDGE.</span>
+              <span><span className="text-st-text/80">SkillsFuture Enterprise Credit (SFEC)</span> — the current credit ends on 30 November 2026 and a redesigned credit starts on 1 December 2026. SFEC cannot be used for projects supported by EDGE.</span>
             </div>
             <div className="flex items-start gap-2">
               <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-st-gold-light/40" />

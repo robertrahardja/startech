@@ -1,8 +1,13 @@
 /**
- * StarTech Suite: every module, bundle, price, industry, grant and the copy
- * of the pages built from them (the homepage, /suite, /suite/<module>,
- * /industries/<industry>, /grants and /custom). Prices live here and nowhere
- * else on those pages.
+ * StarTech Suite: every module, bundle, industry, grant and the copy of the
+ * pages built from them (the homepage, /suite, /suite/<module>,
+ * /industries/<industry>, /grants and /custom).
+ *
+ * No dollar amounts on the website (Robert, 29 Nov 2026: "you can put
+ * percentages but not absolute dollar numbers because every one is
+ * different"). Prices are quoted for each client; the pages say who pays
+ * what share (EDGE up to 50%, charity grants up to 80%). The prices
+ * themselves stay in startech_suite docs/01-products.md and the quotes.
  *
  * Sources, Robert's decisions of 25 and 29 Nov 2026:
  * - copy and rules: startech_marketing gtm/playbooks/suite-positioning.md
@@ -18,6 +23,7 @@
  * - Grants: the client applies and StarTech prepares the quotation. Never
  *   "pre-approved" as a claim, never "grants stack".
  * - StarTech is not GST-registered: prices are final, no GST added.
+ * - No S$ amounts, and no grant caps in dollars: percentages only.
  * - School Rosters prices are "quoted per school"; other Rosters buyers get
  *   "price on request". Customisation is "quoted per job" (no day rate yet).
  * - One person builds and supports everything: never "our team".
@@ -26,53 +32,11 @@
  * note in the other six languages (see components/suite/ui.tsx).
  */
 
-/** S$ with thousands separators, the same in every runtime. */
-export function sgd(amount: number): string {
-  return `S$${String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`;
-}
+/** How every part, bundle and custom job is priced: a quote for each client. */
+const QUOTED = "Quoted for you";
 
-/** Every price on the Suite pages. Final as of 25 Nov 2026. */
-export const PRICES = {
-  assistSmall: 6_400,
-  assistStandard: 16_000,
-  assistLarge: 28_000,
-  assistAgency: 24_000,
-  assistAgencySetup: 12_000,
-  assistAgencyYearly: 4_000,
-  assistAgencyNet: 4_800,
-  careAgency: 24_000,
-  careAgencySetup: 14_400,
-  careAgencyYearly: 3_200,
-  careAgencyNet: 4_800,
-  bookingsAgency: 30_700,
-  bookingsAgencySetup: 18_400,
-  bookingsAgencyYearly: 4_100,
-  bookingsAgencyNet: 6_140,
-  bookingsCharitySmall: 3_000,
-  bookingsCharitySmallSetup: 2_100,
-  bookingsCharitySmallYearly: 300,
-  bookingsCharitySmallNet: 780,
-  bookingsCharityFull: 30_700,
-  bookingsCharityFullNet: 9_620,
-  reportsCharity: 22_600,
-  reportsCharitySetup: 7_600,
-  reportsCharityYearly: 5_000,
-  reportsCharityNet: 7_600,
-  reportsAgency: 4_800,
-  reportsAgencyNet: 960,
-  sitesCharity: 700,
-  sitesCharityNet: 140,
-  /** Setup and the first 12 months. EDGE pays up to 50%. */
-  bundleTransport: 13_900,
-  bundleFieldService: 13_900,
-  bundleTuition: 4_900,
-  /** From month 13, for every bundle. Not grant-funded. */
-  monthly: 310,
-  monthlyOfficeUsers: 15,
-} as const;
-
-/** EDGE pays up to half; the figure after the grant is exactly that. */
-export const afterEdge = (price: number) => price / 2;
+/** Office users the monthly fee covers; workers on the phone link are free. */
+const MONTHLY_OFFICE_USERS = 15;
 
 export type ModuleSlug =
   | "assist"
@@ -84,19 +48,18 @@ export type ModuleSlug =
   | "reports"
   | "sites";
 
-/** One row of a price list. */
+/** One row of a price list. No amounts: how it is priced, and the grant share. */
 export interface PriceLine {
-  /** Who the price is for, or which size. */
+  /** Who it is for, or which size. */
   who: string;
-  /** What that price covers, when it needs saying. */
+  /** What it covers, when that needs saying. */
   scope?: string;
+  /** How it is priced: "Quoted for you", "Quoted per school". */
   price: string;
-  /** How the price is made up, e.g. setup and yearly fee. */
-  breakdown?: string;
-  /** The grant that applies, in plain words. */
+  /** The grant that applies, by name. */
   grant?: string;
-  /** What the client pays after that grant. */
-  net?: string;
+  /** The most that grant pays, e.g. "Up to 80%". */
+  share?: string;
 }
 
 export interface SuiteModule {
@@ -113,7 +76,7 @@ export interface SuiteModule {
   plain: string;
   /** The homepage card: one short line. */
   card: string;
-  /** The price on the homepage card. */
+  /** The homepage card's last line: the grant share or how it is bought. */
   priceHint: string;
   forWho: string[];
   problem: string;
@@ -126,10 +89,13 @@ export interface SuiteModule {
   description: string;
 }
 
-const OVER_3_YEARS = "over 3 years";
-
 const TSS_NAME = "NCSS Transformation Sustainability Scheme (Green Lane)";
 const CCF_NAME = "Charities Capability Fund";
+const CCF_SHARE = `${CCF_NAME}: 80% of the first year, 50% of years 2 and 3`;
+const EDGE_NAME = "EDGE Grant";
+const EDGE_BACK = "Up to 50% back with EDGE";
+const EIS_NOTE =
+  "Companies: there is no grant, but under the Enterprise Innovation Scheme qualifying AI spending can earn a 400% tax deduction, up to a yearly limit (years of assessment 2027 and 2028). Ask your accountant whether yours qualifies.";
 
 export const MODULES: SuiteModule[] = [
   {
@@ -141,7 +107,7 @@ export const MODULES: SuiteModule[] = [
     plain:
       "StarTech Assist writes the first draft of your letters, reports and replies from your own templates, and answers staff questions from your own files, showing where each answer came from.",
     card: "Drafts letters and replies from your templates, and answers staff questions from your own files, with the source.",
-    priceHint: `From ${sgd(PRICES.assistSmall)}`,
+    priceHint: "Agencies: grants up to 80%",
     forWho: [
       "Companies whose staff write the same letters and look up the same rules every week",
       "Social service agencies",
@@ -164,33 +130,31 @@ export const MODULES: SuiteModule[] = [
       "Separate teams, each with its own files",
     ],
     prices: [
-      { who: "Companies: small", scope: "One job, one set of documents", price: sgd(PRICES.assistSmall) },
+      { who: "Companies: small", scope: "One job, one set of documents", price: QUOTED },
       {
         who: "Companies: standard",
         scope: "Requests from your inbox or a web form, or a link to one of your systems",
-        price: sgd(PRICES.assistStandard),
+        price: QUOTED,
       },
       {
         who: "Companies: large",
         scope: "Links to two systems, or several teams",
-        price: sgd(PRICES.assistLarge),
+        price: QUOTED,
       },
       {
         who: "Social service agencies",
         scope: "Up to 30 staff, with a usage limit set out in the quote",
-        price: `${sgd(PRICES.assistAgency)} ${OVER_3_YEARS}`,
-        breakdown: `${sgd(PRICES.assistAgencySetup)} setup, then ${sgd(PRICES.assistAgencyYearly)} a year`,
-        grant: `${TSS_NAME}, up to 80%`,
-        net: sgd(PRICES.assistAgencyNet),
+        price: QUOTED,
+        grant: TSS_NAME, share: "Up to 80%",
       },
     ],
     priceNotes: [
-      "Companies: there is no grant, but the Enterprise Innovation Scheme gives a 400% tax deduction on the first S$50,000 a year of qualifying AI spending (years of assessment 2027 and 2028). Ask your accountant whether yours qualifies.",
+      EIS_NOTE,
       "Assist is a tool for your own staff, not a chatbot for your customers.",
     ],
     related: ["care", "bookings", "reports"],
     description:
-      "StarTech Assist: an AI assistant that drafts letters from your templates and answers staff questions from your own files, with the source shown. From S$6,400.",
+      "StarTech Assist: an AI assistant that drafts letters from your templates and answers staff questions from your own files. Agencies: grants up to 80%.",
   },
   {
     slug: "care",
@@ -201,7 +165,7 @@ export const MODULES: SuiteModule[] = [
     plain:
       "StarTech Care gives agencies, homes and charities one place for every client's or resident's records, instead of spreadsheets and paper files.",
     card: "Intake, case notes, care plans and who handles which case, in one place instead of Word and Excel.",
-    priceHint: `Agencies pay ${sgd(PRICES.careAgencyNet)} after the grant`,
+    priceHint: "Agencies: grants up to 80%",
     forWho: ["Social service agencies", "Homes", "Charities"],
     problem:
       "Case notes sit in Word files and spreadsheets, and nobody can see at a glance who is handling what.",
@@ -221,17 +185,15 @@ export const MODULES: SuiteModule[] = [
     prices: [
       {
         who: "Social service agencies",
-        price: `${sgd(PRICES.careAgency)} ${OVER_3_YEARS}`,
-        breakdown: `${sgd(PRICES.careAgencySetup)} setup, then ${sgd(PRICES.careAgencyYearly)} a year`,
-        grant: `${TSS_NAME}, up to 80%`,
-        net: sgd(PRICES.careAgencyNet),
+        price: QUOTED,
+        grant: TSS_NAME, share: "Up to 80%",
       },
-      { who: "Other charities and homes", price: "Price on request" },
+      { who: "Other charities and homes", price: QUOTED },
     ],
     priceNotes: ["Your data can be kept in Singapore."],
     related: ["bookings", "assist", "reports"],
     description:
-      "StarTech Care: case and care records for agencies, homes and charities. Intake, case notes, care plans, case allocation. Agencies pay S$4,800 after the grant.",
+      "StarTech Care: case and care records for agencies, homes and charities. Intake, case notes, care plans and case allocation. Agencies: grants up to 80%.",
   },
   {
     slug: "bookings",
@@ -242,7 +204,7 @@ export const MODULES: SuiteModule[] = [
     plain:
       "With StarTech Bookings, people sign up online, get reminders, and check in with a QR code; you see who came without retyping anything.",
     card: "Sign-ups online, reminders, and check-in with a QR code. You see who came without retyping anything.",
-    priceHint: `From ${sgd(PRICES.bookingsCharitySmall)} ${OVER_3_YEARS}`,
+    priceHint: "Charities: grants up to 80%",
     forWho: ["Charities and social service agencies", "Tuition centres", "Clinics", "Schools"],
     problem:
       "Sign-ups arrive by form, phone and chat, and someone retypes them into a spreadsheet before every session.",
@@ -261,44 +223,37 @@ export const MODULES: SuiteModule[] = [
     prices: [
       {
         who: "Small charities",
-        price: `${sgd(PRICES.bookingsCharitySmall)} ${OVER_3_YEARS}`,
-        breakdown: `${sgd(PRICES.bookingsCharitySmallSetup)} setup, then ${sgd(PRICES.bookingsCharitySmallYearly)} a year`,
-        grant: CCF_NAME,
-        net: sgd(PRICES.bookingsCharitySmallNet),
+        price: QUOTED,
+        grant: CCF_SHARE, share: "Up to 80%",
       },
       {
         who: "Charities: full version",
         scope: "Bookings, volunteers, hours, QR attendance and reports",
-        price: `${sgd(PRICES.bookingsCharityFull)} ${OVER_3_YEARS}`,
-        grant: CCF_NAME,
-        net: sgd(PRICES.bookingsCharityFullNet),
+        price: QUOTED,
+        grant: CCF_SHARE, share: "Up to 80%",
       },
       {
         who: "Social service agencies",
-        price: `${sgd(PRICES.bookingsAgency)} ${OVER_3_YEARS}`,
-        breakdown: `${sgd(PRICES.bookingsAgencySetup)} setup, then ${sgd(PRICES.bookingsAgencyYearly)} a year`,
-        grant: `${TSS_NAME}, up to 80%`,
-        net: sgd(PRICES.bookingsAgencyNet),
+        price: QUOTED,
+        grant: TSS_NAME, share: "Up to 80%",
       },
       {
         who: "Tuition centres",
         scope: "With Reports and invoices, setup and the first 12 months",
-        price: sgd(PRICES.bundleTuition),
-        grant: "EDGE, up to 50%",
-        net: sgd(afterEdge(PRICES.bundleTuition)),
+        price: QUOTED,
+        grant: EDGE_NAME, share: "Up to 50%",
       },
       {
         who: "Transport and field service firms",
         scope: "With Dispatch (and Fleet), setup and the first 12 months",
-        price: sgd(PRICES.bundleTransport),
-        grant: "EDGE, up to 50%",
-        net: sgd(afterEdge(PRICES.bundleTransport)),
+        price: QUOTED,
+        grant: EDGE_NAME, share: "Up to 50%",
       },
     ],
     priceNotes: [],
     related: ["dispatch", "reports", "care"],
     description:
-      "StarTech Bookings: online sign-ups, reminders, QR check-in and attendance reports. Small charities pay S$780 over 3 years after the grant.",
+      "StarTech Bookings: online sign-ups, reminders, QR check-in and attendance reports. Grants up to 80% for charities, and up to 50% with EDGE.",
   },
   {
     slug: "dispatch",
@@ -309,7 +264,7 @@ export const MODULES: SuiteModule[] = [
     plain:
       "StarTech Dispatch puts every job or trip on one screen: assign it to a driver or technician, they get it on their phone, and you see when it's done.",
     card: "Every job or trip on one screen. Drivers and technicians get it on their phone; you see when it's done.",
-    priceHint: `In bundles from ${sgd(PRICES.bundleTransport)}`,
+    priceHint: EDGE_BACK,
     forWho: [
       "Chauffeur and transport firms",
       "Aircon, M&E and cleaning firms",
@@ -333,22 +288,20 @@ export const MODULES: SuiteModule[] = [
       {
         who: "Chauffeur and transport firms",
         scope: "StarTech Suite with Fleet: Bookings, Dispatch and Fleet, setup and the first 12 months",
-        price: sgd(PRICES.bundleTransport),
-        grant: "EDGE, up to 50%",
-        net: sgd(afterEdge(PRICES.bundleTransport)),
+        price: QUOTED,
+        grant: EDGE_NAME, share: "Up to 50%",
       },
       {
         who: "Field service firms",
         scope: "Bookings and Dispatch, with Fleet if you run vans, setup and the first 12 months",
-        price: sgd(PRICES.bundleFieldService),
-        grant: "EDGE, up to 50%",
-        net: sgd(afterEdge(PRICES.bundleFieldService)),
+        price: QUOTED,
+        grant: EDGE_NAME, share: "Up to 50%",
       },
     ],
     priceNotes: ["Dispatch is sold in a bundle."],
     related: ["fleet", "bookings", "reports"],
     description:
-      "StarTech Dispatch: every job on one screen and on each worker's phone, with rate cards and PayNow invoices. In bundles from S$13,900, or S$6,950 after EDGE.",
+      "StarTech Dispatch: every job on one screen and on each worker's phone, with rate cards and PayNow invoices. Up to 50% back with the EDGE Grant.",
   },
   {
     slug: "fleet",
@@ -359,7 +312,7 @@ export const MODULES: SuiteModule[] = [
     plain:
       "StarTech Fleet keeps your vehicles' and drivers' papers in one place, warns you before anything expires, and shows who is free and when.",
     card: "Vehicle and driver papers in one place, with alerts before anything expires and who is free when.",
-    priceHint: `In bundles from ${sgd(PRICES.bundleTransport)}`,
+    priceHint: EDGE_BACK,
     forWho: [
       "Chauffeur and transport firms",
       "Logistics firms",
@@ -384,22 +337,20 @@ export const MODULES: SuiteModule[] = [
       {
         who: "Chauffeur and transport firms",
         scope: "StarTech Suite with Fleet: Bookings, Dispatch and Fleet, setup and the first 12 months",
-        price: sgd(PRICES.bundleTransport),
-        grant: "EDGE, up to 50%",
-        net: sgd(afterEdge(PRICES.bundleTransport)),
+        price: QUOTED,
+        grant: EDGE_NAME, share: "Up to 50%",
       },
       {
         who: "Field service firms with vans",
         scope: "Bookings, Dispatch and Fleet, setup and the first 12 months",
-        price: sgd(PRICES.bundleFieldService),
-        grant: "EDGE, up to 50%",
-        net: sgd(afterEdge(PRICES.bundleFieldService)),
+        price: QUOTED,
+        grant: EDGE_NAME, share: "Up to 50%",
       },
     ],
     priceNotes: ["Fleet is sold in a bundle."],
     related: ["dispatch", "bookings", "reports"],
     description:
-      "StarTech Fleet: vehicle and driver records, alerts before licences, road tax or insurance expire, and who is free when. In bundles from S$13,900.",
+      "StarTech Fleet: vehicle and driver records, alerts before licences, road tax or insurance expire, and who is free when. Up to 50% back with the EDGE Grant.",
   },
   {
     slug: "rosters",
@@ -449,7 +400,7 @@ export const MODULES: SuiteModule[] = [
     plain:
       "StarTech Reports puts your numbers on one screen: donors, attendance, jobs and money, from the other parts of the Suite. For charities it includes a donor database.",
     card: "Donors, attendance, jobs and money on one screen, instead of spreadsheets rebuilt every month.",
-    priceHint: `From ${sgd(PRICES.reportsAgency)} ${OVER_3_YEARS}`,
+    priceHint: "Charities: grants up to 80%",
     forWho: ["Charities", "Social service agencies", "Any organisation using the Suite"],
     problem: "The numbers for the board or funders are rebuilt by hand every month.",
     version1: [
@@ -465,24 +416,20 @@ export const MODULES: SuiteModule[] = [
       {
         who: "Charities",
         scope: "Donor database and your numbers on one screen",
-        price: `${sgd(PRICES.reportsCharity)} ${OVER_3_YEARS}`,
-        breakdown: `${sgd(PRICES.reportsCharitySetup)} setup, then ${sgd(PRICES.reportsCharityYearly)} a year`,
-        grant: CCF_NAME,
-        net: sgd(PRICES.reportsCharityNet),
+        price: QUOTED,
+        grant: CCF_SHARE, share: "Up to 80%",
       },
       {
         who: "Social service agencies",
         scope: "Your numbers on one screen",
-        price: `${sgd(PRICES.reportsAgency)} ${OVER_3_YEARS}`,
-        grant: `${TSS_NAME}, up to 80%`,
-        net: sgd(PRICES.reportsAgencyNet),
+        price: QUOTED,
+        grant: TSS_NAME, share: "Up to 80%",
       },
       {
         who: "Tuition centres",
         scope: "With Bookings and invoices, setup and the first 12 months",
-        price: sgd(PRICES.bundleTuition),
-        grant: "EDGE, up to 50%",
-        net: sgd(afterEdge(PRICES.bundleTuition)),
+        price: QUOTED,
+        grant: EDGE_NAME, share: "Up to 50%",
       },
     ],
     priceNotes: [
@@ -490,7 +437,7 @@ export const MODULES: SuiteModule[] = [
     ],
     related: ["bookings", "care", "assist"],
     description:
-      "StarTech Reports: donors, attendance, jobs and money on one screen, with a donor database for charities. Agencies pay S$960 after the NCSS grant.",
+      "StarTech Reports: donors, attendance, jobs and money on one screen, with a donor database for charities. Grants up to 80% for charities and agencies.",
   },
   {
     slug: "sites",
@@ -501,7 +448,7 @@ export const MODULES: SuiteModule[] = [
     plain:
       "StarTech Sites builds a clear, fast website of 5 to 8 pages that people can find and use on their phones, with the first year of hosting.",
     card: "A clear, fast website of 5 to 8 pages that works on phones, with the first year of hosting.",
-    priceHint: `Charities: ${sgd(PRICES.sitesCharity)}`,
+    priceHint: "Charities: 80% from a grant",
     forWho: ["Any organisation with an old website, or none"],
     problem: "An old website, or none at all, so people cannot find you or see what you do.",
     version1: [
@@ -514,18 +461,17 @@ export const MODULES: SuiteModule[] = [
       {
         who: "Charities",
         scope: "One-off, with the first year of hosting",
-        price: sgd(PRICES.sitesCharity),
-        grant: `${CCF_NAME}, 80%`,
-        net: sgd(PRICES.sitesCharityNet),
+        price: QUOTED,
+        grant: `${CCF_NAME}, for a new website`, share: "80%",
       },
-      { who: "Other organisations", price: "Price on request" },
+      { who: "Other organisations", price: QUOTED },
     ],
     priceNotes: [
-      "The Charities Capability Fund pays 80% of a new website, up to S$3,000, for charities with receipts under S$10 million.",
+      "The Charities Capability Fund pays 80% of a new website, within the fund's limit, for charities below the fund's size limit.",
     ],
     related: ["bookings", "reports", "assist"],
     description:
-      "StarTech Sites: a clear, fast website of 5 to 8 pages that works on phones, with the first year of hosting. Charities pay S$140 after the grant.",
+      "StarTech Sites: a clear, fast website of 5 to 8 pages that works on phones, with the first year of hosting. Charities: 80% from a grant.",
   },
 ];
 
@@ -539,21 +485,18 @@ export const BUNDLES = [
     name: "StarTech Suite with Fleet",
     who: "Chauffeur and transport firms",
     modules: ["bookings", "dispatch", "fleet"] as ModuleSlug[],
-    price: PRICES.bundleTransport,
     industry: "transport" as IndustrySlug,
   },
   {
     name: "StarTech Suite: Bookings and Dispatch",
     who: "Field service firms (add Fleet if you run vans)",
     modules: ["bookings", "dispatch"] as ModuleSlug[],
-    price: PRICES.bundleFieldService,
     industry: "field-service" as IndustrySlug,
   },
   {
     name: "StarTech Suite: Bookings and Reports",
     who: "Tuition centres",
     modules: ["bookings", "reports"] as ModuleSlug[],
-    price: PRICES.bundleTuition,
     industry: "schools" as IndustrySlug,
   },
 ];
@@ -561,16 +504,16 @@ export const BUNDLES = [
 /** What every bundle includes, and what it costs from month 13. */
 export const BUNDLE_TERMS = {
   includes:
-    "Each bundle price covers setup with your data, staff training and the first 12 months. Invoices with a PayNow QR code, sent to Xero, come with every bundle.",
-  monthlyUsers: `For up to ${PRICES.monthlyOfficeUsers} office users. Drivers and field staff who use the phone link are free.`,
-  monthly: `From month 13, each bundle costs ${sgd(PRICES.monthly)} a month for up to ${PRICES.monthlyOfficeUsers} office users. Drivers and field staff who use the phone link are free.`,
+    "Each bundle quote covers setup with your data, staff training and the first 12 months. Invoices with a PayNow QR code, sent to Xero, come with every bundle.",
+  monthlyUsers: `For up to ${MONTHLY_OFFICE_USERS} office users. Drivers and field staff who use the phone link are free.`,
+  monthly: `From month 13, each bundle has a monthly fee for up to ${MONTHLY_OFFICE_USERS} office users. Drivers and field staff who use the phone link are free.`,
   monthlyCovers: "It covers hosting, backups, updates, support, and a full export of your data at any time.",
   monthlyGrant: "Grants do not cover the monthly fee.",
   erp: "A bundle is an ERP: one system that runs your bookings, jobs and invoices together, so nothing is typed twice. Because it covers three or more parts of your business, it can qualify for the EDGE grant, which pays up to half.",
 };
 
 export const PRICES_FINAL =
-  "StarTech is not GST-registered, so every price here is final: no GST is added. Invoices are due within 7 days.";
+  "Every price is quoted for you, because every organisation is different. StarTech is not GST-registered, so the price in your quote is final: no GST is added. Invoices are due within 7 days.";
 
 type IndustrySlug = "charities" | "transport" | "field-service" | "schools";
 
@@ -605,12 +548,12 @@ export interface Industry {
   description: string;
 }
 
-const edgeLine = (price: number): PriceLine => ({
-  who: "Setup and the first 12 months",
-  price: sgd(price),
-  grant: "EDGE, up to 50%",
-  net: sgd(afterEdge(price)),
-});
+const EDGE_LINE: PriceLine = {
+  who: "Setup, training and the first 12 months",
+  price: QUOTED,
+  grant: EDGE_NAME,
+  share: "Up to 50%",
+};
 
 const moduleLine = (slug: ModuleSlug, index: number): PriceLine => {
   const line = getModule(slug)!.prices[index];
@@ -648,7 +591,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         title: "Other charities and IPCs",
-        body: `The ${CCF_NAME} pays 80% of the first year and 50% of years 2 and 3, up to S$40,000 per charity. Applications close on 31 January 2027.`,
+        body: `The ${CCF_NAME} pays 80% of the first year and 50% of years 2 and 3, within the fund's limit. Applications close on 31 January 2027.`,
         modules: ["bookings", "reports", "sites"],
         prices: [moduleLine("bookings", 0), moduleLine("bookings", 1), moduleLine("reports", 0), moduleLine("sites", 0)],
       },
@@ -665,7 +608,7 @@ export const INDUSTRIES: Industry[] = [
     ],
     bundle: "none",
     offerSub: "Each part is priced on its own, over 3 years, with the grant that fits you.",
-    more: { label: "How the two grants work, with worked examples", href: "/charities" },
+    more: { label: "How the two charity grants work, step by step", href: "/charities" },
     description:
       "Case records, sign-ups and an AI staff assistant for charities and social service agencies, from StarTech Suite. NCSS and Charities Capability Fund grants pay up to 80%.",
   },
@@ -674,7 +617,7 @@ export const INDUSTRIES: Industry[] = [
     name: "Chauffeurs and transport",
     tile: "Bookings, trips and drivers in one system: StarTech Suite with Fleet.",
     tileModules: "Bookings, Dispatch and Fleet",
-    tilePrice: `${sgd(PRICES.bundleTransport)}, or ${sgd(afterEdge(PRICES.bundleTransport))} after EDGE`,
+    tilePrice: EDGE_BACK,
     eyebrow: "Chauffeurs and transport",
     headline: "StarTech Suite with Fleet: bookings, trips and drivers in one system.",
     intro:
@@ -690,7 +633,7 @@ export const INDUSTRIES: Industry[] = [
         title: "StarTech Suite with Fleet",
         body: "Bookings, Dispatch and Fleet, with invoices that carry a PayNow QR code and go to Xero.",
         modules: ["bookings", "dispatch", "fleet"],
-        prices: [edgeLine(PRICES.bundleTransport)],
+        prices: [EDGE_LINE],
       },
     ],
     customise: [
@@ -702,14 +645,14 @@ export const INDUSTRIES: Industry[] = [
     notes: [],
     bundle: "all",
     description:
-      "StarTech Suite with Fleet: bookings, trips, vehicle and driver records in one system, for chauffeur and transport firms. S$13,900, or S$6,950 after a 50% EDGE grant.",
+      "StarTech Suite with Fleet: bookings, trips, vehicle and driver records in one system, for chauffeur and transport firms. The EDGE Grant can pay up to 50%.",
   },
   {
     slug: "field-service",
     name: "Field service",
     tile: "Jobs, technicians and invoices in one system.",
     tileModules: "Bookings and Dispatch, plus Fleet for vans",
-    tilePrice: `${sgd(PRICES.bundleFieldService)}, or ${sgd(afterEdge(PRICES.bundleFieldService))} after EDGE`,
+    tilePrice: EDGE_BACK,
     eyebrow: "Field service",
     headline: "Jobs, technicians and invoices in one system.",
     intro:
@@ -725,7 +668,7 @@ export const INDUSTRIES: Industry[] = [
         title: "StarTech Suite: Bookings and Dispatch",
         body: "Add Fleet at the same price if you run vans. Invoices carry a PayNow QR code and go to Xero.",
         modules: ["bookings", "dispatch", "fleet"],
-        prices: [edgeLine(PRICES.bundleFieldService)],
+        prices: [EDGE_LINE],
       },
     ],
     customise: [
@@ -737,14 +680,14 @@ export const INDUSTRIES: Industry[] = [
     notes: [],
     bundle: "all",
     description:
-      "Bookings, jobs on technicians' phones and PayNow invoices in one system, for aircon, M&E, cleaning and pest control firms. S$13,900, or S$6,950 after a 50% EDGE grant.",
+      "Bookings, jobs on technicians' phones and PayNow invoices in one system, for aircon, M&E, cleaning and pest control firms. The EDGE Grant can pay up to 50%.",
   },
   {
     slug: "schools",
     name: "Schools and tuition centres",
     tile: "Class sign-ups for tuition centres, and relief and exam duty rosters for schools.",
     tileModules: "Bookings and Reports; Rosters for schools",
-    tilePrice: `Tuition ${sgd(PRICES.bundleTuition)}; schools quoted per school`,
+    tilePrice: "Tuition: up to 50% back with EDGE. Schools: quoted per school",
     eyebrow: "Schools and tuition centres",
     headline: "Class sign-ups for tuition centres, and fair relief rosters for schools.",
     intro:
@@ -760,7 +703,7 @@ export const INDUSTRIES: Industry[] = [
         title: "Tuition centres",
         body: "Bookings and Reports, with invoices that carry a PayNow QR code.",
         modules: ["bookings", "reports"],
-        prices: [edgeLine(PRICES.bundleTuition)],
+        prices: [EDGE_LINE],
       },
       {
         title: "Schools",
@@ -779,7 +722,7 @@ export const INDUSTRIES: Industry[] = [
     offerSub:
       "Tuition centres buy a bundle, and an EDGE grant can pay up to half of it. Schools buy Rosters through a GeBIZ quotation.",
     description:
-      "Class sign-ups, attendance and invoices for tuition centres (S$4,900, or S$2,450 after EDGE), and relief and exam duty rosters for schools, quoted per school.",
+      "Class sign-ups, attendance and invoices for tuition centres, with up to 50% back from the EDGE Grant, and relief and exam duty rosters for schools, quoted per school.",
   },
 ];
 
@@ -827,14 +770,14 @@ export const GRANTS = [
     body: "From Enterprise Singapore. It can pay up to half of a system that runs three or more parts of your business, such as bookings, jobs, vehicles and invoices.",
     points: [
       "For Singapore companies at least 30% owned by Singapore citizens or permanent residents, and not run from home.",
-      "It supports up to 12 months of software. The cost is capped at S$60,000, so the grant is at most S$30,000.",
+      "It supports up to 12 months of software, at up to 50% of the cost, within the grant's yearly limit.",
       "Only for work not yet started or paid for when you apply.",
       "The monthly fee from month 13 is not covered.",
     ],
     examples: [
-      { name: "StarTech Suite with Fleet", price: sgd(PRICES.bundleTransport), net: sgd(afterEdge(PRICES.bundleTransport)) },
-      { name: "Field service: Bookings and Dispatch", price: sgd(PRICES.bundleFieldService), net: sgd(afterEdge(PRICES.bundleFieldService)) },
-      { name: "Tuition centres: Bookings and Reports", price: sgd(PRICES.bundleTuition), net: sgd(afterEdge(PRICES.bundleTuition)) },
+      "StarTech Suite with Fleet, for chauffeur and transport firms",
+      "Field service: Bookings and Dispatch",
+      "Tuition centres: Bookings and Reports",
     ],
     source: {
       label: "EDGE: integrated systems, on Enterprise Singapore's site",
@@ -848,14 +791,14 @@ export const GRANTS = [
     name: TSS_NAME,
     body: "From NCSS. It pays up to 80% of a booking, event, case management, data analytics or AI productivity tool, for up to 3 years.",
     points: [
-      "A grant of up to S$30,000 for each tool.",
+      "Up to 80% of each tool, within the scheme's limit per tool.",
       "One quote is enough: StarTech's, on NCSS's own template. There is no list of approved vendors.",
       "For agencies running at least 2 years, with an OHFSS assessment from the last 12 months.",
     ],
     examples: [
-      { name: "Care: case and care records", price: sgd(PRICES.careAgency), net: sgd(PRICES.careAgencyNet) },
-      { name: "Assist: AI staff assistant", price: sgd(PRICES.assistAgency), net: sgd(PRICES.assistAgencyNet) },
-      { name: "Bookings and attendance", price: sgd(PRICES.bookingsAgency), net: sgd(PRICES.bookingsAgencyNet) },
+      "Care: case and care records",
+      "Assist: AI staff assistant",
+      "Bookings and attendance",
     ],
     source: {
       label: "The scheme on NCSS's site",
@@ -867,16 +810,16 @@ export const GRANTS = [
     who: "Other registered charities and IPCs",
     rate: "Up to 80%",
     name: CCF_NAME,
-    body: "It pays 80% of the first year and 50% of years 2 and 3, up to S$40,000 per charity.",
+    body: "It pays 80% of the first year and 50% of years 2 and 3, within the fund's limit.",
     points: [
       "Booking, volunteer, donor and case management systems, and AI productivity tools. One quote is enough: StarTech's.",
-      "A new website: 80%, up to S$3,000, for charities with receipts under S$10 million.",
+      "80% of a new website, within the fund's limit, for charities below the fund's size limit.",
       "Applications close on 31 January 2027.",
     ],
     examples: [
-      { name: "Online sign-ups for a small charity", price: sgd(PRICES.bookingsCharitySmall), net: sgd(PRICES.bookingsCharitySmallNet) },
-      { name: "A new website", price: sgd(PRICES.sitesCharity), net: sgd(PRICES.sitesCharityNet) },
-      { name: "Donor database and reports", price: sgd(PRICES.reportsCharity), net: sgd(PRICES.reportsCharityNet) },
+      "Online sign-ups for a small charity",
+      "A new website",
+      "Donor database and reports",
     ],
     source: {
       label: "The fund on charities.gov.sg",
@@ -943,7 +886,7 @@ export const FAQ = [
   },
   {
     q: "What does it cost after the first year?",
-    a: `Bundles include setup and the first 12 months. From month 13 the fee is ${sgd(PRICES.monthly)} a month for up to ${PRICES.monthlyOfficeUsers} office users; drivers and field staff who use the phone link are free. It covers hosting, backups, updates, support and a full export of your data at any time. Prices for charities and agencies are set out over 3 years.`,
+    a: `Bundles include setup and the first 12 months. From month 13 there is a monthly fee for up to ${MONTHLY_OFFICE_USERS} office users; drivers and field staff who use the phone link are free. It covers hosting, backups, updates, support and a full export of your data at any time. Prices for charities and agencies are set out over 3 years.`,
   },
   {
     q: "How do the grants work?",
@@ -1064,7 +1007,7 @@ export const SUITE_PAGE = {
   charitiesBundle:
     "Charities and social services: Care, Bookings and Assist, plus Reports and Sites, priced per part over 3 years, with grants up to 80%.",
   description:
-    "StarTech Suite: one system for everything your business runs on. Eight ready parts, from bookings, jobs and rosters to case records and an AI assistant, and anything else built in. Bundles from S$4,900; grants can pay up to half.",
+    "StarTech Suite: one system for everything your business runs on. Eight ready parts, from bookings, jobs and rosters to case records and an AI assistant, and anything else built in. Grants can pay up to half.",
 };
 
 export const GRANTS_PAGE = {
@@ -1072,11 +1015,10 @@ export const GRANTS_PAGE = {
   headline: "What a Singapore grant can pay.",
   intro:
     "Grants can pay up to half of a new system for companies, and up to 80% for charities and social service agencies. You apply; StarTech prepares the quotation your application needs.",
-  examplesLabel: "Examples",
-  netLabel: "After the grant",
+  examplesLabel: "For example",
   stepsTitle: "From the first call to the grant paid",
   rulesTitle: "Good to know before you apply",
-  eis: "Not a grant, but worth asking your accountant about: under the Enterprise Innovation Scheme, qualifying AI spending, such as StarTech Assist for a company, can earn a 400% tax deduction on the first S$50,000 a year (years of assessment 2027 and 2028). Spending a grant has paid for does not count.",
+  eis: "Not a grant, but worth asking your accountant about: under the Enterprise Innovation Scheme, qualifying AI spending, such as StarTech Assist for a company, can earn a 400% tax deduction, up to a yearly limit (years of assessment 2027 and 2028). Spending a grant has paid for does not count.",
   description:
     "Singapore grants for StarTech Suite: EDGE up to 50% for SMEs, and up to 80% for charities and social service agencies. You apply; StarTech prepares the quotation.",
 };

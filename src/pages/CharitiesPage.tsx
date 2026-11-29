@@ -25,18 +25,13 @@ const CCF =
 const GRANT_SOURCES = [TSS, CCF];
 
 /**
- * The three worked examples' figures, in the same order as the catalogue's
- * examples. Kept out of the catalogue: they are the same in every language.
- * Green Lane pays 80% of the 3-year total, and its S$30,000 cap is on the
- * grant, not the cost: Bookings S$30,700 gets S$24,560, Assist S$24,000 gets
- * S$19,200. CCF pays 80% of year 1 (S$2,400, so S$1,920) and 50% of years 2-3
- * (S$300 a year, so S$150 each): S$2,220, leaving the charity S$780.
+ * The most each example's grant pays, in the catalogue's order. No dollar
+ * amounts on the website (Robert, 29 Nov 2026: "you can put percentages but
+ * not absolute dollar numbers because every one is different"). Green Lane
+ * pays up to 80%; the Charities Capability Fund 80% of year 1 and 50% of
+ * years 2 and 3. Prices: startech_marketing gtm/pricing/suite-2026-11.
  */
-const EXAMPLE_FIGURES = [
-  { price: "S$30,700", net: "S$6,140" },
-  { price: "S$24,000", net: "S$4,800" },
-  { price: "S$3,000", net: "S$780" },
-];
+const EXAMPLE_SHARES = ["80%", "80%", "80%"];
 
 const EXTERNAL = "underline underline-offset-4 decoration-st-border hover:text-st-text hover:decoration-st-text";
 
@@ -139,15 +134,9 @@ export default function CharitiesPage() {
                   </div>
                   <h3 className="mt-3 text-[16px] font-medium leading-[1.35] text-st-text">{example.name}</h3>
                   <p className="mt-2 flex-1 text-[13.5px] leading-[1.65] text-st-text-muted">{example.detail}</p>
-                  <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-st-border pt-4">
-                    <div>
-                      <dt className="text-[12px] leading-[1.4] text-st-text-muted">{c.priceLabel}</dt>
-                      <dd className="mt-1 text-[15px] text-st-text-muted tabular-nums">{EXAMPLE_FIGURES[i].price}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-[12px] leading-[1.4] text-st-text-muted">{c.netLabel}</dt>
-                      <dd className="mt-1 font-display text-2xl text-st-text tabular-nums">{EXAMPLE_FIGURES[i].net}</dd>
-                    </div>
+                  <dl className="mt-6 border-t border-st-border pt-4">
+                    <dt className="text-[12px] leading-[1.4] text-st-text-muted">{c.shareLabel}</dt>
+                    <dd className="gradient-text mt-1 font-display text-3xl tabular-nums">{EXAMPLE_SHARES[i]}</dd>
                   </dl>
                 </article>
               </Reveal>

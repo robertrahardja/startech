@@ -586,7 +586,7 @@ export const ko: Messages = {
         name: "NCSS 전환·지속가능성 제도 (Green Lane)",
         points: [
           "비용의 최대 80%, 최대 3년.",
-          "예약, 행사 관리, 사례 관리, AI 업무 생산성 도구: 각각 최대 S$30,000 지원.",
+          "예약, 행사 관리, 사례 관리, AI 업무 생산성 도구: 각각 비용의 최대 80%, 제도 한도 내 지원.",
           "저희 견적서 1부면 충분하며, NCSS 양식을 씁니다. 승인된 공급업체 목록은 없습니다.",
           "운영 2년 이상이고 최근 12개월 이내 OHFSS 평가를 받은 기관이 대상입니다.",
         ],
@@ -596,16 +596,16 @@ export const ko: Messages = {
         who: "그 밖의 등록 자선단체와 IPC",
         name: "자선단체 역량 기금 (Charities Capability Fund)",
         points: [
-          "첫해 80%, 2년 차와 3년 차 50%, 단체당 최대 S$40,000.",
+          "첫해 80%, 2년 차와 3년 차 50%, 기금 한도 내.",
           "예약, 자원봉사자, 후원자, 사례 관리 시스템과 AI 업무 생산성 도구. 저희 견적서 1부면 충분합니다.",
-          "새 웹사이트: 수입 S$1,000만 미만 단체는 80%, 최대 S$3,000.",
+          "새 웹사이트: 기금의 규모 기준 이하 단체는 80%, 기금 한도 내.",
           "신청 마감은 2027년 1월 31일입니다.",
         ],
         source: "charities.gov.sg의 기금 안내",
       },
     ],
-    examplesEyebrow: "기관 부담액",
-    examplesTitle: "3년 기준 세 가지 예",
+    examplesEyebrow: "보조금 지원 비율",
+    examplesTitle: "세 가지 예",
     examples: [
       {
         name: "온라인 예약과 출석 관리",
@@ -623,8 +623,7 @@ export const ko: Messages = {
         detail: "참가자가 온라인으로 신청하고 알림을 받으며, 참석자 명단을 내려받을 수 있습니다.",
       },
     ],
-    priceLabel: "3년 합계",
-    netLabel: "보조금 후 부담액",
+    shareLabel: "보조금 최대 지원",
     examplesNote: "StarTech는 GST 등록 사업자가 아니므로 GST가 추가되지 않습니다. 가격에는 호스팅과 지원이 포함됩니다. 최종 보조금 액수는 NCSS가 정합니다. 청구서는 각각 7일 이내에 지급해 주셔야 합니다.",
     stepsEyebrow: "진행 방식",
     stepsTitle: "첫 연락부터 팀이 쓰는 시스템까지",
@@ -650,7 +649,7 @@ export const ko: Messages = {
     rulesTitle: "신청 전에 알아야 할 네 가지 규칙",
     rules: [
       "작업 시작 최소 2개월 전에 신청하세요. Charities Capability Fund는 2027년 1월 중순까지 신청서를 보내세요.",
-      "Charities Capability Fund에서 예약, 행사, 자원봉사자, 사례 관리, AI 도구는 저희 견적서 1부만 있으면 됩니다. 견적서 3부가 필요한 것은 S$6,000을 넘는 몇몇 항목(원격 근무, Singpass 로그인, Singpass myInfo)뿐입니다.",
+      "Charities Capability Fund에서 예약, 행사, 자원봉사자, 사례 관리, AI 도구는 저희 견적서 1부만 있으면 됩니다. 견적서 3부가 필요한 것은 일정 금액을 넘는 몇몇 항목(원격 근무, Singpass 로그인, Singpass myInfo)뿐입니다.",
       "Green Lane에서 자원봉사자·후원자 관리 시스템은 이미 쓰는 시스템을 개선할 때만 해당됩니다.",
       "승인 전에 작업을 시작하거나 비용을 내면 보조금을 받지 못할 수 있습니다.",
     ],

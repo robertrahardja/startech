@@ -580,7 +580,7 @@ export const zhHans: Messages = {
         name: "NCSS 转型与可持续计划（Green Lane）",
         points: [
           "最高资助费用的80%，最长3年。",
-          "预约、活动管理、个案管理和AI办公效率工具：每项补助最高S$30,000。",
+          "预约、活动管理、个案管理和AI办公效率工具：每项最高补助80%，以计划上限为准。",
           "只需一份报价，即我们的报价，使用NCSS的模板。没有核准供应商名单。",
           "适用于运营至少2年、并在过去12个月内完成OHFSS评估的机构。",
         ],
@@ -590,16 +590,16 @@ export const zhHans: Messages = {
         who: "其他注册慈善机构和IPC",
         name: "慈善机构能力基金（Charities Capability Fund）",
         points: [
-          "第一年80%，第二和第三年50%，每个机构最高S$40,000。",
+          "第一年80%，第二和第三年50%，以基金上限为准。",
           "预约、义工、捐款人和个案管理系统，以及AI办公效率工具。只需一份报价，即我们的报价。",
-          "新网站：收入低于S$1,000万的机构可获80%，最高S$3,000。",
+          "新网站：符合基金规模要求的机构可获80%，以基金上限为准。",
           "申请截止日期为2027年1月31日。",
         ],
         source: "charities.gov.sg上的基金介绍",
       },
     ],
-    examplesEyebrow: "机构自付多少",
-    examplesTitle: "三个例子，按3年计算",
+    examplesEyebrow: "补助支付多少",
+    examplesTitle: "三个例子",
     examples: [
       {
         name: "在线预约与出勤",
@@ -617,8 +617,7 @@ export const zhHans: Messages = {
         detail: "参加者在线报名并收到提醒，您可以下载出勤名单。",
       },
     ],
-    priceLabel: "3年总价",
-    netLabel: "扣除补助后自付",
+    shareLabel: "补助最高支付",
     examplesNote: "StarTech未注册GST，因此不加收GST。价格包含托管和支持。最终补助金额由NCSS决定。每张发票须在7天内付款。",
     stepsEyebrow: "流程",
     stepsTitle: "从第一条留言，到团队每天在用的系统",
@@ -644,7 +643,7 @@ export const zhHans: Messages = {
     rulesTitle: "申请前要知道的四条规则",
     rules: [
       "请在工作开始前至少2个月提出申请。Charities Capability Fund请在2027年1月中旬前提交。",
-      "在Charities Capability Fund下，预约、活动、义工、个案管理和AI工具只需一份报价，即我们的报价。只有少数超过S$6,000的项目需要三份报价：远程办公、Singpass登录和Singpass myInfo。",
+      "在Charities Capability Fund下，预约、活动、义工、个案管理和AI工具只需一份报价，即我们的报价。只有少数超过一定金额的项目需要三份报价：远程办公、Singpass登录和Singpass myInfo。",
       "在Green Lane下，义工和捐款人管理系统只限于升级现有系统。",
       "在批准前开始工作或付款，可能会失去补助金。",
     ],

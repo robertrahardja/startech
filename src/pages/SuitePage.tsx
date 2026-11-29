@@ -17,10 +17,7 @@ import {
   BUNDLES,
   BUNDLE_TERMS,
   PREVIEW_FORM,
-  PRICES,
   SUITE_PAGE,
-  afterEdge,
-  sgd,
 } from "../data/suite";
 
 /** /suite: every part, the bundles, and the monthly fee from month 13. */
@@ -49,16 +46,12 @@ export default function SuitePage() {
               <div className="mt-4 flex-1">
                 <ModulePills slugs={bundle.modules} />
               </div>
-              <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-st-border pt-4">
-                <div className="min-w-0">
-                  <dt className="text-[12px] leading-[1.4] text-st-text-muted">Setup and 12 months</dt>
-                  <dd className="mt-1 text-[15px] text-st-text tabular-nums">{sgd(bundle.price)}</dd>
+              <div className="mt-6 border-t border-st-border pt-4">
+                <div className="gradient-text font-display text-3xl leading-none">Up to 50%</div>
+                <div className="mt-2 text-[13px] leading-[1.5] text-st-text-muted">
+                  back with the EDGE Grant. Setup, training and the first 12 months in one quote.
                 </div>
-                <div className="min-w-0">
-                  <dt className="text-[12px] leading-[1.4] text-st-text-muted">After a 50% EDGE grant</dt>
-                  <dd className="mt-1 font-display text-2xl text-st-text tabular-nums">{sgd(afterEdge(bundle.price))}</dd>
-                </div>
-              </dl>
+              </div>
               <div className="mt-2">
                 <ArrowLink href={`/industries/${bundle.industry}`}>More for this industry</ArrowLink>
               </div>
@@ -69,7 +62,7 @@ export default function SuitePage() {
         <p className="mt-3 max-w-3xl text-[14px] leading-[1.7] text-st-text-muted">
           {SUITE_PAGE.charitiesBundle}{" "}
           <Link href="/industries/charities" className="inline-flex min-h-[44px] items-center text-st-blue-light underline-offset-4 hover:underline">
-            Prices for charities and agencies
+            Charities and agencies
           </Link>
         </p>
       </Section>
@@ -78,10 +71,10 @@ export default function SuitePage() {
         <Reveal className="card grid grid-cols-1 gap-8 rounded-2xl p-6 sm:p-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:items-center">
           <div className="min-w-0">
             <div className="text-[11px] font-medium tracking-[0.16em] uppercase text-st-text-muted/80">From month 13</div>
-            <div className="gradient-text mt-3 font-display text-5xl leading-none tracking-[-0.02em] sm:text-6xl">
-              {sgd(PRICES.monthly)}
+            <div className="gradient-text mt-3 font-display text-5xl leading-[1.05] tracking-[-0.02em] sm:text-6xl">
+              One monthly fee
             </div>
-            <div className="mt-2 text-[14px] text-st-text-muted">a month, for every bundle</div>
+            <div className="mt-2 text-[14px] text-st-text-muted">for every bundle, set out in your quote</div>
           </div>
           <div className="min-w-0 space-y-3 text-[14.5px] leading-[1.7] text-st-text-muted">
             <p className="text-st-text">{BUNDLE_TERMS.monthlyUsers}</p>
