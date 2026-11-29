@@ -635,7 +635,7 @@ export const en = {
     priceLabel: "Total over 3 years",
     netLabel: "You pay after the grant",
     examplesNote:
-      "Prices exclude GST and include hosting and support. NCSS decides the final grant amount. Each invoice is due within 7 days.",
+      "StarTech is not GST-registered, so no GST is added. Prices include hosting and support. NCSS decides the final grant amount. Each invoice is due within 7 days.",
     stepsEyebrow: "How it works",
     stepsTitle: "From your first message to a system your team uses",
     steps: [

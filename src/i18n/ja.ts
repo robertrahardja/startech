@@ -626,7 +626,7 @@ export const ja: Messages = {
     ],
     priceLabel: "3年間の合計",
     netLabel: "助成金を引いた負担額",
-    examplesNote: "価格はGST別、ホスティングとサポートを含みます。最終的な助成額はNCSSが決めます。請求書はそれぞれ7日以内にお支払いください。",
+    examplesNote: "StarTechはGST登録事業者ではないため、GSTは加算されません。価格にはホスティングとサポートが含まれます。最終的な助成額はNCSSが決めます。請求書はそれぞれ7日以内にお支払いください。",
     stepsEyebrow: "進め方",
     stepsTitle: "最初のご連絡から、チームが使うシステムまで",
     steps: [

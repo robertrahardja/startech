@@ -619,7 +619,7 @@ export const zhHant: Messages = {
     ],
     priceLabel: "3年總價",
     netLabel: "扣除補助後自付",
-    examplesNote: "價格不含GST，包含託管和支援。最終補助金額由NCSS決定。每張發票須在7天內付款。",
+    examplesNote: "StarTech未註冊GST，因此不加收GST。價格包含託管和支援。最終補助金額由NCSS決定。每張發票須在7天內付款。",
     stepsEyebrow: "流程",
     stepsTitle: "從第一則留言，到團隊每天在用的系統",
     steps: [

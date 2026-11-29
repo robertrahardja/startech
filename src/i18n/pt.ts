@@ -627,7 +627,7 @@ export const pt: Messages = {
     ],
     priceLabel: "Total em 3 anos",
     netLabel: "Você paga após o subsídio",
-    examplesNote: "Preços sem GST, com hospedagem e suporte incluídos. O NCSS decide o valor final do subsídio. Cada fatura deve ser paga em até 7 dias.",
+    examplesNote: "A StarTech não está registada para o GST, por isso não é acrescentado GST. Os preços incluem hospedagem e suporte. O NCSS decide o valor final do subsídio. Cada fatura deve ser paga em até 7 dias.",
     stepsEyebrow: "Como funciona",
     stepsTitle: "Da sua primeira mensagem a um sistema que a sua equipe usa",
     steps: [

@@ -625,7 +625,7 @@ export const ko: Messages = {
     ],
     priceLabel: "3년 합계",
     netLabel: "보조금 후 부담액",
-    examplesNote: "가격은 GST 별도이며 호스팅과 지원을 포함합니다. 최종 보조금 액수는 NCSS가 정합니다. 청구서는 각각 7일 이내에 지급해 주셔야 합니다.",
+    examplesNote: "StarTech는 GST 등록 사업자가 아니므로 GST가 추가되지 않습니다. 가격에는 호스팅과 지원이 포함됩니다. 최종 보조금 액수는 NCSS가 정합니다. 청구서는 각각 7일 이내에 지급해 주셔야 합니다.",
     stepsEyebrow: "진행 방식",
     stepsTitle: "첫 연락부터 팀이 쓰는 시스템까지",
     steps: [

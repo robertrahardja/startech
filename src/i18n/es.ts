@@ -628,7 +628,7 @@ export const es: Messages = {
     ],
     priceLabel: "Total a 3 años",
     netLabel: "Usted paga tras la subvención",
-    examplesNote: "Precios sin GST, con alojamiento y soporte incluidos. NCSS decide el importe final de la subvención. Cada factura se paga en un plazo de 7 días.",
+    examplesNote: "StarTech no está registrada para el GST, así que no se añade GST. Los precios incluyen alojamiento y soporte. NCSS decide el importe final de la subvención. Cada factura se paga en un plazo de 7 días.",
     stepsEyebrow: "Cómo funciona",
     stepsTitle: "De su primer mensaje a un sistema que su equipo usa",
     steps: [
