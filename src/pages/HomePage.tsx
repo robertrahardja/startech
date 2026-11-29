@@ -22,7 +22,7 @@ import { HOME, PREVIEW_FORM } from "../data/suite";
  *   Ways to buy   Ready, Customised, Custom build
  *   Industries    the four industry pages
  *   Grants        EDGE up to 50%, charity grants up to 80%
- *   How           one person, data in Singapore, ready quickly
+ *   How           one person, data in Singapore, an agreed go-live date
  *   Work          the anonymised case studies, as proof of build skill
  *   FAQ           the questions people ask first
  *   Contact       book a preview

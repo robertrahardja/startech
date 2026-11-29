@@ -768,7 +768,7 @@ export const WAYS_TO_BUY = [
 /** The two lines every Suite page repeats: what exists today, and when. */
 export const STATUS = {
   short: "Designed and priced. Built after your approval.",
-  long: "Every part is designed and priced. It is built and set up for you after you approve the quote, and ready quickly.",
+  long: "Every part is designed and priced. Once you approve the quote, it is configured for your organisation and goes live on a date agreed with you.",
 };
 
 export const PREVIEW = {
@@ -849,7 +849,7 @@ export const GRANT_STEPS = [
   { lead: "Book a preview", detail: "Twenty minutes: the planned screens, and which grant fits you." },
   { lead: "Get the quotation", detail: "StarTech prepares it in the form your application needs, at no charge." },
   { lead: "You apply", detail: "Nothing is started, invoiced or paid before your application goes in." },
-  { lead: "Ready quickly", detail: "Once approved: setup with your data, and training for your staff." },
+  { lead: "Live on an agreed date", detail: "Once approved: configured with your data and rules, and your staff trained." },
   { lead: "The grant pays you back", detail: "You pay StarTech, then claim the grant's share from the grant body." },
 ];
 
@@ -872,7 +872,7 @@ export const HOW_STARTECH_WORKS = [
     detail: "When your rules require it, as for schools and social service agencies, your data is kept in Singapore.",
   },
   {
-    lead: "Ready quickly once approved",
+    lead: "Live on a date agreed with you",
     detail: "Once you approve the quote, and your grant if you use one, your system is set up with your data and your staff are trained.",
   },
 ];
@@ -882,7 +882,7 @@ export const HOW_STEPS = [
   { lead: "Preview call", detail: "Twenty minutes. See the planned screens and say how you work." },
   { lead: "Fixed quote", detail: "The parts you need, any customising, and the grant that fits." },
   { lead: "Approval", detail: "Yours, and the grant body's if you apply for one." },
-  { lead: "Setup and training", detail: "Your data moved in and your staff trained, quickly." },
+  { lead: "Setup and training", detail: "Your data moved in and your staff trained before go-live." },
   { lead: "Support", detail: "Updates, backups and help from the same person." },
 ];
 
@@ -890,7 +890,7 @@ export const HOW_STEPS = [
 export const FAQ = [
   {
     q: "Is StarTech Suite ready to use today?",
-    a: "Not yet. Every part is designed and priced. It is built and set up for you after you approve the quote, and set up quickly. In the preview call you see the planned screens, each marked as a preview.",
+    a: "Not yet. Every part is designed and priced. Once you approve the quote, it is configured for your organisation and goes live on a date agreed with you. In the preview call you see the planned screens, each marked as a preview.",
   },
   {
     q: "We are not a charity, a transport firm, a field service company or a school. Is it for us?",
