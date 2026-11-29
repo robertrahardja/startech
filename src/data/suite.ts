@@ -109,12 +109,12 @@ export const MODULES: SuiteModule[] = [
     card: "Drafts letters and replies from your templates, and answers staff questions from your own files, with the source.",
     priceHint: "Agencies: grants up to 80%",
     forWho: [
-      "Companies whose staff write the same letters and look up the same rules every week",
+      "Companies that handle recurring correspondence and internal policy questions",
       "Social service agencies",
-      "Charities that answer a lot of enquiries",
+      "Charities with a high volume of enquiries",
     ],
     problem:
-      "Staff search through folders for the right policy and retype the same letters. The answer depends on who remembers where things are.",
+      "Staff spend hours locating policies and rewriting standard correspondence, and the quality of an answer depends on individual knowledge rather than a shared, reliable source.",
     version1: [
       "Upload your policies, procedures, templates and past letters: PDF, Word, Excel and scans.",
       "Staff ask questions in plain language. Every answer names the file and page it came from, and says so when your files do not answer it.",
@@ -166,9 +166,13 @@ export const MODULES: SuiteModule[] = [
       "StarTech Care gives agencies, homes and charities one place for every client's or resident's records, instead of spreadsheets and paper files.",
     card: "Intake, case notes, care plans and who handles which case, in one place instead of Word and Excel.",
     priceHint: "Agencies: grants up to 80%",
-    forWho: ["Social service agencies", "Homes", "Charities"],
+    forWho: [
+      "Social service agencies",
+      "Residential and care homes",
+      "Charities providing direct services",
+    ],
     problem:
-      "Case notes sit in Word files and spreadsheets, and nobody can see at a glance who is handling what.",
+      "Case information is spread across documents and spreadsheets, which makes it difficult to see caseloads, track progress and report to funders.",
     version1: [
       "An intake form with set answers, which becomes the client's or resident's record.",
       "Case notes with the time, the author and attachments.",
@@ -202,12 +206,17 @@ export const MODULES: SuiteModule[] = [
     addOn: false,
     headline: "People sign up online, get reminders and check in with a QR code.",
     plain:
-      "With StarTech Bookings, people sign up online, get reminders, and check in with a QR code; you see who came without retyping anything.",
-    card: "Sign-ups online, reminders, and check-in with a QR code. You see who came without retyping anything.",
+      "StarTech Bookings lets people register online, sends reminders and checks them in with a QR code, so attendance is recorded without manual entry.",
+    card: "Online registration, automated reminders and QR check-in, with attendance recorded automatically.",
     priceHint: "Charities: grants up to 80%",
-    forWho: ["Charities and social service agencies", "Tuition centres", "Clinics", "Schools"],
+    forWho: [
+      "Charities and social service agencies",
+      "Tuition and enrichment centres",
+      "Clinics",
+      "Schools",
+    ],
     problem:
-      "Sign-ups arrive by form, phone and chat, and someone retypes them into a spreadsheet before every session.",
+      "Registrations arrive through forms, calls and messages and are consolidated by hand, which takes staff time and leads to missed or duplicate bookings.",
     version1: [
       "Programmes, classes, rooms or appointment slots, each with a capacity.",
       "A public sign-up page, with confirmations and reminders by email and WhatsApp.",
@@ -262,16 +271,16 @@ export const MODULES: SuiteModule[] = [
     addOn: false,
     headline: "Every job on one screen, and on your workers' phones.",
     plain:
-      "StarTech Dispatch puts every job or trip on one screen: assign it to a driver or technician, they get it on their phone, and you see when it's done.",
-    card: "Every job or trip on one screen. Drivers and technicians get it on their phone; you see when it's done.",
+      "StarTech Dispatch shows every job or trip on one screen. Assign it to a driver or technician, who receives it on their phone, and track it through to completion.",
+    card: "Every job or trip on one screen, sent to drivers and technicians on their phones and tracked to completion.",
     priceHint: EDGE_BACK,
     forWho: [
-      "Chauffeur and transport firms",
-      "Aircon, M&E and cleaning firms",
-      "Pest control firms",
-      "Logistics firms",
+      "Chauffeur and transport operators",
+      "Air-conditioning, M&E and cleaning service providers",
+      "Pest control companies",
+      "Logistics companies",
     ],
-    problem: "Jobs are handed out by phone and WhatsApp, and bookings get lost on the way.",
+    problem: "Jobs are assigned by phone and messaging apps with no single view of the schedule, so bookings are missed and status updates depend on follow-up calls.",
     version1: [
       "Bookings from your customers or a booking portal, shown as jobs on a live board.",
       "Assign and reassign drivers or technicians. Each gets a job link on their phone: accept, on the way, arrived, done, with photo proof.",
@@ -308,23 +317,23 @@ export const MODULES: SuiteModule[] = [
     name: "Fleet",
     category: "Vehicles and drivers",
     addOn: false,
-    headline: "Know which vehicles and drivers are ready, before anything expires.",
+    headline: "Know which vehicles and drivers are ready, before any document expires.",
     plain:
-      "StarTech Fleet keeps your vehicles' and drivers' papers in one place, warns you before anything expires, and shows who is free and when.",
-    card: "Vehicle and driver papers in one place, with alerts before anything expires and who is free when.",
+      "StarTech Fleet keeps vehicle and driver records in one place, alerts you before any licence, road tax or insurance expires, and shows availability at a glance.",
+    card: "Vehicle and driver records in one place, with expiry alerts and availability at a glance.",
     priceHint: EDGE_BACK,
     forWho: [
-      "Chauffeur and transport firms",
-      "Logistics firms",
-      "Field service firms with vans",
+      "Chauffeur and transport operators",
+      "Logistics companies",
+      "Field service companies operating vans",
       "Tour and school bus operators",
     ],
     problem:
-      "An expired licence, road tax or insurance is found too late, after the job is already assigned.",
+      "Licence, road tax and insurance expiry dates are tracked manually, so a lapse is often discovered only after a job has been assigned.",
     version1: [
       "Vehicle records: plate, model, seats, road tax, insurance, inspection and servicing dates.",
       "Driver records, your own and your partners': licences, including the vocational licence (PDVL), and when they expire.",
-      "Alerts before anything expires. With Dispatch switched on, an expired driver or vehicle cannot be assigned.",
+      "Alerts before any document expires. With Dispatch enabled, a driver or vehicle with expired documents cannot be assigned.",
       "Availability: which vehicles and drivers are free, and when.",
       "Servicing reminders and a simple mileage log.",
     ],
@@ -357,19 +366,19 @@ export const MODULES: SuiteModule[] = [
     name: "Rosters",
     category: "Shifts and duties",
     addOn: false,
-    headline: "Fair rosters and relief cover, planned by your rules instead of by hand.",
+    headline: "Fair rosters and relief cover, planned according to your rules.",
     plain:
-      "StarTech Rosters plans duties and shifts from your rules, proposes cover when someone is away, and shows that the load is fair.",
-    card: "Duties and shifts planned from your rules, cover proposed when someone is away, and a fairness report.",
+      "StarTech Rosters plans duties and shifts according to your rules, proposes cover when a staff member is absent, and reports how the workload is shared.",
+    card: "Duties and shifts planned to your rules, cover proposed for absences, and a workload report.",
     priceHint: "Schools: quoted per school",
     forWho: [
-      "Schools: relief planning and exam duties",
-      "F&B and retail",
-      "Security and cleaning firms",
-      "Homes",
+      "Schools: relief planning and examination duties",
+      "F&B and retail operators",
+      "Security and cleaning service providers",
+      "Residential and care homes",
     ],
     problem:
-      "Rosters are built by hand, some people end up carrying more than others, and last-minute gaps are filled by phone.",
+      "Rosters are compiled manually, workloads are distributed unevenly, and last-minute gaps are filled through phone calls.",
     version1: [
       "Import the timetable or shift pattern from the file you already use.",
       "Rules: availability, skills or subject, department, workload balance, limits, and people to leave out.",
@@ -401,8 +410,12 @@ export const MODULES: SuiteModule[] = [
       "StarTech Reports puts your numbers on one screen: donors, attendance, jobs and money, from the other parts of the Suite. For charities it includes a donor database.",
     card: "Donors, attendance, jobs and money on one screen, instead of spreadsheets rebuilt every month.",
     priceHint: "Charities: grants up to 80%",
-    forWho: ["Charities", "Social service agencies", "Any organisation using the Suite"],
-    problem: "The numbers for the board or funders are rebuilt by hand every month.",
+    forWho: [
+      "Charities",
+      "Social service agencies",
+      "Organisations using other StarTech Suite modules",
+    ],
+    problem: "Reports for management, boards and funders are compiled by hand each month from separate spreadsheets.",
     version1: [
       "One screen with your numbers, over the records in your other StarTech parts.",
       "A donor database, for charities.",
@@ -447,10 +460,13 @@ export const MODULES: SuiteModule[] = [
     headline: "A clear, fast website that people can find and use on their phones.",
     plain:
       "StarTech Sites builds a clear, fast website of 5 to 8 pages that people can find and use on their phones, with the first year of hosting.",
-    card: "A clear, fast website of 5 to 8 pages that works on phones, with the first year of hosting.",
+    card: "A clear, fast, mobile-friendly website of 5 to 8 pages, including the first year of hosting.",
     priceHint: "Charities: 80% from a grant",
-    forWho: ["Any organisation with an old website, or none"],
-    problem: "An old website, or none at all, so people cannot find you or see what you do.",
+    forWho: [
+      "Organisations that need a new or refreshed website",
+      "Charities applying for the Charities Capability Fund",
+    ],
+    problem: "An outdated website, or none at all, makes it harder for clients, partners and funders to find and trust your organisation.",
     version1: [
       "5 to 8 pages that work on phones.",
       "For charities, the transparency pages that donors and the public look for.",
@@ -471,7 +487,7 @@ export const MODULES: SuiteModule[] = [
     ],
     related: ["bookings", "reports", "assist"],
     description:
-      "StarTech Sites: a clear, fast website of 5 to 8 pages that works on phones, with the first year of hosting. Charities: 80% from a grant.",
+      "StarTech Sites: a clear, fast, mobile-friendly website of 5 to 8 pages, including the first year of hosting. Charities: up to 80% from a grant.",
   },
 ];
 
@@ -570,12 +586,12 @@ export const INDUSTRIES: Industry[] = [
     eyebrow: "Charities and social services",
     headline: "Case records, sign-ups and an AI assistant, with grants up to 80%.",
     intro:
-      "For charities, social service agencies and homes. Switch on Care, Bookings and Assist, and add Reports and Sites if you need them. Two grants can pay up to 80%, and StarTech prepares the quote your application needs.",
+      "For charities, social service agencies and care homes. Start with Care, Bookings and Assist, and add Reports and Sites as needed. Two grants can fund up to 80% of the cost, and StarTech prepares the quotation your application requires.",
     problems: [
-      "Case notes kept in Word files and spreadsheets",
-      "Sign-ups by form and chat, retyped before every session",
-      "Staff writing the same letters again and again",
-      "Numbers for the board rebuilt by hand every month",
+      "Case notes kept in separate documents and spreadsheets",
+      "Registrations collected by form and message, then consolidated by hand",
+      "Standard letters rewritten from scratch",
+      "Board and funder reports compiled manually each month",
     ],
     offers: [
       {
@@ -621,12 +637,12 @@ export const INDUSTRIES: Industry[] = [
     eyebrow: "Chauffeurs and transport",
     headline: "StarTech Suite with Fleet: bookings, trips and drivers in one system.",
     intro:
-      "For chauffeur, limousine and transport firms. Customers book, you assign the trip, the driver gets it on their phone, and a driver or vehicle with expired papers cannot be sent out.",
+      "For chauffeur, limousine and transport operators. Clients book online, your team assigns each trip, drivers receive it on their phones, and no driver or vehicle with expired documents can be dispatched.",
     problems: [
-      "Bookings arrive by phone, email and WhatsApp",
-      "Trips are assigned in a chat group",
-      "An expired PDVL, road tax or insurance is found too late",
-      "Invoices are typed up at the end of the month",
+      "Bookings received across phone, email and messaging apps",
+      "Trips assigned through group chats",
+      "Lapsed PDVL, road tax or insurance discovered too late",
+      "Invoices prepared manually at month end",
     ],
     offers: [
       {
@@ -656,12 +672,12 @@ export const INDUSTRIES: Industry[] = [
     eyebrow: "Field service",
     headline: "Jobs, technicians and invoices in one system.",
     intro:
-      "For aircon, M&E, cleaning and pest control firms. Customers book, you assign the job, the technician gets it on their phone with photo proof, and the invoice goes out with a PayNow QR code.",
+      "For air-conditioning, M&E, cleaning and pest control service providers. Clients book, your team assigns each job, technicians receive it on their phones and record photo proof, and invoices are issued with a PayNow QR code.",
     problems: [
-      "Jobs handed out by phone and WhatsApp",
-      "No clear view of which technician is where",
-      "Proof of work lost in chat threads",
-      "Invoices typed up by hand",
+      "Jobs assigned by phone and messaging apps",
+      "No clear view of technicians' locations and progress",
+      "Proof of work scattered across chat threads",
+      "Invoices prepared manually",
     ],
     offers: [
       {
@@ -691,12 +707,12 @@ export const INDUSTRIES: Industry[] = [
     eyebrow: "Schools and tuition centres",
     headline: "Class sign-ups for tuition centres, and fair relief rosters for schools.",
     intro:
-      "Tuition centres get sign-ups, attendance and invoices in one system. Schools get relief planning and exam duty rosters made from their own rules.",
+      "Tuition and enrichment centres manage registrations, attendance and invoicing in one system. Schools plan relief cover and examination duties according to their own rules.",
     problems: [
-      "Sign-ups and attendance kept in chat groups and spreadsheets",
-      "Fees chased by hand",
-      "Relief timetables built by hand every morning",
-      "Exam duties that never feel fair",
+      "Registrations and attendance tracked in chat groups and spreadsheets",
+      "Fee collection followed up manually",
+      "Relief timetables prepared manually each morning",
+      "Examination duties distributed unevenly",
     ],
     offers: [
       {
@@ -849,7 +865,7 @@ export const HOW_STARTECH_WORKS = [
   {
     lead: "One person, start to finish",
     detail:
-      "You deal with Robert Rahardja, StarTech's Managing Director, from the first call to setup and support. Nothing is handed from a salesperson to someone you have never met.",
+      "You work directly with Robert Rahardja, StarTech's Managing Director, from the first conversation through setup and support. There are no hand-offs between sales and delivery teams.",
   },
   {
     lead: "Your data in Singapore when you need it",
@@ -1030,7 +1046,7 @@ export const PREVIEW_FORM = {
   subtitle:
     "Robert walks you through the planned screens for your kind of organisation, and what a grant could pay. Tell us how you work today, and he replies within one working day to set a time.",
   placeholder:
-    "What does your team do by hand today? Which parts interest you: bookings, jobs, vehicles, shifts, case records, numbers or the AI assistant?",
+    "Which processes does your team handle manually today, and which modules are you interested in: bookings, jobs, vehicles, rosters, case records, reports or the AI assistant?",
   send: PREVIEW.label,
   reassurance:
     "No charge and no commitment. The preview shows the planned screens, each marked as a preview: the parts are built after you approve a quote.",
