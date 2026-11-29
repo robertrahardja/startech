@@ -1,4 +1,5 @@
 import Contact from "../components/Contact";
+import { ProductText } from "../components/suite/ProductText";
 import {
   ArrowLink,
   Bullets,
@@ -38,7 +39,7 @@ export default function IndustryPage({ industry }: { industry: Industry }) {
             {industry.problems.map((problem) => (
               <li key={problem} className="flex items-start gap-3 text-[15px] leading-[1.6] text-st-text-muted">
                 <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-st-pink/80" />
-                <span className="min-w-0">{problem}</span>
+                <span className="min-w-0"><ProductText>{problem}</ProductText></span>
               </li>
             ))}
           </ul>
@@ -51,8 +52,8 @@ export default function IndustryPage({ industry }: { industry: Industry }) {
           {industry.offers.map((offer) => (
             <Reveal key={offer.title} className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
               <div className="min-w-0">
-                <h3 className="font-display text-2xl leading-[1.25] tracking-[-0.02em] text-st-text sm:text-3xl">{offer.title}</h3>
-                <p className="mt-3 text-[14.5px] leading-[1.7] text-st-text-muted">{offer.body}</p>
+                <h3 className="font-display text-2xl leading-[1.25] tracking-[-0.02em] text-st-text sm:text-3xl"><ProductText>{offer.title}</ProductText></h3>
+                <p className="mt-3 text-[14.5px] leading-[1.7] text-st-text-muted"><ProductText>{offer.body}</ProductText></p>
                 <div className="mt-5">
                   <ModulePills slugs={offer.modules} />
                 </div>
@@ -70,7 +71,7 @@ export default function IndustryPage({ industry }: { industry: Industry }) {
           {industry.bundle !== "none" && (
             <p className="text-[14px] leading-[1.7] text-st-text-muted">
               {industry.bundle === "tuition" && "Tuition centres: "}
-              {BUNDLE_TERMS.includes} {BUNDLE_TERMS.monthly} {BUNDLE_TERMS.monthlyGrant}
+              <ProductText>{`${BUNDLE_TERMS.includes} ${BUNDLE_TERMS.monthly} ${BUNDLE_TERMS.monthlyGrant}`}</ProductText>
             </p>
           )}
           {industry.notes.length > 0 && <Bullets items={industry.notes} className="mt-4" />}

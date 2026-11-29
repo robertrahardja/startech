@@ -1,4 +1,5 @@
 import Contact from "../components/Contact";
+import { ProductText } from "../components/suite/ProductText";
 import Link from "../components/solutions/Link";
 import { ModuleIcon } from "../components/suite/sections";
 import {
@@ -63,7 +64,7 @@ export default function ModulePage({ module: m }: { module: SuiteModule }) {
           </Reveal>
           <Reveal className="min-w-0">
             <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.02em] text-st-text">The problem it solves</h2>
-            <p className="mt-6 text-[16px] leading-[1.7] text-st-text-muted">{m.problem}</p>
+            <p className="mt-6 text-[16px] leading-[1.7] text-st-text-muted"><ProductText>{m.problem}</ProductText></p>
           </Reveal>
         </div>
       </Section>
@@ -76,7 +77,7 @@ export default function ModulePage({ module: m }: { module: SuiteModule }) {
               {m.version1.map((item, i) => (
                 <li key={item} className="flex items-start gap-4">
                   <span className="gradient-text w-6 shrink-0 font-display text-lg leading-[1.5]">{i + 1}</span>
-                  <span className="min-w-0 text-[14.5px] leading-[1.7] text-st-text-muted">{item}</span>
+                  <span className="min-w-0 text-[14.5px] leading-[1.7] text-st-text-muted"><ProductText>{item}</ProductText></span>
                 </li>
               ))}
             </ol>
@@ -101,7 +102,7 @@ export default function ModulePage({ module: m }: { module: SuiteModule }) {
           {m.priceNotes.length > 0 && <Bullets items={m.priceNotes} className="mt-6" />}
           {IN_BUNDLES.has(m.slug) && (
             <p className="mt-6 text-[14px] leading-[1.7] text-st-text-muted">
-              {BUNDLE_TERMS.includes} {BUNDLE_TERMS.monthly}
+              <ProductText>{`${BUNDLE_TERMS.includes} ${BUNDLE_TERMS.monthly}`}</ProductText>
             </p>
           )}
           <PricesFinal />

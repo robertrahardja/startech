@@ -150,7 +150,7 @@ export const MODULES: SuiteModule[] = [
     ],
     priceNotes: [
       EIS_NOTE,
-      "Assist is a tool for your own staff, not a chatbot for your customers.",
+      "{Assist} is a tool for your own staff, not a chatbot for your customers.",
     ],
     related: ["care", "bookings", "reports"],
     description:
@@ -248,13 +248,13 @@ export const MODULES: SuiteModule[] = [
       },
       {
         who: "Tuition centres",
-        scope: "With Reports and invoices, setup and the first 12 months",
+        scope: "With {Reports} and invoices, setup and the first 12 months",
         price: QUOTED,
         grant: EDGE_NAME, share: "Up to 50%",
       },
       {
         who: "Transport and field service firms",
-        scope: "With Dispatch (and Fleet), setup and the first 12 months",
+        scope: "With {Dispatch} (and {Fleet}), setup and the first 12 months",
         price: QUOTED,
         grant: EDGE_NAME, share: "Up to 50%",
       },
@@ -285,7 +285,7 @@ export const MODULES: SuiteModule[] = [
       "Bookings from your customers or a booking portal, shown as jobs on a live board.",
       "Assign and reassign drivers or technicians. Each gets a job link on their phone: accept, on the way, arrived, done, with photo proof.",
       "Rate cards, and invoices with a PayNow QR code that go to Xero.",
-      "With Fleet switched on, a driver or vehicle whose papers have expired cannot be assigned.",
+      "With {Fleet} switched on, a driver or vehicle whose papers have expired cannot be assigned.",
     ],
     customise: [
       "Your job types, steps and checklists",
@@ -296,18 +296,18 @@ export const MODULES: SuiteModule[] = [
     prices: [
       {
         who: "Chauffeur and transport firms",
-        scope: "StarTech Suite with Fleet: Bookings, Dispatch and Fleet, setup and the first 12 months",
+        scope: "StarTech Suite with {Fleet}: {Bookings}, {Dispatch} and {Fleet}, setup and the first 12 months",
         price: QUOTED,
         grant: EDGE_NAME, share: "Up to 50%",
       },
       {
         who: "Field service firms",
-        scope: "Bookings and Dispatch, with Fleet if you run vans, setup and the first 12 months",
+        scope: "{Bookings} and {Dispatch}, with {Fleet} if you run vans, setup and the first 12 months",
         price: QUOTED,
         grant: EDGE_NAME, share: "Up to 50%",
       },
     ],
-    priceNotes: ["Dispatch is sold in a bundle."],
+    priceNotes: ["{Dispatch} is sold in a bundle."],
     related: ["fleet", "bookings", "reports"],
     description:
       "StarTech Dispatch: every job on one screen and on each worker's phone, with rate cards and PayNow invoices. Up to 50% back with the EDGE Grant.",
@@ -333,7 +333,7 @@ export const MODULES: SuiteModule[] = [
     version1: [
       "Vehicle records: plate, model, seats, road tax, insurance, inspection and servicing dates.",
       "Driver records, your own and your partners': licences, including the vocational licence (PDVL), and when they expire.",
-      "Alerts before any document expires. With Dispatch enabled, a driver or vehicle with expired documents cannot be assigned.",
+      "Alerts before any document expires. With {Dispatch} enabled, a driver or vehicle with expired documents cannot be assigned.",
       "Availability: which vehicles and drivers are free, and when.",
       "Servicing reminders and a simple mileage log.",
     ],
@@ -345,18 +345,18 @@ export const MODULES: SuiteModule[] = [
     prices: [
       {
         who: "Chauffeur and transport firms",
-        scope: "StarTech Suite with Fleet: Bookings, Dispatch and Fleet, setup and the first 12 months",
+        scope: "StarTech Suite with {Fleet}: {Bookings}, {Dispatch} and {Fleet}, setup and the first 12 months",
         price: QUOTED,
         grant: EDGE_NAME, share: "Up to 50%",
       },
       {
         who: "Field service firms with vans",
-        scope: "Bookings, Dispatch and Fleet, setup and the first 12 months",
+        scope: "{Bookings}, {Dispatch} and {Fleet}, setup and the first 12 months",
         price: QUOTED,
         grant: EDGE_NAME, share: "Up to 50%",
       },
     ],
-    priceNotes: ["Fleet is sold in a bundle."],
+    priceNotes: ["{Fleet} is sold in a bundle."],
     related: ["dispatch", "bookings", "reports"],
     description:
       "StarTech Fleet: vehicle and driver records, alerts before licences, road tax or insurance expire, and who is free when. Up to 50% back with the EDGE Grant.",
@@ -407,7 +407,7 @@ export const MODULES: SuiteModule[] = [
     addOn: true,
     headline: "Your numbers on one screen, without rebuilding spreadsheets every month.",
     plain:
-      "StarTech Reports puts your numbers on one screen: donors, attendance, jobs and money, from the other parts of the Suite. For charities it includes a donor database.",
+      "StarTech Reports puts your numbers on one screen: donors, attendance, jobs and money, from the other parts of the {Suite}. For charities it includes a donor database.",
     card: "Donors, attendance, jobs and money on one screen, instead of spreadsheets rebuilt every month.",
     priceHint: "Charities: grants up to 80%",
     forWho: [
@@ -440,7 +440,7 @@ export const MODULES: SuiteModule[] = [
       },
       {
         who: "Tuition centres",
-        scope: "With Bookings and invoices, setup and the first 12 months",
+        scope: "With {Bookings} and invoices, setup and the first 12 months",
         price: QUOTED,
         grant: EDGE_NAME, share: "Up to 50%",
       },
@@ -498,19 +498,19 @@ export function getModule(slug: string): SuiteModule | undefined {
 /** The bundles StarTech quotes for EDGE: setup and the first 12 months. */
 export const BUNDLES = [
   {
-    name: "StarTech Suite with Fleet",
+    name: "StarTech Suite with {Fleet}",
     who: "Chauffeur and transport firms",
     modules: ["bookings", "dispatch", "fleet"] as ModuleSlug[],
     industry: "transport" as IndustrySlug,
   },
   {
-    name: "StarTech Suite: Bookings and Dispatch",
-    who: "Field service firms (add Fleet if you run vans)",
+    name: "StarTech Suite: {Bookings} and {Dispatch}",
+    who: "Field service firms (add {Fleet} if you run vans)",
     modules: ["bookings", "dispatch"] as ModuleSlug[],
     industry: "field-service" as IndustrySlug,
   },
   {
-    name: "StarTech Suite: Bookings and Reports",
+    name: "StarTech Suite: {Bookings} and {Reports}",
     who: "Tuition centres",
     modules: ["bookings", "reports"] as ModuleSlug[],
     industry: "schools" as IndustrySlug,
@@ -573,7 +573,7 @@ const EDGE_LINE: PriceLine = {
 
 const moduleLine = (slug: ModuleSlug, index: number): PriceLine => {
   const line = getModule(slug)!.prices[index];
-  return { ...line, who: `${getModule(slug)!.name}: ${line.who.toLowerCase()}` };
+  return { ...line, who: `{${getModule(slug)!.name}}: ${line.who.toLowerCase()}` };
 };
 
 export const INDUSTRIES: Industry[] = [
@@ -581,12 +581,12 @@ export const INDUSTRIES: Industry[] = [
     slug: "charities",
     name: "Charities and social services",
     tile: "Case records, sign-ups and an AI assistant for staff.",
-    tileModules: "Care, Bookings and Assist, plus Reports and Sites",
+    tileModules: "{Care}, {Bookings} and {Assist}, plus {Reports} and {Sites}",
     tilePrice: "Grants up to 80%",
     eyebrow: "Charities and social services",
     headline: "Case records, sign-ups and an AI assistant, with grants up to 80%.",
     intro:
-      "For charities, social service agencies and care homes. Start with Care, Bookings and Assist, and add Reports and Sites as needed. Two grants can fund up to 80% of the cost, and StarTech prepares the quotation your application requires.",
+      "For charities, social service agencies and care homes. Start with {Care}, {Bookings} and {Assist}, and add {Reports} and {Sites} as needed. Two grants can fund up to 80% of the cost, and StarTech prepares the quotation your application requires.",
     problems: [
       "Case notes kept in separate documents and spreadsheets",
       "Registrations collected by form and message, then consolidated by hand",
@@ -615,12 +615,12 @@ export const INDUSTRIES: Industry[] = [
     customise: [
       "Your intake questions and care plan format",
       "Your sign-up forms, volunteer roles and reminders",
-      "Your letter templates and the files Assist answers from",
+      "Your letter templates and the files {Assist} answers from",
       "The numbers your board and funders ask for",
     ],
     notes: [
       "Your data can be kept in Singapore.",
-      "Care for other charities and homes: price on request.",
+      "{Care} for other charities and homes: price on request.",
     ],
     bundle: "none",
     offerSub: "Each part is priced on its own, over 3 years, with the grant that fits you.",
@@ -631,11 +631,11 @@ export const INDUSTRIES: Industry[] = [
   {
     slug: "transport",
     name: "Chauffeurs and transport",
-    tile: "Bookings, trips and drivers in one system: StarTech Suite with Fleet.",
-    tileModules: "Bookings, Dispatch and Fleet",
+    tile: "Bookings, trips and drivers in one system: StarTech Suite with {Fleet}.",
+    tileModules: "{Bookings}, {Dispatch} and {Fleet}",
     tilePrice: EDGE_BACK,
     eyebrow: "Chauffeurs and transport",
-    headline: "StarTech Suite with Fleet: bookings, trips and drivers in one system.",
+    headline: "StarTech Suite with {Fleet}: bookings, trips and drivers in one system.",
     intro:
       "For chauffeur, limousine and transport operators. Clients book online, your team assigns each trip, drivers receive it on their phones, and no driver or vehicle with expired documents can be dispatched.",
     problems: [
@@ -646,8 +646,8 @@ export const INDUSTRIES: Industry[] = [
     ],
     offers: [
       {
-        title: "StarTech Suite with Fleet",
-        body: "Bookings, Dispatch and Fleet, with invoices that carry a PayNow QR code and go to Xero.",
+        title: "StarTech Suite with {Fleet}",
+        body: "{Bookings}, {Dispatch} and {Fleet}, with invoices that carry a PayNow QR code and go to Xero.",
         modules: ["bookings", "dispatch", "fleet"],
         prices: [EDGE_LINE],
       },
@@ -661,13 +661,13 @@ export const INDUSTRIES: Industry[] = [
     notes: [],
     bundle: "all",
     description:
-      "StarTech Suite with Fleet: bookings, trips, vehicle and driver records in one system, for chauffeur and transport firms. The EDGE Grant can pay up to 50%.",
+      "StarTech Suite with {Fleet}: bookings, trips, vehicle and driver records in one system, for chauffeur and transport firms. The EDGE Grant can pay up to 50%.",
   },
   {
     slug: "field-service",
     name: "Field service",
     tile: "Jobs, technicians and invoices in one system.",
-    tileModules: "Bookings and Dispatch, plus Fleet for vans",
+    tileModules: "{Bookings} and {Dispatch}, plus {Fleet} for vans",
     tilePrice: EDGE_BACK,
     eyebrow: "Field service",
     headline: "Jobs, technicians and invoices in one system.",
@@ -681,8 +681,8 @@ export const INDUSTRIES: Industry[] = [
     ],
     offers: [
       {
-        title: "StarTech Suite: Bookings and Dispatch",
-        body: "Add Fleet at the same price if you run vans. Invoices carry a PayNow QR code and go to Xero.",
+        title: "StarTech Suite: {Bookings} and {Dispatch}",
+        body: "Add {Fleet} at the same price if you run vans. Invoices carry a PayNow QR code and go to Xero.",
         modules: ["bookings", "dispatch", "fleet"],
         prices: [EDGE_LINE],
       },
@@ -702,7 +702,7 @@ export const INDUSTRIES: Industry[] = [
     slug: "schools",
     name: "Schools and tuition centres",
     tile: "Class sign-ups for tuition centres, and relief and exam duty rosters for schools.",
-    tileModules: "Bookings and Reports; Rosters for schools",
+    tileModules: "{Bookings} and {Reports}; {Rosters} for schools",
     tilePrice: "Tuition: up to 50% back with EDGE. Schools: quoted per school",
     eyebrow: "Schools and tuition centres",
     headline: "Class sign-ups for tuition centres, and fair relief rosters for schools.",
@@ -717,15 +717,15 @@ export const INDUSTRIES: Industry[] = [
     offers: [
       {
         title: "Tuition centres",
-        body: "Bookings and Reports, with invoices that carry a PayNow QR code.",
+        body: "{Bookings} and {Reports}, with invoices that carry a PayNow QR code.",
         modules: ["bookings", "reports"],
         prices: [EDGE_LINE],
       },
       {
         title: "Schools",
-        body: "Rosters for relief planning and exam duties. Schools buy through GeBIZ quotations, and data is kept in Singapore.",
+        body: "{Rosters} for relief planning and exam duties. Schools buy through GeBIZ quotations, and data is kept in Singapore.",
         modules: ["rosters"],
-        prices: [{ who: "Rosters", price: "Quoted per school" }],
+        prices: [{ who: "{Rosters}", price: "Quoted per school" }],
       },
     ],
     customise: [
@@ -736,7 +736,7 @@ export const INDUSTRIES: Industry[] = [
     notes: [],
     bundle: "tuition",
     offerSub:
-      "Tuition centres buy a bundle, and an EDGE grant can pay up to half of it. Schools buy Rosters through a GeBIZ quotation.",
+      "Tuition centres buy a bundle, and an EDGE grant can pay up to half of it. Schools buy {Rosters} through a GeBIZ quotation.",
     description:
       "Class sign-ups, attendance and invoices for tuition centres, with up to 50% back from the EDGE Grant, and relief and exam duty rosters for schools, quoted per school.",
   },
@@ -760,7 +760,7 @@ export const WAYS_TO_BUY = [
   },
   {
     name: "Custom build",
-    body: "When nothing fits, StarTech builds it on the same base, so Suite parts can be added later.",
+    body: "When nothing fits, StarTech builds it on the same base, so {Suite} parts can be added later.",
     price: "Quoted per project.",
   },
 ];
@@ -791,9 +791,9 @@ export const GRANTS = [
       "The monthly fee from month 13 is not covered.",
     ],
     examples: [
-      "StarTech Suite with Fleet, for chauffeur and transport firms",
-      "Field service: Bookings and Dispatch",
-      "Tuition centres: Bookings and Reports",
+      "StarTech Suite with {Fleet}, for chauffeur and transport firms",
+      "Field service: {Bookings} and {Dispatch}",
+      "Tuition centres: {Bookings} and {Reports}",
     ],
     source: {
       label: "EDGE: integrated systems, on Enterprise Singapore's site",
@@ -812,9 +812,9 @@ export const GRANTS = [
       "For agencies running at least 2 years, with an OHFSS assessment from the last 12 months.",
     ],
     examples: [
-      "Care: case and care records",
-      "Assist: AI staff assistant",
-      "Bookings and attendance",
+      "{Care}: case and care records",
+      "{Assist}: AI staff assistant",
+      "{Bookings}: sign-ups and attendance",
     ],
     source: {
       label: "The scheme on NCSS's site",
@@ -927,10 +927,10 @@ export const CUSTOM = {
   eyebrow: "Customising and custom builds",
   headline: "When a ready product is not quite enough.",
   intro:
-    "Many organisations want more than a ready product. StarTech shapes the Suite to the way you work, and builds what is missing when nothing fits.",
+    "Many organisations want more than a ready product. StarTech shapes the {Suite} to the way you work, and builds what is missing when nothing fits.",
   customised: {
     title: "Customised",
-    body: "The Suite, changed to fit you. It goes into the same quote as the parts you switch on.",
+    body: "The {Suite}, changed to fit you. It goes into the same quote as the parts you switch on.",
     points: [
       "Your screens and forms: the questions you ask, the fields you keep",
       "Your rules: who approves what, who sees what, what happens next",
@@ -941,11 +941,11 @@ export const CUSTOM = {
   },
   build: {
     title: "Custom build",
-    body: "When nothing in the Suite fits, StarTech builds the system you need on the same base, so Suite parts can be added later without starting again.",
+    body: "When nothing in the {Suite} fits, StarTech builds the system you need on the same base, so {Suite} parts can be added later without starting again.",
     points: [
       "A written scope and a fixed quote before any work starts",
       "Built and supported by the same person who scoped it",
-      "Suite parts can be switched on later, on the same records",
+      "{Suite} parts can be switched on later, on the same records",
     ],
     price: "Quoted per project.",
   },
@@ -1003,7 +1003,7 @@ export const HOME = {
   work: {
     eyebrow: "Proof of build skill",
     title: "What StarTech has built before.",
-    sub: "The Suite is new; the skill behind it is not. Two client systems and one internal build, described the way a business owner would describe them. Client names are withheld.",
+    sub: "The {Suite} is new; the skill behind it is not. Two client systems and one internal build, described the way a business owner would describe them. Client names are withheld.",
   },
   faq: {
     eyebrow: "Straight answers",
@@ -1021,7 +1021,7 @@ export const SUITE_PAGE = {
   bundlesEyebrow: "Bundles",
   bundlesTitle: "Bundles with an EDGE grant",
   charitiesBundle:
-    "Charities and social services: Care, Bookings and Assist, plus Reports and Sites, priced per part over 3 years, with grants up to 80%.",
+    "Charities and social services: {Care}, {Bookings} and {Assist}, plus {Reports} and {Sites}, priced per part over 3 years, with grants up to 80%.",
   description:
     "StarTech Suite: one system for everything your business runs on. Eight ready parts, from bookings, jobs and rosters to case records and an AI assistant, and anything else built in. Grants can pay up to half.",
 };
@@ -1057,7 +1057,7 @@ export const CUSTOM_FORM = {
   label: "Tell us what you need",
   title: "Describe the job, and get a quote.",
   subtitle:
-    "Say what the Suite would need to do differently, or what you need built. Robert replies within one working day.",
+    "Say what the {Suite} would need to do differently, or what you need built. Robert replies within one working day.",
   placeholder: "What should the system do that a ready product does not? What do you use today?",
   send: "Ask for a quote",
   reassurance: "No charge and no commitment. Every quote is in writing, before any work starts.",

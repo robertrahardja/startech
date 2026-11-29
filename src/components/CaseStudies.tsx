@@ -5,6 +5,7 @@ import { useI18n } from "../i18n";
 import Link from "./solutions/Link";
 import { SOLUTIONS } from "./solutions/solutionsData";
 import type { CaseStudy } from "./caseStudiesData";
+import { ProductText } from "./suite/ProductText";
 
 /** Full-detail card, every section visible at once — the desktop reading
  *  experience, where the two-column layout gives each case room without
@@ -256,14 +257,14 @@ export default function CaseStudies({
           <div className="mb-4 flex items-center gap-3">
             <span className="brand-rule h-px w-10" />
             <span className="text-[10px] font-medium tracking-[0.22em] uppercase text-st-text-muted">
-              {head.eyebrow}
+              <ProductText>{head.eyebrow}</ProductText>
             </span>
           </div>
           <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.03em] text-st-text sm:text-4xl md:text-5xl">
-            {head.title}
+            <ProductText>{head.title}</ProductText>
           </h2>
           <p className="mt-5 text-[14px] font-normal leading-[1.7] text-st-text-muted/70">
-            {head.sub}
+            <ProductText>{head.sub}</ProductText>
           </p>
         </div>
 

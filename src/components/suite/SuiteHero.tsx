@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Link from "../solutions/Link";
 import { HOME, STATUS } from "../../data/suite";
+import { ProductText } from "./ProductText";
 
 /** The four facts under the hero's buttons: light numerals on a hairline. */
 const FACTS = [
@@ -55,8 +56,8 @@ export default function SuiteHero() {
           <div className="min-w-0">
             <div className="mb-6 flex items-center gap-3 animate-fade-in sm:mb-8">
               <span className="brand-rule h-px w-8 shrink-0 sm:w-10" />
-              <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-st-text-muted sm:text-[10px] sm:tracking-[0.22em]">
-                {hero.eyebrow}
+              <span className="product-calm text-[11px] font-medium tracking-[0.18em] uppercase text-st-text-muted sm:text-[10px] sm:tracking-[0.22em]">
+                <ProductText>{hero.eyebrow}</ProductText>
               </span>
             </div>
 
@@ -72,7 +73,7 @@ export default function SuiteHero() {
               className="mt-6 max-w-2xl text-[16px] leading-[1.65] text-st-text-muted animate-fade-in-up sm:mt-8 sm:text-[17px] sm:leading-[1.7]"
               style={{ animationDelay: "0.05s" }}
             >
-              {hero.sub}
+              <ProductText>{hero.sub}</ProductText>
             </p>
 
             <div
@@ -109,7 +110,7 @@ export default function SuiteHero() {
               className="mt-5 max-w-xl text-[13px] leading-[1.6] text-st-text-muted animate-fade-in"
               style={{ animationDelay: "0.12s" }}
             >
-              {hero.note} {STATUS.short}
+              <ProductText>{`${hero.note} ${STATUS.short}`}</ProductText>
             </p>
 
             <ul
@@ -141,7 +142,7 @@ export default function SuiteHero() {
                 <div className="mt-1.5 text-[13px] tracking-wide text-st-text-muted">Managing Director</div>
               </div>
               <div className="mt-8 gradient-text font-display text-xl leading-snug tracking-[-0.01em]">
-                {hero.cardPromise}
+                <ProductText>{hero.cardPromise}</ProductText>
               </div>
               <dl className="mt-10 space-y-2.5 border-t border-st-border pt-6 text-[12.5px]">
                 <div className="flex justify-between gap-4">

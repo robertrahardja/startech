@@ -12,6 +12,7 @@ import type { Page } from "./lib/routes";
 import { I18nProvider } from "./i18n";
 import LanguageHint from "./components/LanguageHint";
 import { AI_CHAT_ENABLED } from "./lib/features";
+import { ProductLinkScope } from "./components/suite/ProductText";
 
 /**
  * Routes and the chat panel load on demand.
@@ -102,85 +103,87 @@ export default function App() {
       <Nav onAskAi={openChat} />
 
       <main>
-        {page.type === "home" && <HomePage />}
+        <ProductLinkScope current={meta.route}>
+          {page.type === "home" && <HomePage />}
 
-        {page.type === "flyer" && (
-          <Suspense fallback={<RouteFallback />}>
-            <FlyerPage />
-          </Suspense>
-        )}
+          {page.type === "flyer" && (
+            <Suspense fallback={<RouteFallback />}>
+              <FlyerPage />
+            </Suspense>
+          )}
 
-        {page.type === "testimonial" && (
-          <Suspense fallback={<RouteFallback />}>
-            <TestimonialPage />
-          </Suspense>
-        )}
+          {page.type === "testimonial" && (
+            <Suspense fallback={<RouteFallback />}>
+              <TestimonialPage />
+            </Suspense>
+          )}
 
-        {page.type === "invoicenow" && (
-          <Suspense fallback={<RouteFallback />}>
-            <InvoiceNowPage />
-          </Suspense>
-        )}
+          {page.type === "invoicenow" && (
+            <Suspense fallback={<RouteFallback />}>
+              <InvoiceNowPage />
+            </Suspense>
+          )}
 
-        {page.type === "singpass" && (
-          <Suspense fallback={<RouteFallback />}>
-            <SingpassPage />
-          </Suspense>
-        )}
+          {page.type === "singpass" && (
+            <Suspense fallback={<RouteFallback />}>
+              <SingpassPage />
+            </Suspense>
+          )}
 
-        {page.type === "charities" && (
-          <Suspense fallback={<RouteFallback />}>
-            <CharitiesPage />
-          </Suspense>
-        )}
+          {page.type === "charities" && (
+            <Suspense fallback={<RouteFallback />}>
+              <CharitiesPage />
+            </Suspense>
+          )}
 
-        {page.type === "updates" && (
-          <Suspense fallback={<RouteFallback />}>
-            <UpdatesPage />
-          </Suspense>
-        )}
+          {page.type === "updates" && (
+            <Suspense fallback={<RouteFallback />}>
+              <UpdatesPage />
+            </Suspense>
+          )}
 
-        {page.type === "suite" && (
-          <Suspense fallback={<RouteFallback />}>
-            <SuitePage />
-          </Suspense>
-        )}
+          {page.type === "suite" && (
+            <Suspense fallback={<RouteFallback />}>
+              <SuitePage />
+            </Suspense>
+          )}
 
-        {page.type === "suite-module" && (
-          <Suspense fallback={<RouteFallback />}>
-            <ModulePage key={page.module.slug} module={page.module} />
-          </Suspense>
-        )}
+          {page.type === "suite-module" && (
+            <Suspense fallback={<RouteFallback />}>
+              <ModulePage key={page.module.slug} module={page.module} />
+            </Suspense>
+          )}
 
-        {page.type === "industry" && (
-          <Suspense fallback={<RouteFallback />}>
-            <IndustryPage key={page.industry.slug} industry={page.industry} />
-          </Suspense>
-        )}
+          {page.type === "industry" && (
+            <Suspense fallback={<RouteFallback />}>
+              <IndustryPage key={page.industry.slug} industry={page.industry} />
+            </Suspense>
+          )}
 
-        {page.type === "grants" && (
-          <Suspense fallback={<RouteFallback />}>
-            <GrantsPage />
-          </Suspense>
-        )}
+          {page.type === "grants" && (
+            <Suspense fallback={<RouteFallback />}>
+              <GrantsPage />
+            </Suspense>
+          )}
 
-        {page.type === "custom" && (
-          <Suspense fallback={<RouteFallback />}>
-            <CustomPage />
-          </Suspense>
-        )}
+          {page.type === "custom" && (
+            <Suspense fallback={<RouteFallback />}>
+              <CustomPage />
+            </Suspense>
+          )}
 
-        {page.type === "solutions-index" && (
-          <Suspense fallback={<RouteFallback />}>
-            <SolutionsIndex onAskAi={openChat} />
-          </Suspense>
-        )}
+          {page.type === "solutions-index" && (
+            <Suspense fallback={<RouteFallback />}>
+              <SolutionsIndex onAskAi={openChat} />
+            </Suspense>
+          )}
 
-        {page.type === "solution-page" && (
-          <Suspense fallback={<RouteFallback />}>
-            <SolutionPage solution={page.solution} onAskAi={openChat} />
-          </Suspense>
-        )}
+          {page.type === "solution-page" && (
+            <Suspense fallback={<RouteFallback />}>
+              <SolutionPage solution={page.solution} onAskAi={openChat} />
+            </Suspense>
+          )}
+        </ProductLinkScope>
       </main>
 
       {/* /updates has the sign-up itself; one form per page. */}

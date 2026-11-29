@@ -1,4 +1,5 @@
 import Contact from "../components/Contact";
+import { ProductText } from "../components/suite/ProductText";
 import Link from "../components/solutions/Link";
 import { HowItWorks, ModuleIcon, WaysToBuy } from "../components/suite/sections";
 import {
@@ -32,11 +33,11 @@ export default function CustomPage() {
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           {blocks.map((block) => (
             <Reveal as="article" key={block.title} className="card flex flex-col rounded-2xl p-6 sm:p-10">
-              <h2 className="font-display text-4xl leading-tight tracking-[-0.02em] text-st-text">{block.title}</h2>
-              <p className="mt-3 text-[15px] leading-[1.7] text-st-text-muted">{block.body}</p>
+              <h2 className="font-display text-4xl leading-tight tracking-[-0.02em] text-st-text"><ProductText>{block.title}</ProductText></h2>
+              <p className="mt-3 text-[15px] leading-[1.7] text-st-text-muted"><ProductText>{block.body}</ProductText></p>
               <Bullets items={block.points} className="mt-6 flex-1" />
               <p className="mt-8 border-t border-st-border pt-4 text-[14px] leading-[1.6] text-st-gold-light/90">
-                {block.price}
+                <ProductText>{block.price}</ProductText>
               </p>
             </Reveal>
           ))}
@@ -69,7 +70,7 @@ export default function CustomPage() {
 
       <Section>
         <Reveal className="max-w-3xl border-t border-st-border pt-8">
-          <p className="text-[15px] leading-[1.7] text-st-text-muted">{CUSTOM.proof}</p>
+          <p className="text-[15px] leading-[1.7] text-st-text-muted"><ProductText>{CUSTOM.proof}</ProductText></p>
           <div className="mt-3">
             <ArrowLink href="/#work">See the work</ArrowLink>
           </div>

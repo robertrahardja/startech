@@ -12,6 +12,7 @@ import {
   WAYS_TO_BUY,
   type ModuleSlug,
 } from "../../data/suite";
+import { NoProductLinks, ProductText } from "./ProductText";
 import { ArrowLink, Reveal, Section, SectionHead } from "./ui";
 
 /**
@@ -57,29 +58,31 @@ export function ModuleCards() {
             href={`/suite/${m.slug}`}
             className="card group flex h-full flex-col rounded-xl p-5 sm:p-6"
           >
-            <span className="flex items-start gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-st-surface text-st-text-muted transition-colors duration-300 group-hover:text-st-text">
-                <ModuleIcon slug={m.slug} />
-              </span>
-              <span className="flex min-w-0 flex-1 flex-col items-start break-words">
-                <span className="font-display text-2xl leading-none tracking-[-0.02em] text-st-text">{m.name}</span>
-                <span className="mt-1.5 text-[11px] font-medium leading-snug tracking-[0.12em] uppercase text-st-text-muted/80">
-                  {m.category}
+            <NoProductLinks>
+              <span className="flex items-start gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-st-surface text-st-text-muted transition-colors duration-300 group-hover:text-st-text">
+                  <ModuleIcon slug={m.slug} />
                 </span>
-                {m.addOn && (
-                  <span className="mt-2 rounded-full border border-st-border px-2.5 py-0.5 text-[11px] tracking-wide text-st-text-muted">
-                    {HOME.modules.addOn}
+                <span className="flex min-w-0 flex-1 flex-col items-start break-words">
+                  <span className="font-display text-2xl leading-none tracking-[-0.02em] text-st-text">{m.name}</span>
+                  <span className="mt-1.5 text-[11px] font-medium leading-snug tracking-[0.12em] uppercase text-st-text-muted/80">
+                    {m.category}
                   </span>
-                )}
+                  {m.addOn && (
+                    <span className="mt-2 rounded-full border border-st-border px-2.5 py-0.5 text-[11px] tracking-wide text-st-text-muted">
+                      {HOME.modules.addOn}
+                    </span>
+                  )}
+                </span>
               </span>
-            </span>
-            <span className="mt-4 flex-1 text-[13.5px] leading-[1.65] text-st-text-muted">{m.card}</span>
-            <span className="mt-5 flex items-end justify-between gap-3 border-t border-st-border pt-4">
-              <span className="min-w-0 text-[13px] leading-[1.4] text-st-text">{m.priceHint}</span>
-              <span aria-hidden="true" className="text-st-text-muted transition-transform duration-300 group-hover:translate-x-0.5">
-                →
+              <span className="mt-4 flex-1 text-[13.5px] leading-[1.65] text-st-text-muted"><ProductText>{m.card}</ProductText></span>
+              <span className="mt-5 flex items-end justify-between gap-3 border-t border-st-border pt-4">
+                <span className="min-w-0 text-[13px] leading-[1.4] text-st-text"><ProductText>{m.priceHint}</ProductText></span>
+                <span aria-hidden="true" className="text-st-text-muted transition-transform duration-300 group-hover:translate-x-0.5">
+                  →
+                </span>
               </span>
-            </span>
+            </NoProductLinks>
           </Link>
         </Reveal>
       ))}
@@ -96,10 +99,10 @@ export function WaysToBuy({ id, showMore = true }: { id?: string; showMore?: boo
         {WAYS_TO_BUY.map((way, i) => (
           <Reveal as="li" key={way.name} className="card flex flex-col rounded-2xl p-6 sm:p-8">
             <span className="gradient-text font-display text-lg">{String(i + 1).padStart(2, "0")}</span>
-            <h3 className="mt-3 font-display text-3xl leading-tight tracking-[-0.02em] text-st-text">{way.name}</h3>
-            <p className="mt-3 flex-1 text-[14.5px] leading-[1.7] text-st-text-muted">{way.body}</p>
+            <h3 className="mt-3 font-display text-3xl leading-tight tracking-[-0.02em] text-st-text"><ProductText>{way.name}</ProductText></h3>
+            <p className="mt-3 flex-1 text-[14.5px] leading-[1.7] text-st-text-muted"><ProductText>{way.body}</ProductText></p>
             <p className="mt-6 border-t border-st-border pt-4 text-[13px] leading-[1.6] text-st-gold-light/90">
-              {way.price}
+              <ProductText>{way.price}</ProductText>
             </p>
           </Reveal>
         ))}
@@ -125,25 +128,27 @@ export function IndustryTiles() {
               href={`/industries/${industry.slug}`}
               className="card group flex h-full flex-col rounded-2xl p-6 sm:p-8"
             >
-              <span className="font-display text-[1.75rem] leading-[1.2] tracking-[-0.02em] text-st-text">
-                {industry.name}
-              </span>
-              <span className="mt-3 flex-1 text-[14.5px] leading-[1.65] text-st-text-muted">{industry.tile}</span>
-              <span className="mt-6 grid grid-cols-1 gap-1 border-t border-st-border pt-4 text-[13px] leading-[1.5]">
-                <span className="text-st-text-muted">{industry.tileModules}</span>
-                <span className="flex items-end justify-between gap-3">
-                  <span className="min-w-0 text-st-gold-light/90">{industry.tilePrice}</span>
-                  <span aria-hidden="true" className="text-st-text-muted transition-transform duration-300 group-hover:translate-x-0.5">
-                    →
+              <NoProductLinks>
+                <span className="font-display text-[1.75rem] leading-[1.2] tracking-[-0.02em] text-st-text">
+                  {industry.name}
+                </span>
+                <span className="mt-3 flex-1 text-[14.5px] leading-[1.65] text-st-text-muted"><ProductText>{industry.tile}</ProductText></span>
+                <span className="mt-6 grid grid-cols-1 gap-1 border-t border-st-border pt-4 text-[13px] leading-[1.5]">
+                  <span className="text-st-text-muted"><ProductText>{industry.tileModules}</ProductText></span>
+                  <span className="flex items-end justify-between gap-3">
+                    <span className="min-w-0 text-st-gold-light/90"><ProductText>{industry.tilePrice}</ProductText></span>
+                    <span aria-hidden="true" className="text-st-text-muted transition-transform duration-300 group-hover:translate-x-0.5">
+                      →
+                    </span>
                   </span>
                 </span>
-              </span>
+              </NoProductLinks>
             </Link>
           </Reveal>
         ))}
       </ul>
       <p className="mt-6 text-[14px] leading-[1.7] text-st-text-muted">
-        {HOME.industries.other}{" "}
+        <ProductText>{HOME.industries.other}</ProductText>{" "}
         <a href="#contact" className="inline-flex min-h-[44px] items-center text-st-blue-light underline-offset-4 hover:underline">
           {HOME.hero.primary}
         </a>
@@ -162,14 +167,14 @@ export function GrantsSummary() {
           const example = grant.examples[0];
           return (
             <Reveal as="li" key={grant.id} className="card flex flex-col rounded-2xl p-6 sm:p-8">
-              <span className="text-[11px] font-medium tracking-[0.16em] uppercase text-st-text-muted/80">{grant.who}</span>
+              <span className="text-[11px] font-medium tracking-[0.16em] uppercase text-st-text-muted/80"><ProductText>{grant.who}</ProductText></span>
               <span className="gradient-text mt-3 font-display text-4xl leading-none tracking-[-0.02em] sm:text-5xl">
                 {grant.rate}
               </span>
-              <span className="mt-4 text-[15px] font-medium leading-[1.4] text-st-text">{grant.name}</span>
-              <p className="mt-2 flex-1 text-[13.5px] leading-[1.65] text-st-text-muted">{grant.body}</p>
+              <span className="mt-4 text-[15px] font-medium leading-[1.4] text-st-text"><ProductText>{grant.name}</ProductText></span>
+              <p className="mt-2 flex-1 text-[13.5px] leading-[1.65] text-st-text-muted"><ProductText>{grant.body}</ProductText></p>
               <p className="mt-6 border-t border-st-border pt-4 text-[13px] leading-[1.5] text-st-text-muted">
-                For example: <span className="text-st-text">{example}</span>
+                For example: <span className="text-st-text"><ProductText>{example}</ProductText></span>
               </p>
             </Reveal>
           );
@@ -190,8 +195,8 @@ export function HowItWorks({ id }: { id?: string }) {
       <ul className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
         {HOW_STARTECH_WORKS.map((point) => (
           <Reveal as="li" key={point.lead} className="border-t border-st-border pt-6">
-            <h3 className="font-display text-2xl leading-[1.25] tracking-[-0.02em] text-st-text">{point.lead}</h3>
-            <p className="mt-3 text-[14.5px] leading-[1.7] text-st-text-muted">{point.detail}</p>
+            <h3 className="font-display text-2xl leading-[1.25] tracking-[-0.02em] text-st-text"><ProductText>{point.lead}</ProductText></h3>
+            <p className="mt-3 text-[14.5px] leading-[1.7] text-st-text-muted"><ProductText>{point.detail}</ProductText></p>
           </Reveal>
         ))}
       </ul>
@@ -202,8 +207,8 @@ export function HowItWorks({ id }: { id?: string }) {
               <div className="mb-2 text-[11px] font-medium tracking-[0.2em] text-st-text-muted/70">
                 {String(i + 1).padStart(2, "0")}
               </div>
-              <h3 className="text-[15px] font-medium text-st-text">{step.lead}</h3>
-              <p className="mt-1.5 text-[13.5px] leading-[1.6] text-st-text-muted">{step.detail}</p>
+              <h3 className="text-[15px] font-medium text-st-text"><ProductText>{step.lead}</ProductText></h3>
+              <p className="mt-1.5 text-[13.5px] leading-[1.6] text-st-text-muted"><ProductText>{step.detail}</ProductText></p>
             </li>
           ))}
         </ol>
@@ -246,7 +251,9 @@ export function Faq() {
                       isOpen ? "text-st-text" : "text-st-text-muted"
                     }`}
                   >
-                    {item.q}
+                    <NoProductLinks>
+                      <ProductText>{item.q}</ProductText>
+                    </NoProductLinks>
                   </span>
                   <span aria-hidden="true" className="mt-1 flex h-6 w-6 flex-none items-center justify-center">
                     <svg
@@ -270,7 +277,7 @@ export function Faq() {
               >
                 <div className="overflow-hidden">
                   <p className="border-t border-st-border/60 mx-5 pb-6 pt-5 text-[15px] leading-[1.75] text-st-text-muted sm:mx-6">
-                    {item.a}
+                    <ProductText>{item.a}</ProductText>
                   </p>
                 </div>
               </div>

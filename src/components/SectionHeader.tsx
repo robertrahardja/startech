@@ -1,4 +1,5 @@
 import { useInView } from "../hooks/useInView";
+import { ProductText } from "./suite/ProductText";
 
 /** A centred section heading: small label, display title, muted subtitle. */
 export function SectionHeader({
@@ -21,10 +22,10 @@ export function SectionHeader({
         {label}
       </span>
       <h2 className="mb-4 text-balance font-display text-2xl tracking-[-0.02em] text-st-text sm:text-3xl md:text-5xl lg:text-6xl">
-        {title}
+        <ProductText>{title}</ProductText>
       </h2>
       <p className="mx-auto max-w-3xl text-balance text-[14px] font-normal leading-[1.7] text-st-text-muted/70">
-        {subtitle}
+        <ProductText>{subtitle}</ProductText>
       </p>
     </div>
   );

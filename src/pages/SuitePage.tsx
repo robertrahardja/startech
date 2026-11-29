@@ -1,4 +1,5 @@
 import Contact from "../components/Contact";
+import { ProductText } from "../components/suite/ProductText";
 import Link from "../components/solutions/Link";
 import { ModuleCards, WaysToBuy } from "../components/suite/sections";
 import {
@@ -40,9 +41,9 @@ export default function SuitePage() {
           {BUNDLES.map((bundle) => (
             <Reveal as="li" key={bundle.name} className="card flex flex-col rounded-2xl p-6 sm:p-8">
               <span className="text-[11px] font-medium tracking-[0.16em] uppercase text-st-text-muted/80">
-                {bundle.who}
+                <ProductText>{bundle.who}</ProductText>
               </span>
-              <h3 className="mt-3 font-display text-2xl leading-[1.2] tracking-[-0.02em] text-st-text">{bundle.name}</h3>
+              <h3 className="mt-3 font-display text-2xl leading-[1.2] tracking-[-0.02em] text-st-text"><ProductText>{bundle.name}</ProductText></h3>
               <div className="mt-4 flex-1">
                 <ModulePills slugs={bundle.modules} />
               </div>
@@ -58,9 +59,9 @@ export default function SuitePage() {
             </Reveal>
           ))}
         </ul>
-        <p className="mt-6 max-w-3xl text-[14px] leading-[1.7] text-st-text-muted">{BUNDLE_TERMS.includes}</p>
+        <p className="mt-6 max-w-3xl text-[14px] leading-[1.7] text-st-text-muted"><ProductText>{BUNDLE_TERMS.includes}</ProductText></p>
         <p className="mt-3 max-w-3xl text-[14px] leading-[1.7] text-st-text-muted">
-          {SUITE_PAGE.charitiesBundle}{" "}
+          <ProductText>{SUITE_PAGE.charitiesBundle}</ProductText>{" "}
           <Link href="/industries/charities" className="inline-flex min-h-[44px] items-center text-st-blue-light underline-offset-4 hover:underline">
             Charities and agencies
           </Link>

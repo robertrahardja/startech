@@ -15,6 +15,7 @@ import { en } from "../i18n/en";
 import { SOLUTIONS } from "../components/solutions/solutionsData";
 import { CUSTOM, GRANTS_PAGE, INDUSTRIES, MODULES, SUITE_PAGE } from "../data/suite";
 import { SITE_NAME, TAGLINE } from "./site";
+import { plainProductText } from "./productLinks";
 import type { Page } from "./routes";
 
 const DEFAULT_TITLE = `${SITE_NAME} | ${TAGLINE}`;
@@ -40,7 +41,13 @@ interface PageMeta {
 
 const titled = (name: string) => `${name} · ${SITE_NAME}`;
 
+/** Product names in the copy may carry link marks ("{Fleet}"); titles and meta are plain. */
 export function pageMeta(page: Page): PageMeta {
+  const meta = pageMetaWithMarks(page);
+  return { ...meta, title: plainProductText(meta.title), description: plainProductText(meta.description) };
+}
+
+function pageMetaWithMarks(page: Page): PageMeta {
   switch (page.type) {
     case "home":
       return { title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, route: "/", indexable: true, englishOnly: true };

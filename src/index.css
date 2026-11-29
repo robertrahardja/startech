@@ -1494,3 +1494,48 @@
     outline-offset: -8px;
   }
 }
+
+/* ─── Product names as links ──────────────────────────────────────────────
+   Every mention of StarTech Suite or one of its parts links to the page that
+   explains it (components/suite/ProductText.tsx). No underline (Robert, 29
+   Nov 2026: "dont have underscore ... design well"):
+   - in sentences, cards and lists the name is in the accent blue, and on
+     hover the brand gradient shows through it;
+   - in headings and eyebrows (h1-h4, .product-calm) it keeps the heading's
+     own colour at rest and turns to the gradient on hover, like "shaped to
+     how you work." in the hero.
+   The gradient sits behind the text all the time (background-clip: text);
+   only the fill colour fades to transparent, so the change is a 150 ms
+   colour transition with nothing moving. Accent on black: #5b8dfb is 6.6:1,
+   and every gradient stop is above 6:1. */
+@layer components {
+  .product-link {
+    cursor: pointer;
+    text-decoration: none;
+    border-radius: 4px;
+    background-image: linear-gradient(100deg, #4a8bfb 0%, #8f7ae8 55%, #e19cdc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    -webkit-text-fill-color: var(--color-st-blue-light);
+    transition: -webkit-text-fill-color 150ms ease;
+  }
+
+  .product-link:hover {
+    -webkit-text-fill-color: transparent;
+  }
+
+  :where(h1, h2, h3, h4, .product-calm) .product-link {
+    -webkit-text-fill-color: currentColor;
+  }
+
+  :where(h1, h2, h3, h4, .product-calm) .product-link:hover {
+    -webkit-text-fill-color: transparent;
+  }
+
+  .product-link:focus-visible {
+    outline: 2px solid var(--color-st-blue-light);
+    outline-offset: 3px;
+  }
+}

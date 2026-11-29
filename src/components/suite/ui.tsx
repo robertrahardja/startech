@@ -4,6 +4,7 @@ import { EnglishStrings, useI18n } from "../../i18n";
 import { LOCALE_META } from "../../i18n/locales";
 import Link from "../solutions/Link";
 import { getModule, PRICES_FINAL, STATUS, type ModuleSlug, type PriceLine } from "../../data/suite";
+import { ProductText } from "./ProductText";
 
 /**
  * Building blocks of the StarTech Suite pages (the homepage, /suite, the
@@ -16,7 +17,7 @@ function SectionLabel({ children }: { children: ReactNode }) {
   return (
     <div className="mb-5 flex items-center gap-3">
       <span className="brand-rule h-px w-10 shrink-0" />
-      <span className="text-[11px] font-medium tracking-[0.2em] uppercase text-st-text-muted sm:text-[10px] sm:tracking-[0.22em]">
+      <span className="product-calm text-[11px] font-medium tracking-[0.2em] uppercase text-st-text-muted sm:text-[10px] sm:tracking-[0.22em]">
         {children}
       </span>
     </div>
@@ -75,11 +76,17 @@ export function SectionHead({
 }) {
   return (
     <Reveal className={`max-w-3xl ${className}`}>
-      <SectionLabel>{label}</SectionLabel>
+      <SectionLabel>
+        <ProductText>{label}</ProductText>
+      </SectionLabel>
       <h2 className="font-display text-3xl leading-[1.15] tracking-[-0.03em] text-st-text sm:text-4xl md:text-5xl">
-        {title}
+        <ProductText>{title}</ProductText>
       </h2>
-      {sub && <p className="mt-5 text-[15px] leading-[1.7] text-st-text-muted sm:text-[16px]">{sub}</p>}
+      {sub && (
+        <p className="mt-5 text-[15px] leading-[1.7] text-st-text-muted sm:text-[16px]">
+          <ProductText>{sub}</ProductText>
+        </p>
+      )}
     </Reveal>
   );
 }
@@ -151,14 +158,16 @@ export function PageIntro({
       <div className="relative mx-auto max-w-7xl px-6 sm:px-8">
         <Reveal className="max-w-3xl">
           {breadcrumb}
-          <SectionLabel>{eyebrow}</SectionLabel>
+          <SectionLabel>{typeof eyebrow === "string" ? <ProductText>{eyebrow}</ProductText> : eyebrow}</SectionLabel>
           <h1
-            className="font-display text-[2.5rem] leading-[1.08] tracking-[-0.03em] text-st-text sm:text-5xl md:text-6xl"
+            className="font-display text-[2.5rem] leading-[1.26] tracking-[-0.03em] text-st-text sm:text-5xl sm:leading-[1.08] md:text-6xl"
             style={{ textWrap: "balance" }}
           >
-            {title}
+            <ProductText>{title}</ProductText>
           </h1>
-          <p className="mt-6 max-w-2xl text-[16px] leading-[1.7] text-st-text-muted sm:text-[17px]">{intro}</p>
+          <p className="mt-6 max-w-2xl text-[16px] leading-[1.7] text-st-text-muted sm:text-[17px]">
+            <ProductText>{intro}</ProductText>
+          </p>
           {children}
         </Reveal>
       </div>
@@ -195,7 +204,9 @@ export function Bullets({ items, className = "" }: { items: string[]; className?
       {items.map((item) => (
         <li key={item} className="flex items-start gap-3">
           <span aria-hidden="true" className="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-st-gold-light/70" />
-          <span className="min-w-0">{item}</span>
+          <span className="min-w-0">
+            <ProductText>{item}</ProductText>
+          </span>
         </li>
       ))}
     </ul>
@@ -234,10 +245,16 @@ export function PriceList({ lines }: { lines: PriceLine[] }) {
           className="grid grid-cols-1 gap-3 py-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,15rem)] sm:gap-8"
         >
           <div className="min-w-0">
-            <div className="text-[15px] font-medium leading-[1.4] text-st-text">{line.who}</div>
-            {line.scope && <p className="mt-1 text-[13px] leading-[1.6] text-st-text-muted">{line.scope}</p>}
+            <div className="text-[15px] font-medium leading-[1.4] text-st-text">
+              <ProductText>{line.who}</ProductText>
+            </div>
+            {line.scope && (
+              <p className="mt-1 text-[13px] leading-[1.6] text-st-text-muted">
+                <ProductText>{line.scope}</ProductText>
+              </p>
+            )}
             {line.grant && (
-              <p className="mt-1 text-[12.5px] leading-[1.6] text-st-gold-light/90">Grant: {line.grant}</p>
+              <p className="mt-1 text-[12.5px] leading-[1.6] text-st-gold-light/90">Grant: <ProductText>{line.grant}</ProductText></p>
             )}
           </div>
           <div className="min-w-0 sm:text-right">

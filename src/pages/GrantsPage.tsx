@@ -1,4 +1,5 @@
 import Contact from "../components/Contact";
+import { ProductText } from "../components/suite/ProductText";
 import {
   Bullets,
   EnglishPage,
@@ -31,10 +32,10 @@ export default function GrantsPage() {
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
           {GRANTS.map((grant) => (
             <Reveal as="article" key={grant.id} className="card flex flex-col rounded-2xl p-6 sm:p-8">
-              <div className="text-[11px] font-medium tracking-[0.16em] uppercase text-st-gold-light/80">{grant.who}</div>
+              <div className="text-[11px] font-medium tracking-[0.16em] uppercase text-st-gold-light/80"><ProductText>{grant.who}</ProductText></div>
               <div className="gradient-text mt-3 font-display text-5xl leading-none tracking-[-0.02em]">{grant.rate}</div>
-              <h2 className="mt-4 font-display text-2xl leading-[1.25] tracking-[-0.02em] text-st-text">{grant.name}</h2>
-              <p className="mt-3 text-[14px] leading-[1.65] text-st-text-muted">{grant.body}</p>
+              <h2 className="mt-4 font-display text-2xl leading-[1.25] tracking-[-0.02em] text-st-text"><ProductText>{grant.name}</ProductText></h2>
+              <p className="mt-3 text-[14px] leading-[1.65] text-st-text-muted"><ProductText>{grant.body}</ProductText></p>
               <Bullets items={grant.points} className="mt-5 text-[13.5px]" />
 
               <div className="mt-6 flex-1 border-t border-st-border pt-4">
@@ -66,8 +67,8 @@ export default function GrantsPage() {
                 <div className="mb-2 text-[11px] font-medium tracking-[0.2em] text-st-text-muted/70">
                   {String(i + 1).padStart(2, "0")}
                 </div>
-                <h3 className="text-[15px] font-medium text-st-text">{step.lead}</h3>
-                <p className="mt-1.5 text-[13.5px] leading-[1.6] text-st-text-muted">{step.detail}</p>
+                <h3 className="text-[15px] font-medium text-st-text"><ProductText>{step.lead}</ProductText></h3>
+                <p className="mt-1.5 text-[13.5px] leading-[1.6] text-st-text-muted"><ProductText>{step.detail}</ProductText></p>
               </li>
             ))}
           </ol>
@@ -79,7 +80,7 @@ export default function GrantsPage() {
         <div className="mt-8 max-w-3xl">
           <Bullets items={GRANT_RULES} />
           <p className="mt-8 border-t border-st-border pt-5 text-[13.5px] leading-[1.7] text-st-text-muted">
-            {GRANTS_PAGE.eis}
+            <ProductText>{GRANTS_PAGE.eis}</ProductText>
           </p>
         </div>
       </Section>

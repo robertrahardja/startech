@@ -2,6 +2,8 @@ import { useState, useCallback, useRef } from "react";
 import { useI18n } from "../i18n";
 import { useInView } from "../hooks/useInView";
 import { SectionHeader } from "./SectionHeader";
+import { ProductText } from "./suite/ProductText";
+import { plainProductText } from "../lib/productLinks";
 import { getUtm } from "../lib/utm";
 import type { ContactFormData } from "../types";
 
@@ -181,7 +183,7 @@ export default function Contact({ variant = "default", copy, topic: pageTopic }:
 
             <div className="border-t border-st-border pt-6">
               <p className="text-[13.5px] leading-[1.7] text-st-text-muted">
-                {copy ? copy.reassurance : isFlyer ? t.flyer.formReassurance : t.contact.reassurance}
+                <ProductText>{copy ? copy.reassurance : isFlyer ? t.flyer.formReassurance : t.contact.reassurance}</ProductText>
               </p>
             </div>
           </div>
@@ -292,7 +294,7 @@ export default function Contact({ variant = "default", copy, topic: pageTopic }:
                 className={FIELD_CLASS}
                 placeholder={
                   copy
-                    ? copy.placeholder
+                    ? plainProductText(copy.placeholder)
                     : isFlyer
                     ? t.flyer.messagePlaceholder
                     : isSingpass
