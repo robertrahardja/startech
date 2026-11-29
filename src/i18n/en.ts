@@ -11,88 +11,27 @@
 export const en = {
   nav: {
     work: "Work",
-    practices: "Practices",
+    suite: "StarTech Suite",
+    grants: "Grants",
+    custom: "Custom work",
+    bookPreview: "Book a preview",
     solutions: "Solutions",
     industries: "Industries",
-    approach: "How we work",
     contact: "Contact",
-    letsTalk: "Let's talk",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     language: "Language",
     ask: "Ask us",
   },
 
-  hero: {
-    eyebrowShort: "Singapore · Working worldwide",
-    eyebrowFull: "Singapore · Since 2021 · Working worldwide",
-    headlineLead: "We speak",
-    headlineBusiness: "business",
-    headlineAnd: "and",
-    headlineTech: "tech",
-    sub: "We build the custom software that secures your competitive advantage.",
-    ctaPrimary: "Let's talk",
-    ctaWork: "See the work",
-    ctaDeck: "Download the deck",
-    ctaAsk: "Ask a question",
-    languagesAvailable: "Also reading in:",
-    readInLanguage: "Read this page in {language}",
-    note: "Free, and no brief document required — bring the process that costs you the most time. If software isn't the answer, we'll say so.",
-    proof: {
-      yearsFigure: "20+",
-      yearsLabel: "years, both sides",
-      testsFigure: "7,060",
-      testsLabel: "tests in our internal ERP build, not deployed",
-      jurisdictionsFigure: "2",
-      jurisdictionsLabel: "jurisdictions",
-      languagesFigure: "7",
-      languagesLabel: "languages on this site",
-    },
-    card: {
-      role: "Managing Director",
-      tagline: "Business. Finance. Tech.",
-      country: "Singapore",
-      uen: "UEN 202110461R",
-      workingIn: "Working in",
-    },
+  // The tagline beside the logo in the menu and the footer.
+  brand: {
+    tagline: "Business software, shaped to how you work.",
   },
 
-  qualify: {
-    eyebrow: "What we take on",
-    title: "Where we do our best work.",
-    sub: "Most of our work starts in one of these. If yours looks different, it is still worth a call — the shape of the problem matters more than the industry it sits in.",
-    fits: [
-      {
-        headline: "Your operation runs on spreadsheets and messages",
-        body: "Inventory in one place, payments in another, decisions in a chat thread. It worked at ten people and it is now the thing holding you back.",
-      },
-      {
-        headline: "A vendor already tried and it did not work",
-        body: "You paid for a system your team will not use. You are wary of starting again, and you want to know what will be different this time.",
-      },
-      {
-        headline: "You operate across borders",
-        body: "A Japanese exporter shipping worldwide. A European or American company with an Asian entity. A Singapore business hiring in Indonesia. Different currencies, tax regimes and filing calendars in one system — and no single supplier who understands both ends without being taught.",
-      },
-      {
-        headline: "The numbers have to be right, not roughly right",
-        body: "Invoices, payments, stock — the places where close enough is not good enough, and being wrong costs more than being late.",
-      },
-    ],
-    // One sentence each, for Singapore firms with operations next door.
-    regions: [
-      "Running operations in Johor or the JS-SEZ? We build systems that work across a border, like the export system live with our client in Japan.",
-      "From Singapore we can work with teams in any country, by email and video call.",
-    ],
-    // Points Japanese-affiliated firms in Singapore to the Japanese-first
-    // site. Only en and ja set it; null hides the line in other locales.
-    japanSite:
-      "Working for a Japanese-affiliated company? The full showcases in Japanese are on our Japan site:" as
-        | string
-        | null,
-    pricing:
-      "On price: you will get a range on the first call and a firm number after discovery, not a figure invented from an email. And if an off-the-shelf tool already does the job, we will tell you which one — that is a cheaper answer than anything we could build you.",
-    pricingLead: "On price:",
+  // Shown above a page whose content is written in English only so far.
+  englishOnly: {
+    note: "This page is in English for now.",
   },
 
   // Two client systems and one internal build, nothing more. Re-check these
@@ -184,245 +123,6 @@ export const en = {
       trainingContentGenerator: "training modules built",
       financialReportBuilder: "quarterly net profit, explained",
     },
-  },
-
-  practices: {
-    eyebrow: "Practices",
-    title: "Four practices, one delivery team",
-    sub: "We go deep in four areas rather than wide across twenty. Each one is led personally by the principal and staffed with specialists as the work demands.",
-    details: "Details",
-    items: [
-  {
-    title: "AI Implementation",
-    description:
-      "Retrieval over your own documents, domain-tuned models, and automation pipelines — with the guardrails and source attribution that make the output usable in a regulated business.",
-    details: [
-      "Retrieval-augmented generation with vector search over your proprietary data",
-      "Multi-provider routing behind an abstraction layer — swap models without touching product code",
-      "Confidence scoring with source attribution, so answers can be checked",
-      "Guardrails for hallucination prevention and compliance review",
-    ],
-  },
-  {
-    title: "Business Systems",
-    description:
-      "Operations platforms, CRM, inventory, documents and workflow that replace spreadsheets and disconnected tools — built to be audited, not just demoed.",
-    details: [
-      "Inventory, deals, documents and payments in one system, in place of spreadsheets and chat threads",
-      "Multi-tenant, multi-currency, role-based access, audit-ready logging",
-      "Starts from the spreadsheets you already run on, with import and export to Excel and Google Sheets",
-      "Deployed on your own cloud account, database and repository",
-    ],
-  },
-  {
-    title: "Finance Workflows",
-    description:
-      "Invoicing, bank-statement import, reconciliation and document generation, with an audit trail your accountant can follow.",
-    details: [
-      "Automated reconciliation across accounts and currencies, with deterministic dedupe",
-      "Bank statement ingestion — including formats that carry no transfer identifier",
-      "Proforma invoices, commercial invoices and shipping documents generated from the same records",
-      "InvoiceNow e-invoices from the system or spreadsheet you invoice from, through an accredited access point",
-    ],
-  },
-  {
-    title: "Cross-border Operations",
-    description:
-      "Multi-currency, multi-language systems for companies trading between Singapore, Japan and the region, where each country's rules come first.",
-    details: [
-      "Data residency decided at architecture time, not retrofitted after review",
-      "Several currencies, tax regimes and document formats in one system",
-      "Screens and documents in English, Japanese, Chinese, Malay or Bahasa Indonesia",
-      "Live today for an exporter in Japan: stock, deals, documents and payments",
-    ],
-  },
-    ],
-  },
-
-  industries: {
-    eyebrow: "Industries",
-    title: "Where our systems fit",
-    sub: "What we build for each sector. Our delivered client work so far is an export system and an AI co-pilot; for the other sectors we show working demos, not past projects.",
-    items: [
-  {
-    name: "Trading & Logistics",
-    description:
-      "Stock, deals, shipping documents and payments for trading, wholesale and logistics firms that have outgrown their spreadsheets.",
-    details: [
-      "Stock and deals in one place, with each role seeing only its own view",
-      "Proforma invoices, commercial invoices and shipping instructions generated from the same record",
-      "Bank-statement import and reconciliation across currencies",
-      "Shipment tracking and buyer portals for customers abroad",
-    ],
-  },
-  {
-    name: "Finance & Banking",
-    description:
-      "Document processing, reconciliation, insurance paperwork and risk checks for finance teams and the firms that serve them.",
-    details: [
-      "Real-time transaction monitoring and anomaly detection",
-      "Statements, policies and claims read by document AI, with the source shown for every figure",
-      "Automated reconciliation across accounts and currencies",
-      "AI-powered credit scoring and risk assessment",
-    ],
-  },
-  {
-    name: "Education",
-    description:
-      "LMS with AI tutoring, adaptive assessments, certification systems, and multi-language course delivery.",
-    details: [
-      "Adaptive learning paths based on student performance",
-      "AI-generated quizzes with automatic grading",
-      "Multi-language content delivery with voice synthesis",
-      "Certification tracking and credential management",
-    ],
-  },
-  {
-    name: "Government",
-    description:
-      "Secure, compliant solutions for public sector. Citizen services automation and mission-critical applications.",
-    details: [
-      "Citizen portal with digital identity verification",
-      "Document processing for permits, licenses, and applications",
-      "Audit-ready logging and compliance reporting",
-      "High-availability infrastructure for critical services",
-    ],
-  },
-  {
-    name: "Manufacturing",
-    description:
-      "ERP systems, predictive maintenance, supply chain optimisation, and quality control automation.",
-    details: [
-      "IoT sensor integration for predictive maintenance",
-      "Supply chain visibility with real-time tracking",
-      "Quality control with computer vision inspection",
-      "Production scheduling and capacity planning",
-    ],
-  },
-  {
-    name: "E-Commerce",
-    description:
-      "AI-powered recommendations, virtual assistants, automated customer service, and inventory management.",
-    details: [
-      "Personalised product recommendations with collaborative filtering",
-      "AI chatbots for 24/7 customer support",
-      "Dynamic pricing based on demand and competitor analysis",
-      "Inventory forecasting with seasonal trend detection",
-    ],
-  },
-    ],
-  },
-
-  approach: {
-    eyebrow: "Approach",
-    title: "From first call to a working system",
-    sub: "Five steps, with a written scope and cost before any code. We plan a full build at about twelve weeks. We implement, not just advise.",
-    deliverable: "Deliverable",
-    step: "Go to step",
-    previous: "Previous",
-    next: "Next",
-    items: [
-  {
-    week: "Week 1–2",
-    title: "Discovery & AI Readiness",
-    items: [
-      "Business goals and pain point analysis",
-      "Current systems and data assessment",
-      "Highest-impact AI opportunity identification",
-      "Success metrics and KPI definition",
-    ],
-    deliverable: "AI Opportunity Report & ROI Projections",
-  },
-  {
-    week: "Week 3–4",
-    title: "Solution Architecture",
-    items: [
-      "AI solution architecture design",
-      "Model and platform selection",
-      "System integration planning",
-      "Data pipeline and security protocols",
-    ],
-    deliverable: "Technical Architecture & Implementation Plan",
-  },
-  {
-    week: "Week 5–8",
-    title: "Proof of Concept",
-    items: [
-      "Working prototype with real data",
-      "AI model training and fine-tuning",
-      "Core feature implementation",
-      "User testing and feedback",
-    ],
-    deliverable: "Working PoC with Core Capabilities",
-  },
-  {
-    week: "Week 9–11",
-    title: "Production Deployment",
-    items: [
-      "Production-ready system scaling",
-      "Security, monitoring, and backup",
-      "Load testing and performance tuning",
-      "Staff training and documentation",
-    ],
-    deliverable: "Production System Ready for Users",
-  },
-  {
-    week: "Week 12+",
-    title: "Optimisation & Support",
-    items: [
-      "Performance monitoring and feedback",
-      "Continuous model improvement",
-      "Feature enhancements",
-      "Ongoing technical support",
-    ],
-    deliverable: "Performance Reports & Recommendations",
-  },
-    ],
-  },
-
-  objections: {
-    eyebrow: "Straight answers",
-    title: "Questions worth asking first.",
-    sub: "The ones we get asked most, answered plainly — including where the honest answer is that you should wait.",
-    items: [
-  {
-    said: "We have paid for this once before and could not use it. What is different?",
-    answer:
-      "Usually the build was fine and the requirements were wrong — nobody sat with the people doing the work before the code started. So we do discovery first and you own the output whether or not you continue with us. If the previous system is salvageable we will say so; rewriting something that mostly works is a bad use of your money.",
-    proof:
-      "The vehicle-export rebuild started as a rescue of exactly this kind.",
-  },
-  {
-    said: "What happens to the system if you are unavailable?",
-    answer:
-      "The principal writes the core and specialists are brought in as the work demands. What protects you is not headcount, it is that the system is documented, tested and deployed on infrastructure you own — your Cloudflare account, your database, your repository. Another engineer can pick it up because the tests describe what it is supposed to do.",
-    proof: "7,060 automated tests across 484 calculation classes, in our internal ERP build.",
-  },
-  {
-    said: "What does something like this usually cost?",
-    answer:
-      "You get a range on the first call and a firm number after discovery. We will say the real figure early rather than late, then cut scope together until it fits — a smaller system that ships beats a large one that stalls. Singapore SMEs may qualify for support under the EDGE Grant, which replaced PSG; we help you check whether your project qualifies and prepare our vendor documents at no charge.",
-    proof: "Enterprise Singapore decides EDGE support, and StarTech is not a pre-approved EDGE vendor.",
-  },
-  {
-    said: "Is there a cost to waiting a quarter or two?",
-    answer:
-      "Sometimes none, and we will say so. We would rather you called when the problem is urgent than commit while it is not. Worth knowing: the cost of waiting is usually not the software, it is the manual reconciliation and the mistakes in between. If you want, we will quantify that on the call and you can decide with a number in front of you.",
-  },
-  {
-    said: "How much will we have to explain about how our business works?",
-    answer:
-      "That is the entire reason this firm exists. You will not be explaining what a trial balance is, what goes on a tax invoice, or why a payment reconciles the way it does. Brief us the way you would brief your accountant.",
-    proof: "20+ years in both business and technology.",
-  },
-    ],
-  },
-
-  capabilityDeck: {
-    eyebrow: "Take it with you",
-    title: "The whole pitch, in one document.",
-    sub: "Every practice, every proof point, every number on this page.",
-    cta: "Download the capability deck",
   },
 
   contact: {
@@ -974,8 +674,8 @@ export const en = {
   },
 
   stickyCta: {
-    line: "Thirty minutes on your process, and a clear view of what to build first.",
-    action: "Let's talk",
+    line: "A 20-minute call: see the planned screens and what a grant could pay.",
+    action: "Book a preview",
   },
 
   footer: {

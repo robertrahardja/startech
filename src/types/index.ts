@@ -16,15 +16,6 @@ export interface ContactFormData {
   staff: string;
 }
 
-export interface Product {
-  title: string;
-  description: string;
-  details?: string[];
-  icon: string;
-  tags: string[];
-  span?: "wide" | "tall" | "default";
-}
-
 export interface DemoLead {
   email: string;
   name?: string;

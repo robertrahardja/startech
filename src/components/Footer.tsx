@@ -15,6 +15,17 @@ const ICON_PATHS: Record<(typeof SOCIAL_PROFILES)[number]["name"], string> = {
     "M6.9 8.8H3.6V20h3.3V8.8zM5.3 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.6c0-3-.6-5.1-4.1-5.1-1.7 0-2.8.9-3.3 1.8h-.1V8.8H9.8V20h3.3v-5.5c0-1.5.3-2.9 2.1-2.9 1.8 0 1.8 1.7 1.8 3V20h3.3l.1-6.4z",
 };
 
+/** The footer's links: the Suite pages first, then the work and the demos. */
+const FOOTER_LINKS = [
+  { key: "suite", href: "/suite" },
+  { key: "industries", href: "/#industries" },
+  { key: "grants", href: "/grants" },
+  { key: "custom", href: "/custom" },
+  { key: "work", href: "/#work" },
+  { key: "solutions", href: "/solutions" },
+  { key: "contact", href: "/#contact" },
+] as const;
+
 /** `signup`: false on /updates, which shows the same form itself. */
 export default function Footer({ signup = true }: { signup?: boolean }) {
   const { t } = useI18n();
@@ -50,6 +61,9 @@ export default function Footer({ signup = true }: { signup?: boolean }) {
               alt="StarTech Innovation"
               className="h-6 w-auto opacity-70"
             />
+            <p className="max-w-[16rem] text-center text-[12px] leading-relaxed text-st-text-muted [word-break:auto-phrase] sm:text-left">
+              {t.brand.tagline}
+            </p>
             <p className="text-center text-[11px] font-medium leading-relaxed text-st-text-muted sm:text-left">
               {t.footer.location}
             </p>
@@ -62,21 +76,15 @@ export default function Footer({ signup = true }: { signup?: boolean }) {
               it. Tight row/column gaps keep wrapped lines reading as one
               group instead of stray rows. */}
           <div className="flex max-w-[15.5rem] flex-wrap justify-center gap-x-5 gap-y-2 text-[11px] font-medium tracking-wide text-st-text-muted sm:max-w-none sm:justify-start">
-            <Link href="/#products" className="inline-flex min-h-[44px] min-w-[44px] items-center transition-colors duration-300 hover:text-st-text">
-              {t.nav.practices}
-            </Link>
-            <Link href="/solutions" className="inline-flex min-h-[44px] min-w-[44px] items-center transition-colors duration-300 hover:text-st-text">
-              {t.nav.solutions}
-            </Link>
-            <Link href="/#work" className="inline-flex min-h-[44px] min-w-[44px] items-center transition-colors duration-300 hover:text-st-text">
-              {t.nav.work}
-            </Link>
-            <Link href="/#industries" className="inline-flex min-h-[44px] min-w-[44px] items-center transition-colors duration-300 hover:text-st-text">
-              {t.nav.industries}
-            </Link>
-            <Link href="/#contact" className="inline-flex min-h-[44px] min-w-[44px] items-center transition-colors duration-300 hover:text-st-text">
-              {t.nav.contact}
-            </Link>
+            {FOOTER_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="inline-flex min-h-[44px] min-w-[44px] items-center transition-colors duration-300 hover:text-st-text"
+              >
+                {t.nav[link.key]}
+              </Link>
+            ))}
           </div>
 
           <div className="text-center text-[11px] font-medium text-st-text-muted sm:text-right">

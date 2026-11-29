@@ -16,13 +16,25 @@ withheld under confidentiality"). Keep it that way when editing.
 | UEN | 202110461R |
 | Managing Director | Robert Rahardja |
 | Web | [startech-innovation.com](https://startech-innovation.com) |
-| Tagline | Business. Finance. Tech. |
+| Tagline | Business software, shaped to how you work. (since 29 Nov 2026; was "Business. Finance. Tech.") |
 
 A small Singapore **custom software house**. Every engagement is scoped,
 built and delivered by the Managing Director personally, with specialists
 brought in as the work demands.
 
 ### Positioning
+
+**29 Nov 2026: StarTech Suite is the main offer.** Robert: "these
+products need to be thought out and be the main products of Startech
+Innovation". One offer: ready modules (Assist, Care, Bookings, Dispatch,
+Fleet, Rosters, Reports, Sites) that StarTech customises to each client,
+and custom builds when nothing fits. The website's homepage and the
+`/suite`, `/suite/<module>`, `/industries/<industry>`, `/grants` and
+`/custom` pages are built from `src/data/suite.ts`; the copy rules are in
+`startech_marketing/gtm/playbooks/suite-positioning.md`. The modules are
+not built yet: the site says what is delivered after approval. The rest
+of this section describes the consultancy positioning before that date and
+is still to be rewritten (with the decks and quote templates).
 
 The current pitch deck (`brand/profile/pitch_content.py`) positions the
 company as "a custom software house, not an ERP vendor". The ERP work

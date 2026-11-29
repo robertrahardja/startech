@@ -1,0 +1,82 @@
+import Contact from "../components/Contact";
+import Link from "../components/solutions/Link";
+import { HowItWorks, ModuleIcon, WaysToBuy } from "../components/suite/sections";
+import {
+  ArrowLink,
+  Bullets,
+  EnglishPage,
+  PageActions,
+  PageIntro,
+  PricesFinal,
+  Reveal,
+  Section,
+  SectionHead,
+} from "../components/suite/ui";
+import { CUSTOM, CUSTOM_FORM, getModule } from "../data/suite";
+
+/**
+ * /custom: customising StarTech Suite, and custom builds when nothing fits.
+ * Both are quoted per job or per project: there is no published day rate
+ * (suite-positioning.md, decision 3), so the page never shows one.
+ */
+export default function CustomPage() {
+  const blocks = [CUSTOM.customised, CUSTOM.build];
+
+  return (
+    <EnglishPage>
+      <PageIntro eyebrow={CUSTOM.eyebrow} title={CUSTOM.headline} intro={CUSTOM.intro}>
+        <PageActions secondary={{ href: "/suite", label: "See the ready parts" }} />
+      </PageIntro>
+
+      <Section>
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+          {blocks.map((block) => (
+            <Reveal as="article" key={block.title} className="card flex flex-col rounded-2xl p-6 sm:p-10">
+              <h2 className="font-display text-4xl leading-tight tracking-[-0.02em] text-st-text">{block.title}</h2>
+              <p className="mt-3 text-[15px] leading-[1.7] text-st-text-muted">{block.body}</p>
+              <Bullets items={block.points} className="mt-6 flex-1" />
+              <p className="mt-8 border-t border-st-border pt-4 text-[14px] leading-[1.6] text-st-gold-light/90">
+                {block.price}
+              </p>
+            </Reveal>
+          ))}
+        </div>
+        <PricesFinal />
+      </Section>
+
+      <Section>
+        <SectionHead label="Examples" title="What customising looks like in each part" />
+        <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {CUSTOM.examples.map((example) => {
+            const m = getModule(example.module)!;
+            return (
+              <Reveal as="li" key={example.module} className="min-w-0">
+                <Link href={`/suite/${m.slug}`} className="card group flex h-full flex-col rounded-xl p-5 sm:p-6">
+                  <span className="flex items-center gap-3 text-st-text">
+                    <ModuleIcon slug={m.slug} className="h-4 w-4 shrink-0 text-st-text-muted" />
+                    <span className="font-display text-xl">{m.name}</span>
+                  </span>
+                  <span className="mt-3 text-[13.5px] leading-[1.6] text-st-text-muted">{example.line}</span>
+                </Link>
+              </Reveal>
+            );
+          })}
+        </ul>
+      </Section>
+
+      <WaysToBuy showMore={false} />
+      <HowItWorks />
+
+      <Section>
+        <Reveal className="max-w-3xl border-t border-st-border pt-8">
+          <p className="text-[15px] leading-[1.7] text-st-text-muted">{CUSTOM.proof}</p>
+          <div className="mt-3">
+            <ArrowLink href="/#work">See the work</ArrowLink>
+          </div>
+        </Reveal>
+      </Section>
+
+      <Contact copy={CUSTOM_FORM} topic="custom" />
+    </EnglishPage>
+  );
+}

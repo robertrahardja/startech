@@ -2,6 +2,7 @@
 // import it too.
 import { getSolutionBySlug } from "../components/solutions/solutionsData";
 import type { Solution } from "../components/solutions/solutionsData";
+import { getIndustry, getModule, type Industry, type SuiteModule } from "../data/suite";
 
 /** Which page a pathname resolves to. */
 export type Page =
@@ -12,10 +13,17 @@ export type Page =
   | { type: "singpass" }
   | { type: "charities" }
   | { type: "updates" }
+  | { type: "suite" }
+  | { type: "suite-module"; module: SuiteModule }
+  | { type: "industry"; industry: Industry }
+  | { type: "grants" }
+  | { type: "custom" }
   | { type: "solutions-index" }
   | { type: "solution-page"; solution: Solution };
 
 const SOLUTION_PATH = /^\/solutions\/([a-z0-9-]+)$/;
+const MODULE_PATH = /^\/suite\/([a-z0-9-]+)$/;
+const INDUSTRY_PATH = /^\/industries\/([a-z0-9-]+)$/;
 
 /**
  * Resolve a pathname to a page. Pure — no React, no history access — so the
@@ -59,6 +67,33 @@ export function resolvePage(pathname: string): Page {
   // What the quarterly update contains, and the sign-up.
   if (pathname === "/updates") {
     return { type: "updates" };
+  }
+
+  // StarTech Suite: all parts, then one page per part, per industry.
+  if (pathname === "/suite") {
+    return { type: "suite" };
+  }
+
+  const moduleMatch = pathname.match(MODULE_PATH);
+  const suiteModule = moduleMatch && getModule(moduleMatch[1]);
+  if (suiteModule) {
+    return { type: "suite-module", module: suiteModule };
+  }
+
+  const industryMatch = pathname.match(INDUSTRY_PATH);
+  const industry = industryMatch && getIndustry(industryMatch[1]);
+  if (industry) {
+    return { type: "industry", industry };
+  }
+
+  // What each grant pays, and how applying works.
+  if (pathname === "/grants") {
+    return { type: "grants" };
+  }
+
+  // Customising the Suite, and custom builds.
+  if (pathname === "/custom") {
+    return { type: "custom" };
   }
 
   const match = pathname.match(SOLUTION_PATH);

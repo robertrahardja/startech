@@ -11,11 +11,10 @@ interface NavProps {
 
 /** Keyed rather than literal, so the labels follow the active language. */
 const NAV_LINKS = [
-  { key: "work", href: "/#work" },
-  { key: "practices", href: "/#products" },
-  { key: "solutions", href: "/solutions" },
+  { key: "suite", href: "/suite" },
   { key: "industries", href: "/#industries" },
-  { key: "approach", href: "/#approach" },
+  { key: "grants", href: "/grants" },
+  { key: "custom", href: "/custom" },
   { key: "contact", href: "/#contact" },
 ] as const;
 
@@ -127,6 +126,9 @@ export default function Nav({ onAskAi }: NavProps) {
                 className="h-32 w-auto"
               />
             </Link>
+            <p className="-mt-4 mb-2 max-w-[18rem] px-6 text-center text-[13px] leading-[1.5] text-st-text-muted [word-break:auto-phrase]">
+              {t.brand.tagline}
+            </p>
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
@@ -156,7 +158,7 @@ export default function Nav({ onAskAi }: NavProps) {
                 onClick={() => setMobileOpen(false)}
                 className="hero-btn-primary group relative overflow-hidden rounded-xl px-8 py-3.5 text-[15px] font-medium tracking-wide text-white transition-all duration-500"
               >
-                <span className="relative z-10">{t.nav.letsTalk}</span>
+                <span className="relative z-10">{t.nav.bookPreview}</span>
               </Link>
             )}
           </div>
@@ -185,13 +187,17 @@ export default function Nav({ onAskAi }: NavProps) {
           <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
           <Link
             href="/"
-            className="flex min-h-[44px] min-w-[44px] items-center"
+            className="flex min-h-[44px] min-w-[44px] items-center gap-4"
           >
             <img
               src="/assets/startech-logo-full.svg"
               alt="StarTech Innovation"
               className="h-7 w-auto opacity-90 transition-opacity duration-300 hover:opacity-100 lg:h-9"
             />
+            {/* The tagline beside the logo, where the bar has room for it. */}
+            <span className="hidden max-w-[13rem] border-l border-st-border pl-4 text-[12px] leading-[1.35] text-st-text-muted [word-break:auto-phrase] xl:block">
+              {t.brand.tagline}
+            </span>
           </Link>
 
           {/* Desktop */}
@@ -224,7 +230,7 @@ export default function Nav({ onAskAi }: NavProps) {
                   href="/#contact"
                   className="hero-btn-primary group relative flex items-center overflow-hidden rounded-xl px-5 py-2.5 text-sm font-medium tracking-wide text-white transition-all duration-500 lg:text-base"
                 >
-                  <span className="relative z-10">{t.nav.letsTalk}</span>
+                  <span className="relative z-10">{t.nav.bookPreview}</span>
                 </Link>
               )}
             </div>

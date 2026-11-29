@@ -1,3 +1,7 @@
+// fallow-ignore-file unused-file
+// Only the unwired Showcase grid (components/Showcase.tsx) uses this card
+// since the capability deck section left the homepage (29 Nov 2026). Kept
+// with Showcase until that grid is either wired in or removed.
 import type { ReactNode } from "react";
 
 /**

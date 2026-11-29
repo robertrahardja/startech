@@ -6,7 +6,7 @@ import ConicBorderCard from "./showcase/ConicBorderCard";
 import AnimatedMetric from "./showcase/AnimatedMetric";
 import MagneticCta from "./showcase/MagneticCta";
 import { SHOWCASE_DEMOS, type ShowcaseDemo } from "./showcase/showcaseMeta";
-import { SectionHeader } from "./Products";
+import { SectionHeader } from "./SectionHeader";
 
 const ICONS: Record<string, React.ReactNode> = {
   scan: (

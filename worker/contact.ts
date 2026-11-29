@@ -55,6 +55,8 @@ export async function handleContact(
   const TOPIC_SUBJECTS: Record<string, string> = {
     singpass: "Singpass check",
     charities: "Charity grant quote",
+    preview: "Suite preview request",
+    custom: "Custom build enquiry",
     indonesia: "Indonesia site enquiry",
     malaysia: "Malaysia site enquiry",
     philippines: "Philippines site enquiry",

@@ -1,7 +1,7 @@
 import { useState, useCallback, useRef } from "react";
 import { useI18n } from "../i18n";
 import { useInView } from "../hooks/useInView";
-import { SectionHeader } from "./Products";
+import { SectionHeader } from "./SectionHeader";
 import { getUtm } from "../lib/utm";
 import type { ContactFormData } from "../types";
 
@@ -19,6 +19,16 @@ const EMPTY_FORM: ContactFormData = {
 const SPREADSHEET_MAX_BYTES = 10 * 1024 * 1024;
 const SPREADSHEET_ACCEPT = ".xlsx,.xls,.xlsm,.csv,.ods,.numbers,.tsv";
 
+/** Copy for a form whose page brings its own (the English-only Suite pages). */
+interface ContactCopy {
+  label: string;
+  title: string;
+  subtitle: string;
+  placeholder: string;
+  send: string;
+  reassurance: string;
+}
+
 interface ContactProps {
   /**
    * "flyer" adds country, staff count and a spreadsheet upload, and takes
@@ -26,9 +36,17 @@ interface ContactProps {
    * spreadsheet", so the form has to be able to take one.
    */
   variant?: "default" | "flyer" | "singpass" | "charities";
+  /** Replaces the catalogue's heading, placeholder, button and reassurance. */
+  copy?: ContactCopy;
+  /**
+   * The enquiry's topic, which the Worker turns into the subject in hq and
+   * the email (worker/contact.ts): "preview" for a Suite preview call,
+   * "custom" for a custom build.
+   */
+  topic?: "preview" | "custom";
 }
 
-export default function Contact({ variant = "default" }: ContactProps) {
+export default function Contact({ variant = "default", copy, topic: pageTopic }: ContactProps) {
   const { t, locale } = useI18n();
   const [ref, isInView] = useInView({ threshold: 0.1 });
   const [form, setForm] = useState<ContactFormData>(EMPTY_FORM);
@@ -44,7 +62,7 @@ export default function Contact({ variant = "default" }: ContactProps) {
   const isSingpass = variant === "singpass";
   // On /charities the enquiry is a grant quote request, with its own topic.
   const isCharities = variant === "charities";
-  const topic = isSingpass ? "singpass" : isCharities ? "charities" : null;
+  const topic = pageTopic ?? (isSingpass ? "singpass" : isCharities ? "charities" : null);
 
   const handleChange = useCallback(
     (
@@ -121,7 +139,9 @@ export default function Contact({ variant = "default" }: ContactProps) {
     [form, file, topic, locale, t.contact.error]
   );
 
-  const header = isFlyer
+  const header = copy
+    ? copy
+    : isFlyer
     ? { label: t.flyer.formEyebrow, title: t.flyer.formTitle, subtitle: t.flyer.formSub }
     : isSingpass
       ? { label: t.singpass.formEyebrow, title: t.singpass.formTitle, subtitle: t.singpass.formSub }
@@ -161,7 +181,7 @@ export default function Contact({ variant = "default" }: ContactProps) {
 
             <div className="border-t border-st-border pt-6">
               <p className="text-[13.5px] leading-[1.7] text-st-text-muted">
-                {isFlyer ? t.flyer.formReassurance : t.contact.reassurance}
+                {copy ? copy.reassurance : isFlyer ? t.flyer.formReassurance : t.contact.reassurance}
               </p>
             </div>
           </div>
@@ -271,7 +291,9 @@ export default function Contact({ variant = "default" }: ContactProps) {
                 maxLength={5000}
                 className={FIELD_CLASS}
                 placeholder={
-                  isFlyer
+                  copy
+                    ? copy.placeholder
+                    : isFlyer
                     ? t.flyer.messagePlaceholder
                     : isSingpass
                       ? t.singpass.formPlaceholder
@@ -298,7 +320,9 @@ export default function Contact({ variant = "default" }: ContactProps) {
               >
                 {status === "sending"
                   ? t.contact.sending
-                  : isFlyer
+                  : copy
+                    ? copy.send
+                    : isFlyer
                     ? t.flyer.formSend
                     : isSingpass
                       ? t.singpass.formSend

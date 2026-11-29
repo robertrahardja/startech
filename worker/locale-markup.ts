@@ -20,7 +20,7 @@ const SHARE_IMAGE = {
   url: `${SITE}/assets/startech-share.png`,
   width: "1200",
   height: "630",
-  alt: "StarTech Innovation: From spreadsheet to system.",
+  alt: "StarTech Innovation: Business software, shaped to how you work.",
 };
 
 /**
@@ -100,16 +100,23 @@ export function localeUrl(locale: string, route: string): string {
   return locale === "en" ? `${SITE}${route}` : `${SITE}/${locale}${route}`;
 }
 
-export function withLocaleMarkup(response: Response, pathname: string): Response {
+/**
+ * The tags added to a page's <head>: alternates, canonical, link-preview
+ * tags, and the homepage's structured data. Kept apart from the
+ * HTMLRewriter pass so it can be tested without the Workers runtime.
+ */
+export function headTags(pathname: string): string[] {
   const locale = localeFromPath(pathname);
   const page = resolvePage(routeWithoutLocale(pathname));
   const meta = pageMeta(page);
   // An unknown path shows the homepage, so it names the homepage as its
   // canonical URL rather than becoming a second copy of it.
   const route = meta.route;
-  const canonical = localeUrl(locale, route);
+  // A page written in English only is the same English under every prefix:
+  // the English URL is its canonical, and it announces no translations.
+  const canonical = localeUrl(meta.englishOnly ? "en" : locale, route);
 
-  const alternates = LOCALE_CODES.map((code) => {
+  const alternates = (meta.englishOnly ? ["en"] : LOCALE_CODES).map((code) => {
     const tag = code === "en" ? "en" : HTML_LANG[code];
     return `<link rel="alternate" hreflang="${tag}" href="${localeUrl(code, route)}">`;
   });
@@ -136,6 +143,14 @@ export function withLocaleMarkup(response: Response, pathname: string): Response
     const json = JSON.stringify(ORGANIZATION).replace(/</g, "\\u003c");
     head.push(`<script type="application/ld+json">${json}</script>`);
   }
+  return head;
+}
+
+export function withLocaleMarkup(response: Response, pathname: string): Response {
+  const locale = localeFromPath(pathname);
+  const page = resolvePage(routeWithoutLocale(pathname));
+  const meta = pageMeta(page);
+  const head = headTags(pathname);
 
   const rewriter = new HTMLRewriter()
     .on("html", {

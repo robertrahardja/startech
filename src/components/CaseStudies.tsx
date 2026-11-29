@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useInView } from "../hooks/useInView";
-import { useSnapRail } from "../hooks/useSnapRail";
 import { haptic } from "../lib/haptics";
 import { useI18n } from "../i18n";
 import Link from "./solutions/Link";
@@ -152,7 +151,7 @@ function MobileCaseCard({ study }: { study: CaseStudy }) {
               haptic("select");
               setTab(key);
             }}
-            className={`min-h-[44px] min-w-[44px] flex-1 whitespace-nowrap rounded-md px-1.5 py-2 text-[10.5px] font-medium tracking-wide transition-colors duration-300 ${
+            className={`min-h-[44px] min-w-0 flex-1 rounded-md px-1 py-2 text-[10.5px] font-medium leading-tight tracking-wide transition-colors duration-300 ${
               tab === key
                 ? "bg-st-bg-card text-st-text"
                 : "text-st-text-muted/70"
@@ -216,43 +215,36 @@ function MobileCaseCard({ study }: { study: CaseStudy }) {
   );
 }
 
-/** Outer swipeable rail of companies — one case per swipe, each internally
- *  tabbed (see MobileCaseCard). Mobile/tablet only; lg: shows the full
- *  stacked CaseCard list instead, where there is room to read everything
- *  at once. */
-function MobileCaseRail({ cases }: { cases: CaseStudy[] }) {
-  const { railRef, active, goTo } = useSnapRail(cases.length);
-
+/** The cases one under another, each internally tabbed (see
+ *  MobileCaseCard). Mobile/tablet only; lg: shows the full CaseCard list
+ *  instead, where there is room to read everything at once.
+ *
+ *  This was a sideways swipe rail. The homepage now carries the cases as
+ *  proof under StarTech Suite, and a rail leaves two of the three cases
+ *  past the screen edge, where a visitor who does not swipe never sees
+ *  them (and the 8-width text check flags them). */
+function MobileCaseList({ cases }: { cases: CaseStudy[] }) {
   return (
-    <div className="lg:hidden">
-      <div ref={railRef} className="snap-rail snap-rail-lg">
-        {cases.map((study, i) => (
-          <div key={study.title} className="snap-item" data-snap-index={i}>
-            <MobileCaseCard study={study} />
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-4 flex items-center justify-center">
-        {cases.map((study, i) => (
-          <button
-            key={study.title}
-            onClick={() => goTo(i)}
-            aria-label={study.title}
-            aria-current={i === active}
-            className="flex h-11 w-11 items-center justify-center"
-          >
-            <span className="rail-dot" data-active={i === active} />
-          </button>
-        ))}
-      </div>
+    <div className="space-y-3 lg:hidden">
+      {cases.map((study) => (
+        <MobileCaseCard key={study.title} study={study} />
+      ))}
     </div>
   );
 }
 
-export default function CaseStudies() {
+/**
+ * `header` replaces the section's eyebrow, title and lead: the homepage
+ * shows the cases as proof of build skill behind StarTech Suite.
+ */
+export default function CaseStudies({
+  header,
+}: {
+  header?: { eyebrow: string; title: string; sub: string };
+}) {
   const { t } = useI18n();
   const [ref, isInView] = useInView({ threshold: 0.1 });
+  const head = header ?? { eyebrow: t.work.eyebrow, title: t.work.title, sub: t.work.sub };
 
   return (
     <section id="work" className="relative py-20 sm:py-24">
@@ -264,18 +256,18 @@ export default function CaseStudies() {
           <div className="mb-4 flex items-center gap-3">
             <span className="brand-rule h-px w-10" />
             <span className="text-[10px] font-medium tracking-[0.22em] uppercase text-st-text-muted">
-              {t.work.eyebrow}
+              {head.eyebrow}
             </span>
           </div>
           <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.03em] text-st-text sm:text-4xl md:text-5xl">
-            {t.work.title}
+            {head.title}
           </h2>
           <p className="mt-5 text-[14px] font-normal leading-[1.7] text-st-text-muted/70">
-            {t.work.sub}
+            {head.sub}
           </p>
         </div>
 
-        <MobileCaseRail cases={t.work.cases} />
+        <MobileCaseList cases={t.work.cases} />
 
         <div className="hidden lg:block lg:space-y-14">
           {t.work.cases.map((study, i) => (

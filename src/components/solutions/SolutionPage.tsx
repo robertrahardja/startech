@@ -1,5 +1,5 @@
 import { useInView } from "../../hooks/useInView";
-import { SectionHeader } from "../Products";
+import { SectionHeader } from "../SectionHeader";
 import DemoSection from "../demos/DemoSection";
 import Link from "./Link";
 import type { Solution } from "./solutionsData";

@@ -54,16 +54,6 @@ export async function loadCatalogue(locale: Locale): Promise<void> {
   }
 }
 
-/**
- * A locale's strings if already resolved, without triggering a fetch —
- * for a component that wants to preview another language's text (e.g. on
- * hover) without switching the page's actual locale via I18nProvider.
- * Pair with loadCatalogue(locale) to warm the cache first.
- */
-export function getCatalogue(locale: Locale): Messages | undefined {
-  return CATALOGUES[locale];
-}
-
 interface I18nValue {
   locale: Locale;
   /** The strings for the active locale. */
@@ -80,9 +70,12 @@ const I18nContext = createContext<I18nValue>({
 
 export function I18nProvider({
   locale,
+  englishOnly = false,
   children,
 }: {
   locale: Locale;
+  /** The page is written in English only: announce no translations of it. */
+  englishOnly?: boolean;
   children: ReactNode;
 }) {
   // Screen readers and search engines both need the document to declare which
@@ -110,12 +103,15 @@ export function I18nProvider({
       document.head.appendChild(link);
     };
 
-    for (const code of LOCALES) {
+    // A page written in English only has no translations to announce; its
+    // locale-prefixed copies name the English URL as canonical instead
+    // (worker/locale-markup.ts).
+    for (const code of englishOnly ? [DEFAULT_LOCALE] : LOCALES) {
       add(LOCALE_META[code].htmlLang, SITE + localePath(code, path));
     }
     // The fallback for any language we do not publish.
     add("x-default", SITE + localePath(DEFAULT_LOCALE, path));
-  }, [locale]);
+  }, [locale, englishOnly]);
 
   const value = useMemo<I18nValue>(
     () => ({
@@ -132,4 +128,17 @@ export function I18nProvider({
 /** Strings and locale-aware paths for the current language. */
 export function useI18n(): I18nValue {
   return useContext(I18nContext);
+}
+
+/**
+ * Gives everything inside it the English strings, while keeping the page's
+ * locale and locale-prefixed links. For content written in English only so
+ * far: a reused component (the case studies, the contact form) then speaks
+ * the same language as the page around it, while the nav and footer stay in
+ * the visitor's language.
+ */
+export function EnglishStrings({ children }: { children: ReactNode }) {
+  const parent = useContext(I18nContext);
+  const value = useMemo<I18nValue>(() => ({ ...parent, t: en }), [parent]);
+  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }

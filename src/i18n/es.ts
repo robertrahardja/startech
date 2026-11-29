@@ -14,82 +14,27 @@ import type { Messages } from "./en";
 export const es: Messages = {
   nav: {
     work: "Proyectos",
-    practices: "Servicios",
+    suite: "StarTech Suite",
+    grants: "Subvenciones",
+    custom: "A medida",
+    bookPreview: "Reservar una vista previa",
     solutions: "Soluciones",
     industries: "Sectores",
-    approach: "Cómo trabajamos",
     contact: "Contacto",
-    letsTalk: "Hablemos",
     openMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
     language: "Idioma",
     ask: "Consúltenos",
   },
 
-  hero: {
-    eyebrowShort: "Singapur · Trabajamos en todo el mundo",
-    eyebrowFull: "Singapur · Desde 2021 · Trabajamos en todo el mundo",
-    headlineLead: "Hablamos",
-    headlineBusiness: "negocios",
-    headlineAnd: "y",
-    headlineTech: "tecnología",
-    sub: "Desarrollamos el software a medida que protege su ventaja competitiva.",
-    ctaPrimary: "Hablemos",
-    ctaWork: "Ver proyectos",
-    ctaDeck: "Descargar la presentación",
-    languagesAvailable: "También disponible en:",
-    readInLanguage: "Leer esta página en {language}",
-    ctaAsk: "Hacer una pregunta",
-    note: "Es gratuito y no necesita preparar ningún documento: traiga el proceso que más tiempo le quita. Si el software no es la solución, se lo diremos.",
-    proof: {
-      yearsFigure: "20+",
-      yearsLabel: "años en ambos mundos",
-      testsFigure: "7.060",
-      testsLabel: "pruebas automatizadas en nuestro ERP interno, no implantado",
-      jurisdictionsFigure: "2",
-      jurisdictionsLabel: "jurisdicciones",
-      languagesFigure: "7",
-      languagesLabel: "idiomas en este sitio",
-    },
-    card: {
-      role: "Director general",
-      tagline: "Negocio. Finanzas. Tecnología.",
-      country: "Singapur",
-      uen: "UEN 202110461R",
-      workingIn: "Idiomas",
-    },
+  // The tagline beside the logo in the menu and the footer.
+  brand: {
+    tagline: "Software de gestión, adaptado a su forma de trabajar.",
   },
 
-  qualify: {
-    eyebrow: "Qué proyectos asumimos",
-    title: "Donde mejor trabajamos.",
-    sub: "La mayoría de nuestros proyectos parten de alguno de estos casos. Si el suyo es distinto, igualmente vale la pena hablar: importa más el tipo de problema que el sector en el que se presenta.",
-    fits: [
-      {
-        headline: "Su empresa funciona con hojas de cálculo y mensajes",
-        body: "El inventario en un lugar, los pagos en otro, las decisiones en un chat. Funcionaba cuando eran diez personas y hoy es justo lo que frena a la empresa.",
-      },
-      {
-        headline: "Ya lo intentó un proveedor y no funcionó",
-        body: "Pagó por un sistema que su equipo no quiere usar. Tiene reservas para empezar de nuevo y quiere saber qué será distinto esta vez.",
-      },
-      {
-        headline: "Opera en varios países",
-        body: "Un exportador japonés que vende a todo el mundo. Una empresa europea o estadounidense con filial en Asia. Una empresa de Singapur que contrata en Indonesia. Distintas monedas, regímenes fiscales y calendarios de declaraciones en un mismo sistema, y ningún proveedor que entienda las dos partes sin que haya que explicárselo.",
-      },
-      {
-        headline: "Las cifras tienen que ser exactas, no aproximadas",
-        body: "Facturas, pagos, inventario: donde una aproximación no basta y equivocarse cuesta más que llegar tarde.",
-      },
-    ],
-    regions: [
-      "¿Tiene operaciones en Johor o en la JS-SEZ? Desarrollamos sistemas que funcionan a ambos lados de una frontera, como el sistema de exportación que ya usa nuestro cliente en Japón.",
-      "Desde Singapur podemos trabajar con equipos de cualquier país, por correo y videollamada.",
-    ],
-    japanSite: null,
-    pricing:
-      "Sobre el precio: en la primera llamada le damos un rango y, tras el diagnóstico, una cifra en firme, nunca un número inventado a partir de un correo. Y si una herramienta estándar ya resuelve el problema, le diremos cuál: le saldrá más barata que cualquier cosa que podamos desarrollarle.",
-    pricingLead: "Sobre el precio:",
+  // Shown above a page whose content is written in English only so far.
+  englishOnly: {
+    note: "Por ahora, esta página solo está disponible en inglés.",
   },
 
   work: {
@@ -178,244 +123,6 @@ export const es: Messages = {
       trainingContentGenerator: "módulos de formación creados",
       financialReportBuilder: "beneficio neto trimestral, explicado",
     },
-  },
-
-  practices: {
-    eyebrow: "Servicios",
-    title: "Cuatro áreas, un solo equipo",
-    sub: "Preferimos profundizar en cuatro áreas antes que abarcar veinte. Cada una la dirige personalmente nuestro director general, y sumamos especialistas según lo requiera el trabajo.",
-    details: "Detalles",
-    items: [
-      {
-        title: "Implantación de IA",
-        description:
-          "Búsqueda en sus propios documentos, modelos ajustados a su sector y flujos de automatización, con las salvaguardas y la cita de fuentes que hacen que el resultado sea utilizable en un sector regulado.",
-        details: [
-          "Generación aumentada por recuperación (RAG) con búsqueda vectorial sobre sus datos propios",
-          "Enrutamiento entre proveedores mediante una capa de abstracción: cambie de modelo sin tocar el código del producto",
-          "Puntuación de confianza con cita de fuentes, para poder comprobar las respuestas",
-          "Salvaguardas contra alucinaciones y revisión de cumplimiento normativo",
-        ],
-      },
-      {
-        title: "Sistemas de gestión",
-        description:
-          "Plataformas de operaciones, CRM, inventario, documentos y flujos de trabajo que sustituyen las hojas de cálculo y las herramientas desconectadas, pensados para superar una auditoría, no solo para lucirse en una demo.",
-        details: [
-          "Inventario, ventas, documentos y pagos en un solo sistema, en lugar de hojas de cálculo y chats",
-          "Multiempresa, multidivisa, permisos por rol y registros listos para auditoría",
-          "Se parte de las hojas de cálculo que ya usa, con importación y exportación a Excel y Google Sheets",
-          "Implantado en su propia cuenta en la nube, su base de datos y su repositorio",
-        ],
-      },
-      {
-        title: "Procesos financieros",
-        description:
-          "Facturación, importación de extractos bancarios, conciliación y generación de documentos, con una pista de auditoría que su contador puede seguir.",
-        details: [
-          "Conciliación automática entre cuentas y divisas, con detección determinista de duplicados",
-          "Importación de extractos bancarios, incluidos los formatos sin identificador de transferencia",
-          "Facturas proforma, facturas comerciales y documentos de embarque generados a partir de los mismos registros",
-          "Facturas electrónicas InvoiceNow desde el sistema o la hoja de cálculo con la que factura, a través de un punto de acceso acreditado",
-        ],
-      },
-      {
-        title: "Operaciones transfronterizas",
-        description:
-          "Sistemas multidivisa y multilingües para empresas que comercian entre Singapur, Japón y el resto de la región, en los que las normas de cada país son lo primero.",
-        details: [
-          "La residencia de los datos se decide al diseñar la arquitectura, no se parchea después de una revisión",
-          "Varias divisas, regímenes fiscales y formatos de documento en un solo sistema",
-          "Pantallas y documentos en inglés, japonés, chino, malayo o indonesio",
-          "En funcionamiento hoy en un exportador de Japón: inventario, ventas, documentos y pagos",
-        ],
-      },
-    ],
-  },
-
-  industries: {
-    eyebrow: "Sectores",
-    title: "Dónde encajan nuestros sistemas",
-    sub: "Lo que construimos para cada sector. Hasta hoy hemos entregado a clientes un sistema de exportación y un copiloto de IA; para los demás sectores mostramos demostraciones que funcionan, no proyectos anteriores.",
-    items: [
-      {
-        name: "Comercio y logística",
-        description:
-          "Inventario, ventas, documentos de embarque y pagos para empresas de comercio, distribución mayorista y logística a las que las hojas de cálculo ya se les quedaron pequeñas.",
-        details: [
-          "Inventario y ventas en un solo lugar, con una vista propia para cada rol",
-          "Facturas proforma, facturas comerciales e instrucciones de embarque generadas a partir del mismo registro",
-          "Importación de extractos bancarios y conciliación entre divisas",
-          "Seguimiento de envíos y portales para compradores en el extranjero",
-        ],
-      },
-      {
-        name: "Finanzas y banca",
-        description:
-          "Procesamiento de documentos, conciliación, documentación de seguros y control de riesgos para equipos financieros y las empresas que les prestan servicio.",
-        details: [
-          "Monitoreo de transacciones en tiempo real y detección de anomalías",
-          "Extractos, pólizas y siniestros leídos con IA documental, con la fuente de cada cifra a la vista",
-          "Conciliación automática entre cuentas y divisas",
-          "Puntuación crediticia y evaluación de riesgos con IA",
-        ],
-      },
-      {
-        name: "Educación",
-        description:
-          "Plataformas de aprendizaje (LMS) con tutoría por IA, evaluaciones adaptativas, gestión de certificaciones y cursos en varios idiomas.",
-        details: [
-          "Rutas de aprendizaje que se adaptan al desempeño del alumno",
-          "Cuestionarios generados por IA con corrección automática",
-          "Contenidos en varios idiomas con síntesis de voz",
-          "Seguimiento de certificaciones y credenciales",
-        ],
-      },
-      {
-        name: "Sector público",
-        description:
-          "Soluciones seguras y conformes a la normativa para el sector público. Automatización de servicios al ciudadano y aplicaciones críticas.",
-        details: [
-          "Portal ciudadano con verificación de identidad digital",
-          "Tramitación de permisos, licencias y solicitudes",
-          "Registros e informes de cumplimiento listos para auditoría",
-          "Infraestructura de alta disponibilidad para servicios críticos",
-        ],
-      },
-      {
-        name: "Industria",
-        description:
-          "Sistemas ERP, mantenimiento predictivo, optimización de la cadena de suministro y control de calidad automatizado.",
-        details: [
-          "Integración de sensores IoT para mantenimiento predictivo",
-          "Visibilidad de la cadena de suministro con seguimiento en tiempo real",
-          "Control de calidad con inspección por visión artificial",
-          "Planificación de la producción y de la capacidad",
-        ],
-      },
-      {
-        name: "Comercio electrónico",
-        description:
-          "Recomendaciones con IA, asistentes virtuales, atención al cliente automatizada y gestión de inventario.",
-        details: [
-          "Recomendaciones personalizadas con filtrado colaborativo",
-          "Chatbots de IA para atención al cliente 24/7",
-          "Precios dinámicos según la demanda y la competencia",
-          "Previsión de inventario con detección de tendencias estacionales",
-        ],
-      },
-    ],
-  },
-
-  approach: {
-    eyebrow: "Metodología",
-    title: "De la primera llamada a un sistema que funciona",
-    sub: "Cinco pasos, con el alcance y el costo por escrito antes de escribir una sola línea de código. Planificamos una implementación completa en unas doce semanas. Implementamos, no solo asesoramos.",
-    deliverable: "Entregable",
-    step: "Ir al paso",
-    previous: "Anterior",
-    next: "Siguiente",
-    items: [
-      {
-        week: "Semanas 1–2",
-        title: "Diagnóstico y preparación para la IA",
-        items: [
-          "Análisis de los objetivos de negocio y de los principales problemas",
-          "Evaluación de los sistemas y datos actuales",
-          "Identificación de las oportunidades de IA de mayor impacto",
-          "Definición de métricas de éxito y KPI",
-        ],
-        deliverable: "Informe de oportunidades de IA y proyección del retorno de la inversión",
-      },
-      {
-        week: "Semanas 3–4",
-        title: "Arquitectura de la solución",
-        items: [
-          "Diseño de la arquitectura de la solución de IA",
-          "Selección de modelo y plataforma",
-          "Plan de integración con los sistemas existentes",
-          "Flujo de datos y protocolos de seguridad",
-        ],
-        deliverable: "Arquitectura técnica y plan de implantación",
-      },
-      {
-        week: "Semanas 5–8",
-        title: "Prueba de concepto",
-        items: [
-          "Prototipo funcional con datos reales",
-          "Entrenamiento y ajuste del modelo",
-          "Implementación de las funciones principales",
-          "Pruebas con usuarios y recogida de comentarios",
-        ],
-        deliverable: "Prueba de concepto funcional con las capacidades principales",
-      },
-      {
-        week: "Semanas 9–11",
-        title: "Puesta en producción",
-        items: [
-          "Escalado del sistema para producción",
-          "Seguridad, monitoreo y copias de seguridad",
-          "Pruebas de carga y ajuste de rendimiento",
-          "Formación del equipo y documentación",
-        ],
-        deliverable: "Sistema en producción, listo para los usuarios",
-      },
-      {
-        week: "Desde la semana 12",
-        title: "Optimización y soporte",
-        items: [
-          "Monitoreo del rendimiento y comentarios de los usuarios",
-          "Mejora continua del modelo",
-          "Nuevas funcionalidades",
-          "Soporte técnico continuo",
-        ],
-        deliverable: "Informes de rendimiento y recomendaciones",
-      },
-    ],
-  },
-
-  objections: {
-    eyebrow: "Respuestas directas",
-    title: "Preguntas que conviene hacer primero.",
-    sub: "Las que más nos hacen, respondidas sin rodeos, incluso cuando la respuesta honesta es que le conviene esperar.",
-    items: [
-      {
-        said: "Ya pagamos por esto una vez y no pudimos usarlo. ¿Qué cambia ahora?",
-        answer:
-          "Normalmente el desarrollo estaba bien y los requisitos no: nadie se sentó con quienes hacen el trabajo antes de empezar a programar. Por eso empezamos por el diagnóstico, y su resultado le pertenece, continúe o no con nosotros. Si el sistema anterior se puede aprovechar, se lo diremos: reescribir algo que en su mayor parte funciona es un mal uso de su dinero.",
-        proof: "La reconstrucción del sistema de exportación de vehículos empezó precisamente como un rescate de este tipo.",
-      },
-      {
-        said: "¿Qué pasa con el sistema si usted no está disponible?",
-        answer:
-          "El núcleo lo escribe nuestro director general y se incorporan especialistas según lo requiera el trabajo. Lo que le protege no es el tamaño del equipo, sino que el sistema esté documentado, probado y desplegado en infraestructura de su propiedad: su cuenta de Cloudflare, su base de datos, su repositorio. Otro ingeniero puede retomarlo porque las pruebas describen lo que el sistema debe hacer.",
-        proof: "7.060 pruebas automatizadas en 484 clases de cálculo, en nuestro ERP interno.",
-      },
-      {
-        said: "¿Cuánto suele costar algo así?",
-        answer:
-          "En la primera llamada le damos un rango y, tras el diagnóstico, una cifra en firme. Le diremos la cifra real pronto, no tarde, y después recortaremos el alcance juntos hasta que encaje: un sistema más pequeño que llega a producción vale más que uno grande que se estanca. Las pymes de Singapur pueden optar a la subvención EDGE, que sustituyó al PSG; le ayudamos a comprobar si su proyecto cumple los requisitos y preparamos sin costo nuestra documentación como proveedor.",
-        proof: "Quien concede la subvención EDGE es Enterprise Singapore, y StarTech no es un proveedor preaprobado de EDGE.",
-      },
-      {
-        said: "¿Perdemos algo por esperar un trimestre o dos?",
-        answer:
-          "A veces nada, y si es así se lo diremos. Preferimos que nos llame cuando el problema sea urgente a que se comprometa antes de tiempo. Conviene saber que el costo de esperar no suele estar en el software, sino en la conciliación manual y en los errores que se acumulan mientras tanto. Si quiere, lo cuantificamos en la llamada y decide con una cifra delante.",
-      },
-      {
-        said: "¿Cuánto tendremos que explicar sobre cómo funciona nuestro negocio?",
-        answer:
-          "Esa es precisamente la razón de ser de esta firma. No tendrá que explicar qué es un balance de comprobación, qué debe incluir una factura fiscal ni por qué un pago se concilia como se concilia. Explíquenoslo como se lo explicaría a su contador.",
-        proof: "Más de 20 años en negocios y tecnología.",
-      },
-    ],
-  },
-
-  capabilityDeck: {
-    eyebrow: "Para consultar con calma",
-    title: "Toda la propuesta, en un solo documento.",
-    sub: "Cada servicio, cada caso, cada cifra de esta página.",
-    cta: "Descargar la presentación corporativa",
   },
 
   contact: {
@@ -959,8 +666,8 @@ export const es: Messages = {
   },
 
   stickyCta: {
-    line: "Treinta minutos sobre su proceso y una idea clara de qué desarrollar primero.",
-    action: "Hablemos",
+    line: "Una llamada de 20 minutos: vea las pantallas previstas y cuánto podría pagar una subvención.",
+    action: "Reservar una vista previa",
   },
 
   footer: {

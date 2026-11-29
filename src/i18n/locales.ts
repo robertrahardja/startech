@@ -95,18 +95,3 @@ export function detectLocale(): Locale | null {
 
   return null;
 }
-
-/**
- * Japanese and Chinese set text solid — no spaces between words. Korean is
- * NOT in this group: 띄어쓰기 means Korean does space its words, and removing
- * them makes the text hard to parse, so `ko` keeps normal spacing.
- */
-export function setsSolid(locale: Locale): boolean {
-  return locale === "ja" || locale.startsWith("zh");
-}
-
-/** The sentence-ending mark for a locale. */
-export function fullStop(locale: Locale): string {
-  if (locale === "ja" || locale.startsWith("zh")) return "。";
-  return ".";
-}

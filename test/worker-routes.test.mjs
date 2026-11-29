@@ -75,6 +75,15 @@ test("a saved enquiry: the notification to StarTech is unchanged, then the visit
   assert.equal(ack.subject, "Thank you for your message to StarTech Innovation");
 });
 
+test("a StarTech Suite page's form names its topic in the notification", async () => {
+  const calls = fakeFetch();
+  const { call } = setup();
+  await call(enquiry({ topic: "preview" }));
+  assert.equal(calls[0].body.subject, "Suite preview request: Somchai P.");
+  await call(enquiry({ topic: "custom", email: "other@example.co.th" }));
+  assert.equal(calls[2].body.subject, "Custom build enquiry: Somchai P.");
+});
+
 test("the request's locale field picks the acknowledgement's language", async () => {
   const calls = fakeFetch();
   const { call } = setup();
@@ -132,7 +141,7 @@ test("/u/<token> is served by the Worker with the site's security headers", asyn
   assert.equal(db.query("SELECT reason FROM outreach_suppression")[0].reason, "unsubscribe");
 });
 
-test("/sitemap.xml lists every indexed page in every language, and no unlisted page", async () => {
+test("/sitemap.xml lists translated pages in every language, English-only pages once, and no unlisted page", async () => {
   const { call } = setup();
   const response = await call(new Request("https://startech-innovation.com/sitemap.xml"));
   assert.equal(response.status, 200);
@@ -141,9 +150,24 @@ test("/sitemap.xml lists every indexed page in every language, and no unlisted p
   const locs = [...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.ok(locs.includes("https://startech-innovation.com/"));
   assert.ok(locs.includes("https://startech-innovation.com/flyer"));
-  assert.ok(locs.includes("https://startech-innovation.com/ja/"));
+  assert.ok(locs.includes("https://startech-innovation.com/ja/flyer"));
   assert.ok(locs.includes("https://startech-innovation.com/zh-Hant/solutions/invoice-scanner"));
+  // The homepage and the StarTech Suite pages are written in English only.
+  for (const route of ["/", "/suite", "/suite/fleet", "/industries/schools", "/grants", "/custom"]) {
+    assert.ok(locs.includes(`https://startech-innovation.com${route}`), route);
+    assert.ok(!locs.includes(`https://startech-innovation.com/ja${route}`), route);
+  }
   assert.ok(!locs.some((u) => u.includes("/testimonial")));
   assert.equal(new Set(locs).size, locs.length);
-  assert.equal(locs.length % 7, 0);
+});
+
+test("an English-only page under a locale names the English URL as canonical and announces no translations", async () => {
+  const { headTags } = await import("../worker/locale-markup.ts");
+  const english = headTags("/ja/suite/care").join("\n");
+  assert.match(english, /<link rel="canonical" href="https:\/\/startech-innovation.com\/suite\/care">/);
+  assert.doesNotMatch(english, /hreflang="ja"/);
+  assert.match(english, /hreflang="en"/);
+  const translated = headTags("/ja/flyer").join("\n");
+  assert.match(translated, /<link rel="canonical" href="https:\/\/startech-innovation.com\/ja\/flyer">/);
+  assert.match(translated, /hreflang="ja"/);
 });

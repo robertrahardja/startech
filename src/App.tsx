@@ -8,6 +8,7 @@ import Footer from "./components/Footer";
 import SplashScreen from "./components/SplashScreen";
 import { useCurrentPage } from "./lib/router";
 import { pageMeta } from "./lib/pageMeta";
+import type { Page } from "./lib/routes";
 import { I18nProvider } from "./i18n";
 import LanguageHint from "./components/LanguageHint";
 import { AI_CHAT_ENABLED } from "./lib/features";
@@ -29,6 +30,11 @@ const InvoiceNowPage = lazy(() => import("./pages/InvoiceNowPage"));
 const SingpassPage = lazy(() => import("./pages/SingpassPage"));
 const CharitiesPage = lazy(() => import("./pages/CharitiesPage"));
 const UpdatesPage = lazy(() => import("./pages/UpdatesPage"));
+const SuitePage = lazy(() => import("./pages/SuitePage"));
+const ModulePage = lazy(() => import("./pages/ModulePage"));
+const IndustryPage = lazy(() => import("./pages/IndustryPage"));
+const GrantsPage = lazy(() => import("./pages/GrantsPage"));
+const CustomPage = lazy(() => import("./pages/CustomPage"));
 const AskStartech = lazy(() => import("./components/AskStartech"));
 
 /**
@@ -36,6 +42,18 @@ const AskStartech = lazy(() => import("./components/AskStartech"));
  * URL resolves to. Route resolution lives in lib/router, page content in
  * pages/ and components/ — this file only composes them.
  */
+/** Pages whose title comes from lib/pageMeta after a client-side navigation. */
+const TITLED_FROM_META = new Set<Page["type"]>([
+  "home",
+  "suite",
+  "suite-module",
+  "industry",
+  "grants",
+  "custom",
+  "solutions-index",
+  "solution-page",
+]);
+
 /** Keeps the page height stable while a route chunk is fetched. */
 function RouteFallback() {
   return <div className="min-h-[60vh]" aria-hidden="true" />;
@@ -60,22 +78,23 @@ export default function App() {
   }, []);
 
   // The Worker serves each page with its own title. Pages that set no title
-  // of their own (the homepage and the demos) take it from the same table
-  // after a client-side navigation, so the last page's title never lingers.
-  // The flyer, InvoiceNow, Singpass, charities, testimonial and updates pages set theirs, in
-  // the visitor's language.
+  // of their own (the homepage, the StarTech Suite pages and the demos) take
+  // it from the same table after a client-side navigation, so the last
+  // page's title never lingers. The flyer, InvoiceNow, Singpass, charities,
+  // testimonial and updates pages set theirs, in the visitor's language.
+  const meta = pageMeta(page);
   useEffect(() => {
-    if (page.type === "home" || page.type === "solutions-index" || page.type === "solution-page") {
-      document.title = pageMeta(page).title;
+    if (TITLED_FROM_META.has(page.type)) {
+      document.title = meta.title;
     }
-  }, [page]);
+  }, [page.type, meta.title]);
 
   const toggleChat = useCallback(() => setChatOpen((prev) => !prev), []);
   const openChat = useCallback(() => setChatOpen(true), []);
   const closeChat = useCallback(() => setChatOpen(false), []);
 
   return (
-    <I18nProvider locale={locale}>
+    <I18nProvider locale={locale} englishOnly={meta.englishOnly}>
     <div className="min-h-screen bg-st-bg text-st-text">
       {page.type === "home" && <SplashScreen />}
       <ScrollProgress />
@@ -83,7 +102,7 @@ export default function App() {
       <Nav onAskAi={openChat} />
 
       <main>
-        {page.type === "home" && <HomePage onAskAi={openChat} />}
+        {page.type === "home" && <HomePage />}
 
         {page.type === "flyer" && (
           <Suspense fallback={<RouteFallback />}>
@@ -118,6 +137,36 @@ export default function App() {
         {page.type === "updates" && (
           <Suspense fallback={<RouteFallback />}>
             <UpdatesPage />
+          </Suspense>
+        )}
+
+        {page.type === "suite" && (
+          <Suspense fallback={<RouteFallback />}>
+            <SuitePage />
+          </Suspense>
+        )}
+
+        {page.type === "suite-module" && (
+          <Suspense fallback={<RouteFallback />}>
+            <ModulePage key={page.module.slug} module={page.module} />
+          </Suspense>
+        )}
+
+        {page.type === "industry" && (
+          <Suspense fallback={<RouteFallback />}>
+            <IndustryPage key={page.industry.slug} industry={page.industry} />
+          </Suspense>
+        )}
+
+        {page.type === "grants" && (
+          <Suspense fallback={<RouteFallback />}>
+            <GrantsPage />
+          </Suspense>
+        )}
+
+        {page.type === "custom" && (
+          <Suspense fallback={<RouteFallback />}>
+            <CustomPage />
           </Suspense>
         )}
 

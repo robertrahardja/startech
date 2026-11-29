@@ -1,6 +1,6 @@
 import { useInView } from "../../hooks/useInView";
 import { AI_CHAT_ENABLED } from "../../lib/features";
-import { SectionHeader } from "../Products";
+import { SectionHeader } from "../SectionHeader";
 import Link from "./Link";
 import { SOLUTIONS } from "./solutionsData";
 import type { Solution } from "./solutionsData";
