@@ -20,7 +20,7 @@ import type { Page } from "./routes";
 const DEFAULT_TITLE = `${SITE_NAME} | ${TAGLINE}`;
 
 const DEFAULT_DESCRIPTION =
-  "StarTech Suite: bookings, jobs, rosters, vehicles, case records and an AI assistant in one system. Grants can pay up to half, and up to 80% for charities.";
+  "StarTech Suite: bookings, jobs, rosters, vehicles, case records, an AI assistant and whatever else your business needs, in one system. Grants can pay up to half, and up to 80% for charities.";
 
 // The /solutions heading and lead, as SolutionsIndex shows them.
 const SOLUTIONS_TITLE = "Working demos";

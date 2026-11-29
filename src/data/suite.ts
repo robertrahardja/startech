@@ -1007,7 +1007,7 @@ export const HOME = {
   hero: {
     eyebrow: "StarTech Suite · Singapore",
     headline: "Business software, shaped to how you work.",
-    sub: "StarTech Suite brings bookings, jobs, rosters, vehicles, case records and an AI assistant into one system. Switch on what you need, and we shape it to your way of working. Singapore grants can pay up to half, and up to 80% for charities.",
+    sub: "StarTech Suite runs your bookings, jobs, rosters, vehicles, case records, an AI assistant and whatever else your business needs, in one system. Switch on what you need, and we shape it to your way of working or build what is missing. Singapore grants can pay up to half, and up to 80% for charities.",
     primary: PREVIEW.label,
     secondary: "See what grants pay",
     note: PREVIEW.what,
@@ -1015,8 +1015,8 @@ export const HOME = {
   },
   modules: {
     eyebrow: "StarTech Suite",
-    title: "Eight parts. Switch on the ones you need.",
-    sub: "Each part does one job well, and they share the same records, so nothing is typed twice. Start with one and add more later.",
+    title: "Eight parts to start with. Add anything else you need.",
+    sub: "Each part does one job well, and they share the same records, so nothing is typed twice. Need something else, such as stock, quotations, orders, staff leave or a client portal? StarTech builds it into the same system.",
     addOn: "Add-on",
     more: "See all parts, bundles and the monthly fee",
   },
@@ -1055,16 +1055,16 @@ export const HOME = {
 /** /suite */
 export const SUITE_PAGE = {
   eyebrow: "StarTech Suite",
-  headline: "One system for bookings, jobs, rosters, vehicles, case records and an AI assistant.",
+  headline: "One system for everything your business runs on.",
   intro:
-    "Eight parts that share the same records and one login. Switch on what you need; StarTech sets it up with your data and shapes it to how you work.",
-  partsTitle: "The eight parts",
+    "Start with eight ready parts: bookings, jobs, rosters, vehicles, case records, numbers, websites and an AI assistant. They share the same records and one login. Need something else, such as stock, quotations, orders, staff leave or a client portal? StarTech builds it into the same system, shaped to how you work.",
+  partsTitle: "Eight parts to start with",
   bundlesEyebrow: "Bundles",
   bundlesTitle: "Bundles with an EDGE grant",
   charitiesBundle:
     "Charities and social services: Care, Bookings and Assist, plus Reports and Sites, priced per part over 3 years, with grants up to 80%.",
   description:
-    "StarTech Suite: eight parts for bookings, jobs, rosters, vehicles, case records, numbers, websites and an AI assistant. Bundles from S$4,900; grants can pay up to half.",
+    "StarTech Suite: one system for everything your business runs on. Eight ready parts, from bookings, jobs and rosters to case records and an AI assistant, and anything else built in. Bundles from S$4,900; grants can pay up to half.",
 };
 
 export const GRANTS_PAGE = {
