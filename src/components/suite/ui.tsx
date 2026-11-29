@@ -221,7 +221,7 @@ export function ModulePills({ slugs }: { slugs: ModuleSlug[] }) {
         <li key={slug}>
           <Link
             href={`/suite/${slug}`}
-            className="inline-flex min-h-[44px] items-center rounded-full border border-st-border px-4 text-[12.5px] text-st-text-muted transition-colors duration-300 hover:border-st-border-hover hover:text-st-text"
+            className="module-pill inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-st-border px-4 text-[12.5px] text-st-text-muted"
           >
             {getModule(slug)!.name}
           </Link>

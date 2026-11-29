@@ -30,7 +30,7 @@ export default function ModulePage({ module: m }: { module: SuiteModule }) {
     <EnglishPage>
       <PageIntro
           breadcrumb={
-            <nav aria-label="Breadcrumb" className="-mt-3 mb-4 text-[13px]">
+            <nav aria-label="Breadcrumb" className="product-calm -mt-3 mb-4 text-[13px] text-st-text-muted">
               <Link
                 href="/suite"
                 className="inline-flex min-h-[44px] items-center text-st-text-muted underline-offset-4 hover:text-st-text hover:underline"
@@ -40,13 +40,15 @@ export default function ModulePage({ module: m }: { module: SuiteModule }) {
               <span aria-hidden="true" className="mx-2 text-st-text-muted/60">
                 /
               </span>
-              <span className="text-st-text-muted">{m.name}</span>
+              <span aria-current="page">
+                <ProductText>{`{${m.name}}`}</ProductText>
+              </span>
             </nav>
           }
           eyebrow={
             <span className="inline-flex items-center gap-2">
               <ModuleIcon slug={m.slug} className="h-4 w-4" />
-              {`StarTech ${m.name} · ${m.category}${m.addOn ? " · Add-on" : ""}`}
+              <ProductText>{`StarTech ${m.name} · ${m.category}${m.addOn ? " · Add-on" : ""}`}</ProductText>
             </span>
           }
           title={m.headline}
@@ -56,7 +58,7 @@ export default function ModulePage({ module: m }: { module: SuiteModule }) {
           <StatusNote long />
         </PageIntro>
 
-      <Section>
+      <Section id="overview">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-14">
           <Reveal className="min-w-0">
             <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.02em] text-st-text">Who it is for</h2>

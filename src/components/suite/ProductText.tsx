@@ -1,18 +1,20 @@
 import { createContext, Fragment, useContext, type ReactNode } from "react";
-import { productSegments } from "../../lib/productLinks";
+import { productSegments, selfTarget } from "../../lib/productLinks";
 import Link from "../solutions/Link";
 
 /**
  * Copy with every product mention linked to the page that explains it (see
- * lib/productLinks). Two exceptions keep the page valid and calm: no link
- * inside another link or a button (NoProductLinks), and no link from a page
- * to itself (ProductLinkScope names the current page).
+ * lib/productLinks). On its own page a mention links to the section that
+ * explains it (ProductLinkScope names the current page). The one exception:
+ * no link inside a button (NoProductLinks), which only the FAQ questions use;
+ * cards that link as a whole use a stretched link instead, so the names in
+ * them stay links.
  */
 
 interface Scope {
   /** The current page's route without a locale prefix, e.g. "/suite/fleet". */
   current: string | null;
-  /** Inside an anchor or a button: show the names as text. */
+  /** Inside a button: show the names as text. */
   inside: boolean;
 }
 
@@ -23,7 +25,7 @@ export function ProductLinkScope({ current, children }: { current: string; child
   return <ProductLinkContext.Provider value={{ current, inside: false }}>{children}</ProductLinkContext.Provider>;
 }
 
-/** For the contents of a card that is itself a link, or a button. */
+/** For the contents of a button. */
 export function NoProductLinks({ children }: { children: ReactNode }) {
   const { current } = useContext(ProductLinkContext);
   return <ProductLinkContext.Provider value={{ current, inside: true }}>{children}</ProductLinkContext.Provider>;
@@ -36,10 +38,10 @@ export function ProductText({ children }: { children: string }) {
       {productSegments(children).map((part, i) =>
         typeof part === "string" ? (
           <Fragment key={i}>{part}</Fragment>
-        ) : inside || part.href === current ? (
+        ) : inside ? (
           <Fragment key={i}>{part.text}</Fragment>
         ) : (
-          <Link key={i} href={part.href} className="product-link">
+          <Link key={i} href={part.href === current ? selfTarget(part.href) : part.href} className="product-link">
             {part.text}
           </Link>
         ),

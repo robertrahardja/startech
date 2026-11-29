@@ -52,7 +52,7 @@ export default function IndustryPage({ industry }: { industry: Industry }) {
           {industry.offers.map((offer) => (
             <Reveal key={offer.title} className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
               <div className="min-w-0">
-                <h3 className="font-display text-2xl leading-[1.25] tracking-[-0.02em] text-st-text sm:text-3xl"><ProductText>{offer.title}</ProductText></h3>
+                <h3 className="font-display text-2xl leading-[1.3] tracking-[-0.02em] text-st-text sm:text-3xl"><ProductText>{offer.title}</ProductText></h3>
                 <p className="mt-3 text-[14.5px] leading-[1.7] text-st-text-muted"><ProductText>{offer.body}</ProductText></p>
                 <div className="mt-5">
                   <ModulePills slugs={offer.modules} />

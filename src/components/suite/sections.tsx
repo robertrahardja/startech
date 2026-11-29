@@ -48,42 +48,49 @@ export function ModuleIcon({ slug, className = "h-5 w-5" }: { slug: ModuleSlug; 
   );
 }
 
-/** The eight parts as cards, each linking to its own page. */
+/**
+ * The eight parts as cards. The whole card opens the part's page through a
+ * stretched link on its title (.stretched-link covers the card), so product
+ * names in the card text can be links of their own without nesting anchors.
+ */
 export function ModuleCards() {
   return (
     <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {MODULES.map((m) => (
         <Reveal as="li" key={m.slug} className="min-w-0">
-          <Link
-            href={`/suite/${m.slug}`}
-            className="card group flex h-full flex-col rounded-xl p-5 sm:p-6"
-          >
-            <NoProductLinks>
-              <span className="flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-st-surface text-st-text-muted transition-colors duration-300 group-hover:text-st-text">
-                  <ModuleIcon slug={m.slug} />
+          <div className="card stretched-card group flex h-full flex-col rounded-xl p-5 sm:p-6">
+            <div className="flex items-start gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-st-surface text-st-text-muted transition-colors duration-300 group-hover:text-st-text">
+                <ModuleIcon slug={m.slug} />
+              </span>
+              <div className="flex min-w-0 flex-1 flex-col items-start break-words">
+                <h3 className="font-display text-2xl leading-none tracking-[-0.02em] text-st-text">
+                  <Link href={`/suite/${m.slug}`} className="stretched-link">
+                    {m.name}
+                  </Link>
+                </h3>
+                <span className="mt-1.5 text-[11px] font-medium leading-snug tracking-[0.12em] uppercase text-st-text-muted/80">
+                  {m.category}
                 </span>
-                <span className="flex min-w-0 flex-1 flex-col items-start break-words">
-                  <span className="font-display text-2xl leading-none tracking-[-0.02em] text-st-text">{m.name}</span>
-                  <span className="mt-1.5 text-[11px] font-medium leading-snug tracking-[0.12em] uppercase text-st-text-muted/80">
-                    {m.category}
+                {m.addOn && (
+                  <span className="mt-2 rounded-full border border-st-border px-2.5 py-0.5 text-[11px] tracking-wide text-st-text-muted">
+                    {HOME.modules.addOn}
                   </span>
-                  {m.addOn && (
-                    <span className="mt-2 rounded-full border border-st-border px-2.5 py-0.5 text-[11px] tracking-wide text-st-text-muted">
-                      {HOME.modules.addOn}
-                    </span>
-                  )}
-                </span>
+                )}
+              </div>
+            </div>
+            <p className="mt-4 flex-1 text-[13.5px] leading-[1.65] text-st-text-muted">
+              <ProductText>{m.card}</ProductText>
+            </p>
+            <div className="mt-5 flex items-end justify-between gap-3 border-t border-st-border pt-4">
+              <span className="min-w-0 text-[13px] leading-[1.4] text-st-text">
+                <ProductText>{m.priceHint}</ProductText>
               </span>
-              <span className="mt-4 flex-1 text-[13.5px] leading-[1.65] text-st-text-muted"><ProductText>{m.card}</ProductText></span>
-              <span className="mt-5 flex items-end justify-between gap-3 border-t border-st-border pt-4">
-                <span className="min-w-0 text-[13px] leading-[1.4] text-st-text"><ProductText>{m.priceHint}</ProductText></span>
-                <span aria-hidden="true" className="text-st-text-muted transition-transform duration-300 group-hover:translate-x-0.5">
-                  →
-                </span>
+              <span aria-hidden="true" className="text-st-text-muted transition-transform duration-300 group-hover:translate-x-0.5">
+                →
               </span>
-            </NoProductLinks>
-          </Link>
+            </div>
+          </div>
         </Reveal>
       ))}
     </ul>
@@ -124,26 +131,29 @@ export function IndustryTiles() {
       <ul className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-2">
         {INDUSTRIES.map((industry) => (
           <Reveal as="li" key={industry.slug} className="min-w-0">
-            <Link
-              href={`/industries/${industry.slug}`}
-              className="card group flex h-full flex-col rounded-2xl p-6 sm:p-8"
-            >
-              <NoProductLinks>
-                <span className="font-display text-[1.75rem] leading-[1.2] tracking-[-0.02em] text-st-text">
+            <div className="card stretched-card group flex h-full flex-col rounded-2xl p-6 sm:p-8">
+              <h3 className="font-display text-[1.75rem] leading-[1.2] tracking-[-0.02em] text-st-text">
+                <Link href={`/industries/${industry.slug}`} className="stretched-link">
                   {industry.name}
+                </Link>
+              </h3>
+              <p className="mt-3 flex-1 text-[14.5px] leading-[1.65] text-st-text-muted">
+                <ProductText>{industry.tile}</ProductText>
+              </p>
+              <div className="mt-6 grid grid-cols-1 gap-1 border-t border-st-border pt-4 text-[13px] leading-[1.5]">
+                <span className="text-st-text-muted">
+                  <ProductText>{industry.tileModules}</ProductText>
                 </span>
-                <span className="mt-3 flex-1 text-[14.5px] leading-[1.65] text-st-text-muted"><ProductText>{industry.tile}</ProductText></span>
-                <span className="mt-6 grid grid-cols-1 gap-1 border-t border-st-border pt-4 text-[13px] leading-[1.5]">
-                  <span className="text-st-text-muted"><ProductText>{industry.tileModules}</ProductText></span>
-                  <span className="flex items-end justify-between gap-3">
-                    <span className="min-w-0 text-st-gold-light/90"><ProductText>{industry.tilePrice}</ProductText></span>
-                    <span aria-hidden="true" className="text-st-text-muted transition-transform duration-300 group-hover:translate-x-0.5">
-                      →
-                    </span>
+                <span className="flex items-end justify-between gap-3">
+                  <span className="min-w-0 text-st-gold-light/90">
+                    <ProductText>{industry.tilePrice}</ProductText>
+                  </span>
+                  <span aria-hidden="true" className="text-st-text-muted transition-transform duration-300 group-hover:translate-x-0.5">
+                    →
                   </span>
                 </span>
-              </NoProductLinks>
-            </Link>
+              </div>
+            </div>
           </Reveal>
         ))}
       </ul>

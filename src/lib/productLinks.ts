@@ -42,6 +42,15 @@ export function productSegments(text: string): (string | ProductMention)[] {
   return out;
 }
 
+/**
+ * Where a mention goes on its own page (Robert, 29 Nov 2026: every mention
+ * clickable): /suite's own name goes to the eight parts, a part's own name
+ * to the section that explains it. Both ids are on those pages.
+ */
+export function selfTarget(href: string): string {
+  return href === "/suite" ? "/suite#parts" : `${href}#overview`;
+}
+
 /** The copy as plain text, without the marks: for titles, meta and attributes. */
 export function plainProductText(text: string): string {
   return text.replace(new RegExp(`\\{(Suite|${NAMES})\\}`, "g"), "$1");

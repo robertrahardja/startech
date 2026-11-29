@@ -52,13 +52,17 @@ export default function CustomPage() {
             const m = getModule(example.module)!;
             return (
               <Reveal as="li" key={example.module} className="min-w-0">
-                <Link href={`/suite/${m.slug}`} className="card group flex h-full flex-col rounded-xl p-5 sm:p-6">
-                  <span className="flex items-center gap-3 text-st-text">
+                <div className="card stretched-card group flex h-full flex-col rounded-xl p-5 sm:p-6">
+                  <h3 className="flex items-center gap-3 text-st-text">
                     <ModuleIcon slug={m.slug} className="h-4 w-4 shrink-0 text-st-text-muted" />
-                    <span className="font-display text-xl">{m.name}</span>
-                  </span>
-                  <span className="mt-3 text-[13.5px] leading-[1.6] text-st-text-muted">{example.line}</span>
-                </Link>
+                    <Link href={`/suite/${m.slug}`} className="stretched-link font-display text-xl">
+                      {m.name}
+                    </Link>
+                  </h3>
+                  <p className="mt-3 text-[13.5px] leading-[1.6] text-st-text-muted">
+                    <ProductText>{example.line}</ProductText>
+                  </p>
+                </div>
               </Reveal>
             );
           })}

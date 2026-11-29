@@ -1539,3 +1539,54 @@
     outline-offset: 3px;
   }
 }
+
+/* ─── Cards that open a page, with links inside ─────────────────────────
+   A card that is clickable as a whole (module cards, industry tiles, the
+   /custom examples) is not one big anchor any more: its title link
+   stretches over the card with ::after, so product names in the card text
+   can be links of their own (they sit above the overlay) and no anchor is
+   nested in another. The card keeps its hover, and the focus ring is drawn
+   on the whole card. */
+@layer components {
+  .stretched-card {
+    position: relative;
+  }
+
+  .stretched-link {
+    color: inherit;
+    text-decoration: none;
+    outline: none;
+  }
+
+  .stretched-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .stretched-card:has(.stretched-link:focus-visible) {
+    outline: 2px solid var(--color-st-blue-light);
+    outline-offset: 3px;
+  }
+
+  .stretched-card .product-link {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* The parts as pills (bundles, industry pages, "Works well with"). */
+  .module-pill {
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+
+  .module-pill:hover {
+    color: var(--color-st-blue-light);
+    border-color: var(--color-st-blue-light);
+  }
+
+  .module-pill:focus-visible {
+    outline: 2px solid var(--color-st-blue-light);
+    outline-offset: 3px;
+  }
+}

@@ -43,7 +43,7 @@ export default function SuitePage() {
               <span className="text-[11px] font-medium tracking-[0.16em] uppercase text-st-text-muted/80">
                 <ProductText>{bundle.who}</ProductText>
               </span>
-              <h3 className="mt-3 font-display text-2xl leading-[1.2] tracking-[-0.02em] text-st-text"><ProductText>{bundle.name}</ProductText></h3>
+              <h3 className="mt-3 font-display text-2xl leading-[1.3] tracking-[-0.02em] text-st-text"><ProductText>{bundle.name}</ProductText></h3>
               <div className="mt-4 flex-1">
                 <ModulePills slugs={bundle.modules} />
               </div>

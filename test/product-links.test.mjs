@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import * as suite from "../src/data/suite.ts";
-import { plainProductText, productSegments } from "../src/lib/productLinks.ts";
+import { plainProductText, productSegments, selfTarget } from "../src/lib/productLinks.ts";
 import { pageMeta, ENGLISH_ONLY_ROUTES } from "../src/lib/pageMeta.ts";
 import { resolvePage } from "../src/lib/routes.ts";
 
@@ -39,6 +39,11 @@ test("marked bare names link: lists, bundles, 'with Fleet', 'Dispatch enabled', 
     productSegments("StarTech Suite with {Fleet}: bookings").map((p) => (typeof p === "string" ? p : p.text)).join(""),
     "StarTech Suite with Fleet: bookings",
   );
+});
+
+test("on its own page a mention links to the section that explains it", () => {
+  assert.equal(selfTarget("/suite"), "/suite#parts");
+  assert.equal(selfTarget("/suite/fleet"), "/suite/fleet#overview");
 });
 
 test("ordinary words never link", () => {
