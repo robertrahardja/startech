@@ -197,7 +197,7 @@ export function GrantsSummary() {
   );
 }
 
-/** One person, data in Singapore, about 10 weeks; then the steps. */
+/** One person, data in Singapore, ready quickly; then the steps. */
 export function HowItWorks({ id }: { id?: string }) {
   return (
     <Section id={id}>

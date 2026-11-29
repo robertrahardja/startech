@@ -8,7 +8,7 @@ const FACTS = [
   { figure: "8", label: "parts, one system" },
   { figure: "50%", label: "the most EDGE pays" },
   { figure: "80%", label: "the most charity grants pay" },
-  { figure: "10", label: "weeks to ready, about" },
+  { figure: "1", label: "person, first call to support" },
 ];
 
 /**
