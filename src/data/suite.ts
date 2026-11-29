@@ -823,7 +823,7 @@ export const GRANTS = [
     id: "edge",
     who: "Companies (SMEs)",
     rate: "Up to 50%",
-    name: "Enterprise Development Grant (EDGE)",
+    name: "EDGE Grant",
     body: "From Enterprise Singapore. It can pay up to half of a system that runs three or more parts of your business, such as bookings, jobs, vehicles and invoices.",
     points: [
       "For Singapore companies at least 30% owned by Singapore citizens or permanent residents, and not run from home.",
