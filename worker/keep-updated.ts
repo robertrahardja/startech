@@ -36,7 +36,7 @@ const MAX_PER_MINUTE = 30;
 const ORG_ID = "org_startech_default";
 const USER_ID = "user_ceo_default";
 
-export interface KeepContext {
+interface KeepContext {
   db: D1Database | undefined;
   isRateLimited: (key: string, max: number, windowSeconds: number) => Promise<boolean>;
   now?: () => Date;
@@ -52,7 +52,7 @@ interface Recipient {
   company: string | null;
 }
 
-export interface Subscriber {
+interface Subscriber {
   id: string;
   email: string;
   language: string;

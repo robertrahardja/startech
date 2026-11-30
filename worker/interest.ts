@@ -33,7 +33,7 @@ const ORG_ID = "org_startech_default";
 const USER_ID = "user_ceo_default";
 
 /** What Robert's notification says about the company. */
-export interface Interested {
+interface Interested {
   company: string;
   country: string | null;
   email: string;
@@ -103,7 +103,7 @@ function earlierPresses(json: string | null): Press[] {
   }
 }
 
-export interface InterestContext {
+interface InterestContext {
   db: D1Database | undefined;
   isRateLimited: (key: string, max: number, windowSeconds: number) => Promise<boolean>;
   /** Emails Robert. Runs after the response (waitUntil); must not throw. */
@@ -265,7 +265,7 @@ export async function handleInterest(request: Request, ctx: InterestContext): Pr
   }
 }
 
-export interface NotifyEnv {
+interface NotifyEnv {
   RESEND_API_KEY?: string;
   OUTREACH_FROM?: string;
 }

@@ -1,4 +1,4 @@
-export interface DemoInputField {
+interface DemoInputField {
   name: string;
   required: boolean;
   maxLength: number;
@@ -19,7 +19,7 @@ export interface DemoInputField {
  */
 export const MAX_IMAGE_DATA_URL_LENGTH = 2_750_000;
 
-export interface DemoConfig {
+interface DemoConfig {
   slug: string;
   systemPrompt: string;
   maxTokens: number;

@@ -23,7 +23,7 @@ import type { PageLanguage } from "./unsubscribe-page";
 
 export { CONCEPT_PREFIX } from "./concept-files";
 
-export type ConceptContext = ViewContext;
+type ConceptContext = ViewContext;
 
 type FileRequest = Extract<ConceptRequest, { kind: "file" }>;
 

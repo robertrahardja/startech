@@ -13,14 +13,14 @@
 
 import { OWNER_INBOX, POSTAL_ADDRESS, resendSend } from "./resend";
 
-export interface AckEnv {
+interface AckEnv {
   RESEND_API_KEY?: string;
   OUTREACH_FROM?: string;
   /** Remembers, by a hash of the address, who had an acknowledgement today. */
   RATE_LIMIT: KVNamespace;
 }
 
-export interface Enquiry {
+interface Enquiry {
   /** Already validated by handleContact. */
   email: string;
   /** The form's topic field as sent, e.g. "thailand"; "" from the main site. */

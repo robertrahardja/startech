@@ -19,7 +19,7 @@ export type PageLanguage = "en" | "ja" | "id" | "es" | "pt" | "zh-Hans" | "zh-Ha
  * done: the address is suppressed. unknown: no such token, said neutrally.
  * error: the database could not be reached. busy: rate limited.
  */
-export type PageState = "confirm" | "done" | "unknown" | "error" | "busy";
+type PageState = "confirm" | "done" | "unknown" | "error" | "busy";
 
 interface LanguageCopy {
   button: string;

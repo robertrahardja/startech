@@ -4,7 +4,7 @@
  * offline ("pulled": true, written by hq's "Pull offline").
  */
 
-export interface Pointer {
+interface Pointer {
   version: number;
   pulled: boolean;
 }

@@ -11,7 +11,7 @@ import { PHONE } from "./interest-page";
 import { FOOTER, STYLE, type PageLanguage } from "./unsubscribe-page";
 
 /** gone: pulled offline (410). unknown: no such concept (404). error: R2 unreachable. busy: rate limited. */
-export type ConceptPageState = "gone" | "unknown" | "error" | "busy";
+type ConceptPageState = "gone" | "unknown" | "error" | "busy";
 
 const STATUS: Record<ConceptPageState, number> = { gone: 410, unknown: 404, error: 503, busy: 429 };
 

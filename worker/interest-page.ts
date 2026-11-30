@@ -13,7 +13,7 @@ import { FOOTER, STYLE, type PageLanguage } from "./unsubscribe-page";
  * and must not register interest. done: recorded, with the ways to reach
  * Robert now. unknown, error, busy: as on the unsubscribe page.
  */
-export type InterestState = "confirm" | "done" | "unknown" | "error" | "busy";
+type InterestState = "confirm" | "done" | "unknown" | "error" | "busy";
 
 interface Copy {
   button: string;

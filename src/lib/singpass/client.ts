@@ -32,7 +32,7 @@ import {
 
 export type SingpassAppType = "login" | "myinfo";
 
-export interface SingpassClientConfig {
+interface SingpassClientConfig {
   /** Issuer identifier, e.g. https://stg-id.singpass.gov.sg/fapi */
   issuer: string;
   /** The App ID from the Singpass Developer Portal (32 characters). */
@@ -54,7 +54,7 @@ export interface SingpassClientConfig {
   onExchange?: (exchange: HttpExchange) => void;
 }
 
-export interface ProviderMetadata {
+interface ProviderMetadata {
   issuer: string;
   authorization_endpoint: string;
   pushed_authorization_request_endpoint: string;
@@ -88,13 +88,13 @@ export interface AuthSession {
   dpopJkt: string;
 }
 
-export interface ParResult {
+interface ParResult {
   requestUri: string;
   expiresIn: number;
   authorizationUrl: string;
 }
 
-export interface TokenSet {
+interface TokenSet {
   accessToken: string;
   idToken: string;
   tokenType: string;

@@ -27,7 +27,7 @@ const TOKEN_PATH = new RegExp(`^/u/(${TOKEN_CHARS})/?$`);
  */
 const MAX_PER_MINUTE = 30;
 
-export interface UnsubscribeContext {
+interface UnsubscribeContext {
   /** The CRM database (CRM_DB). Missing means the page cannot work. */
   db: D1Database | undefined;
   isRateLimited: (key: string, max: number, windowSeconds: number) => Promise<boolean>;

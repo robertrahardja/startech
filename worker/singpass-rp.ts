@@ -47,7 +47,7 @@ export interface SingpassRpEnv {
   SINGPASS_ENC_PRIVATE_JWK?: string;
 }
 
-export interface SingpassRpDeps {
+interface SingpassRpDeps {
   kv: KVNamespace;
   clientIp: string;
   isRateLimited: (key: string, maxRequests: number, windowSeconds: number) => Promise<boolean>;

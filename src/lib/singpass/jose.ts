@@ -199,7 +199,7 @@ export function jwkThumbprint(jwk: EcPublicJwk): Promise<string> {
 
 // ─── JWS (ES256, compact) ───────────────────────────────────────────────────
 
-export interface DecodedJws {
+interface DecodedJws {
   header: JsonObject;
   payload: JsonObject;
 }

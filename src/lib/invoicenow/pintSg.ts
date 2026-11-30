@@ -100,7 +100,7 @@ export type UnitCode = (typeof UNIT_CODES)[number];
 // Input: what the form (or a CSV row set) provides
 // ---------------------------------------------------------------------------
 
-export interface PartyInput {
+interface PartyInput {
   name: string;
   uen: string;
   street: string;
@@ -108,7 +108,7 @@ export interface PartyInput {
   city: string;
 }
 
-export interface SellerInput extends PartyInput {
+interface SellerInput extends PartyInput {
   /** GST registration number (for companies, usually the UEN). */
   gstRegNo: string;
 }
@@ -209,7 +209,7 @@ export function previewLineAmount(quantity: string, unitPrice: string): string |
 // read this model, so they test what is actually written, not the form.
 // ---------------------------------------------------------------------------
 
-export interface UblParty {
+interface UblParty {
   endpointId?: string;
   streetName?: string;
   cityName?: string;
@@ -220,14 +220,14 @@ export interface UblParty {
   legalId?: string;
 }
 
-export interface UblTaxSubtotal {
+interface UblTaxSubtotal {
   taxableAmount: string;
   taxAmount: string;
   category: string;
   percent: string;
 }
 
-export interface UblLine {
+interface UblLine {
   id: string;
   quantity: string;
   unitCode: string;
@@ -474,7 +474,7 @@ export function toXml(inv: UblInvoice): string {
 // ---------------------------------------------------------------------------
 
 /** Keys double as i18n keys: t.invoicenow.checks[key]. */
-export type CheckKey =
+type CheckKey =
   | "specIds"
   | "invoiceNumber"
   | "issueDate"

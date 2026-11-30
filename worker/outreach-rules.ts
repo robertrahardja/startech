@@ -29,7 +29,7 @@ export interface OutreachMessage {
   sender?: "primary" | "secondary";
 }
 
-export type CheckedOutreach =
+type CheckedOutreach =
   | { ok: true; email: Omit<ResendEmail, "from">; idempotencyKey?: string }
   | { ok: false; error: string };
 

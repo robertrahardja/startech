@@ -43,9 +43,9 @@ export const SAMPLE_CSV = [
   "",
 ].join("\r\n");
 
-export type CsvError = "empty" | "missingColumns" | "noRows";
+type CsvError = "empty" | "missingColumns" | "noRows";
 
-export type CsvResult =
+type CsvResult =
   | { ok: true; invoice: Omit<InvoiceInput, "seller" | "paymentTerms">; skippedInvoices: number }
   | { ok: false; error: CsvError; missing?: string[] };
 

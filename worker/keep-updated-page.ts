@@ -15,7 +15,7 @@ import { FOOTER, STYLE, type PageLanguage } from "./unsubscribe-page";
  * every link in a message. done: on the list. unsubscribed: off it.
  * unknown, error, busy: as on the unsubscribe page.
  */
-export type KeepState = "keep" | "confirm" | "unsubscribe" | "done" | "unsubscribed" | "unknown" | "error" | "busy";
+type KeepState = "keep" | "confirm" | "unsubscribe" | "done" | "unsubscribed" | "unknown" | "error" | "busy";
 
 type Button = "keep" | "confirm" | "unsubscribe";
 
@@ -326,7 +326,7 @@ function sections(languages: PageLanguage[], state: KeepState): string {
     .join("\n");
 }
 
-export interface KeepPageOptions {
+interface KeepPageOptions {
   /** The campaign's local language, shown below. */
   second?: PageLanguage | null;
   /** keep, confirm, unsubscribe: the path the button posts to. */

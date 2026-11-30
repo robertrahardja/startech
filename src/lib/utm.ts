@@ -9,7 +9,7 @@
  * source — without this no channel can be measured.
  */
 
-export interface UtmTags {
+interface UtmTags {
   utm_source: string;
   utm_medium: string;
   utm_campaign: string;

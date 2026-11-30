@@ -42,9 +42,9 @@ export const STEP_IDS = [
 ] as const;
 
 export type StepId = (typeof STEP_IDS)[number];
-export type StepStatus = "pending" | "running" | "waiting" | "done" | "error";
+type StepStatus = "pending" | "running" | "waiting" | "done" | "error";
 
-export interface Fact {
+interface Fact {
   label: string;
   value: string | JsonObject;
 }
@@ -64,7 +64,7 @@ export interface PendingLogin {
   sampleId: string;
 }
 
-export interface FlowCallbacks {
+interface FlowCallbacks {
   onStep: (id: StepId, patch: Partial<StepState>) => void;
   onExchange: (id: StepId, exchange: HttpExchange) => void;
   /** Resolves true to approve, false to cancel. */

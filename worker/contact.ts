@@ -5,13 +5,13 @@
  */
 
 import { acknowledgeEnquiry } from "./ack";
+import { emailLead } from "./contact-email";
 import { CONTACT_MAX_BYTES, readContactFields, sanitizeUtm, storeSpreadsheet } from "./contact-form";
 import { saveLead } from "./crm";
 import type { Env } from "./env";
 import { isRequestTooLarge } from "./http";
 import { countryName, leadTrail, type Lead } from "./lead";
-import { siteSender } from "./resend";
-import { escapeHtml, sanitizeEmail, sanitizeString } from "./sanitize";
+import { sanitizeEmail, sanitizeString } from "./sanitize";
 
 export async function handleContact(
   request: Request,
@@ -118,38 +118,7 @@ export async function handleContact(
     ? "Saved to the CRM."
     : "NOT saved to the CRM. Add this lead by hand.";
 
-  let emailed = false;
-  if (env.RESEND_API_KEY) {
-    const resendResponse = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${env.RESEND_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: siteSender("StarTech Website", "website"),
-        to: ["rr.startech.innovation@gmail.com"],
-        reply_to: email,
-        subject: `${topic ?? "New Contact"}: ${escapeHtml(name).slice(0, 100)}`,
-        html: `
-          <h2>New Contact Form Submission</h2>
-          <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-          ${company ? `<p><strong>Company:</strong> ${escapeHtml(company)}</p>` : ""}
-          <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-          ${phone ? `<p><strong>Phone:</strong> ${escapeHtml(phone)}</p>` : ""}
-          ${lead.country ? `<p><strong>Country:</strong> ${escapeHtml(lead.country)}</p>` : ""}
-          <p><strong>Message:</strong></p>
-          <p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>
-          ${trail ? `<p>${escapeHtml(trail).replace(/\n/g, "<br>")}</p>` : ""}
-          <hr>
-          <p><small>Sent from StarTech Innovation website. ${crmLine}</small></p>
-        `,
-        text: `Name: ${escapeHtml(name)}\n${company ? `Company: ${escapeHtml(company)}\n` : ""}Email: ${escapeHtml(email)}\n${phone ? `Phone: ${escapeHtml(phone)}\n` : ""}${lead.country ? `Country: ${escapeHtml(lead.country)}\n` : ""}Message:\n${escapeHtml(message)}\n${trail ? `\n${escapeHtml(trail)}\n` : ""}\n${crmLine}`,
-      }),
-    });
-    emailed = resendResponse.ok;
-    if (!emailed) console.error("Resend error:", resendResponse.status);
-  }
+  const emailed = await emailLead(env, lead, { topic, trail, crmLine });
 
   // The visitor only needs to retry when the lead reached neither place.
   if (!saved && !emailed) {
