@@ -6,7 +6,7 @@
  * Records: startech_marketing gtm/channels/video/shorts/youtube-schedule.json.
  */
 
-export interface PageVideo {
+interface PageVideo {
   youtubeId: string;
   /** The YouTube title. */
   title: string;
