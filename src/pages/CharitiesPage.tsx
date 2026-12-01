@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import Contact from "../components/Contact";
+import { VideoSection } from "../components/suite/VideoSection";
 import { useInView } from "../hooks/useInView";
 import { useI18n } from "../i18n";
 
@@ -36,7 +37,7 @@ const EXAMPLE_SHARES = ["80%", "80%", "80%"];
 const EXTERNAL = "underline underline-offset-4 decoration-st-border hover:text-st-text hover:decoration-st-text";
 
 export default function CharitiesPage() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const c = t.charities;
 
   useEffect(() => {
@@ -187,6 +188,9 @@ export default function CharitiesPage() {
           </Reveal>
         </div>
       </section>
+
+      {/* The video is in English, so only the English page shows it. */}
+      {locale === "en" && <VideoSection video="charities" />}
 
       <Contact variant="charities" />
     </>

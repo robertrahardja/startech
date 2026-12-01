@@ -2,6 +2,7 @@ import Contact from "../components/Contact";
 import { ProductText } from "../components/suite/ProductText";
 import Link from "../components/solutions/Link";
 import { ModuleCards, WaysToBuy } from "../components/suite/sections";
+import { VideoSection } from "../components/suite/VideoSection";
 import {
   ArrowLink,
   EnglishPage,
@@ -29,6 +30,8 @@ export default function SuitePage() {
         <PageActions secondary={{ href: "/grants", label: "See what grants pay" }} />
         <StatusNote long />
       </PageIntro>
+
+      <VideoSection video="suite" />
 
       <Section id="parts">
         <SectionHead label="The parts" title={SUITE_PAGE.partsTitle} />

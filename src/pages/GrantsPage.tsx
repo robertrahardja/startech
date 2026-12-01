@@ -1,3 +1,4 @@
+import { VideoSection } from "../components/suite/VideoSection";
 import Contact from "../components/Contact";
 import { ProductText } from "../components/suite/ProductText";
 import {
@@ -27,6 +28,8 @@ export default function GrantsPage() {
       <PageIntro eyebrow={GRANTS_PAGE.eyebrow} title={GRANTS_PAGE.headline} intro={GRANTS_PAGE.intro}>
         <PageActions secondary={{ href: "#which", label: "See which grant fits" }} />
       </PageIntro>
+
+      <VideoSection video="grants" />
 
       <Section id="which">
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">

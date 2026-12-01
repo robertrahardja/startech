@@ -131,6 +131,7 @@ test("/u/<token> is served by the Worker with the site's security headers", asyn
   assert.equal(res.status, 200);
   assert.match(await res.text(), /Unsubscribe from StarTech Innovation emails/);
   assert.equal(res.headers.get("X-Frame-Options"), "DENY");
+  assert.match(res.headers.get("Content-Security-Policy"), /frame-src [^;]*https:\/\/www\.youtube-nocookie\.com/);
   assert.match(res.headers.get("Content-Security-Policy"), /frame-ancestors 'none'/);
   assert.equal(res.headers.get("X-Robots-Tag"), "noindex, nofollow");
 

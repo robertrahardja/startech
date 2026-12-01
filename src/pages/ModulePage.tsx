@@ -2,6 +2,7 @@ import Contact from "../components/Contact";
 import { ProductText } from "../components/suite/ProductText";
 import Link from "../components/solutions/Link";
 import { ModuleIcon } from "../components/suite/sections";
+import { VideoSection } from "../components/suite/VideoSection";
 import {
   ArrowLink,
   Bullets,
@@ -70,6 +71,8 @@ export default function ModulePage({ module: m }: { module: SuiteModule }) {
           </Reveal>
         </div>
       </Section>
+
+      <VideoSection video={m.slug} />
 
       <Section>
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-14">
