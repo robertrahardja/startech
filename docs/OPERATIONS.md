@@ -24,6 +24,43 @@ Picked up where this left off:
   `mail.startech-innovation.com` is verified in Resend and `OUTREACH_FROM`
   is set — see [Switching sending on](#switching-sending-on).
 
+## Videos on the pages
+
+Each StarTech Suite page, and the two grant pages, shows one short
+video (9:16, captions in the picture). Robert approved the 11 videos on
+30 Nov 2026; YouTube publishes one a day at 9:00 SGT from 1 to 11 Dec
+2026 (release plan and ids: `startech_marketing`
+`gtm/channels/video/shorts/release-plan-dec-2026.md`).
+
+- **The list:** `src/data/videos.ts`, `PAGE_VIDEOS`, keyed `suite`,
+  `grants`, `charities`, `assist`, `care`, `bookings`, `dispatch`,
+  `fleet`, `rosters`, `reports`, `sites`. Each entry has the YouTube id,
+  title, heading, blurb and `showFrom`.
+- **Gating:** `showFrom` is the release day at 9:30 SGT, half an hour
+  after YouTube publishes. `isVideoLive(video, now)` hides the section
+  until then, and only after the page has mounted (no flash on load).
+  A video that is still private on YouTube therefore never shows as
+  "unavailable". Nothing needs deploying on release day.
+- **Component:** `src/components/suite/VideoSection.tsx`, placed in
+  `ModulePage.tsx`, `SuitePage.tsx`, `GrantsPage.tsx` and (English only)
+  `CharitiesPage.tsx`. It loads nothing from YouTube until the visitor
+  presses play (poster button, then an iframe from
+  `youtube-nocookie.com`). The "Also on YouTube" link opens
+  `youtube.com/shorts/<id>`.
+- **Security headers:** `worker/security.ts` allows
+  `frame-src https://www.youtube-nocookie.com` (and Google sign-in). A
+  test in `test/worker-routes.test.mjs` pins it; without it the player
+  is blocked.
+- **Tests:** `test/suite.test.mjs` checks that every key has a video,
+  ids are unique, there is one per day, `showFrom` is 9:30, and the text
+  has no dollar amounts or "weeks".
+- **To add or replace a video:** upload it to YouTube, then change or
+  add the entry in `PAGE_VIDEOS` (keep `showFrom` after the publish
+  time), run `npm test`, build and deploy as in [Deploying](#deploying).
+- **Checking a release day:** `text-check.cjs` with a faked date shows
+  the page as it will look (a copy that sets `p.clock.install({time})`
+  from an env variable did this on 1 Dec).
+
 ## Hosting
 
 | | |
