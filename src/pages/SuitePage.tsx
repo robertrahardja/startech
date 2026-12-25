@@ -32,14 +32,14 @@ export default function SuitePage() {
         <StatusNote long />
       </PageIntro>
 
-      <Section id="layers">
+      <Section id="how-it-works">
         <SectionHead
           label="In 3D"
-          title="See how the system fits together."
-          sub="Shared records at the base, one login on top, the modules on that, and what is built for you alongside. Take it apart, then click a module to open its page."
+          title="See how data and money move through it."
+          sub="Shared records in the middle, the services every module uses around them, the eight modules on the outer ring. Pick a flow, such as a booking or a paid job, to watch each step and the design pattern behind it. Click any module to open its page."
         />
         <Reveal className="mt-10">
-          <Demo3D src="/demos/suite/index.html" poster="/demos/suite/poster.webp" title="StarTech Suite in 3D: shared records, one login, eight modules and a custom part" cta="Open the 3D view" sub="Click any module to open its page" />
+          <Demo3D src="/demos/suite-flow/index.html" poster="/demos/suite-flow/poster.webp" title="How StarTech Suite works: an interactive 3D map of its modules, with data, money and messages moving between them" cta="Open the 3D map" sub="Five flows, step by step · works on phones" />
         </Reveal>
       </Section>
 

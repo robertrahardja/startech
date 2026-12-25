@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/assets/startech-mark.svg">
+<title>StarTech Suite: how data and money move</title>
+<meta name="description" content="An interactive 3D map of StarTech Suite: shared records in the middle, core services around them, eight modules on the outer ring. Pick a flow to watch data, money and messages move between them.">
+<style>
+@font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(/fonts/instrument-serif-latin.woff2) format("woff2");font-display:swap}
+:root{--bg:#07070c;--ink:#f2f3f6;--dim:#9aa0ad;--line:#262633;--blue:#6d86ff;--gold:#e0b25a;--green:#4cd18a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 340px;height:100%}
+#stage{position:relative;min-width:0;min-height:0;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#labels{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;left:0;top:0;padding:3px 10px;border-radius:999px;background:rgba(10,10,16,.74);border:1px solid var(--line);font-size:12px;white-space:nowrap;color:var(--ink);pointer-events:auto;cursor:pointer;backdrop-filter:blur(4px);transition:opacity .3s,border-color .3s,box-shadow .3s;will-change:transform}
+.lab.core{font-size:11px;color:#c4c8d2}
+.lab.ext{font-size:11px;color:var(--dim);border-style:dashed}
+.lab.on{border-color:var(--c);color:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 28%,transparent)}
+.lab.sel{border-color:var(--c);color:#fff}
+.lab.dim{opacity:.3}
+header{position:absolute;left:22px;top:16px;right:22px;pointer-events:none}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(24px,3vw,36px);margin:0;line-height:1.05;letter-spacing:-.01em}
+header p{margin:6px 0 0;color:var(--dim);max-width:560px;font-size:13px}
+#bottom{position:absolute;left:22px;right:22px;bottom:18px;display:flex;gap:14px;align-items:flex-end;justify-content:space-between;pointer-events:none}
+#cap{flex:1;max-width:640px;background:rgba(10,10,16,.84);border:1px solid var(--line);border-radius:14px;padding:12px 16px;backdrop-filter:blur(6px);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+#cap.show{opacity:1;transform:none}
+#cap .step{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+#cap .what{font-size:15px;margin-top:3px}
+#cap .pat{margin-top:7px;font-size:12px;color:var(--gold)}
+#cap .pat::before{content:"Pattern · ";color:var(--dim)}
+#legend{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim);background:rgba(10,10,16,.6);padding:9px 12px;border-radius:12px;border:1px solid var(--line)}
+#legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle;box-shadow:0 0 8px currentColor}
+aside{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:#0a0a11}
+#flows{padding:16px 16px 10px;border-bottom:1px solid var(--line)}
+.h{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 10px;font-weight:500}
+.flow{display:flex;width:100%;text-align:left;gap:10px;align-items:center;padding:9px 12px;margin:0 0 6px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.flow:hover{border-color:#3d3d50}
+.flow[aria-pressed=true]{border-color:var(--blue);background:rgba(109,134,255,.09)}
+.flow b{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-content:center;font-size:11px;font-weight:600;background:#1c1c28}
+.flow span{flex:1}
+.flow small{color:var(--dim);font-size:11px}
+#info{padding:16px;overflow:auto;flex:1;min-height:0}
+#info h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;margin:0 0 6px;line-height:1.05}
+#info p{margin:0 0 12px;color:#c9ccd6}
+#info dl{margin:0 0 12px;display:grid;grid-template-columns:76px 1fr;gap:5px 10px;font-size:13px}
+#info dt{color:var(--dim)}#info dd{margin:0}
+.pats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.pats li{font-size:11.5px;padding:3px 10px;border-radius:999px;border:1px solid rgba(224,178,90,.45);color:var(--gold)}
+#open{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:10px;background:linear-gradient(135deg,#2f6bff,#c58ce0);color:#fff;text-decoration:none;font-weight:500}
+#open:hover{filter:brightness(1.1)}
+.note{font-size:12px;color:var(--dim)}
+#msg{position:absolute;inset:0;display:grid;place-content:center;color:var(--dim)}
+@media (max-width:760px){
+  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  aside{border-left:0;border-top:1px solid var(--line);max-height:46vh;min-width:0}
+  #legend,header p{display:none}
+  #flows{display:flex;gap:6px;overflow-x:auto;padding:10px 12px}
+  #flows .h{display:none}
+  .flow{flex:none;width:auto;margin:0}
+  .flow small{display:none}
+  #bottom{left:10px;right:10px;bottom:10px}
+  .lab{font-size:10.5px;padding:2px 7px}
+  .lab.core:not(.on):not(.sel),.lab.ext:not(.on):not(.sel){opacity:0;pointer-events:none}
+  aside{max-height:40vh}
+  #cap{padding:9px 12px}#cap .what{font-size:13px}#cap .pat{margin-top:4px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"/demos/vendor/three/build/three.module.js","three/addons/":"/demos/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="app">
+  <main id="stage">
+    <div id="msg">Loading the 3D map…</div>
+    <div id="labels"></div>
+    <header><h1>How StarTech Suite works</h1><p>Shared records in the middle, core services around them, eight modules on the outer ring, outside services beyond. Pick a flow to watch data, money and messages move.</p></header>
+    <div id="bottom">
+      <div id="cap" role="status" aria-live="polite"><div class="step" id="capstep"></div><div class="what" id="capwhat"></div><div class="pat" id="cappat"></div></div>
+      <div id="legend" aria-hidden="true"><span><i style="color:var(--blue);background:var(--blue)"></i>Data</span><span><i style="color:var(--gold);background:var(--gold)"></i>Money</span><span><i style="color:var(--green);background:var(--green)"></i>Messages</span></div>
+    </div>
+  </main>
+  <aside>
+    <section id="flows"><h2 class="h">Watch a flow</h2></section>
+    <section id="info" aria-live="polite"></section>
+  </aside>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KIND = { data: 0x6d86ff, money: 0xe0b25a, msg: 0x4cd18a };
+
+// ---- The parts, from startech_suite/docs/01-products.md and 02-architecture.md (25 Dec 2026).
+const R1 = 4.4, R2 = 9.2, R3 = 14.2;
+const at = (r, deg) => [r * Math.cos(deg * Math.PI / 180), -r * Math.sin(deg * Math.PI / 180)];
+const N = {
+  records:  { name: 'Shared records', kind: 'core', pos: [0, 0], color: 0x6d86ff, top: 2.2, href: '/suite',
+    does: 'One store for people, organisations, files and every module\'s rows. A person booked in Bookings is the same person in Care.',
+    owns: 'People, organisations, files', patterns: ['Single source of truth', 'Multi-tenant: client id on every row', 'Export everything, any time'] },
+  login:    { name: 'Login and roles', kind: 'core', pos: at(R1, 112), color: 0x9aa6ff, top: 1.2, href: '/suite',
+    does: 'Sign-in by email link. Roles per client and per module decide who sees and changes what.',
+    owns: 'Users, roles', patterns: ['Role-based access'] },
+  messages: { name: 'Messages', kind: 'core', pos: at(R1, 58), color: 0x4cd18a, top: 1.6, href: '/suite',
+    does: 'Email and WhatsApp templates with delivery status. Reminders wait in a queue and go out on schedule.',
+    owns: 'Templates, delivery status', patterns: ['Queue + scheduler', 'Templates'] },
+  billing:  { name: 'Billing', kind: 'core', pos: at(R1, -18), color: 0xe0b25a, top: 0.9, href: '/suite',
+    does: 'One customer, one bill, many products. Invoices carry a PayNow QR and sync to Xero.',
+    owns: 'Rate cards, invoices, payments', patterns: ['One bill, many products', 'Sync to accounting'] },
+  ai:       { name: 'AI gateway', kind: 'core', pos: at(R1, 162), color: 0xa88cff, top: 1.5, href: '/suite/assist',
+    does: 'The one place that calls the AI model. It applies each client\'s spending cap and logs every question.',
+    owns: 'Usage, spending cap', patterns: ['Gateway', 'Spending cap per client'] },
+  audit:    { name: 'Audit log', kind: 'core', pos: at(R1, -112), color: 0x8f96a8, top: 0.9, href: '/suite',
+    does: 'Every change and every AI question is recorded, with who and when.',
+    owns: 'History', patterns: ['Append-only history'] },
+
+  sites:    { name: 'Sites', kind: 'module', pos: at(R2, 90), color: 0x2fc4b6, top: 2.1, href: '/suite/sites',
+    does: 'The public front door: a fast website whose sign-up and request forms feed straight into the system.',
+    owns: 'Pages, forms', patterns: ['Front door: forms to records'] },
+  bookings: { name: 'Bookings', kind: 'module', pos: at(R2, 45), color: 0x2aa3dd, top: 1.2, href: '/suite/bookings',
+    does: 'Programmes, classes, rooms or slots with capacity. Sign-up, reminders, QR check-in and attendance.',
+    owns: 'Slots, sign-ups, attendance', patterns: ['Capacity check', 'Scheduled reminders', 'QR check-in'] },
+  dispatch: { name: 'Dispatch', kind: 'module', pos: at(R2, 0), color: 0xec8f3c, top: 1.1, href: '/suite/dispatch',
+    does: 'Every job on one live board, from booking to invoice: assigned, en route, arrived, done, with photo proof.',
+    owns: 'Jobs, status, proof', patterns: ['State machine', 'Live board (publish and subscribe)'] },
+  fleet:    { name: 'Fleet', kind: 'module', pos: at(R2, -45), color: 0x43bd80, top: 1.5, href: '/suite/fleet',
+    does: 'Vehicles and drivers with licence, road tax, insurance and inspection dates, and alerts before they expire.',
+    owns: 'Vehicles, drivers, expiry dates', patterns: ['Guard: expired cannot be assigned', 'Expiry alerts'] },
+  reports:  { name: 'Reports', kind: 'module', pos: at(R2, -90), color: 0x5b7bff, top: 2.2, href: '/suite/reports',
+    does: 'Attendance, jobs, cases, donors and money on one screen, built from every module\'s records.',
+    owns: 'Dashboards', patterns: ['Read model over all modules', 'Scheduled pipeline'] },
+  rosters:  { name: 'Rosters', kind: 'module', pos: at(R2, -135), color: 0xd4b23e, top: 0.9, href: '/suite/rosters',
+    does: 'Shifts and duties planned to the client\'s rules. Cover is proposed for absences; an admin checks and publishes it.',
+    owns: 'Shifts, rules, cover', patterns: ['Rule-based planner', 'Propose, then approve', 'Fairness report'] },
+  care:     { name: 'Care', kind: 'module', pos: at(R2, 180), color: 0xe46a8a, top: 1.0, href: '/suite/care',
+    does: 'Intake, case records, notes and care plans, with each staff member\'s caseload.',
+    owns: 'Cases, notes, care plans', patterns: ['Propose → approve → review', 'Case allocation'] },
+  assist:   { name: 'Assist', kind: 'module', pos: at(R2, 135), color: 0x9a86ff, top: 2.6, href: '/suite/assist',
+    does: 'Answers staff questions from the client\'s own files with the source, drafts from templates, and sorts incoming requests.',
+    owns: 'Documents, drafts', patterns: ['Retrieval with sources (RAG)', 'Human in the loop: nothing sent automatically', 'Triage'] },
+
+  visitor:  { name: 'A visitor', kind: 'ext', pos: at(R3, 98), color: 0x9aa0ad, top: 1.3,
+    does: 'A member of the public on the website.', owns: '', patterns: [] },
+  whatsapp: { name: 'WhatsApp and email', kind: 'ext', pos: at(R3, 62), color: 0x4cd18a, top: 0.9,
+    does: 'Where confirmations and reminders arrive.', owns: '', patterns: [] },
+  phone:    { name: 'Driver\'s phone', kind: 'ext', pos: at(R3, 18), color: 0x9aa0ad, top: 1.2,
+    does: 'A job link on the driver\'s or technician\'s phone: accept, en route, arrived, done, photo.', owns: '', patterns: [] },
+  paynow:   { name: 'PayNow', kind: 'ext', pos: at(R3, -12), color: 0xe0b25a, top: 0.9,
+    does: 'The customer pays by scanning the QR on the invoice.', owns: '', patterns: [] },
+  xero:     { name: 'Xero', kind: 'ext', pos: at(R3, -36), color: 0x9aa0ad, top: 0.9,
+    does: 'The client\'s accounting, kept in step with paid invoices.', owns: '', patterns: [] },
+  files:    { name: 'Your documents', kind: 'ext', pos: at(R3, 150), color: 0x9aa0ad, top: 1.0,
+    does: 'Policies, procedures, templates and past letters the client uploads.', owns: '', patterns: [] },
+};
+
+// ---- The flows. Each step: from, to, kind, what happens, the pattern at work.
+const FLOWS = [
+  { name: 'A booking comes in', sub: 'Sites, Bookings, Messages', steps: [
+    ['visitor', 'sites', 'data', 'A visitor fills in the sign-up form on the website.', 'Front door: forms to records'],
+    ['sites', 'bookings', 'data', 'Bookings checks the slot still has room, then reserves the place.', 'Capacity check'],
+    ['bookings', 'records', 'data', 'The person is saved once, in shared records. Every module now sees the same person.', 'Single source of truth'],
+    ['bookings', 'messages', 'msg', 'A confirmation is queued, and a reminder is scheduled for the day before.', 'Queue + scheduler'],
+    ['messages', 'whatsapp', 'msg', 'The messages go out by WhatsApp or email, and delivery is tracked.', 'Templates with delivery status'],
+    ['bookings', 'reports', 'data', 'On the day, a QR scan marks attendance, and Reports counts it.', 'Read model over all modules'],
+  ] },
+  { name: 'A job is done and paid', sub: 'Dispatch, Fleet, Billing', steps: [
+    ['bookings', 'dispatch', 'data', 'A booked trip becomes a job on the live board.', 'State machine: booked'],
+    ['fleet', 'dispatch', 'data', 'Before anyone is assigned, Fleet checks the driver\'s licence and the vehicle\'s papers.', 'Guard: expired cannot be assigned'],
+    ['dispatch', 'phone', 'data', 'The driver gets the job on the phone.', 'State machine: assigned'],
+    ['phone', 'dispatch', 'data', 'Accept, en route, arrived, done, photo: each status appears live on the board.', 'Live board (publish and subscribe)'],
+    ['dispatch', 'billing', 'data', 'Done. The rate card prices the job onto the customer\'s one bill.', 'One bill, many products'],
+    ['paynow', 'billing', 'money', 'The customer pays by PayNow, and the payment is matched to the invoice.', 'Payment matched to invoice'],
+    ['billing', 'xero', 'money', 'The paid invoice syncs to Xero for the accountant.', 'Sync to accounting'],
+    ['billing', 'reports', 'money', 'Revenue appears on the dashboard.', 'Read model over all modules'],
+  ] },
+  { name: 'A request becomes a case', sub: 'Assist, AI gateway, Care', steps: [
+    ['sites', 'assist', 'data', 'A request arrives from the web form or by email.', 'Front door: forms to records'],
+    ['assist', 'ai', 'data', 'Assist asks the AI gateway to sort it: category, urgency and who should handle it.', 'Triage through a gateway'],
+    ['ai', 'audit', 'data', 'The question and answer are logged, inside the client\'s spending cap.', 'Append-only history'],
+    ['assist', 'care', 'data', 'A staff member checks the suggestion, and it becomes a case with intake answers.', 'Human in the loop'],
+    ['care', 'records', 'data', 'The care plan is proposed, approved and given a review date.', 'Propose → approve → review'],
+    ['care', 'reports', 'data', 'Caseloads and reviews due appear on the dashboard.', 'Read model over all modules'],
+  ] },
+  { name: 'A staff question, answered', sub: 'Assist, your documents', steps: [
+    ['files', 'assist', 'data', 'Uploaded documents are read and indexed, so they can be searched by meaning.', 'Document reading and indexing'],
+    ['assist', 'ai', 'data', 'The best passages for the question go to the AI model through the gateway.', 'Retrieval with sources (RAG)'],
+    ['ai', 'assist', 'data', 'The answer comes back with the file and page, or says the files do not answer it.', 'Answers with sources'],
+    ['assist', 'audit', 'data', 'The question is logged with who asked it.', 'Append-only history'],
+  ] },
+  { name: 'Tomorrow\'s cover', sub: 'Rosters, Messages', steps: [
+    ['records', 'rosters', 'data', 'Absences, skills and availability are read from shared records.', 'Single source of truth'],
+    ['rosters', 'login', 'data', 'Rosters proposes cover that meets the rules; an admin checks it before it is published.', 'Rule-based planner, then approve'],
+    ['rosters', 'messages', 'msg', 'Once published, everyone affected is told.', 'Queue + scheduler'],
+    ['messages', 'whatsapp', 'msg', 'Staff get the change on their phones.', 'Templates with delivery status'],
+    ['rosters', 'reports', 'data', 'The fairness report shows how the workload is shared.', 'Read model over all modules'],
+  ] },
+];
+
+// ---- Scene
+const stage = $('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x07070c);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x07070c, 34, 62);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.add(new THREE.HemisphereLight(0x8090ff, 0x08080c, 0.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(6, 14, 8); scene.add(sun);
+const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 200);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = !calm; controls.target.set(0, 0.6, 0);
+controls.minDistance = 10; controls.maxDistance = 90; controls.maxPolarAngle = Math.PI * 0.47;
+controls.enablePan = false;
+
+// floor: three rings for the three layers
+const floorTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); const gr = x.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, '#13141f'); gr.addColorStop(0.75, '#0c0c14'); gr.addColorStop(1, '#07070c'); x.fillStyle = gr; x.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const floor = new THREE.Mesh(new THREE.CircleGeometry(19, 96), new THREE.MeshBasicMaterial({ map: floorTex, fog: false, toneMapped: false }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -0.02; scene.add(floor);
+for (const [r, op, dash] of [[R1, 0.35, false], [R2, 0.28, false], [R3, 0.18, true]]) {
+  const pts = []; for (let i = 0; i <= 160; i++) { const a = i / 160 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * r, 0.01, Math.sin(a) * r)); }
+  const g = new THREE.BufferGeometry().setFromPoints(pts);
+  const m = dash ? new THREE.LineDashedMaterial({ color: 0x5a6080, transparent: true, opacity: op, dashSize: 0.35, gapSize: 0.35 }) : new THREE.LineBasicMaterial({ color: 0x5a6080, transparent: true, opacity: op });
+  const l = new THREE.Line(g, m); if (dash) l.computeLineDistances(); scene.add(l);
+}
+
+// ---- Shapes: each part looks like what it does
+const graphite = () => new THREE.MeshStandardMaterial({ color: 0x171822, metalness: 0.35, roughness: 0.5 });
+const accent = (c, glow = 0.18) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: glow, metalness: 0.2, roughness: 0.42 });
+function add(g, geo, mat, x = 0, y = 0, z = 0, edge = null) {
+  const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); g.add(m);
+  if (edge !== null) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({ color: edge, transparent: true, opacity: 0.55 })); e.position.copy(m.position); e.rotation.copy(m.rotation); g.add(e); }
+  return m;
+}
+const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+const cyl = (r, h, s = 48) => new THREE.CylinderGeometry(r, r, h, s);
+const spinners = [];
+
+const SHAPES = {
+  records(g, c) {           // a database: three discs, the classic sign for stored records
+    for (let i = 0; i < 3; i++) add(g, cyl(2.0, 0.55, 64), i === 2 ? accent(c, 0.12) : graphite(), 0, 0.3 + i * 0.68, 0, c);
+    const ring = add(g, new THREE.TorusGeometry(2.25, 0.03, 8, 96), new THREE.MeshBasicMaterial({ color: c }), 0, 2.08, 0); ring.rotation.x = Math.PI / 2;
+  },
+  login(g, c) {             // a key: ring and shaft
+    const ring = add(g, new THREE.TorusGeometry(0.38, 0.12, 16, 40), accent(c, 0.25), 0, 0.95, 0); ring.rotation.y = Math.PI / 4;
+    add(g, box(0.16, 0.7, 0.16), accent(c, 0.25), 0, 0.42, 0);
+    add(g, box(0.3, 0.12, 0.16), accent(c, 0.25), 0.12, 0.18, 0);
+    add(g, cyl(0.55, 0.08), graphite(), 0, 0.04, 0, c);
+  },
+  messages(g, c) {          // a mast with signal rings
+    add(g, cyl(0.07, 1.4, 12), graphite(), 0, 0.7, 0, c);
+    for (let i = 0; i < 3; i++) { const t = add(g, new THREE.TorusGeometry(0.25 + i * 0.2, 0.025, 8, 40, Math.PI), accent(c, 0.5), 0, 1.4, 0); t.rotation.z = Math.PI / 2; t.rotation.y = Math.PI / 4; spinners.push([t, 0, 0]); }
+    add(g, cyl(0.55, 0.08), graphite(), 0, 0.04, 0, c);
+  },
+  billing(g, c) {           // a stack of coins
+    const m = new THREE.MeshStandardMaterial({ color: c, metalness: 0.85, roughness: 0.28, emissive: c, emissiveIntensity: 0.08 });
+    for (let i = 0; i < 4; i++) add(g, cyl(0.5, 0.15, 40), m, (i % 2) * 0.04, 0.09 + i * 0.17, 0, 0x7a5a1a);
+    add(g, cyl(0.42, 0.15, 40), m, 0.75, 0.09, 0.2, 0x7a5a1a);
+  },
+  ai(g, c) {                // a faceted core inside a ring: the one gateway
+    const core = add(g, new THREE.IcosahedronGeometry(0.42, 0), accent(c, 0.45), 0, 1.0, 0, 0xffffff); spinners.push([core, 0.6, 0.4]);
+    const ring = add(g, new THREE.TorusGeometry(0.7, 0.05, 10, 64), accent(c, 0.3), 0, 1.0, 0); ring.rotation.x = Math.PI / 2.4; spinners.push([ring, 0, 0.3]);
+    add(g, cyl(0.55, 0.08), graphite(), 0, 0.04, 0, c);
+  },
+  audit(g, c) {             // a ledger: sheets stacked, never removed
+    for (let i = 0; i < 6; i++) add(g, box(1.0, 0.07, 0.75), i === 5 ? accent(c, 0.2) : graphite(), i * 0.03, 0.06 + i * 0.12, -i * 0.02, c);
+  },
+  sites(g, c) {             // a browser window, standing
+    add(g, box(2.8, 1.8, 0.12), graphite(), 0, 1.15, 0, c);
+    add(g, box(2.8, 0.22, 0.14), accent(c, 0.3), 0, 1.94, 0);
+    for (let i = 0; i < 3; i++) add(g, new THREE.SphereGeometry(0.045, 10, 10), new THREE.MeshBasicMaterial({ color: 0x07070c }), -1.25 + i * 0.14, 1.94, 0.08);
+    add(g, box(1.5, 0.14, 0.04), accent(c, 0.15), -0.45, 1.55, 0.08);
+    for (let i = 0; i < 3; i++) add(g, box(2.2 - i * 0.5, 0.06, 0.04), new THREE.MeshBasicMaterial({ color: 0x3a3f55 }), -0.2 - i * 0.25, 1.3 - i * 0.18, 0.08);
+    add(g, box(0.7, 0.22, 0.05), accent(c, 0.5), 0.85, 0.55, 0.08);          // the sign-up button
+    add(g, box(1.4, 0.22, 0.9), graphite(), 0, 0.11, 0, c);
+  },
+  bookings(g, c) {          // a calendar: slots, some booked
+    add(g, box(2.7, 0.22, 2.3), graphite(), 0, 0.11, 0, c);
+    const booked = new Set([0, 2, 3, 5, 6, 9, 10]);
+    for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) {
+      const i = r * 4 + k, h = booked.has(i) ? 0.5 : 0.14;
+      add(g, box(0.5, h, 0.5), booked.has(i) ? accent(c, 0.22) : graphite(), -0.93 + k * 0.62, 0.22 + h / 2, -0.62 + r * 0.62, booked.has(i) ? null : c);
+    }
+  },
+  dispatch(g, c) {          // a board with four lanes: booked, assigned, en route, done
+    add(g, box(3.0, 0.18, 2.1), graphite(), 0, 0.09, 0, c);
+    const counts = [3, 2, 2, 1];
+    for (let l = 0; l < 4; l++) {
+      add(g, box(0.04, 0.12, 1.9), new THREE.MeshBasicMaterial({ color: 0x3a3f55 }), -1.12 + l * 0.75, 0.24, 0);
+      for (let k = 0; k < counts[l]; k++) add(g, box(0.56, 0.12, 0.38), accent(c, l === 3 ? 0.5 : 0.18), -1.12 + l * 0.75 + 0.37, 0.25 + 0.0, -0.7 + k * 0.48, 0x2a1606);
+    }
+  },
+  fleet(g, c) {             // a van
+    add(g, box(1.9, 0.85, 1.0), accent(c, 0.16), -0.2, 0.75, 0, 0x0b2a18);
+    add(g, box(0.62, 0.62, 0.98), graphite(), 1.06, 0.63, 0, c);
+    add(g, box(0.05, 0.36, 0.86), new THREE.MeshBasicMaterial({ color: 0x9fd8ff }), 1.39, 0.74, 0);
+    for (const [x, z] of [[-0.75, 0.5], [-0.75, -0.5], [0.95, 0.5], [0.95, -0.5]]) { const w = add(g, cyl(0.26, 0.16, 24), graphite(), x, 0.26, z, c); w.rotation.x = Math.PI / 2; }
+  },
+  reports(g, c) {           // a bar chart rising
+    add(g, box(2.6, 0.16, 1.4), graphite(), 0, 0.08, 0, c);
+    const hs = [0.6, 1.0, 0.8, 1.5, 2.0];
+    hs.forEach((h, i) => add(g, box(0.36, h, 0.36), accent(c, 0.15 + i * 0.05), -0.96 + i * 0.48, 0.16 + h / 2, 0, 0x0a1440));
+  },
+  rosters(g, c) {           // a grid of shifts
+    add(g, box(2.7, 0.14, 2.0), graphite(), 0, 0.07, 0, c);
+    const on = new Set([0, 1, 7, 8, 9, 14, 16, 17, 22, 23]);
+    for (let r = 0; r < 4; r++) for (let k = 0; k < 6; k++) { const i = r * 6 + k, h = on.has(i) ? 0.26 : 0.06;
+      add(g, box(0.34, h, 0.34), on.has(i) ? accent(c, 0.25) : new THREE.MeshStandardMaterial({ color: 0x232532, roughness: 0.7 }), -1.0 + k * 0.4, 0.14 + h / 2, -0.6 + r * 0.4); }
+  },
+  care(g, c) {              // case folders, one open on top
+    for (let i = 0; i < 3; i++) add(g, box(2.1, 0.12, 1.5), i === 2 ? accent(c, 0.2) : graphite(), i * 0.08, 0.08 + i * 0.16, -i * 0.06, c);
+    add(g, box(0.6, 0.12, 0.22), accent(c, 0.35), -0.55 + 0.16, 0.56, -0.7);
+    add(g, box(1.5, 0.03, 1.0), new THREE.MeshStandardMaterial({ color: 0xe8e2d8, roughness: 0.8 }), 0.2, 0.48, 0.02);
+  },
+  assist(g, c) {            // a faceted mind above a stack of documents
+    for (let i = 0; i < 3; i++) add(g, box(1.3, 0.06, 1.0), new THREE.MeshStandardMaterial({ color: 0xd8dbe6, roughness: 0.8 }), i * 0.05, 0.05 + i * 0.09, i * 0.04, 0x6a6f88);
+    add(g, cyl(0.08, 0.9, 12), graphite(), 0, 0.75, 0);
+    const gem = add(g, new THREE.IcosahedronGeometry(0.72, 0), new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.35, metalness: 0.3, roughness: 0.25, flatShading: true }), 0, 1.85, 0, 0xffffff);
+    spinners.push([gem, 0.35, 0.25]);
+  },
+  ext(g, c) { add(g, new THREE.CylinderGeometry(0.5, 0.6, 0.5, 6), new THREE.MeshStandardMaterial({ color: 0x1b1c26, roughness: 0.6 }), 0, 0.25, 0, 0x5a6080); add(g, new THREE.SphereGeometry(0.16, 16, 12), new THREE.MeshBasicMaterial({ color: c }), 0, 0.68, 0); },
+  visitor(g, c) { add(g, new THREE.SphereGeometry(0.24, 20, 16), graphite(), 0, 1.15, 0, 0x5a6080); add(g, new THREE.CylinderGeometry(0.22, 0.38, 0.8, 20), graphite(), 0, 0.42, 0, 0x5a6080); },
+  phone(g, c) { const p = add(g, box(0.5, 0.95, 0.07), graphite(), 0, 0.6, 0, 0x5a6080); add(g, box(0.4, 0.78, 0.02), new THREE.MeshBasicMaterial({ color: 0x223 }), 0, 0.6, 0.045); },
+  files(g, c) { for (let i = 0; i < 4; i++) add(g, box(0.9, 0.06, 0.65), new THREE.MeshStandardMaterial({ color: 0xc9ccd8, roughness: 0.8 }), i * 0.04, 0.05 + i * 0.08, -i * 0.03, 0x5a6080); },
+};
+
+const nodes = {};
+const pickables = [];
+for (const [id, n] of Object.entries(N)) {
+  const g = new THREE.Group(); g.position.set(n.pos[0], 0, n.pos[1]);
+  (SHAPES[id] || SHAPES.ext)(g, n.color);
+  // face the middle, so every module shows its front to the camera's side
+  if (n.kind !== 'core' || id === 'records') g.rotation.y = Math.atan2(n.pos[0], n.pos[1]);
+  if (id === 'sites' || id === 'phone') g.rotation.y = Math.atan2(-n.pos[0], -n.pos[1]) + Math.PI;
+  scene.add(g);
+  g.traverse(o => { if (o.isMesh) { o.userData.id = id; pickables.push(o); } });
+  const halo = new THREE.Mesh(new THREE.RingGeometry(n.kind === 'module' ? 1.9 : n.kind === 'core' ? (id === 'records' ? 2.6 : 0.85) : 0.8, n.kind === 'module' ? 2.05 : n.kind === 'core' ? (id === 'records' ? 2.75 : 0.95) : 0.9, 64), new THREE.MeshBasicMaterial({ color: n.color, transparent: true, opacity: 0, side: THREE.DoubleSide }));
+  halo.rotation.x = -Math.PI / 2; halo.position.set(n.pos[0], 0.03, n.pos[1]); scene.add(halo);
+  nodes[id] = { ...n, id, group: g, halo, glow: 0, where: new THREE.Vector3(n.pos[0], n.top, n.pos[1]) };
+}
+
+// ---- Links: every pair a flow uses, drawn faintly; the active one lights up
+const links = {};
+function curve(a, b) {
+  const A = nodes[a].where.clone(), B = nodes[b].where.clone();
+  A.y = Math.min(A.y, 1.6); B.y = Math.min(B.y, 1.6);
+  const mid = A.clone().add(B).multiplyScalar(0.5); mid.y += 1.4 + A.distanceTo(B) * 0.16;
+  return new THREE.QuadraticBezierCurve3(A, mid, B);
+}
+function link(a, b) {
+  const key = [a, b].sort().join('|');
+  if (links[key]) return links[key];
+  const c = curve(a, b);
+  const g = new THREE.BufferGeometry().setFromPoints(c.getPoints(48));
+  const line = new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0x7080b0, transparent: true, opacity: 0.1 }));
+  scene.add(line);
+  return links[key] = { line, lit: 0 };
+}
+for (const f of FLOWS) for (const [a, b] of f.steps) link(a, b);
+
+// ---- Packets: data (blue), money (gold), messages (green)
+const packets = [];
+const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.3, 'rgba(255,255,255,.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+const coinGeo = cyl(0.17, 0.05, 24), dataGeo = new THREE.BoxGeometry(0.2, 0.2, 0.2), msgGeo = new THREE.OctahedronGeometry(0.16);
+function send(a, b, kind, n = 5, dur = 1.5, faint = false) {
+  const c = curve(a, b);
+  for (let i = 0; i < n; i++) {
+    const col = KIND[kind];
+    const mesh = new THREE.Mesh(kind === 'money' ? coinGeo : kind === 'msg' ? msgGeo : dataGeo,
+      kind === 'money' ? new THREE.MeshStandardMaterial({ color: col, metalness: 0.9, roughness: 0.25, emissive: col, emissiveIntensity: 0.4 }) : new THREE.MeshBasicMaterial({ color: col, transparent: true }));
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: col, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    halo.scale.setScalar(faint ? 0.6 : 0.95); mesh.add(halo);
+    if (faint) { mesh.scale.setScalar(0.6); mesh.material.opacity = 0.55; }
+    mesh.visible = false; scene.add(mesh);
+    packets.push({ mesh, c, t0: performance.now() / 1000 + i * (faint ? 0 : 0.14), dur, spin: Math.random() * 6 });
+  }
+}
+
+// ---- Labels
+const labels = $('labels');
+for (const n of Object.values(nodes)) {
+  const el = document.createElement('button');
+  el.className = 'lab ' + n.kind; el.textContent = n.name; el.type = 'button';
+  el.style.setProperty('--c', '#' + n.color.toString(16).padStart(6, '0'));
+  el.onclick = () => select(n.id);
+  labels.append(el); n.label = el;
+}
+const v = new THREE.Vector3();
+function placeLabels() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  for (const n of Object.values(nodes)) {
+    v.copy(n.where); v.y += n.id === 'records' ? 0.9 : n.kind === 'module' ? 0.55 : 0.35; v.project(camera);
+    const hidden = v.z > 1;
+    n.label.style.display = hidden ? 'none' : '';
+    n.label.style.transform = `translate(${Math.min(Math.max((v.x + 1) / 2 * w, 44), w - 44).toFixed(1)}px, ${((1 - v.y) / 2 * h).toFixed(1)}px) translate(-50%, -100%)`;
+  }
+}
+
+// ---- Side panel
+const info = $('info');
+function intro() {
+  info.innerHTML = `<h2 class="h">The map</h2>
+  <p>In the middle, <b>shared records</b>: every module reads and writes the same people and files, so nothing is typed twice.</p>
+  <p>Around them, the <b>core services</b> every module uses: login, messages, billing, the AI gateway and the audit log.</p>
+  <p>On the outer ring, the <b>eight modules</b>. Outside, the people and services the system talks to.</p>
+  <p class="note">Click any part to see what it does and open its page. This shows how StarTech Suite is designed to work.</p>`;
+}
+let selected = null;
+function select(id) {
+  selected = id;
+  const n = nodes[id];
+  for (const m of Object.values(nodes)) m.label.classList.toggle('sel', m.id === id);
+  if (!n) return intro();
+  info.innerHTML = `<h2 class="h">${n.kind === 'module' ? 'Module' : n.kind === 'core' ? 'Core service' : 'Outside the system'}</h2>
+  <h3>${n.name}</h3><p>${n.does}</p>
+  ${n.owns ? `<dl><dt>Keeps</dt><dd>${n.owns}</dd></dl>` : ''}
+  ${n.patterns.length ? `<h2 class="h">Patterns inside</h2><ul class="pats">${n.patterns.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}
+  ${n.href ? `<a id="open" href="${n.href}" target="_top">${n.kind === 'module' ? `Open StarTech ${n.name} →` : 'Open the page →'}</a>` : ''}
+  <p class="note" style="margin-top:14px"><a href="#" id="back" style="color:var(--dim)">← Back to the map</a></p>`;
+  const o = $('open'); if (o) o.onclick = e => { e.preventDefault(); (window.top || window).location.assign(n.href); };
+  $('back').onclick = e => { e.preventDefault(); select(null); };
+  nodes[id] && (nodes[id].glow = 1.2);
+}
+
+// ---- Flow buttons and the player
+const flowsEl = $('flows');
+FLOWS.forEach((f, i) => {
+  const b = document.createElement('button'); b.className = 'flow'; b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = `<b>${i + 1}</b><span>${f.name}<br><small>${f.sub}</small></span>`;
+  b.onclick = () => play(i); flowsEl.append(b); f.button = b;
+});
+let playing = null, token = 0;
+const wait = ms => new Promise(r => setTimeout(r, calm ? Math.min(ms, 400) : ms));
+async function play(i) {
+  const my = ++token; playing = i;
+  FLOWS.forEach((f, k) => f.button.setAttribute('aria-pressed', k === i));
+  const f = FLOWS[i], cap = $('cap');
+  for (let s = 0; s < f.steps.length; s++) {
+    if (my !== token) return;
+    const [a, b, kind, what, pat] = f.steps[s];
+    $('capstep').textContent = `${f.name} · step ${s + 1} of ${f.steps.length}`;
+    $('capwhat').textContent = what; $('cappat').textContent = pat;
+    cap.classList.add('show');
+    for (const n of Object.values(nodes)) { n.label.classList.toggle('on', n.id === a || n.id === b); n.label.classList.toggle('dim', n.id !== a && n.id !== b); }
+    nodes[a].glow = 1; nodes[b].glow = 1;
+    const L = link(a, b); L.lit = 1; L.line.material.color.set(KIND[kind]);
+    send(a, b, kind, kind === 'money' ? 4 : 5, 1.5);
+    await wait(1500); if (my !== token) return;
+    nodes[b].glow = 1.4;
+    await wait(2300);
+  }
+  if (my !== token) return;
+  for (const n of Object.values(nodes)) n.label.classList.remove('on', 'dim');
+  $('capstep').textContent = f.name + ' · done';
+  $('capwhat').textContent = i + 1 < FLOWS.length ? `Next: ${FLOWS[i + 1].name}.` : 'Pick a flow to watch it again.';
+  $('cappat').textContent = '';
+  await wait(2600); if (my !== token) return;
+  if (i + 1 < FLOWS.length && !calm) play(i + 1); else { playing = null; FLOWS.forEach(x => x.button.setAttribute('aria-pressed', 'false')); cap.classList.remove('show'); }
+}
+
+// ---- Picking in the model
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+let down = null;
+renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(ptr, camera);
+  const hit = ray.intersectObjects(pickables, false)[0];
+  select(hit ? hit.object.userData.id : null);
+});
+
+// ---- Size and camera
+function fit() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const far = Math.max((w / h < 1 ? 14 : 16.5) / (half * w / h), 11.5 / half) * 1.02;   // whole outer ring across, the depth top to bottom
+  camera.position.set(0, far * 0.62, far * 0.8);
+  scene.fog.near = far * 0.9; scene.fog.far = far * 1.9;
+  controls.maxDistance = far * 1.6;
+  camera.updateProjectionMatrix(); controls.update();
+}
+new ResizeObserver(fit).observe(stage);
+fit();
+
+// ---- Loop
+const clock = new THREE.Clock();
+let ambient = 0;
+const allPairs = FLOWS.flatMap(f => f.steps.map(s => [s[0], s[1], s[2]]));
+function frame() {
+  const dt = Math.min(clock.getDelta(), 0.05), now = performance.now() / 1000;
+  controls.update();
+  for (const [m, a, b] of spinners) { if (!calm) { m.rotation.y += dt * (a || 0.4); m.rotation.x += dt * b; } }
+  for (const n of Object.values(nodes)) {
+    n.glow = Math.max(0, n.glow - dt * 0.5);
+    const sel = n.id === selected ? 0.55 : 0;
+    n.halo.material.opacity = Math.min(0.9, n.glow * 0.7 + sel);
+  }
+  for (const L of Object.values(links)) { L.lit = Math.max(0, L.lit - dt * 0.3); L.line.material.opacity = 0.1 + L.lit * 0.6; if (L.lit <= 0) L.line.material.color.set(0x7080b0); }
+  for (let i = packets.length - 1; i >= 0; i--) {
+    const p = packets[i], t = (now - p.t0) / p.dur;
+    if (t < 0) continue;
+    if (t >= 1) { scene.remove(p.mesh); packets.splice(i, 1); continue; }
+    const e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+    p.mesh.visible = true; p.mesh.position.copy(p.c.getPoint(e));
+    p.mesh.rotation.y = p.spin + now * 3; p.mesh.rotation.x = now * 2;
+  }
+  // between flows, a slow trickle shows the system is alive
+  if (!calm && playing === null && now > ambient) { const [a, b, k] = allPairs[Math.floor(Math.random() * allPairs.length)]; send(a, b, k, 1, 2.4, true); ambient = now + 0.7; }
+  renderer.render(scene, camera);
+  placeLabels();
+  requestAnimationFrame(frame);
+}
+$('msg').remove();
+intro();
+frame();
+if (!calm) setTimeout(() => { if (playing === null) play(0); }, 1400);
+</script>
+</body>
+</html>
