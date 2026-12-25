@@ -57,6 +57,11 @@ video (9:16, captions in the picture). Robert approved the 11 videos on
 - **To add or replace a video:** upload it to YouTube, then change or
   add the entry in `PAGE_VIDEOS` (keep `showFrom` after the publish
   time), run `npm test`, build and deploy as in [Deploying](#deploying).
+- **Home page video (a00-about):** `HOME_VIDEO` in `src/data/videos.ts`,
+  shown under the hero from Mon 28 Dec 2026 9:30 SGT. It has a cover
+  still (`public/videos/a00-about-poster.webp`) and `byLocale` YouTube
+  ids, so each site language plays its own voiced version (English is
+  the fallback).
 - **Checking a release day:** `text-check.cjs` with a faked date shows
   the page as it will look (a copy that sets `p.clock.install({time})`
   from an env variable did this on 1 Dec).

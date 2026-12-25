@@ -6,8 +6,14 @@
  * Records: startech_marketing gtm/channels/video/shorts/youtube-schedule.json.
  */
 
-interface PageVideo {
+export interface PageVideo {
   youtubeId: string;
+  /** The same video voiced in another site language, by locale code. */
+  byLocale?: Partial<Record<string, string>>;
+  /** A still from the video shown behind the play button (path under public/). */
+  poster?: string;
+  /** Small label above the play button; default "Preview video". */
+  label?: string;
   /** The YouTube title. */
   title: string;
   /** The heading beside the player. */
@@ -99,6 +105,28 @@ export const PAGE_VIDEOS: Record<string, PageVideo> = {
     showFrom: "2026-12-11T09:30:00+08:00",
   },
 };
+
+/**
+ * The home page's one-minute "About StarTech" video (a00-about), approved by
+ * Robert on 25 Dec 2026, published on YouTube Mon 28 Dec 2026 at 9:00 SGT.
+ * Kept out of PAGE_VIDEOS, which is the 1-11 Dec Suite series.
+ * TODO before merge: real YouTube ids (English and the 6 voiced versions).
+ */
+export const HOME_VIDEO: PageVideo = {
+  youtubeId: "XXXXXXXXXXX",
+  byLocale: {},
+  poster: "/videos/a00-about-poster.webp",
+  title: "StarTech Innovation: custom software, built around how you work",
+  heading: "StarTech in one minute",
+  blurb:
+    "Custom software designed around your processes, built faster with proven modules, for organisations of every size. A short video with captions.",
+  showFrom: "2026-12-28T09:30:00+08:00",
+};
+
+/** The YouTube id to show for a site language, falling back to English. */
+export function videoIdFor(video: PageVideo, locale: string): string {
+  return video.byLocale?.[locale] ?? video.youtubeId;
+}
 
 /** True once the video is public, so the page may show it. */
 export function isVideoLive(video: PageVideo, now: Date = new Date()): boolean {

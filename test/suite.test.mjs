@@ -109,3 +109,12 @@ test("the video copy keeps the rules: no dollar amounts, no delivery weeks", asy
   assert.doesNotMatch(copy, /S\$|\$\d/);
   assert.doesNotMatch(copy, /\bweeks?\b/i);
 });
+
+test("home page About video: approved text, gated to 28 Dec 2026, no prices", async () => {
+  const { HOME_VIDEO, videoIdFor, isVideoLive } = await import("../src/data/videos.ts");
+  assert.equal(HOME_VIDEO.showFrom, "2026-12-28T09:30:00+08:00");
+  assert.equal(isVideoLive(HOME_VIDEO, new Date("2026-12-28T09:00:00+08:00")), false);
+  assert.equal(videoIdFor(HOME_VIDEO, "zz"), HOME_VIDEO.youtubeId);
+  const copy = JSON.stringify(HOME_VIDEO);
+  assert.doesNotMatch(copy, /\$|S\$|\bweeks?\b|SME/);
+});

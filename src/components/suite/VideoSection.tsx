@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { isVideoLive, PAGE_VIDEOS, youtubeEmbedUrl, youtubeWatchUrl } from "../../data/videos";
+import { useI18n } from "../../i18n";
+import { isVideoLive, PAGE_VIDEOS, type PageVideo, videoIdFor, youtubeEmbedUrl, youtubeWatchUrl } from "../../data/videos";
 import { NoProductLinks, ProductText } from "./ProductText";
 import { Reveal, Section, SectionHead } from "./ui";
 
@@ -8,8 +9,9 @@ import { Reveal, Section, SectionHead } from "./ui";
  * until the visitor presses play, and the section appears only once the video
  * is public (data/videos.ts), so a page never shows an unavailable video.
  */
-export function VideoSection({ video: key, id = "video" }: { video: string; id?: string }) {
-  const video = PAGE_VIDEOS[key];
+export function VideoSection({ video: which, id = "video" }: { video: string | PageVideo; id?: string }) {
+  const video = typeof which === "string" ? PAGE_VIDEOS[which] : which;
+  const { locale } = useI18n();
   // The time is read in the browser, so the saved page and a visitor's first
   // paint agree; the section appears right after.
   const [live, setLive] = useState(false);
@@ -17,6 +19,7 @@ export function VideoSection({ video: key, id = "video" }: { video: string; id?:
     if (video) setLive(isVideoLive(video));
   }, [video]);
   if (!video || !live) return null;
+  const youtubeId = videoIdFor(video, locale);
 
   return (
     <Section id={id}>
@@ -25,7 +28,7 @@ export function VideoSection({ video: key, id = "video" }: { video: string; id?:
           <SectionHead label="Video" title={video.heading} sub={video.blurb} />
           <Reveal className="mt-6">
             <a
-              href={youtubeWatchUrl(video.youtubeId)}
+              href={youtubeWatchUrl(youtubeId)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-[44px] items-center text-[14px] text-st-blue-light underline-offset-4 hover:underline"
@@ -35,14 +38,14 @@ export function VideoSection({ video: key, id = "video" }: { video: string; id?:
           </Reveal>
         </div>
         <Reveal className="mx-auto w-full max-w-[280px] sm:max-w-[300px] md:mx-0">
-          <Player title={video.title} youtubeId={video.youtubeId} />
+          <Player title={video.title} youtubeId={youtubeId} poster={video.poster} label={video.label} />
         </Reveal>
       </div>
     </Section>
   );
 }
 
-function Player({ title, youtubeId }: { title: string; youtubeId: string }) {
+function Player({ title, youtubeId, poster, label = "Preview video" }: { title: string; youtubeId: string; poster?: string; label?: string }) {
   const [playing, setPlaying] = useState(false);
   return (
     <div className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl border border-st-border bg-black">
@@ -60,18 +63,21 @@ function Player({ title, youtubeId }: { title: string; youtubeId: string }) {
           type="button"
           onClick={() => setPlaying(true)}
           aria-label={`Play the video: ${title}`}
-          className="card group absolute inset-0 flex h-full w-full cursor-pointer flex-col items-center justify-between rounded-2xl p-6 text-center"
+          className={`card group absolute inset-0 flex h-full w-full cursor-pointer flex-col items-center rounded-2xl p-6 text-center ${poster ? "justify-end gap-5 pb-8" : "justify-between"}`}
         >
+          {poster && (
+            <img src={poster} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
+          )}
           <NoProductLinks>
-            <span className="product-calm text-[11px] font-medium tracking-[0.2em] uppercase text-st-text-muted">
-              Preview video
+            <span hidden={Boolean(poster)} className="product-calm relative text-[11px] font-medium tracking-[0.2em] uppercase text-st-text-muted">
+              {label}
             </span>
             <span className="hero-btn-primary relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-full text-white transition-transform duration-300 group-hover:scale-105">
               <svg viewBox="0 0 24 24" aria-hidden="true" className="relative z-10 ml-1 h-6 w-6 fill-current">
                 <path d="M8 5v14l11-7z" />
               </svg>
             </span>
-            <span className="text-[13px] leading-[1.5] text-st-text-muted">
+            <span className={`relative text-[13px] leading-[1.5] ${poster ? "text-white/85" : "text-st-text-muted"}`}>
               <ProductText>{title}</ProductText>
             </span>
           </NoProductLinks>
