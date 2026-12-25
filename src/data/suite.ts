@@ -924,10 +924,10 @@ export const FAQ = [
 
 /** /custom: customising the Suite, and custom builds. */
 export const CUSTOM = {
-  eyebrow: "Customising and custom builds",
-  headline: "When a ready product is not quite enough.",
+  eyebrow: "Custom software",
+  headline: "Software built around how your organisation works.",
   intro:
-    "Many organisations want more than a ready product. StarTech shapes the {Suite} to the way you work, and builds what is missing when nothing fits.",
+    "StarTech designs and builds systems around your processes, your rules and your reporting. Proven modules from the {Suite} shorten delivery and lower cost, and anything new is built on the same base.",
   customised: {
     title: "Customised",
     body: "The {Suite}, changed to fit you. It goes into the same quote as the parts you switch on.",
@@ -964,11 +964,11 @@ export const CUSTOM = {
 /** The homepage, top to bottom. */
 export const HOME = {
   hero: {
-    eyebrow: "StarTech Suite · Singapore",
-    headline: "Business software, shaped to how you work.",
-    sub: "StarTech Suite runs your bookings, jobs, rosters, vehicles, case records, an AI assistant and whatever else your business needs, in one system. Switch on what you need, and we shape it to your way of working or build what is missing. Singapore grants can pay up to half, and up to 80% for charities.",
+    eyebrow: "Custom software · Singapore",
+    headline: "Custom software, built around how you work.",
+    sub: "StarTech Innovation designs and builds systems around your processes, your rules and your reporting. Proven modules from StarTech Suite, from bookings and case records to rostering, dispatch and analytics, shorten delivery and lower cost. From a focused improvement to a complete enterprise system.",
     primary: PREVIEW.label,
-    secondary: "See what grants pay",
+    secondary: "How a custom build works",
     note: PREVIEW.what,
     cardPromise: "You deal with one person, from the first call to support.",
   },
@@ -992,8 +992,8 @@ export const HOME = {
   },
   grants: {
     eyebrow: "Grants",
-    title: "A Singapore grant can pay a large share.",
-    sub: "You apply; StarTech prepares the quotation your application needs. Nothing is started, invoiced or paid before you apply.",
+    title: "Government funding can pay a large share.",
+    sub: "Where grants or subsidies are available, StarTech prepares the proposal and documents your application needs. In Singapore, these grants are shown below. Nothing is started, invoiced or paid before you apply.",
     more: "How each grant works",
   },
   how: {

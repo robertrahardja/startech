@@ -6,15 +6,16 @@ import { ProductText } from "./ProductText";
 
 /** The four facts under the hero's buttons: light numerals on a hairline. */
 const FACTS = [
-  { figure: "8", label: "parts, one system" },
-  { figure: "50%", label: "the most EDGE pays" },
-  { figure: "80%", label: "the most charity grants pay" },
+  { figure: "8", label: "proven modules" },
+  { figure: "Any", label: "size of organisation" },
+  { figure: "7", label: "site languages" },
   { figure: "1", label: "person, first call to support" },
 ];
 
 /**
  * The homepage's opening: the headline Robert chose on 29 Nov 2026, the
- * supporting line, "Book a preview" and "See what grants pay". On large
+ * supporting line, "Book a preview" and "How a custom build works" (custom
+ * software first, Robert 22 Dec 2026). On large
  * screens the business card sits beside it: you deal with one person.
  */
 export default function SuiteHero() {
@@ -100,7 +101,7 @@ export default function SuiteHero() {
                 </span>
               </a>
               <Link
-                href="/grants"
+                href="/custom"
                 className="hero-btn-secondary relative flex min-h-[44px] items-center justify-center overflow-hidden rounded-xl px-8 py-4 text-center text-[15px] font-medium tracking-wide text-st-text-muted transition-colors duration-500 hover:text-st-text sm:text-[13px]"
               >
                 <span className="relative z-10">{hero.secondary}</span>

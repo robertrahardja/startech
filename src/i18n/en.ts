@@ -26,7 +26,7 @@ export const en = {
 
   // The tagline beside the logo in the menu and the footer.
   brand: {
-    tagline: "Business software, shaped to how you work.",
+    tagline: "Custom software, built around how you work.",
   },
 
   // Shown above a page whose content is written in English only so far.
