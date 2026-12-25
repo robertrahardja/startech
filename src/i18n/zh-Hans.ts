@@ -23,6 +23,10 @@ export const zhHans: Messages = {
     openMenu: "打开菜单",
     closeMenu: "关闭菜单",
     language: "语言",
+    theme: "外观",
+    themeLight: "浅色",
+    themeDark: "深色",
+    themeSystem: "跟随设备",
     ask: "咨询我们",
   },
 

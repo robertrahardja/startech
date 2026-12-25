@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/assets/startech-mark.svg">
+<script src="/demos/theme-sync.js"></script>
 <title>StarTech Suite: how data and money move</title>
 <meta name="description" content="An interactive 3D map of StarTech Suite: shared records in the middle, core services around them, eight modules on the outer ring. Pick a flow to watch data, money and messages move between them.">
 <style>
 @font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url(/fonts/instrument-serif-latin.woff2) format("woff2");font-display:swap}
-:root{--bg:#07070c;--ink:#f2f3f6;--dim:#9aa0ad;--line:#262633;--blue:#6d86ff;--gold:#e0b25a;--green:#4cd18a}
+:root{color-scheme:dark;--bg:#07070c;--ink:#f2f3f6;--dim:#9aa0ad;--line:#262633;--blue:#6d86ff;--gold:#e0b25a;--green:#4cd18a;--panel:#0a0a11;--chip:rgba(10,10,16,.74);--chip2:rgba(10,10,16,.84);--core:#c4c8d2;--card:#1c1c28;--on:#fff}
+:root[data-theme=light]{color-scheme:light;--bg:#f1f2f7;--ink:#0d0e18;--dim:#545a6b;--line:#d3d6e0;--blue:#0a5fe6;--gold:#8a6211;--green:#12804c;--panel:#ffffff;--chip:rgba(255,255,255,.86);--chip2:rgba(255,255,255,.92);--core:#3a3d4c;--card:#eceef4;--on:#0d0e18}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
 #app{display:grid;grid-template-columns:minmax(0,1fr) 340px;height:100%}
@@ -17,40 +19,40 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1
 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
 #labels{position:absolute;inset:0;pointer-events:none}
-.lab{position:absolute;left:0;top:0;padding:3px 10px;border-radius:999px;background:rgba(10,10,16,.74);border:1px solid var(--line);font-size:12px;white-space:nowrap;color:var(--ink);pointer-events:auto;cursor:pointer;backdrop-filter:blur(4px);transition:opacity .3s,border-color .3s,box-shadow .3s;will-change:transform}
-.lab.core{font-size:11px;color:#c4c8d2}
+.lab{position:absolute;left:0;top:0;padding:3px 10px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-size:12px;white-space:nowrap;color:var(--ink);pointer-events:auto;cursor:pointer;backdrop-filter:blur(4px);transition:opacity .3s,border-color .3s,box-shadow .3s;will-change:transform}
+.lab.core{font-size:11px;color:var(--core)}
 .lab.ext{font-size:11px;color:var(--dim);border-style:dashed}
-.lab.on{border-color:var(--c);color:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 28%,transparent)}
-.lab.sel{border-color:var(--c);color:#fff}
+.lab.on{border-color:var(--c);color:var(--on);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 28%,transparent)}
+.lab.sel{border-color:var(--c);color:var(--on)}
 .lab.dim{opacity:.3}
 header{position:absolute;left:22px;top:16px;right:22px;pointer-events:none}
 h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(24px,3vw,36px);margin:0;line-height:1.05;letter-spacing:-.01em}
 header p{margin:6px 0 0;color:var(--dim);max-width:560px;font-size:13px}
 #bottom{position:absolute;left:22px;right:22px;bottom:18px;display:flex;gap:14px;align-items:flex-end;justify-content:space-between;pointer-events:none}
-#cap{flex:1;max-width:640px;background:rgba(10,10,16,.84);border:1px solid var(--line);border-radius:14px;padding:12px 16px;backdrop-filter:blur(6px);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+#cap{flex:1;max-width:640px;background:var(--chip2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;backdrop-filter:blur(6px);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
 #cap.show{opacity:1;transform:none}
 #cap .step{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 #cap .what{font-size:15px;margin-top:3px}
 #cap .pat{margin-top:7px;font-size:12px;color:var(--gold)}
 #cap .pat::before{content:"Pattern · ";color:var(--dim)}
-#legend{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim);background:rgba(10,10,16,.6);padding:9px 12px;border-radius:12px;border:1px solid var(--line)}
+#legend{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim);background:var(--chip);padding:9px 12px;border-radius:12px;border:1px solid var(--line)}
 #legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle;box-shadow:0 0 8px currentColor}
-aside{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:#0a0a11}
+aside{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--panel)}
 #flows{padding:16px 16px 10px;border-bottom:1px solid var(--line)}
 .h{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 10px;font-weight:500}
 .flow{display:flex;width:100%;text-align:left;gap:10px;align-items:center;padding:9px 12px;margin:0 0 6px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
-.flow:hover{border-color:#3d3d50}
+.flow:hover{border-color:var(--dim)}
 .flow[aria-pressed=true]{border-color:var(--blue);background:rgba(109,134,255,.09)}
-.flow b{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-content:center;font-size:11px;font-weight:600;background:#1c1c28}
+.flow b{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-content:center;font-size:11px;font-weight:600;background:var(--card)}
 .flow span{flex:1}
 .flow small{color:var(--dim);font-size:11px}
 #info{padding:16px;overflow:auto;flex:1;min-height:0}
 #info h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;margin:0 0 6px;line-height:1.05}
-#info p{margin:0 0 12px;color:#c9ccd6}
+#info p{margin:0 0 12px;color:var(--core)}
 #info dl{margin:0 0 12px;display:grid;grid-template-columns:76px 1fr;gap:5px 10px;font-size:13px}
 #info dt{color:var(--dim)}#info dd{margin:0}
 .pats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
-.pats li{font-size:11.5px;padding:3px 10px;border-radius:999px;border:1px solid rgba(224,178,90,.45);color:var(--gold)}
+.pats li{font-size:11.5px;padding:3px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);color:var(--gold)}
 #open{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:10px;background:linear-gradient(135deg,#2f6bff,#c58ce0);color:#fff;text-decoration:none;font-weight:500}
 #open:hover{filter:brightness(1.1)}
 .note{font-size:12px;color:var(--dim)}
@@ -95,7 +97,9 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KIND = { data: 0x6d86ff, money: 0xe0b25a, msg: 0x4cd18a };
+const KINDS = { dark: { data: 0x6d86ff, money: 0xe0b25a, msg: 0x4cd18a }, light: { data: 0x2f5cff, money: 0xc98a12, msg: 0x14a463 } };
+let light = document.documentElement.dataset.theme === 'light';
+let KIND = light ? KINDS.light : KINDS.dark;
 
 // ---- The parts, from startech_suite/docs/01-products.md and 02-architecture.md (25 Dec 2026).
 const R1 = 4.4, R2 = 9.2, R3 = 14.2;
@@ -206,7 +210,7 @@ const FLOWS = [
 const stage = $('stage');
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setClearColor(0x07070c);
+renderer.setClearColor(light ? 0xf1f2f7 : 0x07070c);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 stage.prepend(renderer.domElement);
 const scene = new THREE.Scene();
@@ -222,18 +226,28 @@ controls.minDistance = 10; controls.maxDistance = 90; controls.maxPolarAngle = M
 controls.enablePan = false;
 
 // floor: three rings for the three layers
-const floorTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); const gr = x.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, '#13141f'); gr.addColorStop(0.75, '#0c0c14'); gr.addColorStop(1, '#07070c'); x.fillStyle = gr; x.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const ringLines = [];
+const floorCanvas = document.createElement('canvas'); floorCanvas.width = floorCanvas.height = 256;
+const floorTex = new THREE.CanvasTexture(floorCanvas); floorTex.colorSpace = THREE.SRGBColorSpace;
+function paintFloor() {
+  const x = floorCanvas.getContext('2d'), gr = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+  const stops = light ? ['#ffffff', '#f6f7fb', '#f1f2f7'] : ['#13141f', '#0c0c14', '#07070c'];
+  gr.addColorStop(0, stops[0]); gr.addColorStop(0.75, stops[1]); gr.addColorStop(1, stops[2]);
+  x.fillStyle = gr; x.fillRect(0, 0, 256, 256); floorTex.needsUpdate = true;
+}
+paintFloor();
 const floor = new THREE.Mesh(new THREE.CircleGeometry(19, 96), new THREE.MeshBasicMaterial({ map: floorTex, fog: false, toneMapped: false }));
 floor.rotation.x = -Math.PI / 2; floor.position.y = -0.02; scene.add(floor);
 for (const [r, op, dash] of [[R1, 0.35, false], [R2, 0.28, false], [R3, 0.18, true]]) {
   const pts = []; for (let i = 0; i <= 160; i++) { const a = i / 160 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * r, 0.01, Math.sin(a) * r)); }
   const g = new THREE.BufferGeometry().setFromPoints(pts);
   const m = dash ? new THREE.LineDashedMaterial({ color: 0x5a6080, transparent: true, opacity: op, dashSize: 0.35, gapSize: 0.35 }) : new THREE.LineBasicMaterial({ color: 0x5a6080, transparent: true, opacity: op });
-  const l = new THREE.Line(g, m); if (dash) l.computeLineDistances(); scene.add(l);
+  const l = new THREE.Line(g, m); if (dash) l.computeLineDistances(); scene.add(l); ringLines.push(l);
 }
 
 // ---- Shapes: each part looks like what it does
-const graphite = () => new THREE.MeshStandardMaterial({ color: 0x171822, metalness: 0.35, roughness: 0.5 });
+const graphites = [];
+const graphite = () => { const m = new THREE.MeshStandardMaterial({ color: light ? 0x343848 : 0x171822, metalness: 0.35, roughness: 0.5 }); graphites.push(m); return m; };
 const accent = (c, glow = 0.18) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: glow, metalness: 0.2, roughness: 0.42 });
 function add(g, geo, mat, x = 0, y = 0, z = 0, edge = null) {
   const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); g.add(m);
@@ -349,6 +363,7 @@ for (const [id, n] of Object.entries(N)) {
 
 // ---- Links: every pair a flow uses, drawn faintly; the active one lights up
 const links = {};
+const LINK = () => light ? 0x5a6290 : 0x7080b0;
 function curve(a, b) {
   const A = nodes[a].where.clone(), B = nodes[b].where.clone();
   A.y = Math.min(A.y, 1.6); B.y = Math.min(B.y, 1.6);
@@ -360,7 +375,7 @@ function link(a, b) {
   if (links[key]) return links[key];
   const c = curve(a, b);
   const g = new THREE.BufferGeometry().setFromPoints(c.getPoints(48));
-  const line = new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0x7080b0, transparent: true, opacity: 0.1 }));
+  const line = new THREE.Line(g, new THREE.LineBasicMaterial({ color: LINK(), transparent: true, opacity: 0.1 }));
   scene.add(line);
   return links[key] = { line, lit: 0 };
 }
@@ -376,7 +391,8 @@ function send(a, b, kind, n = 5, dur = 1.5, faint = false) {
     const col = KIND[kind];
     const mesh = new THREE.Mesh(kind === 'money' ? coinGeo : kind === 'msg' ? msgGeo : dataGeo,
       kind === 'money' ? new THREE.MeshStandardMaterial({ color: col, metalness: 0.9, roughness: 0.25, emissive: col, emissiveIntensity: 0.4 }) : new THREE.MeshBasicMaterial({ color: col, transparent: true }));
-    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: col, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    // On black the glow adds light; on paper it would vanish, so it becomes a soft tint instead.
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: col, transparent: true, depthWrite: false, opacity: light ? 0.45 : 1, blending: light ? THREE.NormalBlending : THREE.AdditiveBlending }));
     halo.scale.setScalar(faint ? 0.6 : 0.95); mesh.add(halo);
     if (faint) { mesh.scale.setScalar(0.6); mesh.material.opacity = 0.55; }
     mesh.visible = false; scene.add(mesh);
@@ -506,7 +522,7 @@ function frame() {
     const sel = n.id === selected ? 0.55 : 0;
     n.halo.material.opacity = Math.min(0.9, n.glow * 0.7 + sel);
   }
-  for (const L of Object.values(links)) { L.lit = Math.max(0, L.lit - dt * 0.3); L.line.material.opacity = 0.1 + L.lit * 0.6; if (L.lit <= 0) L.line.material.color.set(0x7080b0); }
+  for (const L of Object.values(links)) { L.lit = Math.max(0, L.lit - dt * 0.3); L.line.material.opacity = 0.1 + L.lit * 0.6; if (L.lit <= 0) L.line.material.color.set(LINK()); }
   for (let i = packets.length - 1; i >= 0; i--) {
     const p = packets[i], t = (now - p.t0) / p.dur;
     if (t < 0) continue;
@@ -521,6 +537,20 @@ function frame() {
   placeLabels();
   requestAnimationFrame(frame);
 }
+function applyTheme() {
+  light = document.documentElement.dataset.theme === 'light';
+  KIND = light ? KINDS.light : KINDS.dark;
+  const bg = light ? 0xf1f2f7 : 0x07070c;
+  renderer.setClearColor(bg); scene.fog.color.set(bg);
+  renderer.toneMappingExposure = light ? 1.05 : 1;
+  paintFloor();
+  for (const l of ringLines) l.material.color.set(light ? 0x8a90ad : 0x5a6080);
+  for (const m of graphites) m.color.set(light ? 0x343848 : 0x171822);
+  for (const L of Object.values(links)) if (L.lit <= 0) L.line.material.color.set(LINK());
+  for (const p of packets) { scene.remove(p.mesh); } packets.length = 0;
+}
+applyTheme();
+new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 $('msg').remove();
 intro();
 frame();

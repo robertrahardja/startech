@@ -462,7 +462,7 @@ export default function AskStartech({ isOpen, onClose }: AskStartechProps) {
             <button
               type="submit"
               disabled={!input.trim() || isStreaming}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white text-st-bg transition-opacity disabled:opacity-20"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-st-text text-st-bg transition-opacity disabled:opacity-20"
               aria-label="Send message"
             >
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

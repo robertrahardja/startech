@@ -30,7 +30,7 @@ export default function SpotlightCard({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
-          background: `radial-gradient(${size}px circle at var(--x,50%) var(--y,50%), rgba(255,255,255,0.06), transparent 40%)`,
+          background: `radial-gradient(${size}px circle at var(--x,50%) var(--y,50%), rgb(var(--st-hi) / 0.06), transparent 40%)`,
         }}
       />
       <div className="relative h-full">{children}</div>

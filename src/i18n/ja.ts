@@ -23,6 +23,10 @@ export const ja: Messages = {
     openMenu: "メニューを開く",
     closeMenu: "メニューを閉じる",
     language: "言語",
+    theme: "表示テーマ",
+    themeLight: "ライト",
+    themeDark: "ダーク",
+    themeSystem: "端末の設定に合わせる",
     ask: "質問する",
   },
 

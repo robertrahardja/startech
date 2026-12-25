@@ -22,6 +22,10 @@ export const ko: Messages = {
     openMenu: "메뉴 열기",
     closeMenu: "메뉴 닫기",
     language: "언어",
+    theme: "화면 테마",
+    themeLight: "라이트",
+    themeDark: "다크",
+    themeSystem: "기기 설정에 맞춤",
     ask: "문의하기",
   },
 

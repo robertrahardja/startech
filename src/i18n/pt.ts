@@ -23,6 +23,10 @@ export const pt: Messages = {
     openMenu: "Abrir menu",
     closeMenu: "Fechar menu",
     language: "Idioma",
+    theme: "Tema",
+    themeLight: "Claro",
+    themeDark: "Escuro",
+    themeSystem: "Conforme o dispositivo",
     ask: "Tire suas dúvidas",
   },
 

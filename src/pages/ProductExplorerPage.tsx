@@ -19,9 +19,10 @@ export default function ProductExplorerPage() {
         title={EXPLORER.headline}
         intro={EXPLORER.intro}
         aside={
-          <a href="#demo" className="explorer-hero group relative block" aria-label="Try the live 3D demo">
-            <img src="/demos/motor/poster.webp" alt="An exploded 3D view of a motor on a bracket, with numbered parts" className="relative z-10 w-full" />
-            <span className="absolute bottom-2 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-st-border bg-black/60 px-4 py-1.5 text-[12px] tracking-wide text-st-text-muted backdrop-blur transition-colors group-hover:text-st-text">
+          <a href="#demo" className="explorer-hero group relative flex flex-col items-center" aria-label="Try the live 3D demo">
+            <img src="/demos/motor/poster.webp" alt="An exploded 3D view of a motor on a bracket, with numbered parts" className="for-dark relative z-10 w-full" />
+            <img src="/demos/motor/poster-light.webp" alt="An exploded 3D view of a motor on a bracket, with numbered parts" className="for-light relative z-10 w-full" />
+            <span className="relative z-20 mt-3 whitespace-nowrap rounded-full border border-st-border bg-st-bg/70 px-4 py-1.5 text-[12px] tracking-wide text-st-text-muted backdrop-blur transition-colors group-hover:text-st-text">
               Live 3D model below
             </span>
           </a>
@@ -33,7 +34,7 @@ export default function ProductExplorerPage() {
       <Section id="demo">
         <SectionHead label="Live demo" title={EXPLORER.demo.title} sub={EXPLORER.demo.sub} />
         <Reveal className="mt-10">
-          <Demo3D src="/demos/motor/index.html" poster="/demos/motor/poster.webp" title="Interactive 3D demo: motor and bracket, 18 parts" cta="Open the 3D model" sub="Loads about 2 MB · works on phones" />
+          <Demo3D src="/demos/motor/index.html" poster="/demos/motor/poster.webp" posterLight="/demos/motor/poster-light.webp" title="Interactive 3D demo: motor and bracket, 18 parts" cta="Open the 3D model" sub="Loads about 2 MB · works on phones" />
         </Reveal>
         <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-[13px] text-st-text-muted">
           {EXPLORER.demo.tips.map((t) => (

@@ -4,6 +4,7 @@ import Link from "./solutions/Link";
 import { AI_CHAT_ENABLED } from "../lib/features";
 import { useI18n } from "../i18n";
 import LanguageSwitcher, { LanguageRow } from "./LanguageSwitcher";
+import ThemeSwitcher, { ThemeRow } from "./ThemeSwitcher";
 
 interface NavProps {
   onAskAi: () => void;
@@ -123,7 +124,12 @@ export default function Nav({ onAskAi }: NavProps) {
               <img
                 src="/assets/startech-logo-full.svg"
                 alt="StarTech Innovation"
-                className="h-32 w-auto"
+                className="logo-for-dark h-32 w-auto"
+              />
+              <img
+                src="/assets/startech-logo-light.svg"
+                alt="StarTech Innovation"
+                className="logo-for-light h-32 w-auto"
               />
             </Link>
             <p className="-mt-4 mb-2 max-w-[18rem] px-6 text-center text-[13px] leading-[1.5] text-st-text-muted [word-break:auto-phrase]">
@@ -165,7 +171,8 @@ export default function Nav({ onAskAi }: NavProps) {
 
           {/* Language choice sits at the foot, out of the reading order but
               within thumb reach. */}
-          <div className="border-t border-st-border pb-8 pt-5">
+          <div className="flex flex-col gap-4 border-t border-st-border pb-8 pt-5">
+            <ThemeRow />
             <LanguageRow />
           </div>
         </div>
@@ -192,7 +199,12 @@ export default function Nav({ onAskAi }: NavProps) {
             <img
               src="/assets/startech-logo-full.svg"
               alt="StarTech Innovation"
-              className="h-7 w-auto opacity-90 transition-opacity duration-300 hover:opacity-100 lg:h-9"
+              className="logo-for-dark h-7 w-auto opacity-90 transition-opacity duration-300 hover:opacity-100 lg:h-9"
+            />
+            <img
+              src="/assets/startech-logo-light.svg"
+              alt="StarTech Innovation"
+              className="logo-for-light h-7 w-auto opacity-90 transition-opacity duration-300 hover:opacity-100 lg:h-9"
             />
             {/* The tagline beside the logo, where the bar has room for it. */}
             <span className="hidden max-w-[13rem] border-l border-st-border pl-4 text-[12px] leading-[1.35] text-st-text-muted [word-break:auto-phrase] xl:block">
@@ -213,7 +225,8 @@ export default function Nav({ onAskAi }: NavProps) {
                 </Link>
               ))}
             </div>
-            <LanguageSwitcher className="ml-2" />
+            <ThemeSwitcher className="ml-1" />
+            <LanguageSwitcher />
             <div className="ask-us-glow relative ml-2 rounded-xl">
               {AI_CHAT_ENABLED ? (
                 <button

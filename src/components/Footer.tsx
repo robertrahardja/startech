@@ -59,7 +59,12 @@ export default function Footer({ signup = true }: { signup?: boolean }) {
             <img
               src="/assets/startech-logo-full.svg"
               alt="StarTech Innovation"
-              className="h-6 w-auto opacity-70"
+              className="logo-for-dark h-6 w-auto opacity-70"
+            />
+            <img
+              src="/assets/startech-logo-light.svg"
+              alt="StarTech Innovation"
+              className="logo-for-light h-6 w-auto opacity-80"
             />
             <p className="max-w-[16rem] text-center text-[12px] leading-relaxed text-st-text-muted [word-break:auto-phrase] sm:text-left">
               {t.brand.tagline}

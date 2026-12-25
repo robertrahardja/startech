@@ -3,6 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Light and dark themes. The script runs before anything is painted:
+         it reads the visitor's choice (or their device setting) and sets
+         data-theme on <html>, so the page never flashes the wrong theme.
+         src/lib/theme.ts drives it after load. -->
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#000000" />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        var media = window.matchMedia("(prefers-color-scheme: light)");
+        var pref = null;
+        try { pref = localStorage.getItem("st-theme"); } catch (e) {}
+        if (pref !== "light" && pref !== "dark") pref = null;
+        function apply() {
+          var t = pref || (media.matches ? "light" : "dark");
+          d.setAttribute("data-theme", t);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", t === "light" ? "#f6f7fa" : "#000000");
+          return t;
+        }
+        apply();
+        window.__stTheme = {
+          pref: function () { return pref || "system"; },
+          resolved: function () { return d.getAttribute("data-theme"); },
+          set: function (v) {
+            pref = v === "light" || v === "dark" ? v : null;
+            try { pref ? localStorage.setItem("st-theme", pref) : localStorage.removeItem("st-theme"); } catch (e) {}
+            apply();
+            window.dispatchEvent(new Event("st-theme"));
+          },
+          apply: apply
+        };
+        media.addEventListener("change", function () {
+          if (!pref) { apply(); window.dispatchEvent(new Event("st-theme")); }
+        });
+      })();
+    </script>
     <meta
       name="description"
       content="StarTech Suite: bookings, jobs, rosters, vehicles, case records and an AI assistant in one system. Grants can pay up to half, and up to 80% for charities."

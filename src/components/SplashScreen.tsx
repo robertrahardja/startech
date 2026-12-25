@@ -78,7 +78,12 @@ export default function SplashScreen() {
         <img
           src="/assets/startech-logo-full.svg"
           alt=""
-          className="relative w-full"
+          className="logo-for-dark relative w-full"
+        />
+        <img
+          src="/assets/startech-logo-light.svg"
+          alt=""
+          className="logo-for-light relative w-full"
         />
         <div aria-hidden="true" className="splash-sweep" />
       </div>

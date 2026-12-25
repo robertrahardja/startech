@@ -39,7 +39,7 @@ export default function SuitePage() {
           sub="Shared records in the middle, the services every module uses around them, the eight modules on the outer ring. Pick a flow, such as a booking or a paid job, to watch each step and the design pattern behind it. Click any module to open its page."
         />
         <Reveal className="mt-10">
-          <Demo3D src="/demos/suite-flow/index.html" poster="/demos/suite-flow/poster.webp" title="How StarTech Suite works: an interactive 3D map of its modules, with data, money and messages moving between them" cta="Open the 3D map" sub="Five flows, step by step · works on phones" />
+          <Demo3D src="/demos/suite-flow/index.html" poster="/demos/suite-flow/poster.webp" posterLight="/demos/suite-flow/poster-light.webp" title="How StarTech Suite works: an interactive 3D map of its modules, with data, money and messages moving between them" cta="Open the 3D map" sub="Five flows, step by step · works on phones" />
         </Reveal>
       </Section>
 

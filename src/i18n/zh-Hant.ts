@@ -23,6 +23,10 @@ export const zhHant: Messages = {
     openMenu: "開啟選單",
     closeMenu: "關閉選單",
     language: "語言",
+    theme: "外觀",
+    themeLight: "淺色",
+    themeDark: "深色",
+    themeSystem: "跟隨裝置",
     ask: "諮詢我們",
   },
 

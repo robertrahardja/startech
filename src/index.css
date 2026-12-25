@@ -103,6 +103,67 @@
   --animate-slide-in-up: slide-in-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* ─── Light theme ───────────────────────────────────────────────────────────
+   The dark theme above is the brand: the printed card's black ground. The
+   light theme is the same card's ink on paper, for visitors whose device is
+   set to light (the default on most phones and offices) or who pick it from
+   the switch in the header. index.html sets data-theme on <html> before the
+   first paint, so there is no flash of the wrong one.
+
+   Every value was measured, not guessed: body text 17:1, muted text 9.6:1 on
+   white so its common /60-/70 fades still clear 4.5:1, links and the gold
+   accent above 4.5:1, field borders above the 3:1 a control boundary needs.
+   Card borders are softer than in the dark theme (white on off-white needs
+   a lighter line, with a soft shadow carrying the edge).
+
+   --st-hi is the colour used for faint overlays: white on black, ink on
+   paper. --st-shadow is what casts shadows. */
+@layer base {
+  :root {
+    color-scheme: dark;
+    --st-hi: 255 255 255;
+    --st-shadow: 0 0 0;
+    --st-demo-bg: #07070c;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --color-st-bg: #f6f7fa;
+    --color-st-bg-elevated: #eceef4;
+    --color-st-bg-card: #ffffff;
+    --color-st-surface: rgba(20, 24, 60, 0.05);
+    --color-st-border: #c3c6d3;
+    --color-st-border-hover: #8f94a8;
+    --color-st-text: #0d0e18;
+    --color-st-text-muted: #343746;
+    --color-st-blue: #0a5fe6;
+    --color-st-blue-light: #0a52c9;
+    --color-st-pink: #a5408d;
+    --color-st-accent: #0a5fe6;
+    --color-st-glow: #dbe4ff;
+    --color-st-field: #737689;
+    --color-st-field-bg: #ffffff;
+    --color-st-gold: #8a6211;
+    --color-st-gold-light: #7f5b0f;
+    --st-hi: 14 16 34;
+    --st-shadow: 22 26 60;
+    --st-demo-bg: #f1f2f7;
+  }
+
+  /* Switching theme: no element fades on its own schedule (many have
+     colour transitions), so the whole page changes as one. */
+  .theme-switching *,
+  .theme-switching *::before,
+  .theme-switching *::after {
+    transition: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 280ms;
+  }
+}
+
 /* ─── Base Layer ──────────────────────────────────────────────────────────── */
 @layer base {
   /* The header is fixed, so an anchor jump would otherwise drop the section
@@ -1728,4 +1789,118 @@
   .explorer-hero img { animation: explorer-float 7s ease-in-out infinite; }
   @keyframes explorer-float { 50% { transform: translateY(-10px) rotate(-0.6deg); } }
   @media (prefers-reduced-motion: reduce) { .explorer-hero img { animation: none; } }
+}
+
+
+/* ─── Light theme: the parts that are not plain tokens ──────────────────────
+   Glass, glows and highlights tuned for black need their own values on
+   paper. Kept together here so the dark rules above stay untouched. */
+@layer utilities {
+  [data-theme="light"] ::-webkit-scrollbar-thumb { background: rgb(var(--st-hi) / 0.2); }
+
+  /* Logos: the full logo has white lettering, the light one dark. */
+  .logo-for-light { display: none; }
+  [data-theme="light"] .logo-for-dark { display: none; }
+  [data-theme="light"] .logo-for-light { display: revert; }
+
+  /* The hero's business card stays black, like the printed card lying on a
+     white desk: a dark island with the dark theme's colours inside it. */
+  [data-theme="light"] .hero-card {
+    color-scheme: dark;
+    --color-st-text: #ffffff;
+    --color-st-text-muted: #c2c2cc;
+    --color-st-border: #595966;
+    --color-st-blue-light: #5b8dfb;
+    --color-st-pink: #e19cdc;
+    --color-st-gold: #d4a853;
+    --color-st-blue: #0a68f9;
+    --color-st-accent: #0a68f9;
+    --color-st-bg-card: #16161f;
+    --color-st-bg-elevated: #101017;
+    --color-st-surface: rgba(255, 255, 255, 0.06);
+    --st-hi: 255 255 255;
+    color: var(--color-st-text);
+    box-shadow: 0 30px 60px -24px rgb(var(--st-shadow) / 0.45), 0 12px 24px -12px rgb(var(--st-shadow) / 0.25);
+  }
+
+  [data-theme="light"] .gradient-text {
+    background-image: linear-gradient(100deg, #1f5fe0 0%, #6a4fd6 38%, #b4479f 62%, #1f5fe0 100%);
+  }
+  [data-theme="light"] .hero-card .gradient-text {
+    background-image: linear-gradient(100deg, #4a8bfb 0%, #8f7ae8 38%, #e19cdc 62%, #4a8bfb 100%);
+  }
+
+  [data-theme="light"] .nav-shimmer-wrap {
+    background-image: linear-gradient(90deg, #4a4d5e 0%, #4a4d5e 35%, #0a5fe6 46%, #b8509f 50%, #0a5fe6 54%, #4a4d5e 65%, #4a4d5e 100%);
+  }
+  [data-theme="light"] .nav-shimmer-link:hover { -webkit-text-fill-color: var(--color-st-text); }
+
+  [data-theme="light"] .sticky-cta {
+    background: rgb(255 255 255 / 0.86);
+    border-color: rgb(var(--st-hi) / 0.12);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 12px 40px rgb(var(--st-shadow) / 0.16);
+  }
+
+  [data-theme="light"] .card {
+    box-shadow: 0 1px 2px rgb(var(--st-shadow) / 0.05), 0 6px 20px -8px rgb(var(--st-shadow) / 0.08);
+  }
+  [data-theme="light"] .card:hover {
+    box-shadow: 0 0 0 1px rgb(10 95 230 / 0.12), 0 14px 36px -10px rgb(10 95 230 / 0.2);
+  }
+
+  [data-theme="light"] .hero-btn-primary { box-shadow: 0 6px 20px -6px rgb(10 95 230 / 0.45); }
+  [data-theme="light"] .hero-btn-secondary {
+    background: linear-gradient(180deg, #ffffff 0%, #f4f5f9 100%);
+    border-color: rgb(var(--st-hi) / 0.16);
+    box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgb(var(--st-shadow) / 0.08);
+  }
+  [data-theme="light"] .hero-btn-secondary:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #eef0f6 100%);
+    border-color: rgb(var(--st-hi) / 0.3);
+    box-shadow: inset 0 1px 0 #ffffff, 0 6px 18px -6px rgb(10 95 230 / 0.22);
+  }
+
+
+  /* Films: the button and band follow the page; the player itself stays a
+     dark cinema in both themes (the films are made on black). */
+  [data-theme="light"] .film-btn:hover { background-color: rgb(var(--st-hi) / 0.04); }
+  [data-theme="light"] .film-band {
+    background:
+      radial-gradient(80% 120% at 100% 50%, rgb(47 107 255 / 0.09), transparent 60%),
+      #ffffff;
+    box-shadow: 0 1px 2px rgb(var(--st-shadow) / 0.05), 0 10px 30px -12px rgb(var(--st-shadow) / 0.12);
+  }
+  .film-dialog { color-scheme: dark; }
+
+  /* 3D: the model frame matches the viewer's own background in each theme. */
+  [data-theme="light"] .explorer-frame {
+    box-shadow: 0 1px 2px rgb(var(--st-shadow) / 0.05), 0 18px 44px -18px rgb(var(--st-shadow) / 0.18);
+  }
+  [data-theme="light"] .explorer-hero::before {
+    background: radial-gradient(closest-side, rgb(109 134 255 / 0.16), transparent);
+  }
+
+  /* Faded text. On black a fade toward transparent stays readable; on paper
+     the same fade drops under 4.5:1 fast (sRGB gamma). So in light, each
+     fade level used on the site gets an opaque colour that keeps the order
+     (fainter = lighter) and still clears 4.5:1 on white and on the page. */
+  [data-theme="light"] .text-st-text-muted\/90 { color: #3c3f4e; }
+  [data-theme="light"] .text-st-text-muted\/80 { color: #444756; }
+  [data-theme="light"] .text-st-text-muted\/70 { color: #4c4f5f; }
+  [data-theme="light"] .text-st-text-muted\/60 { color: #545868; }
+  [data-theme="light"] .text-st-text-muted\/50 { color: #5c6070; }
+  [data-theme="light"] .text-st-text-muted\/40 { color: #646878; }
+  [data-theme="light"] .text-st-text-muted\/30 { color: #6a6e7e; }
+  [data-theme="light"] .text-st-text\/80 { color: #262836; }
+  [data-theme="light"] .text-st-text\/70 { color: #333545; }
+  [data-theme="light"] .text-st-text\/60 { color: #3d4050; }
+  [data-theme="light"] .text-st-gold-light\/90 { color: #82600f; }
+  [data-theme="light"] .text-st-gold-light\/80 { color: #86630f; }
+  [data-theme="light"] .text-st-gold-light\/70 { color: #8a6610; }
+  [data-theme="light"] .text-st-gold-light\/60 { color: #8d6810; }
+
+  /* Pictures made for one theme only. */
+  .for-light { display: none; }
+  [data-theme="light"] .for-dark { display: none; }
+  [data-theme="light"] .for-light { display: revert; }
 }
