@@ -10,6 +10,8 @@ export interface PageVideo {
   youtubeId: string;
   /** The same video voiced in another site language, by locale code. */
   byLocale?: Partial<Record<string, string>>;
+  /** A 16:9 version for wider screens (desktop); phones keep the 9:16 one. */
+  wide?: { youtubeId: string; byLocale?: Partial<Record<string, string>>; poster?: string };
   /** A still from the video shown behind the play button (path under public/). */
   poster?: string;
   /** Small label above the play button; default "Preview video". */
@@ -116,6 +118,7 @@ export const HOME_VIDEO: PageVideo = {
   youtubeId: "XXXXXXXXXXX",
   byLocale: {},
   poster: "/videos/a00-about-poster.webp",
+  wide: { youtubeId: "YYYYYYYYYYY", byLocale: {}, poster: "/videos/a00-about-wide-poster.webp" },
   title: "StarTech Innovation: custom software, built around how you work",
   heading: "StarTech in one minute",
   blurb:
@@ -128,6 +131,12 @@ export function videoIdFor(video: PageVideo, locale: string): string {
   return video.byLocale?.[locale] ?? video.youtubeId;
 }
 
+/** The 16:9 YouTube id for a site language, falling back to English. */
+export function wideIdFor(video: PageVideo, locale: string): string | undefined {
+  if (!video.wide) return undefined;
+  return video.wide.byLocale?.[locale] ?? video.wide.youtubeId;
+}
+
 /** True once the video is public, so the page may show it. */
 export function isVideoLive(video: PageVideo, now: Date = new Date()): boolean {
   return now.getTime() >= Date.parse(video.showFrom);
@@ -135,6 +144,10 @@ export function isVideoLive(video: PageVideo, now: Date = new Date()): boolean {
 
 export function youtubeEmbedUrl(youtubeId: string): string {
   return `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&playsinline=1&cc_load_policy=1`;
+}
+
+export function youtubeLongUrl(youtubeId: string): string {
+  return `https://www.youtube.com/watch?v=${youtubeId}`;
 }
 
 export function youtubeWatchUrl(youtubeId: string): string {

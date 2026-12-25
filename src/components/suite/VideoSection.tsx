@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useI18n } from "../../i18n";
-import { isVideoLive, PAGE_VIDEOS, type PageVideo, videoIdFor, youtubeEmbedUrl, youtubeWatchUrl } from "../../data/videos";
+import { isVideoLive, PAGE_VIDEOS, type PageVideo, videoIdFor, wideIdFor, youtubeEmbedUrl, youtubeLongUrl, youtubeWatchUrl } from "../../data/videos";
 import { NoProductLinks, ProductText } from "./ProductText";
 import { Reveal, Section, SectionHead } from "./ui";
 
@@ -16,10 +16,13 @@ export function VideoSection({ video: which, id = "video" }: { video: string | P
   // paint agree; the section appears right after.
   const [live, setLive] = useState(false);
   useEffect(() => {
-    if (video) setLive(isVideoLive(video));
+    // On the local dev server, show videos before their release time for review.
+    if (video) setLive(import.meta.env.DEV || isVideoLive(video));
   }, [video]);
   if (!video || !live) return null;
   const youtubeId = videoIdFor(video, locale);
+  const wideId = wideIdFor(video, locale);
+  if (wideId) return <WideLayout id={id} video={video} youtubeId={youtubeId} wideId={wideId} />;
 
   return (
     <Section id={id}>
@@ -45,10 +48,41 @@ export function VideoSection({ video: which, id = "video" }: { video: string | P
   );
 }
 
-function Player({ title, youtubeId, poster, label = "Preview video" }: { title: string; youtubeId: string; poster?: string; label?: string }) {
+/**
+ * A video with a 16:9 version: heading centred above a wide player on
+ * desktop; phones get the 9:16 player under the heading. Only the visible
+ * player can be pressed, and neither loads anything until it is.
+ */
+function WideLayout({ id, video, youtubeId, wideId }: { id: string; video: PageVideo; youtubeId: string; wideId: string }) {
+  return (
+    <Section id={id}>
+      <div className="mx-auto max-w-3xl text-center [&>div>div:first-child]:justify-center">
+        <SectionHead label="Video" title={video.heading} sub={video.blurb} />
+      </div>
+      <Reveal className="mx-auto mt-10 hidden w-full max-w-4xl md:block">
+        <Player title={video.title} youtubeId={wideId} poster={video.wide?.poster} label={video.label} wide />
+      </Reveal>
+      <Reveal className="mx-auto mt-8 w-full max-w-[300px] md:hidden">
+        <Player title={video.title} youtubeId={youtubeId} poster={video.poster} label={video.label} />
+      </Reveal>
+      <Reveal className="mt-6 text-center">
+        <a
+          href={youtubeLongUrl(wideId)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[44px] items-center text-[14px] text-st-blue-light underline-offset-4 hover:underline"
+        >
+          Also on YouTube
+        </a>
+      </Reveal>
+    </Section>
+  );
+}
+
+function Player({ title, youtubeId, poster, label = "Preview video", wide = false }: { title: string; youtubeId: string; poster?: string; label?: string; wide?: boolean }) {
   const [playing, setPlaying] = useState(false);
   return (
-    <div className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl border border-st-border bg-black">
+    <div className={`relative ${wide ? "aspect-video" : "aspect-[9/16]"} w-full overflow-hidden rounded-2xl border border-st-border bg-black`}>
       {playing ? (
         <iframe
           src={youtubeEmbedUrl(youtubeId)}
