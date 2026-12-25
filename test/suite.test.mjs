@@ -109,3 +109,19 @@ test("the video copy keeps the rules: no dollar amounts, no delivery weeks", asy
   assert.doesNotMatch(copy, /S\$|\$\d/);
   assert.doesNotMatch(copy, /\bweeks?\b/i);
 });
+
+test("every page video has a self-hosted film, played in the pop-up", async () => {
+  const { PAGE_VIDEOS } = await import("../src/data/videos.ts");
+  const { PAGE_FILMS, FILM, filmSources } = await import("../src/data/film.ts");
+  const { existsSync } = await import("node:fs");
+  for (const key of Object.keys(PAGE_VIDEOS)) {
+    const film = PAGE_FILMS[key];
+    assert.ok(film, `a film for ${key}`);
+    for (const lang of film.langs) {
+      const s = filmSources(film, lang);
+      for (const f of [s.tall, s.captions, s.poster.tall, s.wide, s.poster.wide].filter(Boolean))
+        assert.ok(existsSync(`public${f}`), `public${f}`);
+    }
+  }
+  assert.equal(filmSources(FILM, "fr").lang, "en");
+});

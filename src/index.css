@@ -1696,3 +1696,19 @@
     .film-close:hover { transform: none; }
   }
 }
+
+@layer components {
+  /* a page's film band (VideoSection.tsx): a quiet card with a big play button */
+  .film-band {
+    background:
+      radial-gradient(80% 120% at 100% 50%, rgb(47 107 255 / 0.10), transparent 60%),
+      rgb(255 255 255 / 0.015);
+  }
+  .film-btn-lg { gap: 1.1rem; padding: 0.75rem 1.25rem; }
+  .film-btn-lg .film-disc { width: 4rem; height: 4rem; }
+  .film-btn-lg .film-disc svg { width: 1.4rem; height: 1.4rem; }
+}
+@layer components {
+  .film-btn-lg > span:last-child > span:first-child { font-size: 16px; }
+  .film-btn-lg > span:last-child > span:last-child { font-size: 13px; }
+}

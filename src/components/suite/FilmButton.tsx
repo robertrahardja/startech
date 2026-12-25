@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { filmSources, FILM, isFilmLive } from "../../data/film";
+import { type Film, filmSources, FILM, isFilmLive } from "../../data/film";
 import { useI18n } from "../../i18n";
 
 /**
@@ -12,15 +12,20 @@ import { useI18n } from "../../i18n";
  */
 export function FilmButton() {
   const [live, setLive] = useState(false);
-  const [open, setOpen] = useState(false);
   useEffect(() => setLive(import.meta.env.DEV || isFilmLive()), []);
   if (!live) return null;
+  return <WatchButton film={FILM} label="Watch the film" sub={`StarTech in one minute · ${FILM.length}`} />;
+}
+
+/** A play button that opens `film` in the pop-up player. */
+export function WatchButton({ film, label, sub, large = false }: { film: Film; label: string; sub: string; large?: boolean }) {
+  const [open, setOpen] = useState(false);
   return (
     <>
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="film-btn group relative flex min-h-[44px] items-center justify-center gap-3.5 rounded-xl px-5 py-3 text-left sm:justify-start"
+        className={`film-btn group relative flex${large ? " film-btn-lg" : ""} min-h-[44px] items-center justify-center gap-3.5 rounded-xl px-5 py-3 text-left sm:justify-start`}
         aria-haspopup="dialog"
       >
         <span className="film-disc relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full">
@@ -29,23 +34,24 @@ export function FilmButton() {
           </svg>
         </span>
         <span className="flex flex-col leading-tight">
-          <span className="text-[14px] font-medium tracking-wide text-st-text sm:text-[13px]">Watch the film</span>
-          <span className="mt-0.5 text-[12px] text-st-text-muted sm:text-[11px]">StarTech in one minute · {FILM.length}</span>
+          <span className="text-[14px] font-medium tracking-wide text-st-text sm:text-[13px]">{label}</span>
+          <span className="mt-0.5 text-[12px] text-st-text-muted sm:text-[11px]">{sub}</span>
         </span>
       </button>
-      {open && <FilmDialog onClose={() => setOpen(false)} />}
+      {open && <FilmDialog film={film} onClose={() => setOpen(false)} />}
     </>
   );
 }
 
 const WIDE = "(min-aspect-ratio: 1/1)";
 
-function FilmDialog({ onClose }: { onClose: () => void }) {
+function FilmDialog({ film, onClose }: { film: Film; onClose: () => void }) {
   const { locale } = useI18n();
-  const src = filmSources(locale);
+  const src = filmSources(film, locale);
   const dialog = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const [wide, setWide] = useState(() => window.matchMedia(WIDE).matches);
+  const [wideScreen, setWide] = useState(() => window.matchMedia(WIDE).matches);
+  const wide = wideScreen && Boolean(src.wide);
   const [ended, setEnded] = useState(false);
   const [closing, setClosing] = useState(false);
 
@@ -105,7 +111,7 @@ function FilmDialog({ onClose }: { onClose: () => void }) {
   return (
     <dialog
       ref={dialog}
-      aria-label={FILM.title}
+      aria-label={film.title}
       className={`film-dialog ${closing ? "is-closing" : ""}`}
       onCancel={(e) => {
         e.preventDefault();
@@ -120,7 +126,7 @@ function FilmDialog({ onClose }: { onClose: () => void }) {
           key={wide ? "wide" : "tall"}
           ref={video}
           className="h-full w-full bg-black object-contain"
-          src={wide ? src.wide : src.tall}
+          src={wide && src.wide ? src.wide : src.tall}
           poster={wide ? src.poster.wide : src.poster.tall}
           controls
           playsInline
