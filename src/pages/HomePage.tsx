@@ -11,8 +11,6 @@ import {
 } from "../components/suite/sections";
 import { ArrowLink, EnglishPage, Section, SectionHead, StatusNote } from "../components/suite/ui";
 import { HOME, PREVIEW_FORM } from "../data/suite";
-import { HOME_VIDEO } from "../data/videos";
-import { VideoSection } from "../components/suite/VideoSection";
 
 /**
  * The homepage, built around StarTech Suite (Robert, 29 Nov 2026: the
@@ -37,7 +35,6 @@ export default function HomePage() {
   return (
     <EnglishPage>
       <SuiteHero />
-      <VideoSection video={HOME_VIDEO} id="about-video" />
 
       <Section id="suite">
         <SectionHead label={HOME.modules.eyebrow} title={HOME.modules.title} sub={HOME.modules.sub} />

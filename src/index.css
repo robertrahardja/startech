@@ -1590,3 +1590,109 @@
     outline-offset: 3px;
   }
 }
+
+/* ---- "Watch the film" button and pop-up player (FilmButton.tsx) ---------- */
+@layer components {
+  .film-btn {
+    transition: background-color 0.4s ease;
+  }
+  .film-btn:hover { background-color: rgb(255 255 255 / 0.04); }
+  .film-btn:focus-visible { outline: 2px solid #6d86ff; outline-offset: 3px; }
+
+  /* the play disc: brand gradient, a slow turning ring, a soft breathing glow */
+  .film-disc {
+    background: linear-gradient(135deg, #2f6bff, #c58ce0);
+    box-shadow: 0 0 0 0 rgb(125 120 255 / 0.45);
+    animation: film-breathe 2.8s ease-in-out infinite;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .film-disc::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 9999px;
+    background: conic-gradient(from 0deg, transparent 0 55%, rgb(214 168 79 / 0.9) 75%, transparent 92%);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+    animation: film-turn 3.2s linear infinite;
+  }
+  .film-btn:hover .film-disc { transform: scale(1.08); }
+
+  @keyframes film-turn { to { transform: rotate(360deg); } }
+  @keyframes film-breathe {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(125 120 255 / 0.35); }
+    50% { box-shadow: 0 0 0 10px rgb(125 120 255 / 0); }
+  }
+
+  /* the pop-up */
+  .film-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .film-dialog:not([open]) { display: none; }
+  .film-dialog::backdrop {
+    background:
+      radial-gradient(60% 60% at 50% 45%, rgb(47 107 255 / 0.18), transparent 70%),
+      rgb(3 3 8 / 0.82);
+    backdrop-filter: blur(14px) saturate(1.2);
+    animation: film-fade 0.35s ease both;
+  }
+  .film-dialog.is-closing::backdrop { animation: film-fade 0.22s ease reverse both; }
+
+  /* the picture: as large as the screen allows, in its own shape */
+  .film-frame {
+    position: relative;
+    border-radius: 18px;
+    overflow: visible;
+    background: #000;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.08),
+      0 30px 120px -20px rgb(47 107 255 / 0.45),
+      0 10px 40px rgb(0 0 0 / 0.6);
+    animation: film-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .film-frame > video, .film-frame > .film-end { border-radius: 18px; }
+  .film-frame.is-wide { aspect-ratio: 16 / 9; width: min(92vw, calc(84dvh * 16 / 9)); }
+  .film-frame.is-tall { aspect-ratio: 9 / 16; height: min(84dvh, calc(92vw * 16 / 9)); }
+  .film-dialog.is-closing .film-frame { animation: film-out 0.22s ease both; }
+
+  .film-close {
+    top: -56px;
+    right: 0;
+    color: #fff;
+    background: rgb(255 255 255 / 0.08);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    backdrop-filter: blur(8px);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+  .film-close:hover { background: rgb(255 255 255 / 0.16); transform: rotate(90deg); }
+  .film-close:focus-visible { outline: 2px solid #6d86ff; outline-offset: 2px; }
+  /* on a phone the picture fills the height: put the close button inside */
+  .film-frame.is-tall .film-close { top: 12px; right: 12px; background: rgb(0 0 0 / 0.45); }
+  @media (max-height: 520px) { .film-frame.is-wide .film-close { top: 12px; right: 12px; background: rgb(0 0 0 / 0.45); } }
+
+  .film-end { animation: film-fade 0.4s ease both; }
+
+  @keyframes film-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes film-in {
+    from { opacity: 0; transform: translateY(18px) scale(0.94); filter: blur(6px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes film-out { to { opacity: 0; transform: scale(0.97); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .film-disc, .film-disc::before, .film-frame, .film-dialog::backdrop, .film-end { animation: none !important; }
+    .film-close:hover { transform: none; }
+  }
+}

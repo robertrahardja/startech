@@ -1,3 +1,4 @@
+import { FilmButton } from "./FilmButton";
 import type { CSSProperties } from "react";
 import Link from "../solutions/Link";
 import { HOME, STATUS } from "../../data/suite";
@@ -104,6 +105,7 @@ export default function SuiteHero() {
               >
                 <span className="relative z-10">{hero.secondary}</span>
               </Link>
+              <FilmButton />
             </div>
 
             <p
