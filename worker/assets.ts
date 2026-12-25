@@ -14,6 +14,15 @@ export async function serveAsset(request: Request, env: Env, url: URL): Promise<
   for (const [key, value] of Object.entries(SECURITY_HEADERS)) {
     headers.set(key, value);
   }
+  // The 3D demos (public/demos/) are shown inside our own pages in an
+  // iframe, so they may be framed by this site only.
+  if (url.pathname.startsWith("/demos/")) {
+    headers.set("X-Frame-Options", "SAMEORIGIN");
+    headers.set(
+      "Content-Security-Policy",
+      (headers.get("Content-Security-Policy") ?? "").replace("frame-ancestors 'none'", "frame-ancestors 'self'"),
+    );
+  }
   // Font filenames are not content-hashed the way the bundle's are, so
   // they need an explicit long cache. They only change when the typeface
   // itself is replaced, at which point the filename changes too.

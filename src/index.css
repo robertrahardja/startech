@@ -1712,3 +1712,20 @@
   .film-btn-lg > span:last-child > span:first-child { font-size: 16px; }
   .film-btn-lg > span:last-child > span:last-child { font-size: 13px; }
 }
+
+@layer components {
+  /* the /3d live demo frame: tall on desktop, near full height on phones */
+  .explorer-frame { height: min(78vh, 760px); min-height: 520px; }
+  @media (max-width: 767px) { .explorer-frame { height: 82svh; min-height: 560px; } }
+}
+@layer components {
+  /* the /3d hero picture: a soft glow behind, a slow float */
+  .explorer-hero::before {
+    content: ""; position: absolute; inset: 10% 5%; border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(109 134 255 / 0.22), transparent);
+    filter: blur(20px);
+  }
+  .explorer-hero img { animation: explorer-float 7s ease-in-out infinite; }
+  @keyframes explorer-float { 50% { transform: translateY(-10px) rotate(-0.6deg); } }
+  @media (prefers-reduced-motion: reduce) { .explorer-hero img { animation: none; } }
+}

@@ -145,19 +145,22 @@ export function PageIntro({
   title,
   intro,
   children,
+  aside,
 }: {
   breadcrumb?: ReactNode;
   eyebrow: ReactNode;
   title: string;
   intro: string;
   children?: ReactNode;
+  /** A picture beside the text on large screens (below it on phones). */
+  aside?: ReactNode;
 }) {
   return (
     <section className="relative overflow-hidden pt-32 pb-12 sm:pt-40 sm:pb-16">
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div className="glow-breathe absolute -top-40 -left-20 h-[520px] w-[760px] rounded-full bg-st-blue/[0.11] blur-[150px]" />
       </div>
-      <div className="relative mx-auto max-w-7xl px-6 sm:px-8">
+      <div className={`relative mx-auto max-w-7xl px-6 sm:px-8${aside ? " grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : ""}`}>
         <Reveal className="max-w-3xl">
           {breadcrumb}
           <SectionLabel>{typeof eyebrow === "string" ? <ProductText>{eyebrow}</ProductText> : eyebrow}</SectionLabel>
@@ -172,6 +175,7 @@ export function PageIntro({
           </p>
           {children}
         </Reveal>
+        {aside}
       </div>
     </section>
   );

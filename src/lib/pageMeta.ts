@@ -11,6 +11,7 @@
 // so they are marked englishOnly: their canonical URL is the English one,
 // they announce no translations (hreflang), and the sitemap lists them once.
 
+import { EXPLORER } from "../data/explorer";
 import { en } from "../i18n/en";
 import { SOLUTIONS } from "../components/solutions/solutionsData";
 import { CUSTOM, GRANTS_PAGE, INDUSTRIES, MODULES, SUITE_PAGE } from "../data/suite";
@@ -73,6 +74,8 @@ function pageMetaWithMarks(page: Page): PageMeta {
       return { title: titled("Grants for StarTech Suite"), description: GRANTS_PAGE.description, route: "/grants", indexable: true, englishOnly: true };
     case "custom":
       return { title: titled("Customising and custom builds"), description: CUSTOM.description, route: "/custom", indexable: true, englishOnly: true };
+    case "explorer":
+      return { title: titled("3D product explorer"), description: EXPLORER.intro, route: "/3d", indexable: true, englishOnly: true };
     case "solutions-index":
       return { title: titled(SOLUTIONS_TITLE), description: SOLUTIONS_DESCRIPTION, route: "/solutions", indexable: true };
     case "solution-page":

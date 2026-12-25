@@ -78,6 +78,9 @@ export default function CustomPage() {
           <div className="mt-3">
             <ArrowLink href="/#work">See the work</ArrowLink>
           </div>
+          <div className="mt-2">
+            <ArrowLink href="/3d">New: 3D product explorer, from your CAD files</ArrowLink>
+          </div>
         </Reveal>
       </Section>
 

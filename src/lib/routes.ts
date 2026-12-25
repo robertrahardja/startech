@@ -18,6 +18,7 @@ export type Page =
   | { type: "industry"; industry: Industry }
   | { type: "grants" }
   | { type: "custom" }
+  | { type: "explorer" }
   | { type: "solutions-index" }
   | { type: "solution-page"; solution: Solution };
 
@@ -89,6 +90,11 @@ export function resolvePage(pathname: string): Page {
   // What each grant pays, and how applying works.
   if (pathname === "/grants") {
     return { type: "grants" };
+  }
+
+  // The 3D product explorer service.
+  if (pathname === "/3d") {
+    return { type: "explorer" };
   }
 
   // Customising the Suite, and custom builds.
