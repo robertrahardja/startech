@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Demo3D } from "../components/suite/Demo3D";
 import Contact from "../components/Contact";
 import { WatchButton } from "../components/suite/FilmButton";
 import { EnglishPage, PageActions, PageIntro, Reveal, Section, SectionHead, Bullets } from "../components/suite/ui";
@@ -33,7 +33,7 @@ export default function ProductExplorerPage() {
       <Section id="demo">
         <SectionHead label="Live demo" title={EXPLORER.demo.title} sub={EXPLORER.demo.sub} />
         <Reveal className="mt-10">
-          <Demo />
+          <Demo3D src="/demos/motor/index.html" poster="/demos/motor/poster.webp" title="Interactive 3D demo: motor and bracket, 18 parts" cta="Open the 3D model" sub="Loads about 2 MB · works on phones" />
         </Reveal>
         <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-[13px] text-st-text-muted">
           {EXPLORER.demo.tips.map((t) => (
@@ -93,39 +93,5 @@ export default function ProductExplorerPage() {
 
       <Contact copy={EXPLORER_FORM} topic="custom" />
     </EnglishPage>
-  );
-}
-
-/** The viewer loads on request: a poster with a button, then the iframe. */
-function Demo() {
-  const [on, setOn] = useState(false);
-  return (
-    <div className="explorer-frame relative overflow-hidden rounded-2xl border border-st-border bg-[#07070c]">
-      {on ? (
-        <iframe
-          src="/demos/motor/index.html"
-          title="Interactive 3D demo: motor and bracket, 18 parts"
-          className="absolute inset-0 h-full w-full"
-          loading="eager"
-        />
-      ) : (
-        <button
-          type="button"
-          onClick={() => setOn(true)}
-          className="group absolute inset-0 flex h-full w-full flex-col items-center justify-center gap-6 text-center"
-        >
-          <img src="/demos/motor/poster.webp" alt="" className="absolute inset-0 h-full w-full object-contain opacity-60 transition-opacity duration-500 group-hover:opacity-80" />
-          <span className="film-disc relative flex h-16 w-16 items-center justify-center rounded-full">
-            <svg viewBox="0 0 24 24" aria-hidden="true" className="relative z-10 h-6 w-6 fill-none stroke-white" strokeWidth={1.8}>
-              <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Zm0 0v18M4 7.5l8 4.5 8-4.5" strokeLinejoin="round" />
-            </svg>
-          </span>
-          <span className="relative">
-            <span className="block font-display text-3xl text-st-text">Open the 3D model</span>
-            <span className="mt-1 block text-[13px] text-st-text-muted">Loads about 4 MB · works on phones</span>
-          </span>
-        </button>
-      )}
-    </div>
   );
 }

@@ -3,6 +3,7 @@ import { ProductText } from "../components/suite/ProductText";
 import Link from "../components/solutions/Link";
 import { ModuleCards, WaysToBuy } from "../components/suite/sections";
 import { VideoSection } from "../components/suite/VideoSection";
+import { Demo3D } from "../components/suite/Demo3D";
 import {
   ArrowLink,
   EnglishPage,
@@ -30,6 +31,17 @@ export default function SuitePage() {
         <PageActions secondary={{ href: "/grants", label: "See what grants pay" }} />
         <StatusNote long />
       </PageIntro>
+
+      <Section id="layers">
+        <SectionHead
+          label="In 3D"
+          title="See how the system fits together."
+          sub="Shared records at the base, one login on top, the modules on that, and what is built for you alongside. Take it apart, then click a module to open its page."
+        />
+        <Reveal className="mt-10">
+          <Demo3D src="/demos/suite/index.html" poster="/demos/suite/poster.webp" title="StarTech Suite in 3D: shared records, one login, eight modules and a custom part" cta="Open the 3D view" sub="Click any module to open its page" />
+        </Reveal>
+      </Section>
 
       <VideoSection video="suite" />
 
