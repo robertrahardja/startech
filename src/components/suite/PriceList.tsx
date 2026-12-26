@@ -1,4 +1,5 @@
-import { PRICES_FINAL, type PriceLine } from "../../data/suite";
+import { type PriceLine } from "../../data/suite";
+import { useSuite, useTr } from "../../i18n/suiteText";
 import { ProductText } from "./ProductText";
 
 /**
@@ -7,6 +8,7 @@ import { ProductText } from "./ProductText";
  * a quote.
  */
 export function PriceList({ lines }: { lines: PriceLine[] }) {
+  const tr = useTr();
   return (
     <ul className="divide-y divide-st-border border-y border-st-border">
       {lines.map((line) => (
@@ -24,7 +26,7 @@ export function PriceList({ lines }: { lines: PriceLine[] }) {
               </p>
             )}
             {line.grant && (
-              <p className="mt-1 text-[12.5px] leading-[1.6] text-st-gold-light/90">Grant: <ProductText>{line.grant}</ProductText></p>
+              <p className="mt-1 text-[12.5px] leading-[1.6] text-st-gold-light/90">{tr("Grant:")} <ProductText>{line.grant}</ProductText></p>
             )}
           </div>
           <div className="min-w-0 sm:text-right">
@@ -44,5 +46,6 @@ export function PriceList({ lines }: { lines: PriceLine[] }) {
 
 /** StarTech is not GST-registered: say so under every price list. */
 export function PricesFinal() {
+  const { PRICES_FINAL } = useSuite();
   return <p className="mt-4 text-[13px] leading-[1.6] text-st-text-muted">{PRICES_FINAL}</p>;
 }

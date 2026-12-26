@@ -10,7 +10,7 @@ import {
   WaysToBuy,
 } from "../components/suite/sections";
 import { ArrowLink, EnglishPage, Section, SectionHead, StatusNote } from "../components/suite/ui";
-import { HOME, PREVIEW_FORM } from "../data/suite";
+import { useSuite } from "../i18n/suiteText";
 
 /**
  * The homepage, built around StarTech Suite (Robert, 29 Nov 2026: the
@@ -32,6 +32,7 @@ import { HOME, PREVIEW_FORM } from "../data/suite";
  * old objections and the capability deck section.
  */
 export default function HomePage() {
+  const { HOME, PREVIEW_FORM } = useSuite();
   return (
     <EnglishPage>
       <SuiteHero />

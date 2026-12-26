@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import * as suite from "../src/data/suite.ts";
 import { plainProductText, productSegments, selfTarget } from "../src/lib/productLinks.ts";
-import { pageMeta, ENGLISH_ONLY_ROUTES } from "../src/lib/pageMeta.ts";
+import { pageMeta, SUITE_ROUTES } from "../src/lib/pageMeta.ts";
 import { resolvePage } from "../src/lib/routes.ts";
 
 // Product names as links (src/lib/productLinks.ts): full names always, bare
@@ -63,7 +63,7 @@ test("ordinary words never link", () => {
 
 test("plain text drops the marks; titles and meta descriptions carry none", () => {
   assert.equal(plainProductText("StarTech Suite with {Fleet}: {Bookings} and {Dispatch}"), "StarTech Suite with Fleet: Bookings and Dispatch");
-  for (const route of ENGLISH_ONLY_ROUTES) {
+  for (const route of SUITE_ROUTES) {
     const meta = pageMeta(resolvePage(route));
     assert.doesNotMatch(`${meta.title} ${meta.description}`, /[{}]/, route);
   }

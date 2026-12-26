@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import * as suite from "../src/data/suite.ts";
-import { ENGLISH_ONLY_ROUTES, INDEXED_ROUTES, pageMeta } from "../src/lib/pageMeta.ts";
+import { ENGLISH_ONLY_ROUTES, INDEXED_ROUTES, SUITE_ROUTES, pageMeta } from "../src/lib/pageMeta.ts";
 import { resolvePage } from "../src/lib/routes.ts";
 
 // The StarTech Suite pages (src/data/suite.ts): every route resolves, the
@@ -27,13 +27,15 @@ test("every part and industry has its own page; unknown slugs fall back to the h
   assert.equal(resolvePage("/industries/nope").type, "home");
 });
 
-test("the Suite pages have their own title and description, and are listed once, in English", () => {
-  for (const route of ENGLISH_ONLY_ROUTES) {
+test("the Suite pages have their own title and description, and are listed in every locale", () => {
+  // Translated by dictionary since 26 Dec 2026 (src/i18n/suite/).
+  assert.deepEqual(ENGLISH_ONLY_ROUTES, []);
+  for (const route of SUITE_ROUTES) {
     const meta = pageMeta(resolvePage(route));
     assert.equal(meta.route, route);
-    assert.equal(meta.englishOnly, true, route);
+    assert.ok(!meta.englishOnly, route);
     assert.ok(meta.description.length <= 240, `${route}: description is ${meta.description.length} characters`);
-    assert.ok(!INDEXED_ROUTES.includes(route), route);
+    assert.ok(INDEXED_ROUTES.includes(route), route);
   }
   assert.match(pageMeta({ type: "home" }).title, /Custom software, built around how you work\./);
 });

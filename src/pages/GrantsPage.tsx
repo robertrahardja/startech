@@ -11,7 +11,7 @@ import {
   Section,
   SectionHead,
 } from "../components/suite/ui";
-import { GRANTS, GRANTS_PAGE, GRANT_RULES, GRANT_STEPS, PREVIEW_FORM } from "../data/suite";
+import { useSuite, useTr } from "../i18n/suiteText";
 
 const EXTERNAL =
   "inline-flex min-h-[44px] items-center underline underline-offset-4 decoration-st-border hover:text-st-text hover:decoration-st-text";
@@ -23,10 +23,12 @@ const EXTERNAL =
  * "grants stack" (suite-positioning.md).
  */
 export default function GrantsPage() {
+  const { GRANTS, GRANTS_PAGE, GRANT_RULES, GRANT_STEPS, PREVIEW_FORM } = useSuite();
+  const tr = useTr();
   return (
     <EnglishPage>
       <PageIntro eyebrow={GRANTS_PAGE.eyebrow} title={GRANTS_PAGE.headline} intro={GRANTS_PAGE.intro}>
-        <PageActions secondary={{ href: "#which", label: "See which grant fits" }} />
+        <PageActions secondary={{ href: "#which", label: tr("See which grant fits") }} />
       </PageIntro>
 
       <VideoSection video="grants" />
@@ -79,7 +81,7 @@ export default function GrantsPage() {
       </Section>
 
       <Section>
-        <SectionHead label="Good to know" title={GRANTS_PAGE.rulesTitle} />
+        <SectionHead label={tr("Good to know")} title={GRANTS_PAGE.rulesTitle} />
         <div className="mt-8 max-w-3xl">
           <Bullets items={GRANT_RULES} />
           <p className="mt-8 border-t border-st-border pt-5 text-[13.5px] leading-[1.7] text-st-text-muted">

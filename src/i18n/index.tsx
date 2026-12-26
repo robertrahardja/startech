@@ -38,26 +38,63 @@ const LOADERS: Record<Exclude<Locale, "en">, () => Promise<Messages>> = {
 const CATALOGUES: Partial<Record<Locale, Messages>> = { en };
 
 /**
+ * The main pages' copy (StarTech Suite, the modules, industries, grants,
+ * custom work, 3D) lives in data/suite.ts and data/explorer.ts, in English.
+ * Each language has a dictionary from every English sentence to its
+ * translation (src/i18n/suite/<locale>.json, built from
+ * suite/strings.en.json); i18n/suiteText.tsx applies it. Loaded with the
+ * catalogue, as its own chunk.
+ */
+export type SuiteDictionary = Record<string, string>;
+const SUITE_LOADERS: Record<Exclude<Locale, "en">, () => Promise<SuiteDictionary>> = {
+  ja: () => import("./suite/ja.json").then((m) => m.default),
+  ko: () => import("./suite/ko.json").then((m) => m.default),
+  "zh-Hans": () => import("./suite/zh-Hans.json").then((m) => m.default),
+  "zh-Hant": () => import("./suite/zh-Hant.json").then((m) => m.default),
+  es: () => import("./suite/es.json").then((m) => m.default),
+  pt: () => import("./suite/pt.json").then((m) => m.default),
+};
+const SUITE_DICTS: Partial<Record<Locale, SuiteDictionary>> = {};
+
+/** The locale's dictionary, if loaded (null for English). */
+export function suiteDictionary(locale: Locale): SuiteDictionary | null {
+  return SUITE_DICTS[locale] ?? null;
+}
+
+/**
  * Resolves one locale's strings, caching the result. Call before rendering:
  * the provider reads synchronously and falls back to English if a catalogue
  * is somehow missing, which would otherwise show English under a translated
  * URL.
  */
 export async function loadCatalogue(locale: Locale): Promise<void> {
-  if (CATALOGUES[locale]) return;
-  const load = LOADERS[locale as Exclude<Locale, "en">];
-  if (!load) return;
-  try {
-    CATALOGUES[locale] = await load();
-  } catch {
-    // A failed chunk should degrade to English, not a blank page.
-  }
+  if (locale === "en") return;
+  const key = locale as Exclude<Locale, "en">;
+  await Promise.all([
+    CATALOGUES[locale]
+      ? undefined
+      : LOADERS[key]?.().then(
+          (m) => void (CATALOGUES[locale] = m),
+          // A failed chunk should degrade to English, not a blank page.
+          () => undefined,
+        ),
+    SUITE_DICTS[locale]
+      ? undefined
+      : SUITE_LOADERS[key]?.().then(
+          (d) => void (SUITE_DICTS[locale] = d),
+          // Without it the main pages show in English, with a note saying so.
+          () => undefined,
+        ),
+  ]);
 }
 
 interface I18nValue {
   locale: Locale;
   /** The strings for the active locale. */
   t: Messages;
+  /** The main pages' copy, English sentence to translation; null in English
+   *  or if the language's dictionary did not load. */
+  suite: SuiteDictionary | null;
   /** Rewrites a path into the active locale. */
   path: (to: string) => string;
 }
@@ -65,6 +102,7 @@ interface I18nValue {
 const I18nContext = createContext<I18nValue>({
   locale: DEFAULT_LOCALE,
   t: en,
+  suite: null,
   path: (to) => to,
 });
 
@@ -117,6 +155,7 @@ export function I18nProvider({
     () => ({
       locale,
       t: CATALOGUES[locale] ?? en,
+      suite: SUITE_DICTS[locale] ?? null,
       path: (to: string) => localePath(locale, to),
     }),
     [locale]
@@ -139,6 +178,6 @@ export function useI18n(): I18nValue {
  */
 export function EnglishStrings({ children }: { children: ReactNode }) {
   const parent = useContext(I18nContext);
-  const value = useMemo<I18nValue>(() => ({ ...parent, t: en }), [parent]);
+  const value = useMemo<I18nValue>(() => ({ ...parent, t: en, suite: null }), [parent]);
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }

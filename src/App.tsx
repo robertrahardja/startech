@@ -9,7 +9,7 @@ import SplashScreen from "./components/SplashScreen";
 import { useCurrentPage } from "./lib/router";
 import { pageMeta } from "./lib/pageMeta";
 import type { Page } from "./lib/routes";
-import { I18nProvider } from "./i18n";
+import { I18nProvider, suiteDictionary } from "./i18n";
 import LanguageHint from "./components/LanguageHint";
 import { AI_CHAT_ENABLED } from "./lib/features";
 import { ProductLinkScope } from "./components/suite/ProductText";
@@ -85,7 +85,10 @@ export default function App() {
   // it from the same table after a client-side navigation, so the last
   // page's title never lingers. The flyer, InvoiceNow, Singpass, charities,
   // testimonial and updates pages set theirs, in the visitor's language.
-  const meta = pageMeta(page);
+  // The visitor's dictionary for the main pages' titles (loaded with the
+  // catalogue before the first render; English needs none).
+  const dict = suiteDictionary(locale);
+  const meta = pageMeta(page, dict ? (s: string) => dict[s] ?? s : undefined);
   useEffect(() => {
     if (TITLED_FROM_META.has(page.type)) {
       document.title = meta.title;

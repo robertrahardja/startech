@@ -516,12 +516,48 @@ The site ships in seven: English (unprefixed), plus `/ja/`, `/ko/`,
 `/zh-Hans/`, `/zh-Hant/`, `/es/` and `/pt/`.
 
 **The six translations have not had a native review.** Every catalogue file
-says so in its header. Get them reviewed before advertising a locale.
+says so in its header; the main pages' dictionaries are JSON, so their
+status is recorded below. Get them reviewed before advertising a locale.
 
 `/solutions/*` is still English only — 219 strings in
 `src/components/solutions/solutionsData.ts`, which is a flat array with the
 copy baked in and no place for translations to live. Translating it means
 restructuring that file and its four consumers first.
+
+### The main pages: one dictionary per language (26 Dec 2026)
+
+The homepage, `/suite`, the eight module pages, the four industry pages,
+`/grants`, `/custom` and `/3d` were English only until 26 Dec 2026. Their
+copy stays written once, in English, in `src/data/suite.ts`,
+`explorer.ts`, `film.ts` and `videos.ts`. Each language has a dictionary
+from every English sentence to its translation:
+`src/i18n/suite/<locale>.json`.
+
+**These dictionaries are machine translations, not yet reviewed by a
+native speaker.** The same goes for the module and grant films in those
+languages (see the video pipeline's `media-index.md`). Get them reviewed
+before advertising a locale.
+
+- Components read the copy through `useSuite()` (in
+  `src/i18n/suiteText.tsx`) instead of importing it, and wrap any English
+  they write themselves in `tr("...")`.
+- A sentence missing from a dictionary stays English, so a page never
+  breaks over a missing line.
+- `{Fleet}`-style link marks and `%name%` placeholders pass through
+  unchanged.
+- A highlighted key phrase (`src/data/keyPhrases.ts`) must appear word for
+  word inside the translation of its sentence.
+
+After changing any English copy on these pages:
+
+```bash
+node --import ./scripts/test-hooks.mjs scripts/suite-strings.mjs  # sentence list
+node scripts/check-suite-dict.mjs ja     # what each language is missing
+```
+
+`test/suite-i18n.test.mjs` fails until every dictionary covers every
+sentence. A changed English sentence is a new key, so its old translation
+drops out.
 
 ### Where the strings live
 

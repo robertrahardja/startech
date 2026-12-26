@@ -2316,3 +2316,18 @@
     to   { --band-shift: 22%; }
   }
 }
+
+/* Japanese, Chinese and Korean have no italics: the browser slants the
+   glyphs instead, which reads as a mistake to native readers. Those pages set
+   italic text upright; the gradient and colour that mark it stay. The films
+   already do the same (26 Dec 2026). */
+@layer utilities {
+  :lang(ja) .italic,
+  :lang(zh) .italic,
+  :lang(ko) .italic,
+  :lang(ja) em,
+  :lang(zh) em,
+  :lang(ko) em {
+    font-style: normal;
+  }
+}

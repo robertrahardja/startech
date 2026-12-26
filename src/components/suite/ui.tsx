@@ -3,7 +3,8 @@ import { useInView } from "../../hooks/useInView";
 import { EnglishStrings, useI18n } from "../../i18n";
 import { LOCALE_META } from "../../i18n/locales";
 import Link from "../solutions/Link";
-import { getModule, STATUS, type ModuleSlug } from "../../data/suite";
+import { getModule, type ModuleSlug } from "../../data/suite";
+import { useSuite, useTr } from "../../i18n/suiteText";
 import { ProductText } from "./ProductText";
 import LightMesh from "../LightMesh";
 
@@ -185,10 +186,11 @@ export function PageIntro({
 
 /** The two buttons every Suite page opens with. */
 export function PageActions({ secondary }: { secondary: { href: string; label: string } }) {
+  const tr = useTr();
   return (
     <div className="mt-8 flex flex-col gap-3 sm:flex-row">
       <ButtonLink href="#contact" primary>
-        Book a preview
+        {tr("Book a preview")}
       </ButtonLink>
       <ButtonLink href={secondary.href}>{secondary.label}</ButtonLink>
     </div>
@@ -197,6 +199,7 @@ export function PageActions({ secondary }: { secondary: { href: string; label: s
 
 /** What exists today, said on every page (suite-positioning.md). */
 export function StatusNote({ long = false, className = "mt-6" }: { long?: boolean; className?: string }) {
+  const { STATUS } = useSuite();
   return (
     <p className={`flex items-start gap-3 text-[13px] leading-[1.6] text-st-text-muted ${className}`}>
       <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-st-gold-light" />
@@ -240,14 +243,15 @@ export function ModulePills({ slugs }: { slugs: ModuleSlug[] }) {
 }
 
 /**
- * A page written in English only so far. In the other locales it says so in
- * the visitor's language, marks the content as English for screen readers
- * and search engines, and gives reused components the English strings, so
- * the page never mixes languages inside its content.
+ * One of the main pages (Suite, modules, industries, grants, custom, 3D).
+ * They are translated through the language's dictionary (i18n/suiteText);
+ * if that dictionary did not load, the page says it is in English, marks the
+ * content as English for screen readers and search engines, and gives reused
+ * components the English strings, so it never mixes languages.
  */
 export function EnglishPage({ children }: { children: ReactNode }) {
-  const { t, locale } = useI18n();
-  if (locale === "en") return <>{children}</>;
+  const { t, locale, suite } = useI18n();
+  if (locale === "en" || suite) return <>{children}</>;
   return (
     <>
       {/* Below the fixed header, in the page's flow. The content after it

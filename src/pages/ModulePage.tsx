@@ -17,7 +17,8 @@ import {
   SectionHead,
   StatusNote,
 } from "../components/suite/ui";
-import { BUNDLE_TERMS, PREVIEW_FORM, type SuiteModule } from "../data/suite";
+import { type SuiteModule } from "../data/suite";
+import { useSuite, useTr, useTranslated } from "../i18n/suiteText";
 
 /** Parts sold in a bundle, whose price runs on as a monthly fee from month 13. */
 const IN_BUNDLES = new Set(["bookings", "dispatch", "fleet", "reports"]);
@@ -26,12 +27,15 @@ const IN_BUNDLES = new Set(["bookings", "dispatch", "fleet", "reports"]);
  * /suite/<part>: who it is for, the problem it solves, what version 1
  * includes, what can be customised, and its price and grant.
  */
-export default function ModulePage({ module: m }: { module: SuiteModule }) {
+export default function ModulePage({ module }: { module: SuiteModule }) {
+  const m = useTranslated(module);
+  const { BUNDLE_TERMS, PREVIEW_FORM } = useSuite();
+  const tr = useTr();
   return (
     <EnglishPage>
       <PageIntro
           breadcrumb={
-            <nav aria-label="Breadcrumb" className="product-calm -mt-3 mb-4 text-[13px] text-st-text-muted">
+            <nav aria-label={tr("Breadcrumb")} className="product-calm -mt-3 mb-4 text-[13px] text-st-text-muted">
               <Link
                 href="/suite"
                 className="inline-flex min-h-[44px] items-center text-st-text-muted underline-offset-4 hover:text-st-text hover:underline"
@@ -49,24 +53,24 @@ export default function ModulePage({ module: m }: { module: SuiteModule }) {
           eyebrow={
             <span className="inline-flex items-center gap-2">
               <ModuleIcon slug={m.slug} className="h-4 w-4" />
-              <ProductText>{`StarTech ${m.name} · ${m.category}${m.addOn ? " · Add-on" : ""}`}</ProductText>
+              <ProductText>{`StarTech ${m.name} · ${m.category}${m.addOn ? ` · ${tr("Add-on")}` : ""}`}</ProductText>
             </span>
           }
           title={m.headline}
           intro={m.plain}
         >
-          <PageActions secondary={{ href: "#price", label: "Price and grant" }} />
+          <PageActions secondary={{ href: "#price", label: tr("Price and grant") }} />
           <StatusNote long />
         </PageIntro>
 
       <Section id="overview">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-14">
           <Reveal className="min-w-0">
-            <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.02em] text-st-text">Who it is for</h2>
+            <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.02em] text-st-text">{tr("Who it is for")}</h2>
             <Bullets items={m.forWho} className="mt-6" />
           </Reveal>
           <Reveal className="min-w-0">
-            <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.02em] text-st-text">The problem it solves</h2>
+            <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.02em] text-st-text">{tr("The problem it solves")}</h2>
             <p className="mt-6 text-[16px] leading-[1.7] text-st-text-muted"><ProductText>{m.problem}</ProductText></p>
           </Reveal>
         </div>
@@ -77,7 +81,7 @@ export default function ModulePage({ module: m }: { module: SuiteModule }) {
       <Section>
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-14">
           <Reveal className="card min-w-0 rounded-2xl p-6 sm:p-8">
-            <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.02em] text-st-text">What version 1 includes</h2>
+            <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.02em] text-st-text">{tr("What version 1 includes")}</h2>
             <ol className="mt-6 space-y-4">
               {m.version1.map((item, i) => (
                 <li key={item} className="flex items-start gap-4">
@@ -88,20 +92,20 @@ export default function ModulePage({ module: m }: { module: SuiteModule }) {
             </ol>
           </Reveal>
           <Reveal className="min-w-0">
-            <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.02em] text-st-text">What can be customised</h2>
+            <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.02em] text-st-text">{tr("What can be customised")}</h2>
             <Bullets items={m.customise} className="mt-6" />
             <p className="mt-5 text-[13.5px] leading-[1.6] text-st-text-muted">
-              Customising is quoted per job, in the same quote.
+              {tr("Customising is quoted per job, in the same quote.")}
             </p>
             <div className="mt-2">
-              <ArrowLink href="/custom">Customising and custom builds</ArrowLink>
+              <ArrowLink href="/custom">{tr("Customising and custom builds")}</ArrowLink>
             </div>
           </Reveal>
         </div>
       </Section>
 
       <Section id="price">
-        <SectionHead label="Price and grant" title={`How StarTech ${m.name} is priced`} />
+        <SectionHead label={tr("Price and grant")} title={tr("How StarTech %name% is priced").replace("%name%", m.name)} />
         <div className="mt-8 max-w-4xl">
           <PriceList lines={m.prices} />
           {m.priceNotes.length > 0 && <Bullets items={m.priceNotes} className="mt-6" />}
@@ -112,14 +116,14 @@ export default function ModulePage({ module: m }: { module: SuiteModule }) {
           )}
           <PricesFinal />
           <div className="mt-2">
-            <ArrowLink href="/grants">How the grants work</ArrowLink>
+            <ArrowLink href="/grants">{tr("How the grants work")}</ArrowLink>
           </div>
         </div>
       </Section>
 
       <Section>
         <Reveal>
-          <h2 className="font-display text-2xl leading-[1.2] tracking-[-0.02em] text-st-text">Works well with</h2>
+          <h2 className="font-display text-2xl leading-[1.2] tracking-[-0.02em] text-st-text">{tr("Works well with")}</h2>
           <div className="mt-5">
             <ModulePills slugs={m.related} />
           </div>

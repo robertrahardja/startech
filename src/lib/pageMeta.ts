@@ -3,13 +3,13 @@
 // and link previews (which do not run the app) see the right ones; the app
 // sets the same title after a client-side navigation.
 //
-// English only for now: a translated page is served with its English title
-// and description until the Worker learns the other locales.
+// The Worker serves every locale with the English title and description
+// until it learns the other locales; in the browser, the app passes `tr`
+// (the visitor's dictionary, i18n/suiteText) and sets the translated title.
 //
-// The homepage and the StarTech Suite pages are written in English only so
-// far (src/data/suite.ts). Under a locale prefix they show English content,
-// so they are marked englishOnly: their canonical URL is the English one,
-// they announce no translations (hreflang), and the sitemap lists them once.
+// The homepage and the StarTech Suite pages (src/data/suite.ts) are
+// translated through the dictionaries in src/i18n/suite/ (26 Dec 2026), so
+// they are listed in every locale like the other translated pages.
 
 import { EXPLORER } from "../data/explorer";
 import { en } from "../i18n/en";
@@ -18,8 +18,6 @@ import { CUSTOM, GRANTS_PAGE, INDUSTRIES, MODULES, SUITE_PAGE } from "../data/su
 import { SITE_NAME, TAGLINE } from "./site";
 import { plainProductText } from "./productLinks";
 import type { Page } from "./routes";
-
-const DEFAULT_TITLE = `${SITE_NAME} | ${TAGLINE}`;
 
 const DEFAULT_DESCRIPTION =
   "StarTech Suite: bookings, jobs, rosters, vehicles, case records, an AI assistant and whatever else your business needs, in one system. Grants can pay up to half, and up to 80% for charities.";
@@ -42,40 +40,60 @@ interface PageMeta {
 
 const titled = (name: string) => `${name} · ${SITE_NAME}`;
 
-/** Product names in the copy may carry link marks ("{Fleet}"); titles and meta are plain. */
-export function pageMeta(page: Page): PageMeta {
-  const meta = pageMetaWithMarks(page);
+/** Sentences pageMeta passes through `tr` that are not in the data files
+ *  (scripts/suite-strings.mjs collects them for the dictionaries). */
+export const META_STRINGS = [TAGLINE, DEFAULT_DESCRIPTION];
+
+const same = (s: string) => s;
+
+/** Whole sentences from the start of `text`, as many as fit in `max` characters
+ *  (search engines cut descriptions; works in every language). */
+export function leadSentences(text: string, max = 240): string {
+  const sentences = text.match(/[^.!?。！？]+[.!?。！？]+\s*/g) ?? [text];
+  let out = "";
+  for (const s of sentences) {
+    if (out && (out + s).trim().length > max) break;
+    out += s;
+  }
+  return out.trim();
+}
+
+/**
+ * Product names in the copy may carry link marks ("{Fleet}"); titles and meta
+ * are plain. `tr` translates the main pages' sentences (the browser passes
+ * the visitor's dictionary; the Worker leaves them English).
+ */
+export function pageMeta(page: Page, tr: (english: string) => string = same): PageMeta {
+  const meta = pageMetaWithMarks(page, tr);
   return { ...meta, title: plainProductText(meta.title), description: plainProductText(meta.description) };
 }
 
-function pageMetaWithMarks(page: Page): PageMeta {
+function pageMetaWithMarks(page: Page, tr: (english: string) => string): PageMeta {
   switch (page.type) {
     case "home":
-      return { title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, route: "/", indexable: true, englishOnly: true };
+      return { title: `${SITE_NAME} | ${tr(TAGLINE)}`, description: tr(DEFAULT_DESCRIPTION), route: "/", indexable: true };
     case "suite":
-      return { title: titled("StarTech Suite"), description: SUITE_PAGE.description, route: "/suite", indexable: true, englishOnly: true };
+      return { title: titled("StarTech Suite"), description: tr(SUITE_PAGE.description), route: "/suite", indexable: true };
     case "suite-module":
       return {
-        title: titled(`StarTech ${page.module.name}: ${page.module.category}`),
-        description: page.module.description,
+        title: titled(`StarTech ${page.module.name}: ${tr(page.module.category)}`),
+        description: tr(page.module.description),
         route: `/suite/${page.module.slug}`,
         indexable: true,
-        englishOnly: true,
       };
     case "industry":
       return {
-        title: titled(`${page.industry.name}: StarTech Suite`),
-        description: page.industry.description,
+        title: titled(`${tr(page.industry.name)}: StarTech Suite`),
+        description: tr(page.industry.description),
         route: `/industries/${page.industry.slug}`,
         indexable: true,
-        englishOnly: true,
       };
     case "grants":
-      return { title: titled("Grants for StarTech Suite"), description: GRANTS_PAGE.description, route: "/grants", indexable: true, englishOnly: true };
+      return { title: titled(tr("Grants for StarTech Suite")), description: tr(GRANTS_PAGE.description), route: "/grants", indexable: true };
     case "custom":
-      return { title: titled("Customising and custom builds"), description: CUSTOM.description, route: "/custom", indexable: true, englishOnly: true };
+      return { title: titled(tr("Customising and custom builds")), description: tr(CUSTOM.description), route: "/custom", indexable: true };
     case "explorer":
-      return { title: titled("3D product explorer"), description: EXPLORER.intro, route: "/3d", indexable: true, englishOnly: true };
+      return { title: titled(tr("3D product explorer")), description: leadSentences(tr(EXPLORER.intro)), route: "/3d", indexable: true };
     case "solutions-index":
       return { title: titled(SOLUTIONS_TITLE), description: SOLUTIONS_DESCRIPTION, route: "/solutions", indexable: true };
     case "solution-page":
@@ -101,18 +119,23 @@ function pageMetaWithMarks(page: Page): PageMeta {
   }
 }
 
-/** Routes whose content is English in every locale: listed once, in English. */
-export const ENGLISH_ONLY_ROUTES = [
+/** The homepage and the StarTech Suite pages (translated by dictionary). */
+export const SUITE_ROUTES = [
   "/",
   "/suite",
   ...MODULES.map((m) => `/suite/${m.slug}`),
   ...INDUSTRIES.map((i) => `/industries/${i.slug}`),
   "/grants",
   "/custom",
+  "/3d",
 ];
+
+/** Routes whose content is English in every locale: listed once, in English. */
+export const ENGLISH_ONLY_ROUTES: string[] = [];
 
 /** Every translated route the sitemap lists, before locale prefixes. */
 export const INDEXED_ROUTES = [
+  ...SUITE_ROUTES,
   "/solutions",
   "/flyer",
   "/invoicenow",

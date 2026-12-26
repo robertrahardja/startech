@@ -153,21 +153,22 @@ test("/sitemap.xml lists translated pages in every language, English-only pages 
   assert.ok(locs.includes("https://startech-innovation.com/flyer"));
   assert.ok(locs.includes("https://startech-innovation.com/ja/flyer"));
   assert.ok(locs.includes("https://startech-innovation.com/zh-Hant/solutions/invoice-scanner"));
-  // The homepage and the StarTech Suite pages are written in English only.
-  for (const route of ["/", "/suite", "/suite/fleet", "/industries/schools", "/grants", "/custom"]) {
+  // The homepage and the StarTech Suite pages, translated since 26 Dec 2026.
+  for (const route of ["/", "/suite", "/suite/fleet", "/industries/schools", "/grants", "/custom", "/3d"]) {
     assert.ok(locs.includes(`https://startech-innovation.com${route}`), route);
-    assert.ok(!locs.includes(`https://startech-innovation.com/ja${route}`), route);
+    assert.ok(locs.includes(`https://startech-innovation.com/ja${route === "/" ? "/" : route}`), route);
   }
   assert.ok(!locs.some((u) => u.includes("/testimonial")));
   assert.equal(new Set(locs).size, locs.length);
 });
 
-test("an English-only page under a locale names the English URL as canonical and announces no translations", async () => {
+test("a translated page under a locale names its own URL as canonical and announces every translation", async () => {
   const { headTags } = await import("../worker/locale-markup.ts");
-  const english = headTags("/ja/suite/care").join("\n");
-  assert.match(english, /<link rel="canonical" href="https:\/\/startech-innovation.com\/suite\/care">/);
-  assert.doesNotMatch(english, /hreflang="ja"/);
-  assert.match(english, /hreflang="en"/);
+  // The StarTech Suite pages were English-only until 26 Dec 2026.
+  const suite = headTags("/ja/suite/care").join("\n");
+  assert.match(suite, /<link rel="canonical" href="https:\/\/startech-innovation.com\/ja\/suite\/care">/);
+  assert.match(suite, /hreflang="ja"/);
+  assert.match(suite, /hreflang="en"/);
   const translated = headTags("/ja/flyer").join("\n");
   assert.match(translated, /<link rel="canonical" href="https:\/\/startech-innovation.com\/ja\/flyer">/);
   assert.match(translated, /hreflang="ja"/);

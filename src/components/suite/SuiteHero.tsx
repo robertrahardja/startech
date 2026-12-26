@@ -1,7 +1,7 @@
 import { FilmButton } from "./FilmButton";
 import type { CSSProperties } from "react";
 import Link from "../solutions/Link";
-import { HOME, STATUS } from "../../data/suite";
+import { useSuite, useTr } from "../../i18n/suiteText";
 import { ProductText } from "./ProductText";
 import LightMesh from "../LightMesh";
 
@@ -19,11 +19,24 @@ const FACTS = [
  * software first, Robert 22 Dec 2026). On large
  * screens the business card sits beside it: you deal with one person.
  */
+/** Where the headline's gradient half starts: after its first comma
+ *  (", " in English, "、" in Japanese, "，" in Chinese); the whole line when it
+ *  has none (Korean), never after a stray first character. */
+function accentFrom(headline: string): number {
+  const at = [", ", "、", "，"]
+    .map((sep) => [headline.indexOf(sep), sep.length] as const)
+    .filter(([i]) => i >= 0)
+    .sort((a, b) => a[0] - b[0])[0];
+  return at ? at[0] + at[1] : 0;
+}
+
 export default function SuiteHero() {
+  const { HOME, STATUS } = useSuite();
+  const tr = useTr();
   const hero = HOME.hero;
   // "Business software, | shaped to how you work.": the second half in the
   // brand gradient.
-  const cut = hero.headline.indexOf(", ") + 2;
+  const cut = accentFrom(hero.headline);
 
   return (
     <section
@@ -146,18 +159,18 @@ export default function SuiteHero() {
               </div>
               <div className="mt-10">
                 <div className="font-display text-3xl leading-tight tracking-[-0.02em] text-st-text">Robert Rahardja</div>
-                <div className="mt-1.5 text-[13px] tracking-wide text-st-text-muted">Managing Director</div>
+                <div className="mt-1.5 text-[13px] tracking-wide text-st-text-muted">{tr("Managing Director")}</div>
               </div>
               <div className="mt-8 gradient-text font-display text-xl leading-snug tracking-[-0.01em]">
                 <ProductText>{hero.cardPromise}</ProductText>
               </div>
               <dl className="mt-10 space-y-2.5 border-t border-st-border pt-6 text-[12.5px]">
                 <div className="flex justify-between gap-4">
-                  <dt className="text-st-text-muted">Singapore</dt>
+                  <dt className="text-st-text-muted">{tr("Singapore")}</dt>
                   <dd className="text-st-text-muted/80">UEN 202110461R</dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="text-st-text-muted">Working in</dt>
+                  <dt className="text-st-text-muted">{tr("Working in")}</dt>
                   <dd className="text-st-text-muted/80">EN &middot; 中文 &middot; MS &middot; ID</dd>
                 </div>
               </dl>

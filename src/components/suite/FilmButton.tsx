@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { type Film, filmSources, FILM, isFilmLive } from "../../data/film";
 import { useI18n } from "../../i18n";
+import { useTr } from "../../i18n/suiteText";
 
 /**
  * "Watch the film": a button in the hero that opens the one-minute film in a
@@ -12,9 +13,10 @@ import { useI18n } from "../../i18n";
  */
 export function FilmButton() {
   const [live, setLive] = useState(false);
+  const tr = useTr();
   useEffect(() => setLive(import.meta.env.DEV || isFilmLive()), []);
   if (!live) return null;
-  return <WatchButton film={FILM} label="Watch the film" sub={`StarTech in one minute · ${FILM.length}`} />;
+  return <WatchButton film={FILM} label={tr("Watch the film")} sub={`${tr("StarTech in one minute")} · ${FILM.length}`} />;
 }
 
 /** A play button that opens `film` in the pop-up player. */
@@ -47,6 +49,7 @@ const WIDE = "(min-aspect-ratio: 1/1)";
 
 function FilmDialog({ film, onClose }: { film: Film; onClose: () => void }) {
   const { locale } = useI18n();
+  const tr = useTr();
   const src = filmSources(film, locale);
   const dialog = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -136,7 +139,7 @@ function FilmDialog({ film, onClose }: { film: Film; onClose: () => void }) {
           onEnded={() => setEnded(true)}
           onPlay={() => setEnded(false)}
         >
-          <track kind="captions" src={src.captions} srcLang={src.lang} label="Captions" />
+          <track kind="captions" src={src.captions} srcLang={src.lang} label={tr("Captions")} />
         </video>
 
         {ended && (
@@ -164,7 +167,7 @@ function FilmDialog({ film, onClose }: { film: Film; onClose: () => void }) {
         <button
           type="button"
           onClick={close}
-          aria-label="Close the film"
+          aria-label={tr("Close the film")}
           className="film-close absolute flex h-11 w-11 items-center justify-center rounded-full"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8}>

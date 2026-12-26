@@ -2,7 +2,7 @@ import { Demo3D } from "../components/suite/Demo3D";
 import Contact from "../components/Contact";
 import { WatchButton } from "../components/suite/FilmButton";
 import { EnglishPage, PageActions, PageIntro, Reveal, Section, SectionHead, Bullets } from "../components/suite/ui";
-import { EXPLORER, EXPLORER_FORM } from "../data/explorer";
+import { useSuite, useTr } from "../i18n/suiteText";
 
 /**
  * /3d: the 3D product explorer service (Robert, 25 Dec 2026: "offer this
@@ -12,6 +12,8 @@ import { EXPLORER, EXPLORER_FORM } from "../data/explorer";
  * so the page stays light. No prices on the site.
  */
 export default function ProductExplorerPage() {
+  const { EXPLORER, EXPLORER_FORM } = useSuite();
+  const tr = useTr();
   return (
     <EnglishPage>
       <PageIntro
@@ -19,22 +21,22 @@ export default function ProductExplorerPage() {
         title={EXPLORER.headline}
         intro={EXPLORER.intro}
         aside={
-          <a href="#demo" className="explorer-hero group relative flex flex-col items-center" aria-label="Try the live 3D demo">
-            <img src="/demos/motor/poster.webp" alt="An exploded 3D view of a motor on a bracket, with numbered parts" className="for-dark relative z-10 w-full" />
-            <img src="/demos/motor/poster-light.webp" alt="An exploded 3D view of a motor on a bracket, with numbered parts" className="for-light relative z-10 w-full" />
+          <a href="#demo" className="explorer-hero group relative flex flex-col items-center" aria-label={tr("Try the live 3D demo")}>
+            <img src="/demos/motor/poster.webp" alt={tr("An exploded 3D view of a motor on a bracket, with numbered parts")} className="for-dark relative z-10 w-full" />
+            <img src="/demos/motor/poster-light.webp" alt={tr("An exploded 3D view of a motor on a bracket, with numbered parts")} className="for-light relative z-10 w-full" />
             <span className="relative z-20 mt-3 whitespace-nowrap rounded-full border border-st-border bg-st-bg/70 px-4 py-1.5 text-[12px] tracking-wide text-st-text-muted backdrop-blur transition-colors group-hover:text-st-text">
-              Live 3D model below
+              {tr("Live 3D model below")}
             </span>
           </a>
         }
       >
-        <PageActions secondary={{ href: "#demo", label: "Try the live demo" }} />
+        <PageActions secondary={{ href: "#demo", label: tr("Try the live demo") }} />
       </PageIntro>
 
       <Section id="demo">
-        <SectionHead label="Live demo" title={EXPLORER.demo.title} sub={EXPLORER.demo.sub} />
+        <SectionHead label={tr("Live demo")} title={EXPLORER.demo.title} sub={EXPLORER.demo.sub} />
         <Reveal className="mt-10">
-          <Demo3D src="/demos/motor/index.html" poster="/demos/motor/poster.webp" posterLight="/demos/motor/poster-light.webp" title="Interactive 3D demo: motor and bracket, 18 parts" cta="Open the 3D model" sub="Loads about 2 MB · works on phones" />
+          <Demo3D src="/demos/motor/index.html" poster="/demos/motor/poster.webp" posterLight="/demos/motor/poster-light.webp" title={tr("Interactive 3D demo: motor and bracket, 18 parts")} cta={tr("Open the 3D model")} sub={tr("Loads about 2 MB · works on phones")} />
         </Reveal>
         <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-[13px] text-st-text-muted">
           {EXPLORER.demo.tips.map((t) => (
@@ -47,7 +49,7 @@ export default function ProductExplorerPage() {
       </Section>
 
       <Section>
-        <SectionHead label="What you get" title={EXPLORER.get.title} />
+        <SectionHead label={tr("What you get")} title={EXPLORER.get.title} />
         <div className="mt-10 grid grid-cols-1 gap-3 lg:grid-cols-3">
           {EXPLORER.get.items.map((item, i) => (
             <Reveal as="article" key={item.title} className="card flex flex-col rounded-2xl p-6 sm:p-8">
@@ -59,12 +61,12 @@ export default function ProductExplorerPage() {
           ))}
         </div>
         <Reveal className="mt-8">
-          <WatchButton film={EXPLORER.film} label="Watch an explainer film" sub="StarTech in one minute · made the same way" />
+          <WatchButton film={EXPLORER.film} label={tr("Watch an explainer film")} sub={tr("StarTech in one minute · made the same way")} />
         </Reveal>
       </Section>
 
       <Section>
-        <SectionHead label="Who it is for" title={EXPLORER.who.title} sub={EXPLORER.who.sub} />
+        <SectionHead label={tr("Who it is for")} title={EXPLORER.who.title} sub={EXPLORER.who.sub} />
         <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {EXPLORER.who.items.map((w) => (
             <Reveal as="li" key={w.title} className="card rounded-xl p-5 sm:p-6">
@@ -76,7 +78,7 @@ export default function ProductExplorerPage() {
       </Section>
 
       <Section>
-        <SectionHead label="How it works" title={EXPLORER.how.title} />
+        <SectionHead label={tr("How it works")} title={EXPLORER.how.title} />
         <ol className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-4">
           {EXPLORER.how.steps.map((s, i) => (
             <Reveal as="li" key={s.title} className="border-t border-st-border pt-5">

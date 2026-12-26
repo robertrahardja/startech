@@ -141,7 +141,9 @@ function MobileCaseCard({ study }: { study: CaseStudy }) {
       <div
         role="tablist"
         aria-label={t.work.before}
-        className="mt-5 flex gap-1 rounded-lg bg-st-surface p-1"
+        // Tabs keep at least their longest word (min-w-min) and wrap to a
+        // second row when a language's labels cannot share one (pt at 320 px).
+        className="mt-5 flex flex-wrap gap-1 rounded-lg bg-st-surface p-1"
       >
         {CASE_TABS.map((key) => (
           <button
@@ -152,7 +154,7 @@ function MobileCaseCard({ study }: { study: CaseStudy }) {
               haptic("select");
               setTab(key);
             }}
-            className={`min-h-[44px] min-w-0 flex-1 rounded-md px-1 py-2 text-[10.5px] font-medium leading-tight tracking-wide transition-colors duration-300 ${
+            className={`min-h-[44px] min-w-min flex-1 rounded-md px-1 py-2 text-[10.5px] font-medium leading-tight tracking-wide transition-colors duration-300 ${
               tab === key
                 ? "bg-st-bg-card text-st-text"
                 : "text-st-text-muted/70"

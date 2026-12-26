@@ -60,6 +60,22 @@ for (const file of readdirSync(DIR)) {
   }
 }
 
+// The main pages' dictionaries (src/i18n/suite/<locale>.json, 26 Dec 2026):
+// the same guard on every translation.
+const SUITE_DIR = join(DIR, "suite");
+for (const file of readdirSync(SUITE_DIR)) {
+  const locale = file.replace(/\.json$/, "");
+  if (!(locale in ALLOWED) || locale === "en") continue;
+  const dict = JSON.parse(readFileSync(join(SUITE_DIR, file), "utf8"));
+  for (const value of Object.values(dict)) {
+    const bad = [...value].find((ch) => FORBIDDEN.test(ch));
+    if (bad) {
+      console.error(`suite/${file}: unexpected ${bad} (U+${bad.codePointAt(0).toString(16).toUpperCase()}) in "${value.slice(0, 60)}"`);
+      failures++;
+    }
+  }
+}
+
 if (failures) {
   console.error(`\n${failures} problem(s) found in the locale catalogues.`);
   process.exit(1);

@@ -1,17 +1,15 @@
 import { useState, type CSSProperties } from "react";
 import { haptic } from "../../lib/haptics";
 import Link from "../solutions/Link";
+// English originals, only as keys for the highlighted phrases; what is shown
+// comes from useSuite(), in the visitor's language.
 import {
-  FAQ,
-  GRANTS,
-  HOME,
-  HOW_STARTECH_WORKS,
-  HOW_STEPS,
-  INDUSTRIES,
-  MODULES,
-  WAYS_TO_BUY,
+  FAQ as FAQ_EN,
+  HOW_STARTECH_WORKS as HOW_EN,
+  WAYS_TO_BUY as WAYS_EN,
   type ModuleSlug,
 } from "../../data/suite";
+import { useSuite, useTr } from "../../i18n/suiteText";
 import { FAQ_KEY, GRANT_KEY, HOW_KEY, MODULE_KEY, WAY_KEY } from "../../data/keyPhrases";
 import { useReadingZone } from "../../hooks/useReadingZone";
 import { NoProductLinks, ProductText } from "./ProductText";
@@ -56,6 +54,8 @@ export function ModuleIcon({ slug, className = "h-5 w-5" }: { slug: ModuleSlug; 
  * names in the card text can be links of their own without nesting anchors.
  */
 export function ModuleCards() {
+  const { MODULES, HOME } = useSuite();
+  const tr = useTr();
   return (
     <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {MODULES.map((m) => (
@@ -82,7 +82,7 @@ export function ModuleCards() {
               </div>
             </div>
             <p className="mt-4 flex-1 text-[13.5px] leading-[1.65] text-st-text-muted">
-              <ProductText mark={MODULE_KEY[m.slug]}>{m.card}</ProductText>
+              <ProductText mark={tr(MODULE_KEY[m.slug])}>{m.card}</ProductText>
             </p>
             <div className="mt-5 flex items-end justify-between gap-3 border-t border-st-border pt-4">
               <span className="min-w-0 text-[13px] leading-[1.4] text-st-text">
@@ -101,6 +101,8 @@ export function ModuleCards() {
 
 /** Ready, Customised, Custom build. */
 export function WaysToBuy({ id, showMore = true }: { id?: string; showMore?: boolean }) {
+  const { HOME, WAYS_TO_BUY } = useSuite();
+  const tr = useTr();
   return (
     <Section id={id}>
       <SectionHead label={HOME.ways.eyebrow} title={HOME.ways.title} />
@@ -108,8 +110,8 @@ export function WaysToBuy({ id, showMore = true }: { id?: string; showMore?: boo
         {WAYS_TO_BUY.map((way, i) => (
           <Reveal as="li" key={way.name} className="card flex flex-col rounded-2xl p-6 sm:p-8">
             <span className="gradient-text font-display text-lg">{String(i + 1).padStart(2, "0")}</span>
-            <h3 className="mt-3 font-display text-3xl leading-tight tracking-[-0.02em] text-st-text"><ProductText>{way.name}</ProductText></h3>
-            <p className="mt-3 flex-1 text-[14.5px] leading-[1.7] text-st-text-muted"><ProductText mark={WAY_KEY[way.name]}>{way.body}</ProductText></p>
+            <h3 className="mt-3 font-display text-3xl leading-tight tracking-[-0.02em] text-st-text md:text-[1.75rem] lg:text-3xl"><ProductText>{way.name}</ProductText></h3>
+            <p className="mt-3 flex-1 text-[14.5px] leading-[1.7] text-st-text-muted"><ProductText mark={tr(WAY_KEY[WAYS_EN[i].name])}>{way.body}</ProductText></p>
             <p className="mt-6 border-t border-st-border pt-4 text-[13px] leading-[1.6] text-st-gold-light/90">
               <ProductText>{way.price}</ProductText>
             </p>
@@ -127,6 +129,7 @@ export function WaysToBuy({ id, showMore = true }: { id?: string; showMore?: boo
 
 /** The four industry pages, as tiles. */
 export function IndustryTiles() {
+  const { HOME, INDUSTRIES } = useSuite();
   return (
     <Section id="industries">
       <SectionHead label={HOME.industries.eyebrow} title={HOME.industries.title} sub={HOME.industries.sub} />
@@ -171,6 +174,8 @@ export function IndustryTiles() {
 
 /** The three grants, one example each, and the rule that matters most. */
 export function GrantsSummary() {
+  const { HOME, GRANTS } = useSuite();
+  const tr = useTr();
   return (
     <Section id="grants">
       <SectionHead label={HOME.grants.eyebrow} title={HOME.grants.title} sub={HOME.grants.sub} />
@@ -184,9 +189,9 @@ export function GrantsSummary() {
                 {grant.rate}
               </span>
               <span className="mt-4 text-[15px] font-medium leading-[1.4] text-st-text"><ProductText>{grant.name}</ProductText></span>
-              <p className="mt-2 flex-1 text-[13.5px] leading-[1.65] text-st-text-muted"><ProductText mark={GRANT_KEY[grant.id]}>{grant.body}</ProductText></p>
+              <p className="mt-2 flex-1 text-[13.5px] leading-[1.65] text-st-text-muted"><ProductText mark={GRANT_KEY[grant.id] && tr(GRANT_KEY[grant.id])}>{grant.body}</ProductText></p>
               <p className="mt-6 border-t border-st-border pt-4 text-[13px] leading-[1.5] text-st-text-muted">
-                For example: <span className="text-st-text"><ProductText>{example}</ProductText></span>
+                {tr("For example:")} <span className="text-st-text"><ProductText>{example}</ProductText></span>
               </p>
             </Reveal>
           );
@@ -201,14 +206,16 @@ export function GrantsSummary() {
 
 /** One person, data in Singapore, an agreed go-live date; then the steps. */
 export function HowItWorks({ id }: { id?: string }) {
+  const { HOME, HOW_STARTECH_WORKS } = useSuite();
+  const tr = useTr();
   return (
     <Section id={id}>
       <SectionHead label={HOME.how.eyebrow} title={HOME.how.title} />
       <ul className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
-        {HOW_STARTECH_WORKS.map((point) => (
+        {HOW_STARTECH_WORKS.map((point, i) => (
           <Reveal as="li" key={point.lead} className="border-t border-st-border pt-6">
             <h3 className="font-display text-2xl leading-[1.25] tracking-[-0.02em] text-st-text"><ProductText>{point.lead}</ProductText></h3>
-            <p className="mt-3 text-[14.5px] leading-[1.7] text-st-text-muted"><ProductText mark={HOW_KEY[point.lead]}>{point.detail}</ProductText></p>
+            <p className="mt-3 text-[14.5px] leading-[1.7] text-st-text-muted"><ProductText mark={HOW_KEY[HOW_EN[i].lead] && tr(HOW_KEY[HOW_EN[i].lead])}>{point.detail}</ProductText></p>
           </Reveal>
         ))}
       </ul>
@@ -221,6 +228,7 @@ export function HowItWorks({ id }: { id?: string }) {
 
 /** The five steps, joined by one line that draws itself when read. */
 function Steps() {
+  const { HOW_STEPS } = useSuite();
   const [ref, lit] = useReadingZone<HTMLOListElement>(0);
   return (
     <ol ref={ref} className={`steps grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5${lit ? " lit" : ""}`}>
@@ -239,6 +247,8 @@ function Steps() {
 
 /** Questions and straight answers; one open at a time. */
 export function Faq() {
+  const { HOME, FAQ } = useSuite();
+  const tr = useTr();
   const [open, setOpen] = useState<number | null>(0);
 
   return (
@@ -297,7 +307,7 @@ export function Faq() {
               >
                 <div className="overflow-hidden">
                   <p className="border-t border-st-border/60 mx-5 pb-6 pt-5 text-[15px] leading-[1.75] text-st-text-muted sm:mx-6">
-                    <ProductText mark={FAQ_KEY[item.q]}>{item.a}</ProductText>
+                    <ProductText mark={FAQ_KEY[FAQ_EN[i].q] && tr(FAQ_KEY[FAQ_EN[i].q])}>{item.a}</ProductText>
                   </p>
                 </div>
               </div>

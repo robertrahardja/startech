@@ -16,37 +16,34 @@ import {
   SectionHead,
   StatusNote,
 } from "../components/suite/ui";
-import {
-  BUNDLES,
-  BUNDLE_TERMS,
-  PREVIEW_FORM,
-  SUITE_PAGE,
-} from "../data/suite";
+import { useSuite, useTr } from "../i18n/suiteText";
 
 /** /suite: every part, the bundles, and the monthly fee from month 13. */
 export default function SuitePage() {
+  const { BUNDLES, BUNDLE_TERMS, PREVIEW_FORM, SUITE_PAGE } = useSuite();
+  const tr = useTr();
   return (
     <EnglishPage>
       <PageIntro eyebrow={SUITE_PAGE.eyebrow} title={SUITE_PAGE.headline} intro={SUITE_PAGE.intro}>
-        <PageActions secondary={{ href: "/grants", label: "See what grants pay" }} />
+        <PageActions secondary={{ href: "/grants", label: tr("See what grants pay") }} />
         <StatusNote long />
       </PageIntro>
 
       <Section id="how-it-works">
         <SectionHead
-          label="In 3D"
-          title="See how data and money move through it."
-          sub="Shared records in the middle, the services every module uses around them, the eight modules on the outer ring. Pick a flow, such as a booking or a paid job, to watch each step and the design pattern behind it. Click any module to open its page."
+          label={tr("In 3D")}
+          title={tr("See how data and money move through it.")}
+          sub={tr("Shared records in the middle, the services every module uses around them, the eight modules on the outer ring. Pick a flow, such as a booking or a paid job, to watch each step and the design pattern behind it. Click any module to open its page.")}
         />
         <Reveal className="mt-10">
-          <Demo3D src="/demos/suite-flow/index.html" poster="/demos/suite-flow/poster.webp" posterLight="/demos/suite-flow/poster-light.webp" title="How StarTech Suite works: an interactive 3D map of its modules, with data, money and messages moving between them" cta="Open the 3D map" sub="Five flows, step by step · works on phones" />
+          <Demo3D src="/demos/suite-flow/index.html" poster="/demos/suite-flow/poster.webp" posterLight="/demos/suite-flow/poster-light.webp" title={tr("How StarTech Suite works: an interactive 3D map of its modules, with data, money and messages moving between them")} cta={tr("Open the 3D map")} sub={tr("Five flows, step by step · works on phones")} />
         </Reveal>
       </Section>
 
       <VideoSection video="suite" />
 
       <Section id="parts">
-        <SectionHead label="The parts" title={SUITE_PAGE.partsTitle} />
+        <SectionHead label={tr("The parts")} title={SUITE_PAGE.partsTitle} />
         <ModuleCards />
       </Section>
 
@@ -63,13 +60,13 @@ export default function SuitePage() {
                 <ModulePills slugs={bundle.modules} />
               </div>
               <div className="mt-6 border-t border-st-border pt-4">
-                <div className="gradient-text font-display text-3xl leading-none">Up to 50%</div>
+                <div className="gradient-text font-display text-3xl leading-none">{tr("Up to 50%")}</div>
                 <div className="mt-2 text-[13px] leading-[1.5] text-st-text-muted">
-                  back with the EDGE Grant. Setup, training and the first 12 months in one quote.
+                  {tr("back with the EDGE Grant. Setup, training and the first 12 months in one quote.")}
                 </div>
               </div>
               <div className="mt-2">
-                <ArrowLink href={`/industries/${bundle.industry}`}>More for this industry</ArrowLink>
+                <ArrowLink href={`/industries/${bundle.industry}`}>{tr("More for this industry")}</ArrowLink>
               </div>
             </Reveal>
           ))}
@@ -78,7 +75,7 @@ export default function SuitePage() {
         <p className="mt-3 max-w-3xl text-[14px] leading-[1.7] text-st-text-muted">
           <ProductText>{SUITE_PAGE.charitiesBundle}</ProductText>{" "}
           <Link href="/industries/charities" className="inline-flex min-h-[44px] items-center text-st-blue-light underline-offset-4 hover:underline">
-            Charities and agencies
+            {tr("Charities and agencies")}
           </Link>
         </p>
       </Section>
@@ -86,11 +83,11 @@ export default function SuitePage() {
       <Section id="monthly">
         <Reveal className="card grid grid-cols-1 gap-8 rounded-2xl p-6 sm:p-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:items-center">
           <div className="min-w-0">
-            <div className="text-[11px] font-medium tracking-[0.16em] uppercase text-st-text-muted/80">From month 13</div>
+            <div className="text-[11px] font-medium tracking-[0.16em] uppercase text-st-text-muted/80">{tr("From month 13")}</div>
             <div className="gradient-text mt-3 font-display text-5xl leading-[1.05] tracking-[-0.02em] sm:text-6xl">
-              One monthly fee
+              {tr("One monthly fee")}
             </div>
-            <div className="mt-2 text-[14px] text-st-text-muted">for every bundle, set out in your quote</div>
+            <div className="mt-2 text-[14px] text-st-text-muted">{tr("for every bundle, set out in your quote")}</div>
           </div>
           <div className="min-w-0 space-y-3 text-[14.5px] leading-[1.7] text-st-text-muted">
             <p className="text-st-text">{BUNDLE_TERMS.monthlyUsers}</p>

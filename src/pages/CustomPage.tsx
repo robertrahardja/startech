@@ -13,7 +13,7 @@ import {
   Section,
   SectionHead,
 } from "../components/suite/ui";
-import { CUSTOM, CUSTOM_FORM, getModule } from "../data/suite";
+import { useSuite, useTr } from "../i18n/suiteText";
 
 /**
  * /custom: customising StarTech Suite, and custom builds when nothing fits.
@@ -21,12 +21,14 @@ import { CUSTOM, CUSTOM_FORM, getModule } from "../data/suite";
  * (suite-positioning.md, decision 3), so the page never shows one.
  */
 export default function CustomPage() {
+  const { CUSTOM, CUSTOM_FORM, getModule } = useSuite();
+  const tr = useTr();
   const blocks = [CUSTOM.customised, CUSTOM.build];
 
   return (
     <EnglishPage>
       <PageIntro eyebrow={CUSTOM.eyebrow} title={CUSTOM.headline} intro={CUSTOM.intro}>
-        <PageActions secondary={{ href: "/suite", label: "See the ready parts" }} />
+        <PageActions secondary={{ href: "/suite", label: tr("See the ready parts") }} />
       </PageIntro>
 
       <Section>
@@ -46,7 +48,7 @@ export default function CustomPage() {
       </Section>
 
       <Section>
-        <SectionHead label="Examples" title="What customising looks like in each part" />
+        <SectionHead label={tr("Examples")} title={tr("What customising looks like in each part")} />
         <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {CUSTOM.examples.map((example) => {
             const m = getModule(example.module)!;
@@ -76,10 +78,10 @@ export default function CustomPage() {
         <Reveal className="max-w-3xl border-t border-st-border pt-8">
           <p className="text-[15px] leading-[1.7] text-st-text-muted"><ProductText>{CUSTOM.proof}</ProductText></p>
           <div className="mt-3">
-            <ArrowLink href="/#work">See the work</ArrowLink>
+            <ArrowLink href="/#work">{tr("See the work")}</ArrowLink>
           </div>
           <div className="mt-2">
-            <ArrowLink href="/3d">New: 3D product explorer, from your CAD files</ArrowLink>
+            <ArrowLink href="/3d">{tr("New: 3D product explorer, from your CAD files")}</ArrowLink>
           </div>
         </Reveal>
       </Section>
