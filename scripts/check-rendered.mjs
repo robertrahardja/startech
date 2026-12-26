@@ -30,25 +30,29 @@ const outdir = mkdtempSync(join(tmpdir(), "scan-"));
 await build({ entryPoints: ["src/i18n/en.ts"], outdir, format: "esm", logLevel: "silent" });
 const en = Object.values(await import(join(outdir, "en.js")))[0];
 
+// Every string in the catalogue, however deeply nested (functions skipped).
 const values = [];
-(function walk(n) {
-  for (const v of Object.values(n)) {
-    if (typeof v === "string") values.push(v);
-    else if (v && typeof v === "object") walk(v);
-  }
-})(en);
+JSON.stringify(en, (_, v) => (typeof v === "string" && values.push(v), v));
 
 // Legitimately identical in every language: the legal entity, its registration
 // number, the founder's name, and bare figures.
 const SHARED = /^(StarTech|UEN |Robert Rahardja|[\d\s.,+%-]+)/;
-const needles = [...new Set(values)].filter((v) => v.length >= 6 && !SHARED.test(v));
+const worthChecking = (v) => v.length >= 6 && !SHARED.test(v);
+const needles = [...new Set(values)].filter(worthChecking);
 
 // The main pages' sentences, per language: only those its dictionary translates.
 const SUITE_EN = JSON.parse(readFileSync("src/i18n/suite/strings.en.json", "utf8"));
 const suiteNeedles = (loc) => {
   const dict = JSON.parse(readFileSync(`src/i18n/suite/${loc}.json`, "utf8"));
-  return SUITE_EN.filter((v) => v.length >= 6 && !SHARED.test(v) && dict[v] && dict[v] !== v && !needles.includes(v));
+  return SUITE_EN.filter((v) => worthChecking(v) && (dict[v] ?? v) !== v && !needles.includes(v));
 };
+
+// Whole-string containment is not enough: English "Contact" is a substring
+// of Spanish "Contacto", which reported a leak that was not there. So a
+// string counts only where no letter touches it on either side, anywhere on
+// the page (checking only the first place it appears missed a standalone
+// copy further down).
+const standalone = (n) => new RegExp(`(?<!\\p{L})${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "u");
 
 // Proper nouns that legitimately appear in Latin script on every locale's page.
 const PROPER_NOUNS = ["Enterprise Singapore", "Charities Capability Fund"];
@@ -56,9 +60,7 @@ const PROPER_NOUNS = ["Enterprise Singapore", "Charities Capability Fund"];
 // Uses the Chromium already on this machine rather than pinning a download:
 // the playwright package and the installed browser builds drift apart, and a
 // version mismatch fails with a download prompt rather than a useful result.
-const CHROME =
-  process.env.CHROME_PATH ??
-  "/home/rr/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome";
+const CHROME = process.env.CHROME_PATH ?? "/usr/bin/chromium";
 
 const browser = await chromium.launch({ executablePath: CHROME });
 const page = await browser.newPage();
@@ -69,42 +71,32 @@ const ROUTES = ["/", "/flyer", "/charities", "/suite", "/suite/fleet", "/suite/a
 // LOCALES=ja,ko checks only those (to run several at once).
 const LOCALES = (process.env.LOCALES ?? "ja,ko,zh-Hans,zh-Hant,es,pt").split(",");
 
-for (const loc of LOCALES) for (const route of ROUTES) {
-  // The main pages' sentences only on the main pages: the flyer shows demo
-  // titles from solutionsData (English only, see docs/OPERATIONS.md), where
-  // a short Suite word such as "Support" would match.
-  const all = ["/flyer", "/charities"].includes(route) ? needles : [...needles, ...suiteNeedles(loc)];
-  await page.goto(`${process.env.BASE ?? "http://localhost:4321"}/${loc}${route}`, { waitUntil: "networkidle" });
-  if (await page.$("[data-english-only]")) {
-    console.log(`${loc}${route}: English only for now, skipped`);
-    continue;
-  }
-  // Official names stay in their own script in every language; "Enterprise
-  // Singapore" would otherwise read as a stray English "Singapore".
-  const text = PROPER_NOUNS.reduce(
-    (acc, name) => acc.replaceAll(name, ""),
-    await page.evaluate(() => document.body.innerText)
-  );
-  // Whole-string containment is not enough: English "Contact" is a substring
-  // of Spanish "Contacto", which reported a leak that was not there. Require a
-  // non-letter (or an edge) on both sides so only a standalone run matches.
-  const hits = all.filter((n) => {
-    const at = text.indexOf(n);
-    if (at < 0) return false;
-    const before = text[at - 1];
-    const after = text[at + n.length];
-    const letter = /\p{L}/u;
-    return (
-      (before === undefined || !letter.test(before)) &&
-      (after === undefined || !letter.test(after))
+for (const loc of LOCALES) {
+  const withSuite = [...needles, ...suiteNeedles(loc)];
+  for (const route of ROUTES) {
+    // The main pages' sentences only on the main pages: the flyer shows demo
+    // titles from solutionsData (English only, see docs/OPERATIONS.md), where
+    // a short Suite word such as "Support" would match.
+    const all = ["/flyer", "/charities"].includes(route) ? needles : withSuite;
+    await page.goto(`${process.env.BASE ?? "http://localhost:4321"}/${loc}${route}`, { waitUntil: "networkidle" });
+    if (await page.$("[data-english-only]")) {
+      console.log(`${loc}${route}: English only for now, skipped`);
+      continue;
+    }
+    // Official names stay in their own script in every language; "Enterprise
+    // Singapore" would otherwise read as a stray English "Singapore".
+    const text = PROPER_NOUNS.reduce(
+      (acc, name) => acc.replaceAll(name, ""),
+      await page.evaluate(() => document.body.innerText)
     );
-  });
-  if (hits.length) {
-    bad += hits.length;
-    console.log(`\n${loc}${route}: ${hits.length} English string(s) visible`);
-    for (const h of hits.slice(0, 10)) console.log(`   "${h.slice(0, 70)}"`);
-  } else {
-    console.log(`${loc}${route}: clean`);
+    const hits = all.filter((n) => standalone(n).test(text));
+    if (hits.length) {
+      bad += hits.length;
+      console.log(`\n${loc}${route}: ${hits.length} English string(s) visible`);
+      for (const h of hits.slice(0, 10)) console.log(`   "${h.slice(0, 70)}"`);
+    } else {
+      console.log(`${loc}${route}: clean`);
+    }
   }
 }
 
