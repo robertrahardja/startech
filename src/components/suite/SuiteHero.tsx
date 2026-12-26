@@ -30,8 +30,7 @@ export default function SuiteHero() {
       id="hero"
       className="relative flex min-h-[92vh] items-center overflow-hidden px-6 pt-24 pb-16 sm:px-8 sm:pt-28 sm:pb-20"
     >
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true" data-sky="">
-        <span className="sky-glow" />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div className="glow-breathe absolute -top-40 -left-20 h-[620px] w-[900px] rounded-full bg-st-blue/[0.13] blur-[150px]" />
         <div
           className="glow-breathe absolute bottom-0 right-0 h-[420px] w-[560px] rounded-full bg-st-pink/[0.05] blur-[130px]"
@@ -139,7 +138,6 @@ export default function SuiteHero() {
           {/* The business card: who you deal with, from start to finish. */}
           <div className="hidden lg:block">
             <div className="hero-card card-tilt mx-auto w-full max-w-md p-9">
-              <span className="card-glare" aria-hidden="true" />
               <div className="flex items-start justify-between gap-6">
                 <img src="/assets/startech-logo-full.svg" alt="" className="h-16 w-auto" />
                 <span className="brand-rule mt-2 h-px w-12" />

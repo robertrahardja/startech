@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { haptic } from "../../lib/haptics";
 import Link from "../solutions/Link";
 import {
@@ -12,6 +12,8 @@ import {
   WAYS_TO_BUY,
   type ModuleSlug,
 } from "../../data/suite";
+import { FAQ_KEY, GRANT_KEY, HOW_KEY, MODULE_KEY, WAY_KEY } from "../../data/keyPhrases";
+import { useReadingZone } from "../../hooks/useReadingZone";
 import { NoProductLinks, ProductText } from "./ProductText";
 import { ArrowLink, Reveal, Section, SectionHead } from "./ui";
 
@@ -80,7 +82,7 @@ export function ModuleCards() {
               </div>
             </div>
             <p className="mt-4 flex-1 text-[13.5px] leading-[1.65] text-st-text-muted">
-              <ProductText>{m.card}</ProductText>
+              <ProductText mark={MODULE_KEY[m.slug]}>{m.card}</ProductText>
             </p>
             <div className="mt-5 flex items-end justify-between gap-3 border-t border-st-border pt-4">
               <span className="min-w-0 text-[13px] leading-[1.4] text-st-text">
@@ -107,7 +109,7 @@ export function WaysToBuy({ id, showMore = true }: { id?: string; showMore?: boo
           <Reveal as="li" key={way.name} className="card flex flex-col rounded-2xl p-6 sm:p-8">
             <span className="gradient-text font-display text-lg">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="mt-3 font-display text-3xl leading-tight tracking-[-0.02em] text-st-text"><ProductText>{way.name}</ProductText></h3>
-            <p className="mt-3 flex-1 text-[14.5px] leading-[1.7] text-st-text-muted"><ProductText>{way.body}</ProductText></p>
+            <p className="mt-3 flex-1 text-[14.5px] leading-[1.7] text-st-text-muted"><ProductText mark={WAY_KEY[way.name]}>{way.body}</ProductText></p>
             <p className="mt-6 border-t border-st-border pt-4 text-[13px] leading-[1.6] text-st-gold-light/90">
               <ProductText>{way.price}</ProductText>
             </p>
@@ -182,7 +184,7 @@ export function GrantsSummary() {
                 {grant.rate}
               </span>
               <span className="mt-4 text-[15px] font-medium leading-[1.4] text-st-text"><ProductText>{grant.name}</ProductText></span>
-              <p className="mt-2 flex-1 text-[13.5px] leading-[1.65] text-st-text-muted"><ProductText>{grant.body}</ProductText></p>
+              <p className="mt-2 flex-1 text-[13.5px] leading-[1.65] text-st-text-muted"><ProductText mark={GRANT_KEY[grant.id]}>{grant.body}</ProductText></p>
               <p className="mt-6 border-t border-st-border pt-4 text-[13px] leading-[1.5] text-st-text-muted">
                 For example: <span className="text-st-text"><ProductText>{example}</ProductText></span>
               </p>
@@ -206,24 +208,32 @@ export function HowItWorks({ id }: { id?: string }) {
         {HOW_STARTECH_WORKS.map((point) => (
           <Reveal as="li" key={point.lead} className="border-t border-st-border pt-6">
             <h3 className="font-display text-2xl leading-[1.25] tracking-[-0.02em] text-st-text"><ProductText>{point.lead}</ProductText></h3>
-            <p className="mt-3 text-[14.5px] leading-[1.7] text-st-text-muted"><ProductText>{point.detail}</ProductText></p>
+            <p className="mt-3 text-[14.5px] leading-[1.7] text-st-text-muted"><ProductText mark={HOW_KEY[point.lead]}>{point.detail}</ProductText></p>
           </Reveal>
         ))}
       </ul>
       <Reveal className="card mt-10 rounded-2xl p-6 sm:p-8">
-        <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
-          {HOW_STEPS.map((step, i) => (
-            <li key={step.lead} className="min-w-0">
-              <div className="mb-2 text-[11px] font-medium tracking-[0.2em] text-st-text-muted/70">
-                {String(i + 1).padStart(2, "0")}
-              </div>
-              <h3 className="text-[15px] font-medium text-st-text"><ProductText>{step.lead}</ProductText></h3>
-              <p className="mt-1.5 text-[13.5px] leading-[1.6] text-st-text-muted"><ProductText>{step.detail}</ProductText></p>
-            </li>
-          ))}
-        </ol>
+        <Steps />
       </Reveal>
     </Section>
+  );
+}
+
+/** The five steps, joined by one line that draws itself when read. */
+function Steps() {
+  const [ref, lit] = useReadingZone<HTMLOListElement>(0);
+  return (
+    <ol ref={ref} className={`steps grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5${lit ? " lit" : ""}`}>
+      {HOW_STEPS.map((step, i) => (
+        <li key={step.lead} className="step min-w-0" style={{ "--i": i } as CSSProperties}>
+          <div className="step-num mb-2 text-[11px] font-medium tracking-[0.2em]">
+            {String(i + 1).padStart(2, "0")}
+          </div>
+          <h3 className="text-[15px] font-medium text-st-text"><ProductText>{step.lead}</ProductText></h3>
+          <p className="mt-1.5 text-[13.5px] leading-[1.6] text-st-text-muted"><ProductText>{step.detail}</ProductText></p>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -287,7 +297,7 @@ export function Faq() {
               >
                 <div className="overflow-hidden">
                   <p className="border-t border-st-border/60 mx-5 pb-6 pt-5 text-[15px] leading-[1.75] text-st-text-muted sm:mx-6">
-                    <ProductText>{item.a}</ProductText>
+                    <ProductText mark={FAQ_KEY[item.q]}>{item.a}</ProductText>
                   </p>
                 </div>
               </div>

@@ -76,41 +76,55 @@ dark only.
   (`poster.webp`, `poster-light.webp`), and the frame colour
   (`--st-demo-bg`) matches the viewer's background in each theme.
 
-## Light that answers the hand (26 Dec 2026)
+## Shine where the meaning is (26 Dec 2026)
 
-Robert: "is there animation in the gradients, when I mouse ever etc? Be
-elegant but wow me." Before this the colour only drifted on its own, and a
-card's gradient edge switched on instantly. Now, in both themes:
+Robert asked for gradient animation on mouse-over, then rejected the
+pointer-following version the same day: "dont follow the pointer. It
+highlights the mouse pointer which is useless. Understand the words on the
+page. Highlight when needed for understanding on the cards etc. Even then
+subtly." and "make it shine or edge shine maybe". So nothing follows the
+pointer any more (`src/lib/pointerLight.ts` was removed). Light is used
+only where it helps a reader, in both themes:
 
-- **The hero's colour leans toward the pointer.** Each field sits at its
-  own depth (the far blue moves against the pointer, the near pink with
-  it), eased so it floats rather than snaps, and a soft light follows the
-  pointer. It settles back when the pointer leaves the window.
-- **Cards catch the light.** The edge lights up in the logo gradient where
-  the pointer is, with a faint glow inside, fading in and out. On phones a
-  tap lights the card from where it was touched.
-- **Gradient buttons flow.** Pointed at, the colours run through and come
-  back reversed, with a light under the cursor. The colour stops slide
-  rather than the gradient being stretched, so at rest every button is
-  exactly the gradient it was.
-- **The business card is held in the light.** It turns toward the pointer
-  (up to about 4 degrees), its highlight follows, and in the light theme
-  its coloured shadow moves the other way.
-- **Light theme only:** module icon tiles turn their gradient half a
-  circle on hover, the film band lights under the pointer, and on large
-  screens the colour bands glide toward each other as they scroll past
-  (scroll-driven animation; other browsers keep them still).
+- **Key phrases.** Each card's deciding phrase, such as "instead of Word
+  and Excel" (Care), "three or more parts of your business" (EDGE) or
+  "Not yet." (is it ready today?), is set in full ink on a faint violet
+  highlighter band. A soft light passes across it once when it reaches
+  the reading zone, the top 70% of the screen. 23 phrases on the home
+  page: 8 modules, 3 ways to buy, 3 grants, 1 point of how StarTech works
+  and 8 FAQ answers (each FAQ answer shines when its question is opened).
+  The industry tiles have none: they are short enough already. The phrases
+  are in `src/data/keyPhrases.ts`, and `test/key-phrases.test.mjs` fails
+  if an edit to the copy leaves one that no longer matches.
+- **Why a band, not an underline.** Links on this site are blue and not
+  underlined, so an underlined phrase would look like a link that does
+  nothing.
+- **Edge shine.** Cards that open a page (the eight modules, the industry
+  tiles and the Custom page cards) catch a band of blue-violet-pink light
+  along their edge when pointed at or tabbed to: this one leads somewhere.
+  Cards that only inform get none, so nothing pretends to be a link.
+- **Order.** The five steps (preview call to support) are joined by one
+  blue-to-pink line that draws from the first step to the last as it is
+  read, each number lighting as the line reaches it.
+- **Kept from before:** the gradient buttons' colours flow when pointed at
+  (the stops slide, so at rest each is exactly the gradient it was), and
+  in the light theme the colour bands glide as the page scrolls (large
+  screens, browsers with scroll-driven animation).
 
-How: one passive pointer listener (`src/lib/pointerLight.ts`) writes a few
-CSS custom properties; all drawing is CSS. Registered properties
-(`@property --spot`, `--flow`, `--tile-a`, `--band-shift`) let colour fade,
-flow and turn smoothly. Mouse and trackpad only; the easing loop runs only
-while something is moving; none of the movement runs with reduced motion.
+With reduced motion nothing moves: the phrases rest on their band, the
+steps line is drawn, and hover changes only the border and shadow.
 
-Dark theme at rest: compared pixel by pixel with the original, the only
-differences are 1-3 levels (out of 255) in the edges of hairlines and 8
-corner pixels of the gradient buttons. Nothing visible changes until the
-pointer arrives.
+Why a new trigger: the site's `useInView` marks everything visible after
+3 seconds even when it is off screen (a safety net so content never stays
+hidden). An effect tied to it plays unseen below the fold. The shine and
+the steps line use `src/hooks/useReadingZone.ts` instead, with no timer:
+if it never fires, the words simply stay in ink, which is safe. The 3
+second net also means most fade-ins below the fold finish before anyone
+scrolls to them; that is older than this change and not touched here.
+
+Choosing one phrase per card is my judgment, from what each card says and
+what a buyer needs to decide. The phrases are copy choices, so Robert may
+want to change them.
 
 ## How it was checked (25 Dec, redesign re-checked 26 Dec 2026)
 
