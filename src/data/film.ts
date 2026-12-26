@@ -8,8 +8,6 @@
  */
 export interface Film {
   title: string;
-  /** Running time shown on the button, m:ss. */
-  length: string;
   dir: string;
   /** Languages with their own voiced files; any other plays English. */
   langs: readonly string[];
@@ -19,32 +17,48 @@ export interface Film {
   next?: { text: string; href: string };
 }
 
-const EN = ["en"] as const;
 const ALL = ["en", "ja", "ko", "zh-Hans", "zh-Hant", "es", "pt"] as const;
 
 /** "StarTech in one minute" (a00-about), approved by Robert on 25 Dec 2026. */
 export const FILM: Film & { showFrom: string } = {
   title: "StarTech in one minute",
-  length: "0:58",
   dir: "/videos/a00",
-  langs: ["en", "ja", "ko", "zh-Hans", "zh-Hant", "es", "pt"],
-  wideLangs: ["en", "ja", "ko", "zh-Hans", "zh-Hant", "es", "pt"],
+  langs: ALL,
+  wideLangs: ALL,
   showFrom: "2026-12-28T09:00:00+08:00",
 };
 
 /** The Suite series (approved 30 Nov 2026), keyed like PAGE_VIDEOS. */
 export const PAGE_FILMS: Record<string, Film> = {
-  suite: { title: "StarTech Suite", length: "1:07", dir: "/videos/p00-suite", langs: ALL, wideLangs: ALL },
-  grants: { title: "The EDGE grant", length: "1:04", dir: "/videos/g02-edge", langs: EN, wideLangs: EN },
-  charities: { title: "Grants for charities", length: "1:10", dir: "/videos/g03-charities", langs: EN, wideLangs: EN },
-  assist: { title: "StarTech Assist", length: "1:12", dir: "/videos/p01-assist", langs: EN, wideLangs: EN },
-  care: { title: "StarTech Care", length: "1:05", dir: "/videos/p02-care", langs: EN, wideLangs: EN },
-  bookings: { title: "StarTech Bookings", length: "1:02", dir: "/videos/p03-bookings", langs: EN, wideLangs: EN },
-  dispatch: { title: "StarTech Dispatch", length: "1:05", dir: "/videos/p04-dispatch", langs: EN, wideLangs: EN },
-  fleet: { title: "StarTech Fleet", length: "1:09", dir: "/videos/p05-fleet", langs: EN, wideLangs: EN },
-  rosters: { title: "StarTech Rosters", length: "1:04", dir: "/videos/p06-rosters", langs: EN, wideLangs: EN },
-  reports: { title: "StarTech Reports", length: "0:57", dir: "/videos/p07-reports", langs: EN, wideLangs: EN },
-  sites: { title: "StarTech Sites", length: "0:58", dir: "/videos/p08-sites", langs: EN, wideLangs: EN },
+  suite: { title: "StarTech Suite", dir: "/videos/p00-suite", langs: ALL, wideLangs: ALL },
+  grants: { title: "The EDGE grant", dir: "/videos/g02-edge", langs: ALL, wideLangs: ALL },
+  charities: { title: "Grants for charities", dir: "/videos/g03-charities", langs: ALL, wideLangs: ALL },
+  assist: { title: "StarTech Assist", dir: "/videos/p01-assist", langs: ALL, wideLangs: ALL },
+  care: { title: "StarTech Care", dir: "/videos/p02-care", langs: ALL, wideLangs: ALL },
+  bookings: { title: "StarTech Bookings", dir: "/videos/p03-bookings", langs: ALL, wideLangs: ALL },
+  dispatch: { title: "StarTech Dispatch", dir: "/videos/p04-dispatch", langs: ALL, wideLangs: ALL },
+  fleet: { title: "StarTech Fleet", dir: "/videos/p05-fleet", langs: ALL, wideLangs: ALL },
+  rosters: { title: "StarTech Rosters", dir: "/videos/p06-rosters", langs: ALL, wideLangs: ALL },
+  reports: { title: "StarTech Reports", dir: "/videos/p07-reports", langs: ALL, wideLangs: ALL },
+  sites: { title: "StarTech Sites", dir: "/videos/p08-sites", langs: ALL, wideLangs: ALL },
+};
+
+/** Running time of each voiced version, m:ss rounded down, as printed by
+ *  scripts/film-lengths.mjs from the files (a test checks them). The voiced
+ *  versions run longer than English: up to half a minute in Japanese. */
+const FILM_LENGTHS: Record<string, Record<string, string>> = {
+  "/videos/a00": { en: "0:58", es: "0:59", ja: "1:04", ko: "0:56", pt: "1:01", "zh-Hans": "0:55", "zh-Hant": "0:56" },
+  "/videos/g02-edge": { en: "1:04", es: "1:11", ja: "1:32", ko: "1:21", pt: "1:12", "zh-Hans": "1:14", "zh-Hant": "1:13" },
+  "/videos/g03-charities": { en: "1:10", es: "1:20", ja: "1:36", ko: "1:23", pt: "1:23", "zh-Hans": "1:17", "zh-Hant": "1:17" },
+  "/videos/p00-suite": { en: "1:07", es: "1:16", ja: "1:29", ko: "1:23", pt: "1:15", "zh-Hans": "1:13", "zh-Hant": "1:13" },
+  "/videos/p01-assist": { en: "1:12", es: "1:24", ja: "1:34", ko: "1:25", pt: "1:24", "zh-Hans": "1:20", "zh-Hant": "1:20" },
+  "/videos/p02-care": { en: "1:05", es: "1:10", ja: "1:26", ko: "1:15", pt: "1:13", "zh-Hans": "1:12", "zh-Hant": "1:07" },
+  "/videos/p03-bookings": { en: "1:02", es: "1:13", ja: "1:23", ko: "1:14", pt: "1:12", "zh-Hans": "1:06", "zh-Hant": "1:08" },
+  "/videos/p04-dispatch": { en: "1:05", es: "1:14", ja: "1:27", ko: "1:18", pt: "1:15", "zh-Hans": "1:11", "zh-Hant": "1:12" },
+  "/videos/p05-fleet": { en: "1:09", es: "1:13", ja: "1:29", ko: "1:14", pt: "1:16", "zh-Hans": "1:13", "zh-Hant": "1:13" },
+  "/videos/p06-rosters": { en: "1:04", es: "1:09", ja: "1:18", ko: "1:14", pt: "1:10", "zh-Hans": "1:06", "zh-Hant": "1:08" },
+  "/videos/p07-reports": { en: "0:57", es: "1:05", ja: "1:15", ko: "1:08", pt: "1:06", "zh-Hans": "1:02", "zh-Hant": "1:05" },
+  "/videos/p08-sites": { en: "0:58", es: "1:03", ja: "1:16", ko: "1:07", pt: "1:03", "zh-Hans": "1:01", "zh-Hant": "1:04" },
 };
 
 export function filmSources(film: Film, locale: string) {
@@ -52,6 +66,8 @@ export function filmSources(film: Film, locale: string) {
   const d = film.dir;
   return {
     lang,
+    /** Shown on the play button. */
+    length: FILM_LENGTHS[d][lang],
     tall: `${d}/${lang}-tall.mp4`,
     wide: film.wideLangs.includes(lang) ? `${d}/${lang}-wide.mp4` : undefined,
     captions: `${d}/${lang}.vtt`,

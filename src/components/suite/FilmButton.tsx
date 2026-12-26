@@ -14,9 +14,10 @@ import { useTr } from "../../i18n/suiteText";
 export function FilmButton() {
   const [live, setLive] = useState(false);
   const tr = useTr();
+  const { locale } = useI18n();
   useEffect(() => setLive(import.meta.env.DEV || isFilmLive()), []);
   if (!live) return null;
-  return <WatchButton film={FILM} label={tr("Watch the film")} sub={`${tr("StarTech in one minute")} · ${FILM.length}`} />;
+  return <WatchButton film={FILM} label={tr("Watch the film")} sub={`${tr("StarTech in one minute")} · ${filmSources(FILM, locale).length}`} />;
 }
 
 /** A play button that opens `film` in the pop-up player. */

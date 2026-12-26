@@ -44,3 +44,14 @@ test("every page video has a self-hosted film, played in the pop-up", async () =
   }
   assert.equal(filmSources(FILM, "fr").lang, "en");
 });
+
+test("each play button shows the running time of the version that plays", async () => {
+  const { PAGE_FILMS, FILM, filmSources } = await import("../src/data/film.ts");
+  const { mp4Seconds, mmss } = await import("../scripts/film-lengths.mjs");
+  for (const film of [FILM, ...Object.values(PAGE_FILMS)])
+    for (const lang of film.langs) {
+      const s = filmSources(film, lang);
+      assert.equal(s.length, mmss(mp4Seconds(`public${s.tall}`)), s.tall);
+    }
+  assert.equal(filmSources(PAGE_FILMS.suite, "ja").length, "1:29");
+});

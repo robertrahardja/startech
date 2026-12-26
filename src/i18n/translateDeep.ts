@@ -21,7 +21,6 @@ export const SKIP_KEYS = new Set([
   "industry",
   "bundle",
   "showFrom",
-  "length",
   "youtubeId",
 ]);
 
