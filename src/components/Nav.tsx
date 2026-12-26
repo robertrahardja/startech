@@ -191,7 +191,8 @@ export default function Nav({ onAskAi }: NavProps) {
         }`}
       >
         <nav className="mx-auto flex w-full max-w-[1800px] items-center justify-between px-6 py-5 sm:px-8">
-          <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
+          {/* 76rem: the sections' text column (80rem less 2rem padding a side). */}
+          <div className="mx-auto flex w-full max-w-[76rem] items-center justify-between">
           <Link
             href="/"
             className="flex min-h-[44px] min-w-[44px] items-center gap-4"

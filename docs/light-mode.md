@@ -126,6 +126,29 @@ Choosing one phrase per card is my judgment, from what each card says and
 what a buyer needs to decide. The phrases are copy choices, so Robert may
 want to change them.
 
+## Wide screens (26 Dec 2026)
+
+Robert's screenshot at about 2400 px wide: "why so bad on big screen?"
+Three causes, all fixed:
+
+- **The colour stopped in hard vertical lines.** `#root` had a 1800 px
+  cap (2 Sep 2026). Every background was boxed into it: invisible on
+  black, plain on the light sky. The cap is gone; each section already
+  holds its text to the 1280 px column, and the backgrounds now run edge
+  to edge. The Ask button keeps its own 1800 px frame.
+- **An empty band under the hero.** The hero was forced to 92% of the
+  screen height; on a tall screen that left about 400 px of nothing. It
+  is now `min(92vh, 60rem)`, so the next section starts in view. The dark
+  hero's glows fade out at the bottom instead of being cut by the shorter
+  hero.
+- **Two left edges.** The menu and the hero put their side padding
+  outside the column, every other section inside it: a 32 px step on any
+  screen over 1344 px. Both now use a 76rem column (80rem less 2rem a
+  side), and the four edges (menu, hero, sections, footer) meet at every
+  width from 390 to 2560 px. From 1280 px up the business card has a fixed
+  28rem column, so the three hero buttons stay on one row (they need
+  695 px; the text column now gives 720).
+
 ## How it was checked (25 Dec, redesign re-checked 26 Dec 2026)
 
 - A contrast scan of 22 pages in light mode (every text element against

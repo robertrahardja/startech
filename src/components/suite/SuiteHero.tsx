@@ -28,9 +28,9 @@ export default function SuiteHero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[92vh] items-center overflow-hidden px-6 pt-24 pb-16 sm:px-8 sm:pt-28 sm:pb-20"
+      className="relative flex min-h-[min(92vh,60rem)] items-center overflow-hidden px-6 pt-24 pb-16 sm:px-8 sm:pt-28 sm:pb-20"
     >
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]" aria-hidden="true">
         <div className="glow-breathe absolute -top-40 -left-20 h-[620px] w-[900px] rounded-full bg-st-blue/[0.13] blur-[150px]" />
         <div
           className="glow-breathe absolute bottom-0 right-0 h-[420px] w-[560px] rounded-full bg-st-pink/[0.05] blur-[130px]"
@@ -39,7 +39,9 @@ export default function SuiteHero() {
       </div>
       <LightMesh />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl">
+      {/* 76rem: the sections' 80rem column less its 2rem padding each side, so
+          the hero's left edge meets theirs at every width. */}
+      <div className="relative z-10 mx-auto w-full max-w-[76rem]">
         {/* The lockup at size, desktop only; the header logo covers phones. */}
         <div className="mb-14 hidden items-center gap-6 animate-fade-in lg:flex">
           <div
@@ -56,7 +58,7 @@ export default function SuiteHero() {
           </div>
         </div>
 
-        <div className="grid w-full items-center gap-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+        <div className="grid w-full items-center gap-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] xl:grid-cols-[minmax(0,1fr)_28rem] xl:gap-12">
           <div className="min-w-0">
             <div className="mb-6 flex items-center gap-3 animate-fade-in sm:mb-8">
               <span className="brand-rule h-px w-8 shrink-0 sm:w-10" />

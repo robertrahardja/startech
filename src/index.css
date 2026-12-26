@@ -201,15 +201,12 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Upper bound for the whole page. max-w-7xl (1280px) is the section
-     container; on a 2560px display that leaves the content stranded in the
-     middle of a very wide black field. Capping the body and centring it keeps
-     the composition intact and the ambient glows framing it, rather than
-     stretched across the desk. */
-  #root {
-    max-width: 1800px;
-    margin-inline: auto;
-  }
+  /* No cap on the page itself. Every section holds its content to the
+     max-w-7xl (1280px) column; the backgrounds (the light sky, the colour
+     bands, the dawn, the footer) run edge to edge. An 1800px cap here (2 Sep
+     2026) cut them off in hard vertical lines on wide screens, invisible on
+     black, plain on the light theme (26 Dec 2026). Wide blobs never cause
+     sideways scrolling: their sections clip them. */
 
   body {
     font-family: var(--font-sans);
@@ -454,9 +451,9 @@
     pointer-events: none;
   }
 
-  /* The Ask button is position:fixed, so on a display wider than the page cap
-     it would drift out to the screen edge, away from the content. Past the
-     cap, pin it to the content column's right edge instead. */
+  /* The Ask button is position:fixed, so on a very wide display it would
+     drift out to the screen edge, far from the content. Past 1800px, keep it
+     within a centred 1800px frame instead. */
   @media (min-width: 1800px) {
     .ask-fab {
       right: calc((100vw - 1800px) / 2 + 1.5rem);
