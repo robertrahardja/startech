@@ -20,6 +20,7 @@ export interface Film {
 }
 
 const EN = ["en"] as const;
+const ALL = ["en", "ja", "ko", "zh-Hans", "zh-Hant", "es", "pt"] as const;
 
 /** "StarTech in one minute" (a00-about), approved by Robert on 25 Dec 2026. */
 export const FILM: Film & { showFrom: string } = {
@@ -33,7 +34,7 @@ export const FILM: Film & { showFrom: string } = {
 
 /** The Suite series (approved 30 Nov 2026), keyed like PAGE_VIDEOS. */
 export const PAGE_FILMS: Record<string, Film> = {
-  suite: { title: "StarTech Suite", length: "1:07", dir: "/videos/p00-suite", langs: ["en", "ja", "ko", "zh-Hans", "zh-Hant", "es", "pt"], wideLangs: EN },
+  suite: { title: "StarTech Suite", length: "1:07", dir: "/videos/p00-suite", langs: ALL, wideLangs: ALL },
   grants: { title: "The EDGE grant", length: "1:04", dir: "/videos/g02-edge", langs: EN, wideLangs: EN },
   charities: { title: "Grants for charities", length: "1:10", dir: "/videos/g03-charities", langs: EN, wideLangs: EN },
   assist: { title: "StarTech Assist", length: "1:12", dir: "/videos/p01-assist", langs: EN, wideLangs: EN },
