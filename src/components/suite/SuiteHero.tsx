@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import Link from "../solutions/Link";
 import { HOME, STATUS } from "../../data/suite";
 import { ProductText } from "./ProductText";
+import LightMesh from "../LightMesh";
 
 /** The four facts under the hero's buttons: light numerals on a hairline. */
 const FACTS = [
@@ -36,6 +37,7 @@ export default function SuiteHero() {
           style={{ animationDelay: "3s" }}
         />
       </div>
+      <LightMesh />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl">
         {/* The lockup at size, desktop only; the header logo covers phones. */}

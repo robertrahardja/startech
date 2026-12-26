@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import Contact from "../components/Contact";
+import LightMesh from "../components/LightMesh";
 import { VideoSection } from "../components/suite/VideoSection";
 import { useInView } from "../hooks/useInView";
 import { useI18n } from "../i18n";
@@ -51,8 +52,9 @@ export default function CharitiesPage() {
   return (
     <>
       {/* The promise */}
-      <section className="relative pt-32 pb-14 sm:pt-40 sm:pb-16">
-        <div className="mx-auto max-w-7xl px-6 sm:px-8">
+      <section className="relative overflow-hidden pt-32 pb-14 sm:pt-40 sm:pb-16">
+        <LightMesh variant="intro" />
+        <div className="relative mx-auto max-w-7xl px-6 sm:px-8">
           <Reveal className="max-w-3xl">
             <SectionLabel>{c.eyebrow}</SectionLabel>
             <h1 className="font-display text-4xl leading-[1.1] tracking-[-0.03em] text-st-text sm:text-5xl md:text-6xl">

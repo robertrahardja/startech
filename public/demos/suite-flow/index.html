@@ -11,7 +11,7 @@
 @font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url(/fonts/instrument-serif-latin.woff2) format("woff2");font-display:swap}
 :root{color-scheme:dark;--bg:#07070c;--ink:#f2f3f6;--dim:#9aa0ad;--line:#262633;--blue:#6d86ff;--gold:#e0b25a;--green:#4cd18a;--panel:#0a0a11;--chip:rgba(10,10,16,.74);--chip2:rgba(10,10,16,.84);--core:#c4c8d2;--card:#1c1c28;--on:#fff}
-:root[data-theme=light]{color-scheme:light;--bg:#f1f2f7;--ink:#0d0e18;--dim:#545a6b;--line:#d3d6e0;--blue:#0a5fe6;--gold:#8a6211;--green:#12804c;--panel:#ffffff;--chip:rgba(255,255,255,.86);--chip2:rgba(255,255,255,.92);--core:#3a3d4c;--card:#eceef4;--on:#0d0e18}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f1fa;--ink:#17142f;--dim:#575272;--line:#d9d4ec;--blue:#3557ea;--gold:#8a6211;--green:#12804c;--panel:#ffffff;--chip:rgba(255,255,255,.86);--chip2:rgba(255,255,255,.92);--core:#3f3a5c;--card:#f1eef9;--on:#17142f}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
 #app{display:grid;grid-template-columns:minmax(0,1fr) 340px;height:100%}
@@ -210,7 +210,7 @@ const FLOWS = [
 const stage = $('stage');
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setClearColor(light ? 0xf1f2f7 : 0x07070c);
+renderer.setClearColor(light ? 0xf3f1fa : 0x07070c);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 stage.prepend(renderer.domElement);
 const scene = new THREE.Scene();
@@ -231,7 +231,7 @@ const floorCanvas = document.createElement('canvas'); floorCanvas.width = floorC
 const floorTex = new THREE.CanvasTexture(floorCanvas); floorTex.colorSpace = THREE.SRGBColorSpace;
 function paintFloor() {
   const x = floorCanvas.getContext('2d'), gr = x.createRadialGradient(128, 128, 0, 128, 128, 128);
-  const stops = light ? ['#ffffff', '#f6f7fb', '#f1f2f7'] : ['#13141f', '#0c0c14', '#07070c'];
+  const stops = light ? ['#ffffff', '#f7f5fc', '#f3f1fa'] : ['#13141f', '#0c0c14', '#07070c'];
   gr.addColorStop(0, stops[0]); gr.addColorStop(0.75, stops[1]); gr.addColorStop(1, stops[2]);
   x.fillStyle = gr; x.fillRect(0, 0, 256, 256); floorTex.needsUpdate = true;
 }
@@ -540,7 +540,7 @@ function frame() {
 function applyTheme() {
   light = document.documentElement.dataset.theme === 'light';
   KIND = light ? KINDS.light : KINDS.dark;
-  const bg = light ? 0xf1f2f7 : 0x07070c;
+  const bg = light ? 0xf3f1fa : 0x07070c;
   renderer.setClearColor(bg); scene.fog.color.set(bg);
   renderer.toneMappingExposure = light ? 1.05 : 1;
   paintFloor();

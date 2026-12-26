@@ -24,14 +24,43 @@ dark only.
 
 - **Dark stays the brand.** The tokens in `@theme` are unchanged. The light
   theme overrides them under `:root[data-theme="light"]` (src/index.css).
-- **Light is ink on paper.** Page `#f6f7fa`, cards white with a soft border
-  and shadow, text `#0d0e18`. Accents are darker than in dark mode so they
-  clear 4.5:1 on white (blue `#0a5fe6`, gold `#8a6211`, pink `#a5408d`).
+- **Light is "daylight through the logo"** (redesigned 26 Dec 2026, after
+  Robert: "It's just white instead of what the colors fit our colors. There
+  is no gradient, elegance etc"). The first version was plain ink on white:
+  the dark theme gets its mood from one blue glow on black, and on white
+  that glow disappears, so every section was grey-white. The light theme
+  now carries the brand with the logo's own colours (`#3B6BFF`, `#9B6BD8`,
+  `#F0A6D0`):
+  - **Tinted paper and ink, never pure white and black.** Page `#f8f7fc`,
+    text `#17142f`, secondary text `#3f3a5c`, borders `#dedaee`: neutrals
+    that lean to the logo's violet, as Radix Colors and Refactoring UI
+    advise. Cards stay pure white so they lift off the paper.
+  - **A sky behind every page opening.** `src/components/LightMesh.tsx`:
+    large radial fields of blue, violet and pink over a lavender base, each
+    drifting on its own 34-45 s loop (still with reduced motion), a soft
+    diagonal ribbon of the gradient behind the business card, and a fine
+    print grain so the gradients do not band. Hidden in the dark theme.
+    The homepage gets the full sky; other openings a quieter one.
+  - **Colour bands between sections.** On the homepage, "Three ways to
+    buy", "Grants" and "What StarTech has built before" sit on soft washes
+    of the brand colours, so the long page alternates paper and colour.
+  - **The close is a dawn.** The booking form sits as frosted paper on all
+    three colours; the footer is lavender under a gradient hairline.
+  - **Shadows are tinted, layered and violet**, not grey (Josh Comeau,
+    "Designing Beautiful Shadows in CSS"). Cards get a gradient edge on
+    hover; module icons sit in small gradient tiles.
+  - **Gradients mix in OKLCH**, so blue to pink passes through a clean
+    violet, not a grey middle (Chrome for Developers). The build turns
+    these into plain colour stops every browser understands.
+  - Accents are deepened so they clear 4.5:1 on paper and white: links
+    `#3150dc`, pink `#b13f8f`, gold `#8a6211`; gradient text runs
+    `#2b59f0` → `#7b4fd6` → `#b13f8f`.
 - **Faded text gets exact colours.** Tailwind's `/60`, `/70` fades mix
   toward transparent; on white that drops under 4.5:1 quickly, so each fade
   level used gets an opaque colour that keeps the order.
 - **The business card in the home hero stays black**, like the printed card
-  on a white desk: the dark colours are re-declared inside `.hero-card`.
+  on a desk: the dark colours are re-declared inside `.hero-card`, and its
+  shadow is lit blue and pink by the sky around it.
 - **Logos swap**: `startech-logo-full.svg` (white lettering) in dark,
   `startech-logo-light.svg` (dark lettering) in light, via the
   `logo-for-dark` / `logo-for-light` classes.
@@ -47,19 +76,50 @@ dark only.
   (`poster.webp`, `poster-light.webp`), and the frame colour
   (`--st-demo-bg`) matches the viewer's background in each theme.
 
-## How it was checked (25 Dec 2026)
+## How it was checked (25 Dec, redesign re-checked 26 Dec 2026)
 
 - A contrast scan of 22 pages in light mode (every text element against
-  the colour actually behind it, WCAG 1.4.3): 0 failures. It skips text on
-  gradients and gradient text; those were checked by hand.
+  the colour actually behind it, WCAG 1.4.3): 0 failures.
+- Text on the colour (the sky, the bands, the dawn, the footer) was
+  checked against the real pixels: with all text hidden, each line's
+  background was photographed and the worst pixel measured against the
+  text colour. 696 lines on 8 pages at desktop and phone width: 0 below
+  AA. Gradient text is checked by its stops, which all clear 4.5:1.
+- The dark theme is unchanged: a full-page dark screenshot of the homepage
+  is pixel-identical before and after the redesign.
 - The same scan in dark mode found 18 low spots that were there before
   this change (on /charities and /solutions); not changed here.
 - Headless Chromium on desktop and phone: switch, saved choice after
   reload, device setting, 3D map switching while open, film in light.
-- `text-check.cjs` at 8 widths on /, /suite and /3d: clean.
+- `text-check.cjs` at 8 widths on /, /suite, /3d, /charities and
+  /solutions: clean (the last two also in dark).
 - Not tested: Safari, Firefox, real phones.
 
 ## Sources
+
+Redesign (26 Dec 2026):
+
+- Radix Colors, "Composing a palette" (pick the grey tinted with the hue
+  nearest your accent):
+  <https://www.radix-ui.com/colors/docs/palette-composition/composing-a-palette>
+- Refactoring UI, "Building your color palette" (greys don't have to be
+  grey): <https://www.refactoringui.com/previews/building-your-color-palette>
+- Josh W. Comeau, "Designing Beautiful Shadows in CSS" (layered shadows
+  tinted with the background's hue):
+  <https://www.joshwcomeau.com/css/designing-shadows/>
+- Chrome for Developers, "Access more colors and new spaces" (OKLCH
+  interpolation avoids the grey dead zone):
+  <https://developer.chrome.com/docs/css-ui/access-colors-spaces>
+- Material Design, tone-based surfaces (neutral surfaces carry a little of
+  the brand's chroma): <https://material.io/blog/tone-based-surface-color-m3>
+- bram.us on Stripe's gradient (a mesh of soft colour fields; Stripe uses
+  WebGL, here plain CSS radial gradients do the same at no script cost):
+  <https://www.bram.us/2021/10/13/how-to-create-the-stripe-website-gradient-effect>
+
+What the design takes from each is my judgment; the sources give the
+principles, not this exact design.
+
+First version (25 Dec 2026):
 
 - web.dev, "Improve dark mode default with color-scheme and a meta tag":
   <https://web.dev/articles/color-scheme>

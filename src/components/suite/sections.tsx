@@ -60,7 +60,7 @@ export function ModuleCards() {
         <Reveal as="li" key={m.slug} className="min-w-0">
           <div className="card stretched-card group flex h-full flex-col rounded-xl p-5 sm:p-6">
             <div className="flex items-start gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-st-surface text-st-text-muted transition-colors duration-300 group-hover:text-st-text">
+              <span className="icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-st-surface text-st-text-muted transition-colors duration-300 group-hover:text-st-text">
                 <ModuleIcon slug={m.slug} />
               </span>
               <div className="flex min-w-0 flex-1 flex-col items-start break-words">

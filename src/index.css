@@ -105,16 +105,17 @@
 
 /* ─── Light theme ───────────────────────────────────────────────────────────
    The dark theme above is the brand: the printed card's black ground. The
-   light theme is the same card's ink on paper, for visitors whose device is
-   set to light (the default on most phones and offices) or who pick it from
-   the switch in the header. index.html sets data-theme on <html> before the
-   first paint, so there is no flash of the wrong one.
+   light theme is daylight through the logo: lavender paper and indigo ink,
+   with the logo's blue, violet and pink as soft colour behind the hero and
+   between sections (the block at the end of this file). For visitors whose
+   device is set to light (the default on most phones and offices) or who
+   pick it from the switch in the header. index.html sets data-theme on
+   <html> before the first paint, so there is no flash of the wrong one.
 
-   Every value was measured, not guessed: body text 17:1, muted text 9.6:1 on
-   white so its common /60-/70 fades still clear 4.5:1, links and the gold
-   accent above 4.5:1, field borders above the 3:1 a control boundary needs.
-   Card borders are softer than in the dark theme (white on off-white needs
-   a lighter line, with a soft shadow carrying the edge).
+   Every value was measured, not guessed: body text 16.7:1 on the paper,
+   muted text 10:1 so its /30-/90 fades (opaque colours, end of file) still
+   clear 4.5:1, links and the gold accent above 4.5:1, field borders above
+   the 3:1 a control boundary needs.
 
    --st-hi is the colour used for faint overlays: white on black, ink on
    paper. --st-shadow is what casts shadows. */
@@ -128,26 +129,30 @@
 
   :root[data-theme="light"] {
     color-scheme: light;
-    --color-st-bg: #f6f7fa;
-    --color-st-bg-elevated: #eceef4;
+    /* Paper and ink tinted toward the logo's violet (hue ~285), never pure
+       white and black: greys that lean to the brand make the colour feel
+       part of the page rather than stuck on it (Radix Colors' mauve/slate,
+       Refactoring UI). Cards stay pure white so they lift off the paper. */
+    --color-st-bg: #f8f7fc;
+    --color-st-bg-elevated: #f1eef9;
     --color-st-bg-card: #ffffff;
-    --color-st-surface: rgba(20, 24, 60, 0.05);
-    --color-st-border: #c3c6d3;
-    --color-st-border-hover: #8f94a8;
-    --color-st-text: #0d0e18;
-    --color-st-text-muted: #343746;
-    --color-st-blue: #0a5fe6;
-    --color-st-blue-light: #0a52c9;
-    --color-st-pink: #a5408d;
-    --color-st-accent: #0a5fe6;
-    --color-st-glow: #dbe4ff;
-    --color-st-field: #737689;
+    --color-st-surface: rgba(72, 56, 170, 0.06);
+    --color-st-border: #dedaee;
+    --color-st-border-hover: #a9a1cc;
+    --color-st-text: #17142f;
+    --color-st-text-muted: #3f3a5c;
+    --color-st-blue: #3557ea;
+    --color-st-blue-light: #3150dc;
+    --color-st-pink: #b13f8f;
+    --color-st-accent: #3557ea;
+    --color-st-glow: #e6e0ff;
+    --color-st-field: #77719a;
     --color-st-field-bg: #ffffff;
     --color-st-gold: #8a6211;
     --color-st-gold-light: #7f5b0f;
-    --st-hi: 14 16 34;
-    --st-shadow: 22 26 60;
-    --st-demo-bg: #f1f2f7;
+    --st-hi: 32 24 86;
+    --st-shadow: 52 38 140;
+    --st-demo-bg: #f3f1fa;
   }
 
   /* Switching theme: no element fades on its own schedule (many have
@@ -1793,18 +1798,196 @@
 
 
 /* ─── Light theme: the parts that are not plain tokens ──────────────────────
-   Glass, glows and highlights tuned for black need their own values on
-   paper. Kept together here so the dark rules above stay untouched. */
+   Daylight through the logo. The dark theme's mood comes from one blue glow
+   on black; on paper that glow vanishes, so the light theme carries the
+   brand another way: the logo's blue, violet and pink as soft fields of
+   colour behind the hero and in bands between sections, white cards with
+   violet-tinted shadows, a gradient edge on whatever you point at, and a
+   fine print grain. Kept together here so the dark rules above stay
+   untouched. Colours from the logo: #3B6BFF, #9B6BD8, #F0A6D0. */
 @layer utilities {
   [data-theme="light"] ::-webkit-scrollbar-thumb { background: rgb(var(--st-hi) / 0.2); }
+  [data-theme="light"] ::selection { background: rgb(155 107 216 / 0.24); }
 
   /* Logos: the full logo has white lettering, the light one dark. */
   .logo-for-light { display: none; }
   [data-theme="light"] .logo-for-dark { display: none; }
   [data-theme="light"] .logo-for-light { display: revert; }
 
-  /* The hero's business card stays black, like the printed card lying on a
-     white desk: a dark island with the dark theme's colours inside it. */
+  /* ── The sky behind a hero ─────────────────────────────────────────────
+     Large radial fields, not blurred boxes: a gradient's own falloff is
+     free to paint, where a 150px blur filter is not. Each field drifts on
+     its own slow loop so the colour never sits still or repeats in step.
+     The whole layer fades out at the bottom into the paper. */
+  .light-mesh { display: none; }
+  [data-theme="light"] .glow-breathe { display: none; }
+  [data-theme="light"] .light-mesh {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  }
+  .light-mesh__blob {
+    position: absolute;
+    border-radius: 50%;
+    will-change: transform;
+    animation: mesh-drift 34s ease-in-out infinite alternate;
+  }
+  .light-mesh__blob--blue {
+    width: max(70vw, 520px); height: max(60vw, 480px); max-width: 1100px; max-height: 900px;
+    left: -18vw; top: -22vw;
+    background: radial-gradient(closest-side in oklab, rgb(59 107 255 / 0.5), rgb(59 107 255 / 0.2) 55%, transparent);
+  }
+  .light-mesh__blob--violet {
+    width: max(56vw, 460px); height: max(48vw, 420px); max-width: 900px; max-height: 760px;
+    left: 34vw; top: -16vw;
+    background: radial-gradient(closest-side in oklab, rgb(155 107 216 / 0.46), rgb(155 107 216 / 0.18) 55%, transparent);
+    animation-duration: 41s;
+    animation-delay: -12s;
+  }
+  .light-mesh__blob--pink {
+    width: max(60vw, 480px); height: max(60vw, 520px); max-width: 980px; max-height: 960px;
+    right: -16vw; top: 14vw;
+    background: radial-gradient(closest-side in oklab, rgb(240 166 208 / 0.78), rgb(240 166 208 / 0.3) 55%, transparent);
+    animation-duration: 38s;
+    animation-delay: -20s;
+  }
+  .light-mesh__blob--sky {
+    width: max(46vw, 400px); height: max(40vw, 360px); max-width: 720px; max-height: 620px;
+    left: -6vw; bottom: -6vw;
+    background: radial-gradient(closest-side in oklab, rgb(122 162 255 / 0.34), transparent);
+    animation-duration: 45s;
+    animation-delay: -6s;
+  }
+  /* A lavender base, so no part of the sky is plain white. */
+  [data-theme="light"] .light-mesh--hero {
+    background: linear-gradient(180deg in oklab, #ecedff 0%, #f4effb 55%, var(--color-st-bg) 100%);
+  }
+  /* One soft ribbon of the logo's gradient, rising behind the card: the
+     direction the eye travels from the headline to the person. */
+  [data-theme="light"] .light-mesh--hero::before {
+    content: "";
+    position: absolute;
+    left: 38%; right: -20%;
+    top: 34%;
+    height: min(34vw, 460px);
+    transform: rotate(-14deg);
+    border-radius: 50%;
+    background: linear-gradient(90deg in oklch, rgb(59 107 255 / 0) 0%, rgb(59 107 255 / 0.5) 22%, rgb(155 107 216 / 0.55) 50%, rgb(240 166 208 / 0.7) 78%, rgb(255 214 232 / 0) 100%);
+    filter: blur(64px);
+    opacity: 0.85;
+  }
+  /* Fine print grain over the colour: keeps the gradients from banding on
+     8-bit screens and gives the paper a printed, not plastic, surface. */
+  [data-theme="light"] .light-mesh::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .45 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.18;
+    mix-blend-mode: multiply;
+  }
+  /* The intro version: the same sky, quieter, for every other page. */
+  .light-mesh--intro .light-mesh__blob--blue { opacity: 0.8; }
+  .light-mesh--intro .light-mesh__blob--violet { opacity: 0.75; }
+  .light-mesh--intro .light-mesh__blob--pink { opacity: 0.7; bottom: -26vw; }
+
+  @keyframes mesh-drift {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    50%  { transform: translate3d(4vw, 3vw, 0) scale(1.08); }
+    100% { transform: translate3d(-3vw, 5vw, 0) scale(0.96); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .light-mesh__blob { animation: none !important; }
+  }
+
+  /* ── Bands between sections ────────────────────────────────────────────
+     Alternate sections sit on a wash of the brand colours, so the long
+     page has a rhythm of paper and colour rather than one white field.
+     Edges fade so a band has no hard line. */
+  [data-theme="light"] :is(#ways, #grants, #work)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  }
+  [data-theme="light"] #ways::before {
+    background:
+      radial-gradient(55% 70% at 100% 20% in oklab, rgb(240 166 208 / 0.34), transparent 70%),
+      radial-gradient(50% 70% at 0% 90% in oklab, rgb(59 107 255 / 0.14), transparent 70%),
+      #f2effa;
+  }
+  [data-theme="light"] #grants::before {
+    background:
+      radial-gradient(55% 70% at 0% 15% in oklab, rgb(59 107 255 / 0.2), transparent 70%),
+      radial-gradient(50% 70% at 100% 85% in oklab, rgb(155 107 216 / 0.22), transparent 70%),
+      #f1eef9;
+  }
+  [data-theme="light"] #work::before {
+    background:
+      radial-gradient(50% 60% at 95% 10% in oklab, rgb(155 107 216 / 0.16), transparent 70%),
+      radial-gradient(45% 60% at 5% 95% in oklab, rgb(240 166 208 / 0.2), transparent 70%),
+      #f4f2fb;
+  }
+  [data-theme="light"] :is(#ways, #grants, #work) { isolation: isolate; }
+
+  /* The close: a dawn of all three colours behind the booking form, which
+     sits on it as frosted paper. */
+  [data-theme="light"] #contact { isolation: isolate; }
+  [data-theme="light"] #contact::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(45% 55% at 12% 70% in oklab, rgb(59 107 255 / 0.26), transparent 70%),
+      radial-gradient(40% 50% at 52% 40% in oklab, rgb(155 107 216 / 0.2), transparent 70%),
+      radial-gradient(45% 60% at 92% 75% in oklab, rgb(240 166 208 / 0.45), transparent 70%),
+      #f3f0fb;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000);
+    mask-image: linear-gradient(to bottom, transparent, #000 22%, #000);
+  }
+  [data-theme="light"] #contact .card {
+    background: rgb(255 255 255 / 0.72);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+  }
+
+  /* Footer: lavender paper under a gradient hairline. */
+  [data-theme="light"] footer {
+    background: linear-gradient(180deg, #f3f0fb, #ece8f8);
+    border-top: 0;
+    position: relative;
+  }
+  [data-theme="light"] footer::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 1px;
+    background: linear-gradient(90deg in oklch, transparent, #9b6bd8 22%, #3b6bff 50%, #f0a6d0 78%, transparent);
+  }
+
+  /* ── Header ─────────────────────────────────────────────────────────── */
+  [data-theme="light"] .nav-blur {
+    background-color: rgb(248 247 252 / 0.72);
+    box-shadow: 0 1px 0 rgb(var(--st-hi) / 0.06), 0 8px 24px -16px rgb(var(--st-shadow) / 0.25);
+  }
+  [data-theme="light"] .nav-shimmer-wrap {
+    background-image: linear-gradient(90deg, #4a4566 0%, #4a4566 35%, #3557ea 46%, #b13f8f 50%, #3557ea 54%, #4a4566 65%, #4a4566 100%);
+  }
+  [data-theme="light"] .nav-shimmer-link:hover { -webkit-text-fill-color: var(--color-st-text); }
+
+  /* ── The business card ─────────────────────────────────────────────────
+     Stays black, like the printed card lying on the desk: a dark island
+     with the dark theme's colours inside, and a shadow lit by the sky
+     around it rather than plain grey. */
   [data-theme="light"] .hero-card {
     color-scheme: dark;
     --color-st-text: #ffffff;
@@ -1820,80 +2003,122 @@
     --color-st-surface: rgba(255, 255, 255, 0.06);
     --st-hi: 255 255 255;
     color: var(--color-st-text);
-    box-shadow: 0 30px 60px -24px rgb(var(--st-shadow) / 0.45), 0 12px 24px -12px rgb(var(--st-shadow) / 0.25);
+    box-shadow:
+      0 50px 90px -40px rgb(59 60 190 / 0.6),
+      0 30px 60px -30px rgb(176 70 150 / 0.35),
+      0 14px 28px -14px rgb(23 20 47 / 0.4);
   }
 
+  /* Display words in the logo's gradient, deepened so every stop clears
+     4.5:1 on paper and white. Mixed in OKLCH so blue to pink passes through
+     a clean violet, not a grey middle. */
   [data-theme="light"] .gradient-text {
-    background-image: linear-gradient(100deg, #1f5fe0 0%, #6a4fd6 38%, #b4479f 62%, #1f5fe0 100%);
+    background-image: linear-gradient(100deg in oklch, #2b59f0 0%, #7b4fd6 38%, #b13f8f 62%, #2b59f0 100%);
+  }
+  /* Product names light up in the same gradient on hover. */
+  [data-theme="light"] .product-link {
+    background-image: linear-gradient(100deg in oklch, #2b59f0 0%, #7b4fd6 55%, #b13f8f 100%);
   }
   [data-theme="light"] .hero-card .gradient-text {
     background-image: linear-gradient(100deg, #4a8bfb 0%, #8f7ae8 38%, #e19cdc 62%, #4a8bfb 100%);
   }
 
-  [data-theme="light"] .nav-shimmer-wrap {
-    background-image: linear-gradient(90deg, #4a4d5e 0%, #4a4d5e 35%, #0a5fe6 46%, #b8509f 50%, #0a5fe6 54%, #4a4d5e 65%, #4a4d5e 100%);
-  }
-  [data-theme="light"] .nav-shimmer-link:hover { -webkit-text-fill-color: var(--color-st-text); }
-
-  [data-theme="light"] .sticky-cta {
-    background: rgb(255 255 255 / 0.86);
-    border-color: rgb(var(--st-hi) / 0.12);
-    box-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 12px 40px rgb(var(--st-shadow) / 0.16);
-  }
-
+  /* ── Cards ─────────────────────────────────────────────────────────────
+     White paper on lavender. Shadows are layered and tinted with the
+     page's violet instead of grey (Josh Comeau, "Designing Beautiful
+     Shadows"). On hover the edge turns into the brand gradient. */
   [data-theme="light"] .card {
-    box-shadow: 0 1px 2px rgb(var(--st-shadow) / 0.05), 0 6px 20px -8px rgb(var(--st-shadow) / 0.08);
+    border-color: transparent;
+    background:
+      linear-gradient(var(--color-st-bg-card), var(--color-st-bg-card)) padding-box,
+      linear-gradient(180deg, #e6e2f3, #d9d4ec) border-box;
+    box-shadow:
+      0 1px 1px rgb(var(--st-shadow) / 0.04),
+      0 2px 6px -2px rgb(var(--st-shadow) / 0.06),
+      0 14px 34px -18px rgb(var(--st-shadow) / 0.2);
   }
   [data-theme="light"] .card:hover {
-    box-shadow: 0 0 0 1px rgb(10 95 230 / 0.12), 0 14px 36px -10px rgb(10 95 230 / 0.2);
+    border-color: transparent;
+    background:
+      linear-gradient(var(--color-st-bg-card), var(--color-st-bg-card)) padding-box,
+      linear-gradient(135deg in oklch, #3b6bff, #9b6bd8 50%, #f0a6d0) border-box;
+    box-shadow:
+      0 1px 1px rgb(var(--st-shadow) / 0.04),
+      0 4px 10px -4px rgb(59 80 230 / 0.12),
+      0 24px 48px -22px rgb(110 70 210 / 0.38);
   }
+  [data-theme="light"] #contact .card:hover {
+    background:
+      linear-gradient(rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.72)) padding-box,
+      linear-gradient(180deg, #e6e2f3, #d9d4ec) border-box;
+  }
+  /* The module icons sit in a small tile of the gradient. */
+  [data-theme="light"] .icon-tile {
+    background: linear-gradient(135deg in oklab, rgb(59 107 255 / 0.13), rgb(155 107 216 / 0.12) 50%, rgb(240 166 208 / 0.28));
+    color: #3f36b8;
+  }
+  [data-theme="light"] .group:hover .icon-tile { color: #2a2190; }
 
-  [data-theme="light"] .hero-btn-primary { box-shadow: 0 6px 20px -6px rgb(10 95 230 / 0.45); }
+  /* ── Buttons ────────────────────────────────────────────────────────── */
+  [data-theme="light"] .hero-btn-primary {
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 10px 28px -10px rgb(80 70 230 / 0.6), 0 4px 10px -6px rgb(176 70 150 / 0.4);
+  }
   [data-theme="light"] .hero-btn-secondary {
-    background: linear-gradient(180deg, #ffffff 0%, #f4f5f9 100%);
-    border-color: rgb(var(--st-hi) / 0.16);
-    box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgb(var(--st-shadow) / 0.08);
+    background: rgb(255 255 255 / 0.7);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-color: rgb(var(--st-hi) / 0.12);
+    box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgb(var(--st-shadow) / 0.08), 0 8px 20px -14px rgb(var(--st-shadow) / 0.3);
   }
   [data-theme="light"] .hero-btn-secondary:hover {
-    background: linear-gradient(180deg, #ffffff 0%, #eef0f6 100%);
-    border-color: rgb(var(--st-hi) / 0.3);
-    box-shadow: inset 0 1px 0 #ffffff, 0 6px 18px -6px rgb(10 95 230 / 0.22);
+    background: rgb(255 255 255 / 0.92);
+    border-color: rgb(var(--st-hi) / 0.24);
+    box-shadow: inset 0 1px 0 #ffffff, 0 10px 26px -12px rgb(80 70 230 / 0.32);
   }
 
+  [data-theme="light"] .sticky-cta {
+    background: rgb(248 247 252 / 0.84);
+    border-color: rgb(var(--st-hi) / 0.1);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 14px 40px -10px rgb(var(--st-shadow) / 0.28);
+  }
 
   /* Films: the button and band follow the page; the player itself stays a
      dark cinema in both themes (the films are made on black). */
   [data-theme="light"] .film-btn:hover { background-color: rgb(var(--st-hi) / 0.04); }
   [data-theme="light"] .film-band {
     background:
-      radial-gradient(80% 120% at 100% 50%, rgb(47 107 255 / 0.09), transparent 60%),
+      radial-gradient(70% 140% at 100% 50% in oklab, rgb(240 166 208 / 0.4), transparent 65%),
+      radial-gradient(55% 120% at 0% 40% in oklab, rgb(59 107 255 / 0.16), transparent 65%),
       #ffffff;
-    box-shadow: 0 1px 2px rgb(var(--st-shadow) / 0.05), 0 10px 30px -12px rgb(var(--st-shadow) / 0.12);
+    box-shadow:
+      0 1px 1px rgb(var(--st-shadow) / 0.04),
+      0 18px 40px -20px rgb(110 70 210 / 0.3);
   }
   .film-dialog { color-scheme: dark; }
 
   /* 3D: the model frame matches the viewer's own background in each theme. */
   [data-theme="light"] .explorer-frame {
-    box-shadow: 0 1px 2px rgb(var(--st-shadow) / 0.05), 0 18px 44px -18px rgb(var(--st-shadow) / 0.18);
+    box-shadow: 0 1px 1px rgb(var(--st-shadow) / 0.04), 0 24px 54px -24px rgb(110 70 210 / 0.32);
   }
   [data-theme="light"] .explorer-hero::before {
-    background: radial-gradient(closest-side, rgb(109 134 255 / 0.16), transparent);
+    background: radial-gradient(closest-side in oklab, rgb(155 107 216 / 0.28), rgb(240 166 208 / 0.16) 55%, transparent);
   }
 
   /* Faded text. On black a fade toward transparent stays readable; on paper
      the same fade drops under 4.5:1 fast (sRGB gamma). So in light, each
-     fade level used on the site gets an opaque colour that keeps the order
-     (fainter = lighter) and still clears 4.5:1 on white and on the page. */
-  [data-theme="light"] .text-st-text-muted\/90 { color: #3c3f4e; }
-  [data-theme="light"] .text-st-text-muted\/80 { color: #444756; }
-  [data-theme="light"] .text-st-text-muted\/70 { color: #4c4f5f; }
-  [data-theme="light"] .text-st-text-muted\/60 { color: #545868; }
-  [data-theme="light"] .text-st-text-muted\/50 { color: #5c6070; }
-  [data-theme="light"] .text-st-text-muted\/40 { color: #646878; }
-  [data-theme="light"] .text-st-text-muted\/30 { color: #6a6e7e; }
-  [data-theme="light"] .text-st-text\/80 { color: #262836; }
-  [data-theme="light"] .text-st-text\/70 { color: #333545; }
-  [data-theme="light"] .text-st-text\/60 { color: #3d4050; }
+     fade level used on the site gets an opaque colour of the same violet
+     slate that keeps the order (fainter = lighter) and still clears 4.5:1
+     on white, on the paper and on the colour bands. */
+  [data-theme="light"] .text-st-text-muted\/90 { color: #433e60; }
+  [data-theme="light"] .text-st-text-muted\/80 { color: #4a4566; }
+  [data-theme="light"] .text-st-text-muted\/70 { color: #514c6d; }
+  [data-theme="light"] .text-st-text-muted\/60 { color: #575272; }
+  [data-theme="light"] .text-st-text-muted\/50 { color: #5d5878; }
+  [data-theme="light"] .text-st-text-muted\/40 { color: #5a5576; }
+  [data-theme="light"] .text-st-text-muted\/30 { color: #5f5a7a; }
+  [data-theme="light"] .text-st-text\/80 { color: #28243f; }
+  [data-theme="light"] .text-st-text\/70 { color: #332f4b; }
+  [data-theme="light"] .text-st-text\/60 { color: #3c3855; }
   [data-theme="light"] .text-st-gold-light\/90 { color: #82600f; }
   [data-theme="light"] .text-st-gold-light\/80 { color: #86630f; }
   [data-theme="light"] .text-st-gold-light\/70 { color: #8a6610; }

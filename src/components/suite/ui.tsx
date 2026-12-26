@@ -5,6 +5,7 @@ import { LOCALE_META } from "../../i18n/locales";
 import Link from "../solutions/Link";
 import { getModule, STATUS, type ModuleSlug } from "../../data/suite";
 import { ProductText } from "./ProductText";
+import LightMesh from "../LightMesh";
 
 export { PriceList, PricesFinal } from "./PriceList";
 
@@ -160,6 +161,7 @@ export function PageIntro({
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div className="glow-breathe absolute -top-40 -left-20 h-[520px] w-[760px] rounded-full bg-st-blue/[0.11] blur-[150px]" />
       </div>
+      <LightMesh variant="intro" />
       <div className={`relative mx-auto max-w-7xl px-6 sm:px-8${aside ? " grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : ""}`}>
         <Reveal className="max-w-3xl">
           {breadcrumb}

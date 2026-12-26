@@ -1,6 +1,7 @@
 import { useInView } from "../../hooks/useInView";
 import { AI_CHAT_ENABLED } from "../../lib/features";
 import { SectionHeader } from "../SectionHeader";
+import LightMesh from "../LightMesh";
 import Link from "./Link";
 import { SOLUTIONS } from "./solutionsData";
 import type { Solution } from "./solutionsData";
@@ -115,6 +116,7 @@ function IndexHero({ onAskAi }: { onAskAi: () => void }) {
   return (
     <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-st-bg via-st-bg-elevated/50 to-st-bg" />
+      <LightMesh variant="intro" />
 
       <div
         ref={ref}
