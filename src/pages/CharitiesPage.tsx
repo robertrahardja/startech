@@ -38,7 +38,7 @@ const EXAMPLE_SHARES = ["80%", "80%", "80%"];
 const EXTERNAL = "underline underline-offset-4 decoration-st-border hover:text-st-text hover:decoration-st-text";
 
 export default function CharitiesPage() {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const c = t.charities;
 
   useEffect(() => {
@@ -191,8 +191,7 @@ export default function CharitiesPage() {
         </div>
       </section>
 
-      {/* The video is in English, so only the English page shows it. */}
-      {locale === "en" && <VideoSection video="charities" />}
+      <VideoSection video="charities" />
 
       <Contact variant="charities" />
     </>
