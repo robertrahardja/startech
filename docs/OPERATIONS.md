@@ -559,6 +559,22 @@ node scripts/check-suite-dict.mjs ja     # what each language is missing
 sentence. A changed English sentence is a new key, so its old translation
 drops out.
 
+### Films in every language
+
+All twelve films (`src/data/film.ts`) play in all seven languages, tall
+and wide, from `public/videos/<film>/`. A language not listed in a film's
+`langs` plays English. To add or replace a voiced version:
+
+1. Copy it in with the video pipeline's `publish_site.py` (it also moves
+   the file's index to the front, so playback starts sooner).
+2. List the language in `langs` and `wideLangs`.
+3. Run `node scripts/film-lengths.mjs` and paste its table over
+   `FILM_LENGTHS`. The play button shows that time; voiced versions run
+   up to half a minute longer than English.
+
+`test/suite-videos.test.mjs` checks that every listed version's files
+exist and that each button's time matches its file.
+
 ### Where the strings live
 
 `src/i18n/en.ts` is the source of truth and defines `Messages`, the shape
