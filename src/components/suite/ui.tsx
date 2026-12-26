@@ -158,7 +158,8 @@ export function PageIntro({
 }) {
   return (
     <section className="relative overflow-hidden pt-32 pb-12 sm:pt-40 sm:pb-16">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true" data-sky="">
+        <span className="sky-glow" />
         <div className="glow-breathe absolute -top-40 -left-20 h-[520px] w-[760px] rounded-full bg-st-blue/[0.11] blur-[150px]" />
       </div>
       <LightMesh variant="intro" />

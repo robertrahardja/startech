@@ -1820,7 +1820,7 @@
      its own slow loop so the colour never sits still or repeats in step.
      The whole layer fades out at the bottom into the paper. */
   .light-mesh { display: none; }
-  [data-theme="light"] .glow-breathe { display: none; }
+  [data-theme="light"] :is(.glow-breathe, .sky-glow) { display: none; }
   [data-theme="light"] .light-mesh {
     display: block;
     position: absolute;
@@ -1919,20 +1919,20 @@
   }
   [data-theme="light"] #ways::before {
     background:
-      radial-gradient(55% 70% at 100% 20% in oklab, rgb(240 166 208 / 0.34), transparent 70%),
-      radial-gradient(50% 70% at 0% 90% in oklab, rgb(59 107 255 / 0.14), transparent 70%),
+      radial-gradient(55% 70% at calc(100% - var(--band-shift)) 20% in oklab, rgb(240 166 208 / 0.34), transparent 70%),
+      radial-gradient(50% 70% at var(--band-shift) 90% in oklab, rgb(59 107 255 / 0.14), transparent 70%),
       #f2effa;
   }
   [data-theme="light"] #grants::before {
     background:
-      radial-gradient(55% 70% at 0% 15% in oklab, rgb(59 107 255 / 0.2), transparent 70%),
-      radial-gradient(50% 70% at 100% 85% in oklab, rgb(155 107 216 / 0.22), transparent 70%),
+      radial-gradient(55% 70% at var(--band-shift) 15% in oklab, rgb(59 107 255 / 0.2), transparent 70%),
+      radial-gradient(50% 70% at calc(100% - var(--band-shift)) 85% in oklab, rgb(155 107 216 / 0.22), transparent 70%),
       #f1eef9;
   }
   [data-theme="light"] #work::before {
     background:
-      radial-gradient(50% 60% at 95% 10% in oklab, rgb(155 107 216 / 0.16), transparent 70%),
-      radial-gradient(45% 60% at 5% 95% in oklab, rgb(240 166 208 / 0.2), transparent 70%),
+      radial-gradient(50% 60% at calc(95% - var(--band-shift)) 10% in oklab, rgb(155 107 216 / 0.16), transparent 70%),
+      radial-gradient(45% 60% at calc(5% + var(--band-shift)) 95% in oklab, rgb(240 166 208 / 0.2), transparent 70%),
       #f4f2fb;
   }
   [data-theme="light"] :is(#ways, #grants, #work) { isolation: isolate; }
@@ -1955,7 +1955,6 @@
     mask-image: linear-gradient(to bottom, transparent, #000 22%, #000);
   }
   [data-theme="light"] #contact .card {
-    background: rgb(255 255 255 / 0.72);
     -webkit-backdrop-filter: blur(14px) saturate(160%);
     backdrop-filter: blur(14px) saturate(160%);
   }
@@ -2004,8 +2003,8 @@
     --st-hi: 255 255 255;
     color: var(--color-st-text);
     box-shadow:
-      0 50px 90px -40px rgb(59 60 190 / 0.6),
-      0 30px 60px -30px rgb(176 70 150 / 0.35),
+      calc(var(--sx, 0px) * var(--tilting, 0)) 50px 90px -40px rgb(59 60 190 / 0.6),
+      calc(var(--sx, 0px) * var(--tilting, 0) * 0.6) 30px 60px -30px rgb(176 70 150 / 0.35),
       0 14px 28px -14px rgb(23 20 47 / 0.4);
   }
 
@@ -2030,7 +2029,9 @@
   [data-theme="light"] .card {
     border-color: transparent;
     background:
+      radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(155 107 216 / calc(var(--spot) * 0.13)), transparent 70%) padding-box,
       linear-gradient(var(--color-st-bg-card), var(--color-st-bg-card)) padding-box,
+      radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(59 107 255 / var(--spot)), rgb(155 107 216 / calc(var(--spot) * 0.85)) 35%, rgb(240 166 208 / calc(var(--spot) * 0.7)) 60%, transparent 80%) border-box,
       linear-gradient(180deg, #e6e2f3, #d9d4ec) border-box;
     box-shadow:
       0 1px 1px rgb(var(--st-shadow) / 0.04),
@@ -2039,25 +2040,27 @@
   }
   [data-theme="light"] .card:hover {
     border-color: transparent;
-    background:
-      linear-gradient(var(--color-st-bg-card), var(--color-st-bg-card)) padding-box,
-      linear-gradient(135deg in oklch, #3b6bff, #9b6bd8 50%, #f0a6d0) border-box;
     box-shadow:
       0 1px 1px rgb(var(--st-shadow) / 0.04),
       0 4px 10px -4px rgb(59 80 230 / 0.12),
       0 24px 48px -22px rgb(110 70 210 / 0.38);
   }
-  [data-theme="light"] #contact .card:hover {
+  [data-theme="light"] #contact .card {
     background:
+      radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(155 107 216 / calc(var(--spot) * 0.13)), transparent 70%) padding-box,
       linear-gradient(rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.72)) padding-box,
+      radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(59 107 255 / var(--spot)), rgb(155 107 216 / calc(var(--spot) * 0.85)) 35%, rgb(240 166 208 / calc(var(--spot) * 0.7)) 60%, transparent 80%) border-box,
       linear-gradient(180deg, #e6e2f3, #d9d4ec) border-box;
   }
   /* The module icons sit in a small tile of the gradient. */
   [data-theme="light"] .icon-tile {
-    background: linear-gradient(135deg in oklab, rgb(59 107 255 / 0.13), rgb(155 107 216 / 0.12) 50%, rgb(240 166 208 / 0.28));
+    background: linear-gradient(var(--tile-a) in oklab, rgb(59 107 255 / 0.13), rgb(155 107 216 / 0.12) 50%, rgb(240 166 208 / 0.28));
     color: #3f36b8;
+    transition: --tile-a 0.9s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
   }
-  [data-theme="light"] .group:hover .icon-tile { color: #2a2190; }
+  /* On hover the tile's gradient turns half a circle, as if lit from the
+     other side. */
+  [data-theme="light"] .group:hover .icon-tile { color: #2a2190; --tile-a: 315deg; }
 
   /* ── Buttons ────────────────────────────────────────────────────────── */
   [data-theme="light"] .hero-btn-primary {
@@ -2128,4 +2131,185 @@
   .for-light { display: none; }
   [data-theme="light"] .for-dark { display: none; }
   [data-theme="light"] .for-light { display: revert; }
+}
+
+/* ─── Light that answers the hand ───────────────────────────────────────────
+   The brand gradient responds to the visitor, in both themes:
+   - the hero's colour fields lean toward the pointer, each at its own
+     depth, and a soft light follows it (eased, so it floats);
+   - a card's edge lights up in the logo gradient where the pointer is,
+     with a faint glow inside; a tap does the same on phones;
+   - the gradient buttons flow when pointed at, with a light under the
+     cursor;
+   - the business card turns toward the pointer, its highlight following
+     and its shadow moving the other way;
+   - in the light theme, the colour bands glide as the page scrolls.
+   Positions come from src/lib/pointerLight.ts; everything drawn is here.
+   Registered properties let the colour fade and turn smoothly. */
+@property --spot { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --tile-a { syntax: "<angle>"; inherits: false; initial-value: 135deg; }
+@property --band-shift { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --flow { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+
+@layer utilities {
+  /* ── The sky ────────────────────────────────────────────────────────── */
+  .light-mesh__blob { will-change: transform, translate; }
+  .light-mesh__blob--blue   { translate: calc(var(--px, 0) * -30px) calc(var(--py, 0) * -22px); }
+  .light-mesh__blob--violet { translate: calc(var(--px, 0) * 40px) calc(var(--py, 0) * 28px); }
+  .light-mesh__blob--pink   { translate: calc(var(--px, 0) * 56px) calc(var(--py, 0) * 36px); }
+  .light-mesh__blob--sky    { translate: calc(var(--px, 0) * -20px) calc(var(--py, 0) * -14px); }
+  [data-theme="light"] .light-mesh--hero::before {
+    translate: calc(var(--px, 0) * 48px) calc(var(--py, 0) * 30px);
+  }
+
+  /* The light under the pointer: a luminous core inside the brand colours. */
+  .light-mesh__glow,
+  .sky-glow {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 760px;
+    height: 760px;
+    border-radius: 50%;
+    translate: calc(var(--hx, 50vw) - 380px) calc(var(--hy, 30vh) - 380px);
+    opacity: 0;
+    transition: opacity 1s ease;
+    pointer-events: none;
+  }
+  .light-mesh__glow {
+    background: radial-gradient(closest-side in oklab,
+      rgb(236 226 255 / 0.5),
+      rgb(176 140 240 / 0.3) 30%,
+      rgb(240 166 208 / 0.18) 58%,
+      rgb(59 107 255 / 0.05) 78%,
+      transparent);
+  }
+  .sky-glow {
+    background: radial-gradient(closest-side in oklab,
+      rgb(91 141 251 / 0.2),
+      rgb(143 122 232 / 0.1) 45%,
+      transparent);
+  }
+  .sky-lit > :is(.light-mesh__glow, .sky-glow) { opacity: 1; }
+
+  /* The dark hero's two glows lean toward the pointer too. */
+  [data-sky] > .glow-breathe { translate: calc(var(--px, 0) * 40px) calc(var(--py, 0) * 26px); }
+  [data-sky] > .glow-breathe ~ .glow-breathe { translate: calc(var(--px, 0) * -34px) calc(var(--py, 0) * -22px); }
+
+  /* ── Cards: the edge catches the light where the pointer is ────────── */
+  .card {
+    --card-under: var(--color-st-bg-card);
+    background:
+      radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(91 141 251 / calc(var(--spot) * 0.12)), transparent 70%) padding-box,
+      linear-gradient(var(--color-st-bg-card), var(--color-st-bg-card)) padding-box,
+      radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(91 141 251 / var(--spot)), rgb(143 122 232 / calc(var(--spot) * 0.85)) 35%, rgb(225 156 220 / calc(var(--spot) * 0.7)) 60%, transparent 80%) border-box,
+      linear-gradient(var(--card-under), var(--card-under)) border-box;
+    transition: --spot 0.45s ease, border-color 0.45s ease, box-shadow 0.4s ease, transform 0.4s ease;
+  }
+  /* At rest the card keeps its real border; lit, the border steps aside
+     for the painted edge underneath, which carries the gradient. */
+  .card:hover,
+  .card.spot-tap {
+    --card-under: var(--color-st-border-hover);
+    border-color: transparent;
+  }
+  @media (hover: hover) {
+    .card:hover { --spot: 1; }
+  }
+  .card.spot-tap { --spot: 1; }
+
+  /* ── Gradient buttons: the colour flows, a light follows the cursor ──
+     The stops slide (--flow) instead of the gradient being stretched, so
+     at rest the button is exactly the gradient it always was; pointed at,
+     the colours run through and come back reversed. */
+  .hero-btn-primary {
+    background-image:
+      radial-gradient(150px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / calc(var(--spot) * 0.3)), transparent 70%),
+      linear-gradient(110deg,
+        var(--color-st-blue) calc(0% - var(--flow)),
+        #8f7ae8 calc(55% - var(--flow)),
+        var(--color-st-pink) calc(100% - var(--flow)),
+        #8f7ae8 calc(155% - var(--flow)),
+        var(--color-st-blue) calc(200% - var(--flow)));
+    transition: --flow 1s cubic-bezier(0.16, 1, 0.3, 1), --spot 0.4s ease, box-shadow 0.5s ease, opacity 0.5s ease, transform 0.2s ease;
+  }
+  @media (hover: hover) {
+    .hero-btn-primary:hover:not(:disabled) {
+      --flow: 100%;
+      --spot: 1;
+    }
+  }
+  [data-theme="light"] .hero-btn-primary {
+    background-image:
+      radial-gradient(150px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / calc(var(--spot) * 0.3)), transparent 70%),
+      linear-gradient(110deg,
+        #3557ea calc(0% - var(--flow)),
+        #7b5fe0 calc(55% - var(--flow)),
+        #b13f8f calc(100% - var(--flow)),
+        #7b5fe0 calc(155% - var(--flow)),
+        #3557ea calc(200% - var(--flow)));
+  }
+
+  /* ── The business card, held in the light ──────────────────────────── */
+  @media (hover: hover) and (pointer: fine) {
+    .card-tilt {
+      transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 700ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-tilt:hover {
+      --tilting: 1;
+      transform: perspective(1200px) rotateX(var(--tilt-x, 2deg)) rotateY(var(--tilt-y, -3deg)) translateY(-4px);
+    }
+  }
+  .card-glare {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(380px circle at var(--mx, 30%) var(--my, 20%),
+      rgb(255 255 255 / 0.13), rgb(170 150 255 / 0.06) 40%, transparent 70%);
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .card-tilt:hover .card-glare { opacity: 1; }
+
+  /* ── Light theme: film band and scroll ─────────────────────────────── */
+  [data-theme="light"] .film-band {
+    background:
+      radial-gradient(360px circle at var(--mx, 80%) var(--my, 50%), rgb(155 107 216 / calc(var(--spot) * 0.2)), transparent 70%),
+      radial-gradient(70% 140% at 100% 50% in oklab, rgb(240 166 208 / 0.4), transparent 65%),
+      radial-gradient(55% 120% at 0% 40% in oklab, rgb(59 107 255 / 0.16), transparent 65%),
+      #ffffff;
+    transition: --spot 0.5s ease, box-shadow 0.4s ease;
+  }
+  @media (hover: hover) {
+    [data-theme="light"] .film-band:hover { --spot: 1; }
+  }
+
+  /* As a band scrolls through the window its colour fields glide toward
+     each other. Large screens only (it repaints the band as you scroll);
+     browsers without scroll-driven animation keep the bands still. */
+  @supports (animation-timeline: view()) {
+    @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+      [data-theme="light"] :is(#ways, #grants, #work) { view-timeline: --band block; }
+      [data-theme="light"] :is(#ways, #grants, #work)::before {
+        animation: band-glide linear both;
+        animation-timeline: --band;
+        animation-range: cover;
+      }
+    }
+  }
+  @keyframes band-glide {
+    from { --band-shift: -8%; }
+    to   { --band-shift: 22%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .light-mesh__blob,
+    [data-sky] > .glow-breathe,
+    [data-theme="light"] .light-mesh--hero::before { translate: none; }
+    .light-mesh__glow,
+    .sky-glow { display: none; }
+  }
 }

@@ -76,6 +76,42 @@ dark only.
   (`poster.webp`, `poster-light.webp`), and the frame colour
   (`--st-demo-bg`) matches the viewer's background in each theme.
 
+## Light that answers the hand (26 Dec 2026)
+
+Robert: "is there animation in the gradients, when I mouse ever etc? Be
+elegant but wow me." Before this the colour only drifted on its own, and a
+card's gradient edge switched on instantly. Now, in both themes:
+
+- **The hero's colour leans toward the pointer.** Each field sits at its
+  own depth (the far blue moves against the pointer, the near pink with
+  it), eased so it floats rather than snaps, and a soft light follows the
+  pointer. It settles back when the pointer leaves the window.
+- **Cards catch the light.** The edge lights up in the logo gradient where
+  the pointer is, with a faint glow inside, fading in and out. On phones a
+  tap lights the card from where it was touched.
+- **Gradient buttons flow.** Pointed at, the colours run through and come
+  back reversed, with a light under the cursor. The colour stops slide
+  rather than the gradient being stretched, so at rest every button is
+  exactly the gradient it was.
+- **The business card is held in the light.** It turns toward the pointer
+  (up to about 4 degrees), its highlight follows, and in the light theme
+  its coloured shadow moves the other way.
+- **Light theme only:** module icon tiles turn their gradient half a
+  circle on hover, the film band lights under the pointer, and on large
+  screens the colour bands glide toward each other as they scroll past
+  (scroll-driven animation; other browsers keep them still).
+
+How: one passive pointer listener (`src/lib/pointerLight.ts`) writes a few
+CSS custom properties; all drawing is CSS. Registered properties
+(`@property --spot`, `--flow`, `--tile-a`, `--band-shift`) let colour fade,
+flow and turn smoothly. Mouse and trackpad only; the easing loop runs only
+while something is moving; none of the movement runs with reduced motion.
+
+Dark theme at rest: compared pixel by pixel with the original, the only
+differences are 1-3 levels (out of 255) in the edges of hairlines and 8
+corner pixels of the gradient buttons. Nothing visible changes until the
+pointer arrives.
+
 ## How it was checked (25 Dec, redesign re-checked 26 Dec 2026)
 
 - A contrast scan of 22 pages in light mode (every text element against
