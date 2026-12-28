@@ -5,11 +5,12 @@ import { useTr } from "../../i18n/suiteText";
 
 /**
  * "Watch the film": a button in the hero that opens the one-minute film in a
- * modal player sized to the screen. Landscape on wide screens, portrait on
- * tall ones (it switches, keeping its place, if the phone is turned). Nothing
- * is downloaded until the button is pressed. Esc, the close button or a click
- * outside the picture closes it, and focus returns to the button. At the end
- * it offers the next step instead of a blank frame.
+ * modal player sized to the screen. Landscape on a computer, even in a tall
+ * window; on a phone, portrait when held upright (it switches, keeping its
+ * place, if the phone is turned). Nothing is downloaded until the button is
+ * pressed. Esc, the close button or a click outside the picture closes it,
+ * and focus returns to the button. At the end it offers the next step
+ * instead of a blank frame.
  */
 export function FilmButton() {
   const [live, setLive] = useState(false);
@@ -46,7 +47,8 @@ export function WatchButton({ film, label, sub, large = false }: { film: Film; l
   );
 }
 
-const WIDE = "(min-aspect-ratio: 1/1)";
+/** Landscape on any computer (even in a tall window) and on a turned phone. */
+const WIDE = "(min-aspect-ratio: 1/1), (pointer: fine)";
 
 function FilmDialog({ film, onClose }: { film: Film; onClose: () => void }) {
   const { locale } = useI18n();

@@ -4,12 +4,13 @@ import { useTr } from "../../i18n/suiteText";
 /**
  * A demo from public/demos/<name>/ (our exploded-view viewer, three.js and
  * the map hosted on this site). The page shows a cover picture with a
- * button, so it stays light; the button opens the demo in a pop-up as large
- * as the window allows on a computer and full screen on a phone (demos with
- * side panels are cramped inside the page). Esc, the close button or a
- * click outside closes it, and focus returns to the button. The viewer
- * follows the site theme (public/demos/theme-sync.js); give a posterLight
- * so the cover matches it too.
+ * button, so it stays light; the button opens the demo in a pop-up. On a
+ * computer the pop-up is always landscape (16:9), as large as the window
+ * allows, even in a tall window; on a phone or tablet it fills the screen
+ * (demos with side panels are cramped inside the page). Esc, the close
+ * button or a click outside closes it, and focus returns to the button. The
+ * viewer follows the site theme (public/demos/theme-sync.js); give a
+ * posterLight so the cover matches it too.
  */
 export function Demo3D({ src, poster, posterLight, title, cta, sub }: { src: string; poster: string; posterLight?: string; title: string; cta: string; sub: string }) {
   const [open, setOpen] = useState(false);
@@ -99,7 +100,7 @@ function DemoDialog({ src, title, onClose }: { src: string; title: string; onClo
             </svg>
           </button>
         </div>
-        <iframe src={src} title={title} className="min-h-0 w-full flex-1" loading="eager" onLoad={escInDemo} />
+        <iframe src={src} title={title} className="demo-frame w-full" loading="eager" onLoad={escInDemo} />
       </div>
     </dialog>
   );

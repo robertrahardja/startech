@@ -1747,7 +1747,8 @@
 
   .film-end { animation: film-fade 0.4s ease both; }
 
-  /* a demo's pop-up: as large as the window on a computer, full screen on a phone */
+  /* a demo's pop-up: on a computer always landscape (16:9 under its bar), as
+     large as the window allows, even a tall one; full screen on a touch screen */
   .demo-dialog {
     position: fixed;
     inset: 0;
@@ -1775,8 +1776,7 @@
   .demo-panel {
     display: flex;
     flex-direction: column;
-    width: min(1760px, calc(100vw - 40px));
-    height: calc(100dvh - 40px);
+    width: min(1760px, calc(100vw - 40px), calc((100dvh - 92px) * 16 / 9));
     overflow: hidden;
     border-radius: 18px;
     border: 1px solid var(--color-st-border);
@@ -1797,11 +1797,13 @@
     padding: 0 6px 0 20px;
     border-bottom: 1px solid var(--color-st-border);
   }
+  .demo-frame { display: block; flex: none; aspect-ratio: 16 / 9; }
   .demo-close { color: var(--color-st-text); transition: background-color 0.3s ease, transform 0.3s ease; }
   .demo-close:hover { background: rgb(127 127 160 / 0.14); transform: rotate(90deg); }
   .demo-close:focus-visible { outline: 2px solid #6d86ff; outline-offset: -2px; }
-  @media (max-width: 767px), (max-height: 520px) {
+  @media (pointer: coarse) {
     .demo-panel { width: 100vw; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
+    .demo-frame { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; }
     .demo-bar { height: calc(48px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 4px 0 16px; }
   }
   @media (prefers-reduced-motion: reduce) {
