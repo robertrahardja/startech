@@ -31,13 +31,6 @@ export const WAY_KEY: Record<string, string> = {
   "Custom build": "When nothing fits",
 };
 
-/** Grants, by id: the condition or limit that decides whether it fits. */
-export const GRANT_KEY: Record<string, string> = {
-  edge: "three or more parts of your business",
-  tss: "for up to 3 years",
-  ccf: "50% of years 2 and 3",
-};
-
 /** How StarTech works, by lead: only where the heading does not say it. */
 export const HOW_KEY: Record<string, string> = {
   "One person, start to finish": "no hand-offs",
@@ -49,7 +42,6 @@ export const FAQ_KEY: Record<string, string> = {
   "We are not a charity, a transport firm, a field service company or a school. Is it for us?": "Probably.",
   "What if the way we work does not fit the standard version?": "That is what customising is for",
   "What does it cost after the first year?": "From month 13 there is a monthly fee",
-  "How do the grants work?": "Nothing is started, invoiced or paid before you apply.",
   "Is GST added to the prices?": "every price on this site is final",
   "Who owns the system and our data?": "Your data is yours",
   "What happens if Robert is unavailable?": "the system is documented and tested",

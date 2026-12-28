@@ -8,6 +8,7 @@ import {
   ArrowLink,
   Bullets,
   EnglishPage,
+  GrantsLink,
   ModulePills,
   PageActions,
   PageIntro,
@@ -29,7 +30,8 @@ const WITH_TRACKING_DEMO = new Set(["dispatch", "fleet"]);
 
 /**
  * /suite/<part>: who it is for, the problem it solves, what version 1
- * includes, what can be customised, and its price and grant.
+ * includes, what can be customised, and its price. No grants: true for every
+ * visitor, with one quiet link to /grants under the price (Robert, 28 Dec 2026).
  */
 export default function ModulePage({ module }: { module: SuiteModule }) {
   const m = useTranslated(module);
@@ -63,7 +65,7 @@ export default function ModulePage({ module }: { module: SuiteModule }) {
           title={m.headline}
           intro={m.plain}
         >
-          <PageActions secondary={{ href: "#price", label: tr("Price and grant") }} />
+          <PageActions secondary={{ href: "#price", label: tr("Price") }} />
           <StatusNote long />
         </PageIntro>
 
@@ -111,7 +113,7 @@ export default function ModulePage({ module }: { module: SuiteModule }) {
       </Section>
 
       <Section id="price">
-        <SectionHead label={tr("Price and grant")} title={tr("How StarTech %name% is priced").replace("%name%", m.name)} />
+        <SectionHead label={tr("Price")} title={tr("How StarTech %name% is priced").replace("%name%", m.name)} />
         <div className="mt-8 max-w-4xl">
           <PriceList lines={m.prices} />
           {m.priceNotes.length > 0 && <Bullets items={m.priceNotes} className="mt-6" />}
@@ -121,9 +123,7 @@ export default function ModulePage({ module }: { module: SuiteModule }) {
             </p>
           )}
           <PricesFinal />
-          <div className="mt-2">
-            <ArrowLink href="/grants">{tr("How the grants work")}</ArrowLink>
-          </div>
+          <GrantsLink />
         </div>
       </Section>
 

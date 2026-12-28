@@ -200,8 +200,7 @@ export const ja: Messages = {
     formSend: "スプレッドシートを送信",
     messagePlaceholder: "このシートは業務でどう使われ、どこで困っていますか？",
     deckLine: "8枚の会社案内デッキをダウンロード。メールアドレスは不要です。",
-    grantsLabel: "シンガポール企業の方へ：",
-    grantsLine: "EDGE補助金の対象になるかどうかを確認いたします。",
+    grantsLink: "シンガポールの助成金",
     backHome: "メインサイトへ戻る",
   },
 
@@ -669,7 +668,7 @@ export const ja: Messages = {
   },
 
   stickyCta: {
-    line: "20分の通話で、予定している画面と、助成金でまかなえる金額をご説明します。",
+    line: "20分の通話で、御社のような組織向けに予定している画面をご説明します。",
     action: "プレビューを予約",
   },
 

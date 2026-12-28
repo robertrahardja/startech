@@ -202,8 +202,7 @@ export const es: Messages = {
     formSend: "Enviar la hoja de cálculo",
     messagePlaceholder: "¿Qué hace esta hoja por su negocio y dónde falla?",
     deckLine: "Descargue la presentación corporativa de 8 diapositivas. Sin necesidad de dejar su correo.",
-    grantsLabel: "Empresas de Singapur:",
-    grantsLine: "comprobaremos si su proyecto puede optar a la subvención EDGE.",
+    grantsLink: "Subvenciones en Singapur",
     backHome: "Volver al sitio principal",
   },
 
@@ -671,7 +670,7 @@ export const es: Messages = {
   },
 
   stickyCta: {
-    line: "Una llamada de 20 minutos: vea las pantallas previstas y cuánto podría pagar una subvención.",
+    line: "Una llamada de 20 minutos: vea las pantallas previstas para su tipo de organización.",
     action: "Reservar una vista previa",
   },
 

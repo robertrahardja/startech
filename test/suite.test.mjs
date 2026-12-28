@@ -40,19 +40,59 @@ test("the Suite pages have their own title and description, and are listed in ev
   assert.match(pageMeta({ type: "home" }).title, /Custom software, built around how you work\./);
 });
 
-test("no dollar amounts: the pages give grant shares and quotes, not prices", async () => {
+test("no dollar amounts: the pages give quotes, not prices", async () => {
   // Robert, 29 Nov 2026: "you can put percentages but not absolute dollar
   // numbers because every one is different".
   const { en } = await import("../src/i18n/en.ts");
   for (const copy of [ALL_COPY, JSON.stringify(en.charities), JSON.stringify(en.stickyCta)]) {
     assert.doesNotMatch(copy, /S\$|\$\d/);
   }
-  for (const m of MODULES) {
-    for (const line of m.prices) {
-      assert.match(line.price, /^(Quoted for you|Quoted per school|Price on request)$/, `${m.slug}: ${line.who}`);
-      if (line.share) assert.match(line.share, /^(Up to )?\d+%$/, `${m.slug}: ${line.who}`);
-    }
+  const lines = [...MODULES.flatMap((m) => m.prices), ...INDUSTRIES.flatMap((i) => i.offers.flatMap((o) => o.prices))];
+  for (const line of lines) {
+    assert.match(line.price, /^(Quoted for you|Quoted per school|Price on request)$/, line.who);
+    // Price lists carry no grant (28 Dec 2026).
+    assert.deepEqual(Object.keys(line).filter((k) => !["who", "scope", "price"].includes(k)), [], line.who);
   }
+});
+
+test("what StarTech does never mentions a grant: grants have their own place", async () => {
+  // Robert, 28 Dec 2026: many visitors are abroad or not eligible, so the
+  // pages about what StarTech does are true for everyone, with no country
+  // detection. Grants live on /grants (these exports) and /charities. The
+  // product pages keep one quiet link, and the homepage a one-line band.
+  const GRANT_EXPORTS = new Set(["GRANTS", "GRANT_STEPS", "GRANT_RULES", "GRANT_CHECK", "GRANTS_PAGE"]);
+  // Case-sensitive, so "edge banding" on /renovation is not the EDGE grant.
+  const GRANT_WORDS = /\b[Gg]rants?\b|\bEDGE\b|NCSS|Capability Fund|Green Lane|[Ss]ubsid|[Cc]o-fund|[Uu]p to half|\d+\s?%/;
+  const LINKS = ["Grants in Singapore", "Grants for charities in Singapore"];
+  const withoutLinks = (copy) => LINKS.reduce((text, link) => text.replaceAll(link, ""), copy);
+
+  const product = Object.fromEntries(
+    Object.entries(suite).filter(([name, value]) => !GRANT_EXPORTS.has(name) && typeof value !== "function"),
+  );
+  const { grants: band, ...home } = product.HOME;
+  assert.deepEqual(Object.keys(band).sort(), ["line", "link"]);
+  assert.equal(band.link, "Grants in Singapore");
+  assert.doesNotMatch(band.line, /\d\s?%/);
+  const industries = INDUSTRIES.map(({ grantsLink, ...rest }) => {
+    if (grantsLink) assert.deepEqual(grantsLink, { label: "Grants for charities in Singapore", href: "/charities" });
+    return rest;
+  });
+  const explorer = await import("../src/data/explorer.ts");
+  const demos = await import("../src/data/demos.ts");
+  const copy = JSON.stringify({ ...product, HOME: home, INDUSTRIES: industries, explorer, demos });
+  for (const match of withoutLinks(copy).matchAll(new RegExp(`.{0,40}(${GRANT_WORDS.source}).{0,40}`, "g"))) {
+    assert.fail(`grant wording outside /grants: ${match[0]}`);
+  }
+
+  // Titles and descriptions of every page but /grants.
+  for (const route of SUITE_ROUTES.filter((r) => r !== "/grants")) {
+    const meta = pageMeta(resolvePage(route));
+    assert.doesNotMatch(`${meta.title} ${meta.description}`, GRANT_WORDS, route);
+  }
+
+  // The sticky bar and the flyer (every bio link lands there).
+  const { en } = await import("../src/i18n/en.ts");
+  assert.doesNotMatch(withoutLinks(JSON.stringify({ stickyCta: en.stickyCta, flyer: en.flyer })), GRANT_WORDS);
 });
 
 test("Rosters: schools are quoted per school, everyone else gets a price on request", () => {

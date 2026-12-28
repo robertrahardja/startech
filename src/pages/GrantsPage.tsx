@@ -1,4 +1,5 @@
 import { VideoSection } from "../components/suite/VideoSection";
+import { GrantCheck } from "../components/suite/GrantCheck";
 import Contact from "../components/Contact";
 import { ProductText } from "../components/suite/ProductText";
 import {
@@ -17,10 +18,12 @@ const EXTERNAL =
   "inline-flex min-h-[44px] items-center underline underline-offset-4 decoration-st-border hover:text-st-text hover:decoration-st-text";
 
 /**
- * /grants: EDGE up to 50% for SMEs, and the two charity grants up to 80%,
- * each with worked examples, the steps and the rules. The client applies;
- * StarTech prepares the quotation. Never "pre-approved" as a claim, never
- * "grants stack" (suite-positioning.md).
+ * /grants: the grants' own place (Robert, 28 Dec 2026: the product pages no
+ * longer mention them, so they are true for visitors abroad too). The
+ * one-minute check, then EDGE up to 50% for SMEs and the two charity grants
+ * up to 80%, each with worked examples, the steps and the rules. The client
+ * applies; StarTech prepares the quotation. Never "pre-approved" as a claim,
+ * never "grants stack" (suite-positioning.md).
  */
 export default function GrantsPage() {
   const { GRANTS, GRANTS_PAGE, GRANT_RULES, GRANT_STEPS, PREVIEW_FORM } = useSuite();
@@ -28,8 +31,10 @@ export default function GrantsPage() {
   return (
     <EnglishPage>
       <PageIntro eyebrow={GRANTS_PAGE.eyebrow} title={GRANTS_PAGE.headline} intro={GRANTS_PAGE.intro}>
-        <PageActions secondary={{ href: "#which", label: tr("See which grant fits") }} />
+        <PageActions secondary={{ href: "#check", label: tr("See which grant fits") }} />
       </PageIntro>
+
+      <GrantCheck />
 
       <VideoSection video="grants" />
 

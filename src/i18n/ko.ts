@@ -199,8 +199,7 @@ export const ko: Messages = {
     formSend: "스프레드시트 보내기",
     messagePlaceholder: "이 시트는 업무에서 어떤 역할을 하며, 어디서 문제가 생깁니까?",
     deckLine: "8장짜리 회사 소개 자료 다운로드. 이메일 입력 없음.",
-    grantsLabel: "싱가포르 기업:",
-    grantsLine: "프로젝트가 EDGE 지원 대상인지 확인해 드립니다.",
+    grantsLink: "싱가포르 보조금",
     backHome: "메인 사이트로 돌아가기",
   },
 
@@ -668,7 +667,7 @@ export const ko: Messages = {
   },
 
   stickyCta: {
-    line: "20분 통화로 예정된 화면과 보조금으로 받을 수 있는 금액을 안내해 드립니다.",
+    line: "20분 통화로 귀사와 같은 유형의 조직을 위해 예정된 화면을 안내해 드립니다.",
     action: "미리보기 예약",
   },
 

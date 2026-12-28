@@ -8,7 +8,7 @@ import { useSuite, useTr } from "../../i18n/suiteText";
 import { ProductText } from "./ProductText";
 import LightMesh from "../LightMesh";
 
-export { PriceList, PricesFinal } from "./PriceList";
+export { GrantsLink, PriceList, PricesFinal } from "./PriceList";
 
 /**
  * Building blocks of the StarTech Suite pages (the homepage, /suite, the

@@ -202,8 +202,7 @@ export const en = {
     formSend: "Send the spreadsheet",
     messagePlaceholder: "What does this spreadsheet do for the business, and where does it break?",
     deckLine: "Download the 8-slide capability deck. No email needed.",
-    grantsLabel: "Singapore companies:",
-    grantsLine: "we will check whether your project qualifies for EDGE support.",
+    grantsLink: "Grants in Singapore",
     backHome: "Back to the main site",
   },
 
@@ -679,7 +678,7 @@ export const en = {
   },
 
   stickyCta: {
-    line: "A 20-minute call: see the planned screens and what a grant could pay.",
+    line: "A 20-minute call: see the planned screens for your kind of organisation.",
     action: "Book a preview",
   },
 

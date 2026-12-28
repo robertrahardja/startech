@@ -199,8 +199,7 @@ export const zhHant: Messages = {
     formSend: "傳送試算表",
     messagePlaceholder: "這份試算表在業務中扮演什麼角色？在哪些地方會出問題？",
     deckLine: "下載 8 頁公司能力簡介，無需留下電子郵件。",
-    grantsLabel: "新加坡企業：",
-    grantsLine: "我們會協助您確認專案是否符合 EDGE 補助的申請條件。",
+    grantsLink: "新加坡政府補助",
     backHome: "返回主網站",
   },
 
@@ -662,7 +661,7 @@ export const zhHant: Messages = {
   },
 
   stickyCta: {
-    line: "20分鐘通話：看看規劃中的介面，以及補助能支付多少。",
+    line: "20分鐘通話：看看為您這類組織規劃的畫面。",
     action: "預約預覽",
   },
 

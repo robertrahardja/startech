@@ -3,7 +3,7 @@ import Contact from "../components/Contact";
 import SuiteHero from "../components/suite/SuiteHero";
 import {
   Faq,
-  GrantsSummary,
+  GrantsBand,
   HowItWorks,
   IndustryTiles,
   ModuleCards,
@@ -21,7 +21,8 @@ import { useSuite } from "../i18n/suiteText";
  *   Parts         the eight parts, each linking to its page
  *   Ways to buy   Ready, Customised, Custom build
  *   Industries    the four industry pages
- *   Grants        EDGE up to 50%, charity grants up to 80%
+ *   Grants        one line and a link to /grants: no grant claims here
+ *                 (Robert, 28 Dec 2026: true for every visitor)
  *   How           one person, data in Singapore, an agreed go-live date
  *   Work          the anonymised case studies, as proof of build skill
  *   FAQ           the questions people ask first
@@ -48,7 +49,7 @@ export default function HomePage() {
 
       <WaysToBuy id="ways" />
       <IndustryTiles />
-      <GrantsSummary />
+      <GrantsBand />
       <HowItWorks id="how" />
       <CaseStudies header={HOME.work} />
       <Faq />

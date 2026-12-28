@@ -73,105 +73,6 @@ const ICONS: Record<string, React.ReactNode> = {
   ),
 };
 
-/* ─── Grant callout section ────────────────────────────────────────────── */
-function GrantsCallout() {
-  const [ref, isInView] = useInView({ threshold: 0.15 });
-
-  return (
-    <div
-      ref={ref}
-      className={`space-y-4 ${isInView ? "reveal visible" : "reveal"}`}
-    >
-      {/* Main grant banner */}
-      <div className="overflow-hidden rounded-xl border border-st-gold/25 bg-gradient-to-br from-st-gold/[0.08] to-st-gold/[0.02] p-6 sm:p-8">
-        <div className="mb-5 flex items-center gap-3">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-st-gold/15">
-            <svg className="h-6 w-6 text-st-gold-light" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </div>
-          <div>
-            <h3 className="text-base font-medium tracking-wide text-st-gold-light sm:text-lg">
-              Government support in Singapore
-            </h3>
-            <p className="text-[13px] font-normal text-st-gold-light/60">
-              PSG closed on 29 September 2026. The EDGE Grant replaced it, and works differently.
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {/* EDGE */}
-          <div className="rounded-lg border border-st-gold/15 bg-st-bg-card/60 p-4">
-            <div className="mb-1.5 flex items-center gap-2">
-              <span className="rounded-md bg-st-gold/20 px-2 py-0.5 text-[10px] font-medium tracking-wider uppercase text-st-gold-light">
-                Replaces PSG and EDG
-              </span>
-            </div>
-            <h4 className="mb-1.5 text-sm font-medium text-st-text">
-              EDGE Grant (Enterprise Singapore)
-            </h4>
-            <p className="text-[12px] font-normal leading-relaxed text-st-text-muted">
-              Supports automation and digitalisation projects. A
-              business system with at least three functions, such as
-              sales, inventory and finance, can be supported even when
-              the vendor is not on the pre-approved list. Apply before
-              the project starts; the grant is paid back once the
-              project is finished and paid for. Your company needs at
-              least 30% Singaporean or PR shareholding.
-            </p>
-          </div>
-
-          {/* EIS AI deduction */}
-          <div className="rounded-lg border border-st-gold/15 bg-st-bg-card/60 p-4">
-            <div className="mb-1.5 flex items-center gap-2">
-              <span className="rounded-md bg-st-gold/20 px-2 py-0.5 text-[10px] font-medium tracking-wider uppercase text-st-gold-light">
-                Tax deduction
-              </span>
-            </div>
-            <h4 className="mb-1.5 text-sm font-medium text-st-text">
-              Enterprise Innovation Scheme: AI spending
-            </h4>
-            <p className="text-[12px] font-normal leading-relaxed text-st-text-muted">
-              Budget 2026 added AI spending to the scheme: a 400%
-              deduction on qualifying AI expenditure, up to a yearly
-              limit, for YA 2027 and YA 2028. It is a
-              deduction, not a cash payout. Your tax adviser can tell
-              you what qualifies.
-            </p>
-          </div>
-        </div>
-
-        {/* Good to know */}
-        <div className="mt-4 rounded-lg border border-st-border bg-st-surface p-4">
-          <h4 className="mb-2 text-[13px] font-medium text-st-text">
-            Good to know
-          </h4>
-          <div className="grid grid-cols-1 gap-2 text-[12px] font-normal text-st-text-muted">
-            <div className="flex items-start gap-2">
-              <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-st-gold-light/40" />
-              <span><span className="text-st-text/80">SkillsFuture Enterprise Credit (SFEC)</span> — the current credit ends on 30 November 2026 and a redesigned credit starts on 1 December 2026. SFEC cannot be used for projects supported by EDGE.</span>
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-st-gold-light/40" />
-              <span><span className="text-st-text/80">Support is not automatic</span> — Enterprise Singapore decides each application, and support levels differ by activity.</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-4 flex items-center gap-2 rounded-lg bg-st-gold/[0.06] px-4 py-3">
-          <svg className="h-4 w-4 shrink-0 text-st-gold-light/70" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <p className="text-[13px] font-normal text-st-gold-light/80">
-            We check whether your project qualifies and prepare the vendor documents for your application, at no extra charge.
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /* ─── Main Solution Page ───────────────────────────────────────────────── */
 export default function SolutionPage({
   solution,
@@ -192,13 +93,6 @@ export default function SolutionPage({
 
       {/* ── Key Features ── */}
       <FeaturesSection features={solution.features} />
-
-      {/* ── Grants ── */}
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-3xl px-6 sm:px-8">
-          <GrantsCallout />
-        </div>
-      </section>
 
       {/* ── CTA ── */}
       <CtaSection />

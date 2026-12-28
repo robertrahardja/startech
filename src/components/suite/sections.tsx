@@ -10,14 +10,14 @@ import {
   type ModuleSlug,
 } from "../../data/suite";
 import { useSuite, useTr } from "../../i18n/suiteText";
-import { FAQ_KEY, GRANT_KEY, HOW_KEY, MODULE_KEY, WAY_KEY } from "../../data/keyPhrases";
+import { FAQ_KEY, HOW_KEY, MODULE_KEY, WAY_KEY } from "../../data/keyPhrases";
 import { useReadingZone } from "../../hooks/useReadingZone";
 import { NoProductLinks, ProductText } from "./ProductText";
 import { ArrowLink, Reveal, Section, SectionHead } from "./ui";
 
 /**
  * The sections the Suite pages share: the eight parts, the three ways to buy,
- * the industry tiles, the grants summary, how StarTech works and the FAQ.
+ * the industry tiles, the grants band, how StarTech works and the FAQ.
  * Every word and price comes from data/suite.ts.
  */
 
@@ -172,35 +172,24 @@ export function IndustryTiles() {
   );
 }
 
-/** The three grants, one example each, and the rule that matters most. */
-export function GrantsSummary() {
-  const { HOME, GRANTS } = useSuite();
-  const tr = useTr();
+/**
+ * One line and a link: grants have their own page, and the homepage, read
+ * from every country, makes no grant claims (Robert, 28 Dec 2026). The id
+ * keeps old /#grants links landing here.
+ */
+export function GrantsBand() {
+  const { HOME } = useSuite();
   return (
-    <Section id="grants">
-      <SectionHead label={HOME.grants.eyebrow} title={HOME.grants.title} sub={HOME.grants.sub} />
-      <ul className="mt-10 grid grid-cols-1 gap-3 lg:grid-cols-3">
-        {GRANTS.map((grant) => {
-          const example = grant.examples[0];
-          return (
-            <Reveal as="li" key={grant.id} className="card flex flex-col rounded-2xl p-6 sm:p-8">
-              <span className="text-[11px] font-medium tracking-[0.16em] uppercase text-st-text-muted/80"><ProductText>{grant.who}</ProductText></span>
-              <span className="gradient-text mt-3 font-display text-4xl leading-none tracking-[-0.02em] sm:text-5xl">
-                {grant.rate}
-              </span>
-              <span className="mt-4 text-[15px] font-medium leading-[1.4] text-st-text"><ProductText>{grant.name}</ProductText></span>
-              <p className="mt-2 flex-1 text-[13.5px] leading-[1.65] text-st-text-muted"><ProductText mark={GRANT_KEY[grant.id] && tr(GRANT_KEY[grant.id])}>{grant.body}</ProductText></p>
-              <p className="mt-6 border-t border-st-border pt-4 text-[13px] leading-[1.5] text-st-text-muted">
-                {tr("For example:")} <span className="text-st-text"><ProductText>{example}</ProductText></span>
-              </p>
-            </Reveal>
-          );
-        })}
-      </ul>
-      <div className="mt-6">
-        <ArrowLink href="/grants">{HOME.grants.more}</ArrowLink>
+    <section id="grants" className="relative py-4 sm:py-6">
+      <div className="mx-auto max-w-7xl px-6 sm:px-8">
+        <Reveal className="flex flex-col gap-1 border-y border-st-border py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+          <p className="py-2 text-[14px] leading-[1.6] text-st-text-muted">{HOME.grants.line}</p>
+          <div className="shrink-0">
+            <ArrowLink href="/grants">{HOME.grants.link}</ArrowLink>
+          </div>
+        </Reveal>
       </div>
-    </Section>
+    </section>
   );
 }
 

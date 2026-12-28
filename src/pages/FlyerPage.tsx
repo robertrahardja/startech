@@ -13,7 +13,8 @@ import { SOLUTIONS } from "../components/solutions/solutionsData";
  *   3. Try before you commit: the working demos, three named, the rest linked.
  *   4. The offer: send one spreadsheet, see it as a system. Free, 3-5 a month.
  *   5. The form, with the spreadsheet upload, and the deck below it, ungated.
- *   6. One grants line for Singapore. No percentage.
+ *   6. One quiet link to /grants. No grant claims: every bio link and
+ *      campaign lands here, from every country (Robert, 28 Dec 2026).
  *
  * Every bio link and campaign points here with ?utm_source=<platform>; the
  * tag is read in lib/utm and sent with the form. Claims are the capability
@@ -179,7 +180,7 @@ export default function FlyerPage() {
       {/* 5. The form */}
       <Contact variant="flyer" />
 
-      {/* Deck below the form, ungated; 6. the grants line */}
+      {/* Deck below the form, ungated; 6. the grants link */}
       <section className="relative pb-24 sm:pb-28">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <div className="mx-auto max-w-5xl space-y-4">
@@ -193,9 +194,13 @@ export default function FlyerPage() {
                 PDF
               </span>
             </a>
-            <p className="text-[13px] leading-[1.7] text-st-text-muted/80">
-              <span className="font-medium text-st-text-muted">{f.grantsLabel}</span>{" "}
-              {f.grantsLine}
+            <p className="text-[13px] leading-[1.7]">
+              <Link
+                href="/grants"
+                className="inline-flex min-h-[44px] items-center text-st-text-muted underline decoration-st-border underline-offset-4 hover:text-st-text hover:decoration-st-text"
+              >
+                {f.grantsLink}
+              </Link>
             </p>
             <p className="text-[12px] text-st-text-muted/60">
               <Link href="/" className="inline-flex min-h-[44px] items-center underline-offset-4 hover:underline">

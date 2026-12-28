@@ -21,7 +21,7 @@ import { plainProductText } from "./productLinks";
 import type { Page } from "./routes";
 
 const DEFAULT_DESCRIPTION =
-  "StarTech Suite: bookings, jobs, rosters, vehicles, case records, an AI assistant and whatever else your business needs, in one system. Grants can pay up to half, and up to 80% for charities.";
+  "StarTech Suite: bookings, jobs, rosters, vehicles, case records, an AI assistant and whatever else your business needs, in one system.";
 
 // The /solutions heading and lead, as SolutionsIndex shows them.
 const SOLUTIONS_TITLE = "Working demos";

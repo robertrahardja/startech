@@ -199,8 +199,7 @@ export const zhHans: Messages = {
     formSend: "发送电子表格",
     messagePlaceholder: "这份表格在业务中起什么作用？在哪些地方会出问题？",
     deckLine: "下载 8 页公司能力介绍，无需留下邮箱。",
-    grantsLabel: "新加坡企业：",
-    grantsLine: "我们会帮您确认项目是否符合 EDGE 津贴的申请条件。",
+    grantsLink: "新加坡政府补助",
     backHome: "返回主站",
   },
 
@@ -662,7 +661,7 @@ export const zhHans: Messages = {
   },
 
   stickyCta: {
-    line: "20分钟通话：看看规划中的界面，以及补助能支付多少。",
+    line: "20分钟通话：看看为您这类机构规划的界面。",
     action: "预约预览",
   },
 

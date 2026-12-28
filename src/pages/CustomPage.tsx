@@ -6,6 +6,7 @@ import {
   ArrowLink,
   Bullets,
   EnglishPage,
+  GrantsLink,
   PageActions,
   PageIntro,
   PricesFinal,
@@ -45,6 +46,7 @@ export default function CustomPage() {
           ))}
         </div>
         <PricesFinal />
+        <GrantsLink />
       </Section>
 
       <Section>

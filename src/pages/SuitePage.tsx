@@ -7,6 +7,7 @@ import { Demo3D } from "../components/suite/Demo3D";
 import {
   ArrowLink,
   EnglishPage,
+  GrantsLink,
   ModulePills,
   PageActions,
   PageIntro,
@@ -18,14 +19,18 @@ import {
 } from "../components/suite/ui";
 import { useSuite, useTr } from "../i18n/suiteText";
 
-/** /suite: every part, the bundles, and the monthly fee from month 13. */
+/**
+ * /suite: every part, the bundles, and the monthly fee from month 13. No
+ * grants: true for every visitor, with one quiet link to /grants under the
+ * prices (Robert, 28 Dec 2026).
+ */
 export default function SuitePage() {
   const { BUNDLES, BUNDLE_TERMS, PREVIEW_FORM, SUITE_PAGE } = useSuite();
   const tr = useTr();
   return (
     <EnglishPage>
       <PageIntro eyebrow={SUITE_PAGE.eyebrow} title={SUITE_PAGE.headline} intro={SUITE_PAGE.intro}>
-        <PageActions secondary={{ href: "/grants", label: tr("See what grants pay") }} />
+        <PageActions secondary={{ href: "#parts", label: tr("See the ready parts") }} />
         <StatusNote long />
       </PageIntro>
 
@@ -60,9 +65,9 @@ export default function SuitePage() {
                 <ModulePills slugs={bundle.modules} />
               </div>
               <div className="mt-6 border-t border-st-border pt-4">
-                <div className="gradient-text font-display text-3xl leading-none">{tr("Up to 50%")}</div>
+                <div className="gradient-text font-display text-3xl leading-none">{tr("Quoted for you")}</div>
                 <div className="mt-2 text-[13px] leading-[1.5] text-st-text-muted">
-                  {tr("back with the EDGE Grant. Setup, training and the first 12 months in one quote.")}
+                  {tr("Setup, training and the first 12 months")}
                 </div>
               </div>
               <div className="mt-2">
@@ -92,10 +97,10 @@ export default function SuitePage() {
           <div className="min-w-0 space-y-3 text-[14.5px] leading-[1.7] text-st-text-muted">
             <p className="text-st-text">{BUNDLE_TERMS.monthlyUsers}</p>
             <p>{BUNDLE_TERMS.monthlyCovers}</p>
-            <p>{BUNDLE_TERMS.monthlyGrant}</p>
           </div>
         </Reveal>
         <PricesFinal />
+        <GrantsLink />
       </Section>
 
       <WaysToBuy id="ways" />

@@ -201,8 +201,7 @@ export const pt: Messages = {
     formSend: "Enviar a planilha",
     messagePlaceholder: "O que esta planilha faz pelo negócio e onde ela falha?",
     deckLine: "Baixe a apresentação institucional de 8 slides. Sem precisar informar seu e-mail.",
-    grantsLabel: "Empresas de Singapura:",
-    grantsLine: "verificaremos se o seu projeto se qualifica para o apoio EDGE.",
+    grantsLink: "Subsídios em Singapura",
     backHome: "Voltar ao site principal",
   },
 
@@ -670,7 +669,7 @@ export const pt: Messages = {
   },
 
   stickyCta: {
-    line: "Uma ligação de 20 minutos: veja as telas planejadas e quanto um subsídio pode pagar.",
+    line: "Uma ligação de 20 minutos: veja as telas planejadas para o seu tipo de organização.",
     action: "Agendar uma prévia",
   },
 

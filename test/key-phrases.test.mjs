@@ -20,9 +20,8 @@ test("every module card's key phrase is in its card text", () => {
   assert.equal(Object.keys(keys.MODULE_KEY).length, suite.MODULES.length);
 });
 
-test("ways to buy, grants, how StarTech works and FAQ phrases are in their text", () => {
+test("ways to buy, how StarTech works and FAQ phrases are in their text", () => {
   for (const [name, phrase] of Object.entries(keys.WAY_KEY)) check(name, suite.WAYS_TO_BUY.find((w) => w.name === name)?.body, phrase);
-  for (const [id, phrase] of Object.entries(keys.GRANT_KEY)) check(id, suite.GRANTS.find((g) => g.id === id)?.body, phrase);
   for (const [lead, phrase] of Object.entries(keys.HOW_KEY)) check(lead, suite.HOW_STARTECH_WORKS.find((p) => p.lead === lead)?.detail, phrase);
   for (const [q, phrase] of Object.entries(keys.FAQ_KEY)) check(q, suite.FAQ.find((f) => f.q === q)?.a, phrase);
   assert.equal(Object.keys(keys.FAQ_KEY).length, suite.FAQ.length);

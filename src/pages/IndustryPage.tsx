@@ -4,6 +4,7 @@ import {
   ArrowLink,
   Bullets,
   EnglishPage,
+  GrantsLink,
   ModulePills,
   PageActions,
   PageIntro,
@@ -19,10 +20,10 @@ import { useSuite, useTr, useTranslated } from "../i18n/suiteText";
 
 /**
  * /industries/<industry>: what StarTech Suite looks like for one kind of
- * organisation, the parts it switches on, their prices and grants.
- *
- * The charities page links to /charities, which explains the two charity
- * grants step by step with worked examples, rather than repeating it.
+ * organisation, the parts it switches on and their prices. No grants: true
+ * for every visitor, with one quiet link under the prices to /grants, or for
+ * charities to /charities, which explains the two charity grants step by step
+ * (Robert, 28 Dec 2026).
  */
 export default function IndustryPage({ industry: original }: { industry: Industry }) {
   const industry = useTranslated(original);
@@ -32,7 +33,7 @@ export default function IndustryPage({ industry: original }: { industry: Industr
   return (
     <EnglishPage>
       <PageIntro eyebrow={industry.eyebrow} title={industry.headline} intro={industry.intro}>
-        <PageActions secondary={{ href: "#offer", label: tr("Price and grant") }} />
+        <PageActions secondary={{ href: "#offer", label: tr("Price") }} />
         <StatusNote long />
       </PageIntro>
 
@@ -51,7 +52,7 @@ export default function IndustryPage({ industry: original }: { industry: Industr
       </Section>
 
       <Section id="offer">
-        <SectionHead label={tr("What you switch on")} title={tr("The parts, the price and the grant")} sub={industry.offerSub ?? BUNDLE_TERMS.erp} />
+        <SectionHead label={tr("What you switch on")} title={tr("The parts and the price")} sub={industry.offerSub ?? BUNDLE_TERMS.erp} />
         <div className="mt-10 space-y-12">
           {industry.offers.map((offer) => (
             <Reveal key={offer.title} className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
@@ -70,24 +71,17 @@ export default function IndustryPage({ industry: original }: { industry: Industr
         </div>
 
         <div className="mt-10 max-w-3xl">
-          {/* The EDGE bundles run on as a monthly fee from month 13; the
-              charity prices are set out over 3 years instead. */}
+          {/* The bundles run on as a monthly fee from month 13; the charity
+              prices are set out over 3 years instead. */}
           {industry.bundle !== "none" && (
             <p className="text-[14px] leading-[1.7] text-st-text-muted">
               {industry.bundle === "tuition" && `${tr("Tuition centres:")} `}
-              <ProductText>{`${BUNDLE_TERMS.includes} ${BUNDLE_TERMS.monthly} ${BUNDLE_TERMS.monthlyGrant}`}</ProductText>
+              <ProductText>{`${BUNDLE_TERMS.includes} ${BUNDLE_TERMS.monthly}`}</ProductText>
             </p>
           )}
           {industry.notes.length > 0 && <Bullets items={industry.notes} className="mt-4" />}
           <PricesFinal />
-          {industry.more && (
-            <div className="mt-3">
-              <ArrowLink href={industry.more.href}>{industry.more.label}</ArrowLink>
-            </div>
-          )}
-          <div>
-            <ArrowLink href="/grants">{tr("How the grants work")}</ArrowLink>
-          </div>
+          <GrantsLink href={industry.grantsLink?.href} label={industry.grantsLink?.label} />
         </div>
       </Section>
 
