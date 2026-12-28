@@ -16,6 +16,7 @@ export const ko: Messages = {
     grants: "보조금",
     custom: "맞춤 개발",
     "3d": "3D·CAD",
+    animation: "애니메이션",
     bookPreview: "미리보기 예약",
     solutions: "솔루션",
     industries: "산업",

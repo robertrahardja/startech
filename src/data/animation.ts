@@ -1,0 +1,68 @@
+/**
+ * /animation: animation and films (lead decision, 28 Dec 2026, on Robert's
+ * "I want to make an animation page. Or should it go to the 3D page? Design
+ * well."). Its own page because the buyers differ from /3d: brands,
+ * marketing teams, event and public-sector clients, not manufacturers and
+ * engineers. Short on purpose ("make it so I dont have to scroll down too
+ * much"): one film in the hero, a small grid, one row of what clients can
+ * commission, one contact. Plain, professional, no prices, no grants.
+ */
+
+/** Which film a card plays (data/film.ts), or none for a card still in production. */
+export type AnimationFilmKey = "hub" | "demos" | "about";
+
+export interface AnimationCard {
+  /** Absent: a film in production, shown as a placeholder (no fake content). */
+  film?: AnimationFilmKey;
+  title: string;
+  kind: string;
+}
+
+export const ANIMATION = {
+  eyebrow: "Animation and films",
+  headline: "Short films that make an idea easy to see.",
+  intro:
+    "Commission short animated films, product and explainer animation, cinematic story shorts, LED-wall and event visuals, and motion graphics.",
+  /** The film in the hero. */
+  hero: { title: "A community hub, in 3D", kind: "Place and building film" },
+  films: {
+    label: "Sample films",
+    cards: [
+      { film: "demos", title: "Products, taken apart", kind: "Product animation" },
+      { film: "about", title: "StarTech in one minute", kind: "Explainer and motion graphics" },
+      { title: "Cinematic short", kind: "Story short" },
+    ] as AnimationCard[],
+    soon: "Coming soon",
+    soonNote: "In production",
+  },
+  commission: {
+    label: "What you can commission",
+    sub: "Every version comes from the same scenes: landscape for screens, portrait for social media, and the exact size an LED wall needs.",
+    items: [
+      { icon: "film", title: "Short animated films", body: "For launches, campaigns and websites." },
+      { icon: "product", title: "Product and explainer animation", body: "How it works, part by part." },
+      { icon: "story", title: "Cinematic story shorts", body: "Characters, places and a story." },
+      { icon: "wall", title: "LED-wall and event visuals", body: "Sized to the wall, looped for the stage." },
+      { icon: "motion", title: "Motion graphics", body: "Titles, figures and brand animation." },
+      { icon: "place", title: "Places and buildings", body: "Floors, routes and day-to-night views." },
+    ],
+  },
+  /** The one link to /3d. */
+  threeD: "For drawings and interactive 3D models, see 3D and CAD",
+  cta: {
+    title: "Have a film in mind?",
+    sub: "Say what it is for, where it will be shown and roughly how long it should run. Robert replies within one working day.",
+    button: "Discuss a film",
+  },
+  /** CC BY 4.0 asks for this credit wherever the film is shown. */
+  credit: "Music in “Products, taken apart”: “Clean Soul” by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.",
+};
+
+export const ANIMATION_FORM = {
+  label: "Animation and films",
+  title: "Tell us about the film.",
+  subtitle: "Say what it is for and where it will be shown. Robert replies within one working day.",
+  placeholder: "What is the film for, where will it be shown, and how long should it run? Do you have a script, a brand guide or 3D files?",
+  send: "Ask for a quote",
+  reassurance: "No charge and no commitment. Every quote is in writing, before any work starts.",
+};

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import * as suite from "../src/data/suite.ts";
+import { ANIMATION } from "../src/data/animation.ts";
 import * as keys from "../src/data/keyPhrases.ts";
 import { productSegments } from "../src/lib/productLinks.ts";
 
@@ -25,4 +26,8 @@ test("ways to buy, how StarTech works and FAQ phrases are in their text", () => 
   for (const [lead, phrase] of Object.entries(keys.HOW_KEY)) check(lead, suite.HOW_STARTECH_WORKS.find((p) => p.lead === lead)?.detail, phrase);
   for (const [q, phrase] of Object.entries(keys.FAQ_KEY)) check(q, suite.FAQ.find((f) => f.q === q)?.a, phrase);
   assert.equal(Object.keys(keys.FAQ_KEY).length, suite.FAQ.length);
+});
+
+test("the /animation key phrase is in its sentence", () => {
+  check("commission", ANIMATION.commission.sub, keys.ANIMATION_KEY.commission);
 });

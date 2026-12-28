@@ -41,6 +41,16 @@ export const HUB_FILM: Film = {
   wordless: true,
 };
 
+/** The 3D demos reel on /animation (28 Dec 2026, also an Instagram Reel):
+ *  wordless, music only, so one version serves every language. */
+export const DEMOS_FILM: Film = {
+  title: "Products, taken apart",
+  dir: "/videos/3d-demos",
+  langs: ["en"],
+  wideLangs: ["en"],
+  wordless: true,
+};
+
 /** The Suite series (approved 30 Nov 2026), keyed like PAGE_VIDEOS. */
 export const PAGE_FILMS: Record<string, Film> = {
   suite: { title: "StarTech Suite", dir: "/videos/p00-suite", langs: ALL, wideLangs: ALL },
@@ -60,6 +70,7 @@ export const PAGE_FILMS: Record<string, Film> = {
  *  scripts/film-lengths.mjs from the files (a test checks them). The voiced
  *  versions run longer than English: up to half a minute in Japanese. */
 const FILM_LENGTHS: Record<string, Record<string, string>> = {
+  "/videos/3d-demos": { en: "0:29" },
   "/videos/a00": { en: "0:58", es: "0:59", ja: "1:04", ko: "0:56", pt: "1:01", "zh-Hans": "0:55", "zh-Hant": "0:56" },
   "/videos/g02-edge": { en: "1:04", es: "1:11", ja: "1:32", ko: "1:21", pt: "1:12", "zh-Hans": "1:14", "zh-Hant": "1:13" },
   "/videos/g03-charities": { en: "1:10", es: "1:20", ja: "1:36", ko: "1:23", pt: "1:23", "zh-Hans": "1:17", "zh-Hant": "1:17" },

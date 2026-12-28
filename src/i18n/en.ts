@@ -15,6 +15,7 @@ export const en = {
     grants: "Grants",
     custom: "Custom work",
     "3d": "3D and CAD",
+    animation: "Animation",
     bookPreview: "Book a preview",
     solutions: "Solutions",
     industries: "Industries",

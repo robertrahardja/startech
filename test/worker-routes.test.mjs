@@ -154,7 +154,7 @@ test("/sitemap.xml lists translated pages in every language, English-only pages 
   assert.ok(locs.includes("https://startech-innovation.com/ja/flyer"));
   assert.ok(locs.includes("https://startech-innovation.com/zh-Hant/solutions/invoice-scanner"));
   // The homepage and the StarTech Suite pages, translated since 26 Dec 2026.
-  for (const route of ["/", "/suite", "/suite/fleet", "/industries/schools", "/grants", "/custom", "/3d"]) {
+  for (const route of ["/", "/suite", "/suite/fleet", "/industries/schools", "/grants", "/custom", "/3d", "/animation"]) {
     assert.ok(locs.includes(`https://startech-innovation.com${route}`), route);
     assert.ok(locs.includes(`https://startech-innovation.com/ja${route === "/" ? "/" : route}`), route);
   }

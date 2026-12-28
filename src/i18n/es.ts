@@ -18,6 +18,7 @@ export const es: Messages = {
     grants: "Subvenciones",
     custom: "A medida",
     "3d": "3D y CAD",
+    animation: "Animación",
     bookPreview: "Reservar una vista previa",
     solutions: "Soluciones",
     industries: "Sectores",

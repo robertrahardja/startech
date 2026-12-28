@@ -41,7 +41,39 @@ export function Demo3D({ src, poster, posterLight, title, cta, sub }: { src: str
   );
 }
 
-function DemoDialog({ src, title, onClose }: { src: string; title: string; onClose: () => void }) {
+/**
+ * A small cover for one demo, for a grid of them (the /3d hero): the
+ * picture and a short label; pressing it opens the same pop-up as Demo3D.
+ */
+export function DemoTile({ src, label, title }: { src: string; label: string; title: string }) {
+  const [open, setOpen] = useState(false);
+  const dir = src.replace(/index\.html$/, "");
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-haspopup="dialog"
+        aria-label={title}
+        className="demo-tile group flex h-full w-full flex-col overflow-hidden rounded-xl border border-st-border text-left"
+      >
+        <span className="relative block aspect-[4/3] w-full overflow-hidden bg-[var(--st-demo-bg)]">
+          <img src={`${dir}poster.webp`} alt="" loading="eager" className="for-dark absolute inset-0 h-full w-full object-contain p-1.5 transition-transform duration-500 group-hover:scale-[1.05]" />
+          <img src={`${dir}poster-light.webp`} alt="" loading="eager" className="for-light absolute inset-0 h-full w-full object-contain p-1.5 transition-transform duration-500 group-hover:scale-[1.05]" />
+          <span aria-hidden="true" className="demo-tile-open absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-full">
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M7 17 17 7M9 7h8v8" />
+            </svg>
+          </span>
+        </span>
+        <span className="flex min-h-[40px] flex-1 items-center px-3 py-2 text-[12.5px] leading-snug text-st-text">{label}</span>
+      </button>
+      {open && <DemoDialog src={src} title={title} onClose={() => setOpen(false)} />}
+    </>
+  );
+}
+
+export function DemoDialog({ src, title, onClose }: { src: string; title: string; onClose: () => void }) {
   const tr = useTr();
   const dialog = useRef<HTMLDialogElement>(null);
   const [closing, setClosing] = useState(false);

@@ -1,18 +1,20 @@
-import { Demo3D, DemoTips } from "../components/suite/Demo3D";
-import Contact from "../components/Contact";
-import { WatchButton } from "../components/suite/FilmButton";
-import { ArrowLink, EnglishPage, PageActions, PageIntro, Reveal, Section, SectionHead, Bullets } from "../components/suite/ui";
-import { filmSources } from "../data/film";
-import { useI18n } from "../i18n";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { DemoDialog, DemoTile, DemoTips } from "../components/suite/Demo3D";
+import { ContactFold } from "../components/suite/ContactFold";
+import { ArrowLink, Bullets, EnglishPage, PageActions, PageIntro, Section } from "../components/suite/ui";
+import { ProductText } from "../components/suite/ProductText";
 import { useSuite, useTr } from "../i18n/suiteText";
 
 /**
- * /3d: 3D, CAD and animation. One page for every kind of drawing, model and
- * film StarTech makes, grouped by what the client gets (Robert, 28 Dec
- * 2026: "1 ok 2 ok 3 build all and offer"). Each group has a live sample
- * from public/demos/, which loads only when the visitor opens it, so the
- * page stays light. The tools are named only in small print: buyers choose
- * by result, not by software. No prices on the site.
+ * /3d: 3D and CAD. One page for every kind of drawing and model StarTech
+ * makes, grouped by what the client gets (Robert, 28 Dec 2026: "1 ok 2 ok 3
+ * build all and offer"). Short since the same day ("make it so I dont have
+ * to scroll down too much"): the six live samples sit in the hero as small
+ * covers, each opening its demo in a pop-up; the detail of each (what it
+ * shows, how to use it, the files you get) is one tab below; the films
+ * moved to /animation. The demos load only when opened, so the page stays
+ * light. Tools are named only in small print: buyers choose by result, not
+ * by software. No prices on the site.
  */
 
 /** The tools behind each sample. Product names, so never translated. */
@@ -23,11 +25,11 @@ const MADE_WITH: Record<string, string> = {
   boards: "KiCad · three.js",
   buildings: "ArchLang · IfcOpenShell · three.js",
   forces: "build123d · MuJoCo · three.js · TanStack Charts",
-  films: "Blender · Manim · HyperFrames",
   maps: "MapLibre · OpenFreeMap",
 };
 
 interface DemoBlock {
+  /** Also the panel's id, so old links such as /3d#boards still land on it. */
   id: string;
   label: string;
   title: string;
@@ -40,6 +42,22 @@ interface DemoBlock {
   note: string;
 }
 
+/** A section heading that is always shown (no fade-in): this page's
+ *  headings are what a visitor scans to find their way. */
+function Head({ label, title }: { label: string; title: string }) {
+  return (
+    <div className="max-w-3xl">
+      <div className="mb-4 flex items-center gap-3">
+        <span className="brand-rule h-px w-10 shrink-0" />
+        <span className="product-calm text-[11px] font-medium tracking-[0.2em] text-st-text-muted uppercase sm:text-[10px] sm:tracking-[0.22em]">{label}</span>
+      </div>
+      <h2 className="font-display text-3xl leading-[1.15] tracking-[-0.03em] text-st-text sm:text-4xl">
+        <ProductText>{title}</ProductText>
+      </h2>
+    </div>
+  );
+}
+
 function MadeWith({ id }: { id: string }) {
   const tr = useTr();
   return (
@@ -49,33 +67,108 @@ function MadeWith({ id }: { id: string }) {
   );
 }
 
-function DemoSection({ block }: { block: DemoBlock }) {
+/** One demo's detail, with a button that opens it. */
+function DemoPanel({ block, selected }: { block: DemoBlock; selected: boolean }) {
   const tr = useTr();
-  const dir = block.src.replace(/index\.html$/, "");
+  const [open, setOpen] = useState(false);
   return (
-    <Section id={block.id}>
-      <SectionHead label={block.label} title={block.title} sub={block.sub} />
-      <Reveal className="mt-10">
-        <Demo3D src={block.src} poster={`${dir}poster.webp`} posterLight={`${dir}poster-light.webp`} title={block.frameTitle} cta={block.cta} sub={block.note} />
-      </Reveal>
-      <DemoTips items={block.tips} />
-      {block.files && (
-        <div className="mt-8 grid grid-cols-1 gap-6 border-t border-st-border pt-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-          <div className="min-w-0">
-            <h3 className="text-[12px] font-medium tracking-[0.2em] text-st-gold-light uppercase">{tr("Files you get")}</h3>
-            <Bullets items={block.files} className="mt-3" />
+    <div id={block.id} role="tabpanel" aria-labelledby={`tab-${block.id}`} hidden={!selected} tabIndex={0} className="scroll-mt-28 pt-8">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:gap-12">
+        <div className="min-w-0">
+          <h3 className="font-display text-2xl leading-tight tracking-[-0.02em] text-st-text sm:text-3xl">
+            <ProductText>{block.title}</ProductText>
+          </h3>
+          <p className="mt-3 text-[15px] leading-[1.7] text-st-text-muted">
+            <ProductText>{block.sub}</ProductText>
+          </p>
+          <DemoTips items={block.tips} />
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-haspopup="dialog"
+              className="hero-btn-primary relative inline-flex min-h-[46px] items-center justify-center overflow-hidden rounded-xl px-6 py-3 text-[14px] font-medium tracking-wide text-white sm:text-[13px]"
+            >
+              <span className="relative z-10">{block.cta}</span>
+            </button>
+            <span className="text-[12.5px] text-st-text-muted">{block.note}</span>
           </div>
-          <MadeWith id={block.id} />
         </div>
-      )}
-    </Section>
+        {block.files && (
+          <div className="min-w-0 border-t border-st-border pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-10">
+            <h4 className="text-[12px] font-medium tracking-[0.2em] text-st-gold-light uppercase">{tr("Files you get")}</h4>
+            <Bullets items={block.files} className="mt-3" />
+            <div className="mt-5">
+              <MadeWith id={block.id} />
+            </div>
+          </div>
+        )}
+      </div>
+      {open && <DemoDialog src={block.src} title={block.frameTitle} onClose={() => setOpen(false)} />}
+    </div>
+  );
+}
+
+/** The samples' details, one tab each; arrow keys move between tabs. */
+function DemoTabs({ demos }: { demos: DemoBlock[] }) {
+  const [current, setCurrent] = useState(demos[0].id);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  // A link to /3d#forces (or a hash change) opens that tab and shows it.
+  useEffect(() => {
+    const fromHash = () => {
+      const id = window.location.hash.slice(1);
+      if (!demos.some((d) => d.id === id)) return;
+      setCurrent(id);
+      window.requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
+  }, [demos]);
+
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const i = demos.findIndex((d) => d.id === current);
+    const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: demos.length - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    const j = (next + demos.length) % demos.length;
+    setCurrent(demos[j].id);
+    tabs.current[j]?.focus();
+  };
+
+  return (
+    <>
+      <div role="tablist" aria-orientation="horizontal" onKeyDown={onKey} className="mt-8 flex flex-wrap gap-2">
+        {demos.map((d, i) => (
+          <button
+            key={d.id}
+            ref={(el) => {
+              tabs.current[i] = el;
+            }}
+            id={`tab-${d.id}`}
+            type="button"
+            role="tab"
+            aria-selected={current === d.id}
+            aria-controls={d.id}
+            tabIndex={current === d.id ? 0 : -1}
+            onClick={() => setCurrent(d.id)}
+            className="demo-tab inline-flex min-h-[44px] items-center rounded-full border border-st-border px-3.5 text-[13px] text-st-text-muted sm:px-4"
+          >
+            {d.label}
+          </button>
+        ))}
+      </div>
+      {demos.map((d) => (
+        <DemoPanel key={d.id} block={d} selected={current === d.id} />
+      ))}
+    </>
   );
 }
 
 export default function ProductExplorerPage() {
-  const { EXPLORER, EXPLORER_FORM, PARTS_DEMO, PLACES_FILM, HUB_FILM, DRAWING_DEMO, BOARD_DEMO, BUILDING_DEMO, FORCES_DEMO } = useSuite();
+  const { EXPLORER, EXPLORER_FORM, PARTS_DEMO, DRAWING_DEMO, BOARD_DEMO, BUILDING_DEMO, FORCES_DEMO } = useSuite();
   const tr = useTr();
-  const { locale } = useI18n();
   const phones = tr("Works on phones · sample data");
 
   const demos: DemoBlock[] = [
@@ -94,98 +187,95 @@ export default function ProductExplorerPage() {
         title={EXPLORER.headline}
         intro={EXPLORER.intro}
         aside={
-          <a href="#demo" className="explorer-hero group relative flex flex-col items-center" aria-label={tr("Try the live 3D demo")}>
-            <img src="/demos/motor/poster.webp" alt={tr("An exploded 3D view of a motor on a bracket, with numbered parts")} className="for-dark relative z-10 w-full" />
-            <img src="/demos/motor/poster-light.webp" alt={tr("An exploded 3D view of a motor on a bracket, with numbered parts")} className="for-light relative z-10 w-full" />
-            <span className="relative z-20 mt-3 whitespace-nowrap rounded-full border border-st-border bg-st-bg/70 px-4 py-1.5 text-[12px] tracking-wide text-st-text-muted backdrop-blur transition-colors group-hover:text-st-text">
-              {tr("Live 3D model below")}
-            </span>
-          </a>
+          <div className="min-w-0">
+            <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3" aria-label={tr("Live samples")}>
+              {demos.map((d) => (
+                <li key={d.id}>
+                  <DemoTile src={d.src} label={d.label} title={d.frameTitle} />
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-[12.5px] text-st-text-muted">{phones}</p>
+          </div>
         }
       >
-        <PageActions secondary={{ href: "#makes", label: tr("See what StarTech makes") }} />
+        <PageActions secondary={{ href: "#samples", label: tr("See what StarTech makes") }} />
       </PageIntro>
 
-      <Section id="makes">
-        <SectionHead label={tr("Live samples")} title={EXPLORER.index.title} sub={EXPLORER.index.sub} />
-        <ol className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {EXPLORER.index.items.map((item, i) => (
-            <Reveal as="li" key={item.id}>
-              <a href={`#${item.id}`} className="card flex h-full flex-col rounded-2xl p-5 transition-colors hover:border-st-gold-light/60 sm:p-6">
-                <span className="font-display text-4xl leading-none text-st-gold-light/80">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-5 font-display text-2xl leading-tight tracking-[-0.01em] text-st-text">{item.title}</h3>
-                <p className="mt-2 text-[14px] leading-[1.6] text-st-text-muted">{item.body}</p>
-              </a>
-            </Reveal>
-          ))}
-        </ol>
+      <Section id="samples" className="!pt-6 sm:!pt-10">
+        <Head label={tr("Live samples")} title={EXPLORER.samples.title} />
+        <DemoTabs demos={demos} />
       </Section>
 
-      {demos.map((block) => (
-        <DemoSection key={block.id} block={block} />
-      ))}
-
-      <Section id="films">
-        <div className="film-band grid grid-cols-1 items-center gap-8 rounded-2xl border border-st-border p-7 sm:p-10 md:grid-cols-[minmax(0,1fr)_auto] md:gap-14">
-          <div className="min-w-0">
-            <SectionHead label={PLACES_FILM.label} title={PLACES_FILM.title} sub={PLACES_FILM.sub} />
-            <Bullets items={PLACES_FILM.points} className="mt-6" />
-            <div className="mt-6">
-              <MadeWith id="films" />
+      <Section className="!py-8 sm:!py-10">
+        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          <li id="films" className="card flex flex-col rounded-2xl p-6">
+            <h3 className="font-display text-xl text-st-text">{EXPLORER.films.title}</h3>
+            <p className="mt-2 flex-1 text-[14px] leading-[1.6] text-st-text-muted">{EXPLORER.films.body}</p>
+            <div className="mt-2">
+              <ArrowLink href="/animation">{EXPLORER.films.link}</ArrowLink>
             </div>
-          </div>
-          <Reveal className="flex flex-col gap-4">
-            <WatchButton film={HUB_FILM} label={tr("Watch the sample film")} sub={`${tr("A community hub, in 3D")} · ${filmSources(HUB_FILM, locale).length}`} large />
-            <WatchButton film={EXPLORER.film} label={tr("Watch an explainer film")} sub={tr("StarTech in one minute · made the same way")} />
-          </Reveal>
-        </div>
-      </Section>
-
-      <Section id="maps">
-        <SectionHead label={tr("Live maps")} title={EXPLORER.maps.title} sub={EXPLORER.maps.sub} />
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-          <ArrowLink href="/suite/dispatch#demo">{EXPLORER.maps.link}</ArrowLink>
-          <MadeWith id="maps" />
-        </div>
-      </Section>
-
-      <Section>
-        <SectionHead label={tr("Who it is for")} title={EXPLORER.who.title} sub={EXPLORER.who.sub} />
-        <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {EXPLORER.who.items.map((w) => (
-            <Reveal as="li" key={w.title} className="card rounded-xl p-5 sm:p-6">
-              <h3 className="font-display text-xl text-st-text">{w.title}</h3>
-              <p className="mt-2 text-[13.5px] leading-[1.6] text-st-text-muted">{w.body}</p>
-            </Reveal>
-          ))}
+          </li>
+          <li id="maps" className="card flex flex-col rounded-2xl p-6">
+            <h3 className="font-display text-xl text-st-text">{EXPLORER.maps.title}</h3>
+            <p className="mt-2 flex-1 text-[14px] leading-[1.6] text-st-text-muted">
+              <ProductText>{EXPLORER.maps.sub}</ProductText>
+            </p>
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4">
+              <ArrowLink href="/suite/dispatch#demo">{EXPLORER.maps.link}</ArrowLink>
+              <MadeWith id="maps" />
+            </div>
+          </li>
         </ul>
       </Section>
 
-      <Section>
-        <SectionHead label={tr("How it works")} title={EXPLORER.how.title} />
-        <ol className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-4">
+      <Section className="!py-8 sm:!py-12">
+        <Head label={tr("How it works")} title={EXPLORER.how.title} />
+        <ol className="mt-8 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
           {EXPLORER.how.steps.map((s, i) => (
-            <Reveal as="li" key={s.title} className="border-t border-st-border pt-5">
+            <li key={s.title} className="border-t border-st-border pt-4">
               <span className="text-[11px] font-medium tracking-[0.2em] text-st-gold-light">{tr("STEP %n%").replace("%n%", String(i + 1))}</span>
-              <h3 className="mt-3 font-display text-2xl text-st-text">{s.title}</h3>
-              <p className="mt-2 text-[14px] leading-[1.65] text-st-text-muted">{s.body}</p>
-            </Reveal>
+              <h3 className="mt-2 font-display text-xl text-st-text">{s.title}</h3>
+              <p className="mt-1.5 text-[14px] leading-[1.6] text-st-text-muted">{s.body}</p>
+            </li>
           ))}
         </ol>
-        <div className="mt-12 grid grid-cols-1 gap-3 md:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-2">
           {[EXPLORER.engineer, EXPLORER.privacy].map((card) => (
-            <Reveal key={card.title} className="rounded-2xl border border-st-border p-6 sm:p-8">
-              <h3 className="font-display text-2xl text-st-text">{card.title}</h3>
-              <p className="mt-3 text-[15px] leading-[1.7] text-st-text-muted">{card.body}</p>
-            </Reveal>
+            <div key={card.title} className="rounded-2xl border border-st-border p-5 sm:p-6">
+              <h3 className="font-display text-xl text-st-text">{card.title}</h3>
+              <p className="mt-2 text-[14px] leading-[1.65] text-st-text-muted">{card.body}</p>
+            </div>
           ))}
         </div>
-        <div className="mt-8">
+        <details className="who-fold group mt-3 rounded-2xl border border-st-border">
+          <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 sm:px-6">
+            <span className="min-w-0">
+              <span className="block text-[11px] font-medium tracking-[0.2em] text-st-text-muted uppercase">{tr("Who it is for")}</span>
+              <span className="mt-1 block font-display text-xl text-st-text">{EXPLORER.who.title}</span>
+            </span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 shrink-0 text-st-text-muted transition-transform duration-300 group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth={1.8}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div className="px-5 pb-6 sm:px-6">
+            <p className="text-[14px] leading-[1.65] text-st-text-muted">{EXPLORER.who.sub}</p>
+            <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+              {EXPLORER.who.items.map((w) => (
+                <li key={w.title}>
+                  <h4 className="text-[15px] font-medium text-st-text">{w.title}</h4>
+                  <p className="mt-1 text-[13.5px] leading-[1.6] text-st-text-muted">{w.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+        <div className="mt-5">
           <ArrowLink href="/renovation">{tr("For renovation firms: 3D drawings, cutting list and quote")}</ArrowLink>
         </div>
       </Section>
 
-      <Contact copy={EXPLORER_FORM} topic="custom" />
+      <ContactFold title={EXPLORER.cta.title} sub={EXPLORER.cta.sub} button={EXPLORER.cta.button} copy={EXPLORER_FORM} topic="custom" />
     </EnglishPage>
   );
 }

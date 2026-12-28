@@ -11,6 +11,7 @@
 // translated through the dictionaries in src/i18n/suite/ (26 Dec 2026), so
 // they are listed in every locale like the other translated pages.
 
+import { ANIMATION } from "../data/animation";
 import { RENOVATION } from "../data/demos";
 import { EXPLORER } from "../data/explorer";
 import { en } from "../i18n/en";
@@ -94,7 +95,9 @@ function pageMetaWithMarks(page: Page, tr: (english: string) => string): PageMet
     case "custom":
       return { title: titled(tr("Customising and custom builds")), description: tr(CUSTOM.description), route: "/custom", indexable: true };
     case "explorer":
-      return { title: titled(tr("3D, CAD and animation")), description: leadSentences(tr(EXPLORER.intro)), route: "/3d", indexable: true };
+      return { title: titled(tr("3D and CAD")), description: leadSentences(tr(EXPLORER.intro)), route: "/3d", indexable: true };
+    case "animation":
+      return { title: titled(tr("Animation and films")), description: leadSentences(tr(ANIMATION.intro)), route: "/animation", indexable: true };
     case "renovation":
       return { title: titled(tr("Renovation drawings and quotes")), description: leadSentences(tr(RENOVATION.intro)), route: "/renovation", indexable: true };
     case "solutions-index":
@@ -131,6 +134,7 @@ export const SUITE_ROUTES = [
   "/grants",
   "/custom",
   "/3d",
+  "/animation",
   "/renovation",
 ];
 

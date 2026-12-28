@@ -46,3 +46,8 @@ export const FAQ_KEY: Record<string, string> = {
   "Who owns the system and our data?": "Your data is yours",
   "What happens if Robert is unavailable?": "the system is documented and tested",
 };
+
+/** /animation: what makes one commission cover every screen. */
+export const ANIMATION_KEY: Record<string, string> = {
+  commission: "Every version comes from the same scenes",
+};

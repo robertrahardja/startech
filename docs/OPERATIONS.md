@@ -527,9 +527,10 @@ restructuring that file and its four consumers first.
 ### The main pages: one dictionary per language (26 Dec 2026)
 
 The homepage, `/suite`, the eight module pages, the four industry pages,
-`/grants`, `/custom` and `/3d` were English only until 26 Dec 2026. Their
+`/grants`, `/custom` and `/3d` were English only until 26 Dec 2026
+(`/animation`, added 28 Dec 2026, is translated the same way). Their
 copy stays written once, in English, in `src/data/suite.ts`,
-`explorer.ts`, `film.ts` and `videos.ts`. Each language has a dictionary
+`explorer.ts`, `film.ts`, `videos.ts` and `animation.ts`. Each language has a dictionary
 from every English sentence to its translation:
 `src/i18n/suite/<locale>.json`.
 

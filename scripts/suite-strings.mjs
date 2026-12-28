@@ -1,6 +1,6 @@
 // Collects every English sentence the main pages show, for the translation
 // dictionaries in src/i18n/suite/<locale>.json (see src/i18n/suiteText.tsx):
-// the data files (suite, explorer, demos, film, videos), every tr("...") a component
+// the data files (suite, explorer, demos, film, videos, animation), every tr("...") a component
 // writes, the title and description sentences in lib/pageMeta, and the
 // highlighted key phrases.
 //
@@ -12,6 +12,7 @@
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import * as suite from "../src/data/suite.ts";
+import * as animation from "../src/data/animation.ts";
 import * as demos from "../src/data/demos.ts";
 import * as explorer from "../src/data/explorer.ts";
 import * as film from "../src/data/film.ts";
@@ -21,7 +22,7 @@ import { META_STRINGS } from "../src/lib/pageMeta.ts";
 import { collectStrings } from "../src/i18n/translateDeep.ts";
 
 const out = new Map();
-for (const [name, v] of Object.entries({ ...suite, ...explorer, ...demos, ...film, ...videos })) {
+for (const [name, v] of Object.entries({ ...suite, ...explorer, ...demos, ...film, ...videos, ...animation })) {
   if (typeof v !== "function") collectStrings(v, name, out);
 }
 

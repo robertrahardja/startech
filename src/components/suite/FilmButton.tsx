@@ -50,7 +50,7 @@ export function WatchButton({ film, label, sub, large = false }: { film: Film; l
 /** Landscape on any computer (even in a tall window) and on a turned phone. */
 const WIDE = "(min-aspect-ratio: 1/1), (pointer: fine)";
 
-function FilmDialog({ film, onClose }: { film: Film; onClose: () => void }) {
+export function FilmDialog({ film, onClose }: { film: Film; onClose: () => void }) {
   const { locale } = useI18n();
   const tr = useTr();
   const src = filmSources(film, locale);

@@ -1857,6 +1857,75 @@
   @media (prefers-reduced-motion: reduce) { .explorer-hero img { animation: none; } }
 }
 
+@layer components {
+  /* /animation: film posters stay a dark cinema in both themes (the films
+     are made on black); a soft shade keeps the caption and play disc clear */
+  .film-poster {
+    background: #05050a;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 24px 60px -28px rgb(47 107 255 / 0.45);
+    transition: box-shadow 0.4s ease;
+  }
+  .film-poster:hover { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 28px 70px -26px rgb(125 120 255 / 0.55); }
+  .film-poster:focus-visible { outline: 2px solid #6d86ff; outline-offset: 3px; }
+  .film-poster:hover .film-disc { transform: scale(1.08); }
+  .film-poster-shade {
+    background:
+      linear-gradient(to top, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.12) 45%, transparent 70%),
+      radial-gradient(40% 50% at 50% 50%, rgb(0 0 0 / 0.18), transparent);
+  }
+  /* the hero film: a faint glow under it, like a lit screen */
+  .film-stage::before {
+    content: ""; position: absolute; inset: 12% 6% -6%; border-radius: 40px;
+    background: radial-gradient(closest-side, rgb(109 134 255 / 0.28), transparent);
+    filter: blur(28px);
+  }
+  /* a film still in production: dark, with sprocket holes along the edges */
+  .film-soon {
+    background:
+      radial-gradient(70% 90% at 50% 50%, rgb(47 107 255 / 0.16), transparent 70%),
+      linear-gradient(135deg, #0b0b16, #07070d);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+  .film-soon::before, .film-soon::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 7px;
+    background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.10) 0 10px, transparent 10px 22px);
+  }
+  .film-soon::before { top: 8px; }
+  .film-soon::after { bottom: 8px; }
+  /* /3d: the six sample covers in the hero, and the tabs below */
+  .demo-tile {
+    background: var(--color-st-bg-card);
+    transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+  }
+  .demo-tile:hover { border-color: var(--color-st-border-hover); box-shadow: 0 10px 34px -14px rgb(47 107 255 / 0.35); transform: translateY(-1px); }
+  .demo-tile:focus-visible { outline: 2px solid #6d86ff; outline-offset: 3px; }
+  .demo-tile-open {
+    color: var(--color-st-text);
+    background: rgb(127 127 160 / 0.16);
+    opacity: 0.75;
+    transition: opacity 0.3s ease, background-color 0.3s ease;
+  }
+  .demo-tile:hover .demo-tile-open { opacity: 1; background: linear-gradient(135deg, #2f6bff, #c58ce0); color: #fff; }
+  .demo-tab { transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease; }
+  .demo-tab:hover { color: var(--color-st-text); border-color: var(--color-st-border-hover); }
+  .demo-tab:focus-visible { outline: 2px solid #6d86ff; outline-offset: 2px; }
+  .demo-tab[aria-selected="true"] {
+    color: var(--color-st-text);
+    border-color: transparent;
+    background:
+      linear-gradient(var(--color-st-bg), var(--color-st-bg)) padding-box,
+      linear-gradient(135deg, #2f6bff, #c58ce0) border-box;
+    border-width: 1px;
+  }
+  .who-fold > summary::-webkit-details-marker { display: none; }
+  .who-fold > summary:focus-visible { outline: 2px solid #6d86ff; outline-offset: 2px; border-radius: 1rem; }
+  .commission-icon {
+    color: var(--color-st-text);
+    background: linear-gradient(135deg, rgb(47 107 255 / 0.22), rgb(197 140 224 / 0.20));
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+}
+
 
 /* ─── Light theme: the parts that are not plain tokens ──────────────────────
    Daylight through the logo. The dark theme's mood comes from one blue glow
@@ -2157,6 +2226,15 @@
   /* 3D: the model frame matches the viewer's own background in each theme. */
   [data-theme="light"] .explorer-frame {
     box-shadow: 0 1px 1px rgb(var(--st-shadow) / 0.04), 0 24px 54px -24px rgb(110 70 210 / 0.32);
+  }
+  [data-theme="light"] .film-poster { box-shadow: 0 1px 1px rgb(var(--st-shadow) / 0.06), 0 22px 50px -24px rgb(110 70 210 / 0.45); }
+  [data-theme="light"] .film-stage::before {
+    background: radial-gradient(closest-side in oklab, rgb(155 107 216 / 0.30), rgb(240 166 208 / 0.18) 55%, transparent);
+  }
+  [data-theme="light"] .commission-icon {
+    color: #3a2f86;
+    background: linear-gradient(135deg in oklab, rgb(59 107 255 / 0.14), rgb(240 166 208 / 0.30));
+    box-shadow: inset 0 0 0 1px rgb(110 70 210 / 0.12);
   }
   [data-theme="light"] .explorer-hero::before {
     background: radial-gradient(closest-side in oklab, rgb(155 107 216 / 0.28), rgb(240 166 208 / 0.16) 55%, transparent);

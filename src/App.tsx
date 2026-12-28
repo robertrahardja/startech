@@ -37,6 +37,7 @@ const IndustryPage = lazy(() => import("./pages/IndustryPage"));
 const GrantsPage = lazy(() => import("./pages/GrantsPage"));
 const CustomPage = lazy(() => import("./pages/CustomPage"));
 const ProductExplorerPage = lazy(() => import("./pages/ProductExplorerPage"));
+const AnimationPage = lazy(() => import("./pages/AnimationPage"));
 const RenovationPage = lazy(() => import("./pages/RenovationPage"));
 const AskStartech = lazy(() => import("./components/AskStartech"));
 
@@ -54,6 +55,7 @@ const TITLED_FROM_META = new Set<Page["type"]>([
   "grants",
   "custom",
   "explorer",
+  "animation",
   "renovation",
   "solutions-index",
   "solution-page",
@@ -182,6 +184,12 @@ export default function App() {
           {page.type === "explorer" && (
             <Suspense fallback={<RouteFallback />}>
               <ProductExplorerPage />
+            </Suspense>
+          )}
+
+          {page.type === "animation" && (
+            <Suspense fallback={<RouteFallback />}>
+              <AnimationPage />
             </Suspense>
           )}
 

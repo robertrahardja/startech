@@ -1,38 +1,33 @@
-import { FILM, type Film } from "./film";
-
 /**
- * /3d: 3D, CAD and animation (Robert, 28 Dec 2026: "1 ok 2 ok 3 build all
- * and offer", on the note gtm/buyers/3d-cad-clients-2026-12/
+ * /3d: 3D and CAD (Robert, 28 Dec 2026: "1 ok 2 ok 3 build all and offer",
+ * on the note gtm/buyers/3d-cad-clients-2026-12/
  * engineering-suite-question.md in startech_marketing). One page for every
- * kind of drawing, model and film, grouped by what the client gets, each
- * with a live sample. Never "engineering" services: StarTech has no
- * professional engineer, so the client's engineer checks the work
- * (Professional Engineers Act s 15(6)). Plain, professional, no prices.
+ * kind of drawing and model, grouped by what the client gets, each with a
+ * live sample. Films moved to /animation the same day (data/animation.ts):
+ * their buyers are brands and event clients, not engineers. Never
+ * "engineering" services: StarTech has no professional engineer, so the
+ * client's engineer checks the work (Professional Engineers Act s 15(6)).
+ * Plain, professional, no prices.
  */
 export const EXPLORER = {
-  eyebrow: "3D, CAD and animation",
-  headline: "Drawings, 3D models and films, made from your design.",
+  eyebrow: "3D and CAD",
+  headline: "Drawings and 3D models, made from your design.",
   intro:
-    "StarTech makes dimensioned drawings, cutting files, take-apart 3D models, spare-parts catalogues, circuit boards, building models, force studies and films from your design. Each one below is a live sample you can try.",
-  index: {
-    title: "What StarTech makes.",
-    sub: "Every item opens a live sample on this page.",
-    items: [
-      { id: "drawings", title: "Drawings and workshop files", body: "Dimensioned drawings, laser-cutting files and 3D files for machining." },
-      { id: "demo", title: "Take-apart 3D for your website", body: "Buyers turn your product and click any part to see what it is." },
-      { id: "parts", title: "Spare-parts catalogues", body: "Find a part by clicking it, then ask for a quote." },
-      { id: "boards", title: "Circuit boards", body: "Schematic, board layout and the files a board maker needs." },
-      { id: "buildings", title: "Building models", body: "IFC models with every room, wall and door, and a room schedule." },
-      { id: "forces", title: "Force studies", body: "How a mechanism behaves under load, through every turn." },
-      { id: "films", title: "Films and animation", body: "3D films of products, places and projects." },
-      { id: "maps", title: "Live maps", body: "Your vehicles on a map, for your customers and your team." },
-    ],
+    "StarTech makes dimensioned drawings, cutting files, take-apart 3D models, spare-parts catalogues, circuit boards, building models and force studies from your design. Each sample opens live in your browser.",
+  samples: {
+    title: "Try a sample, then see the files you get.",
   },
   demo: {
     title: "Try it: a motor on a bracket, 18 parts.",
     sub: "A real CAD assembly, running in your browser. Nothing to install.",
     tips: ["Press Take apart, or use the slider", "Drag to turn, scroll or pinch to zoom", "Click a part to see it alone", "Press Run to turn the moving parts"],
     files: ["Interactive 3D page for your website", "Short explainer film", "A neutral CAD copy for engineers"],
+  },
+  /** The one link to /animation, where the films moved (28 Dec 2026). */
+  films: {
+    title: "Animation and films",
+    body: "Product animation, explainer films, story shorts and LED-wall visuals have their own page.",
+    link: "See animation and films",
   },
   maps: {
     title: "Live maps, for your customers and your team.",
@@ -64,18 +59,22 @@ export const EXPLORER = {
     title: "Your engineer stays in charge.",
     body: "StarTech draws, models and animates from your design and dimensions. Your engineer or architect checks every drawing, board and figure before anything is made or built. StarTech does not sign off or certify designs.",
   },
+  cta: {
+    title: "Have a part, a product or a building to show?",
+    sub: "Say what it is and what files you have. Robert replies within one working day.",
+    button: "Ask for a quote",
+  },
   privacy: {
     title: "Your designs stay yours.",
     body: "Anything a web page shows can be downloaded, so parts you mark as confidential are left out of the export entirely, not just hidden. Your source CAD files are never published.",
   },
-  film: FILM as Film,
 };
 
 export const EXPLORER_FORM = {
-  label: "3D, CAD and animation",
+  label: "3D and CAD",
   title: "Tell us what you need made.",
   subtitle: "Say what it is and what files you have. Robert replies within one working day.",
-  placeholder: "What is it: a part, a product, a board, a building or a film? What files or drawings do you have?",
+  placeholder: "What is it: a part, a product, a board or a building? What files or drawings do you have?",
   send: "Ask for a quote",
   reassurance: "No charge and no commitment. Every quote is in writing, before any work starts.",
 };

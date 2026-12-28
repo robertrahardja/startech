@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import * as animation from "../data/animation";
 import * as demos from "../data/demos";
 import * as explorer from "../data/explorer";
 import * as film from "../data/film";
@@ -9,7 +10,7 @@ import { translateDeep } from "./translateDeep";
 
 /**
  * The main pages in every language. Their copy is written once, in English,
- * in data/suite.ts, explorer.ts, demos.ts, film.ts and videos.ts; each language has a
+ * in data/suite.ts, explorer.ts, demos.ts, film.ts, videos.ts and animation.ts; each language has a
  * dictionary from every English sentence to its translation
  * (src/i18n/suite/<locale>.json).
  * A sentence missing from a dictionary stays English, so a page can never
@@ -24,7 +25,7 @@ import { translateDeep } from "./translateDeep";
 
 export { SKIP_KEYS, translateDeep } from "./translateDeep";
 
-const DATA = { ...suite, ...explorer, ...demos, ...film, ...videos };
+const DATA = { ...suite, ...explorer, ...demos, ...film, ...videos, ...animation };
 type Data = typeof DATA;
 
 /** Translated copies, built once per language. */

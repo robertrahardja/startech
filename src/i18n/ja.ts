@@ -17,6 +17,7 @@ export const ja: Messages = {
     grants: "助成金",
     custom: "カスタム開発",
     "3d": "3D・CAD",
+    animation: "アニメーション",
     bookPreview: "プレビューを予約",
     solutions: "ソリューション",
     industries: "業種",

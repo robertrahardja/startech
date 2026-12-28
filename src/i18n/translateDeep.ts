@@ -22,6 +22,8 @@ export const SKIP_KEYS = new Set([
   "bundle",
   "showFrom",
   "youtubeId",
+  "icon",
+  "film",
 ]);
 
 const skipped = (key: string, value: unknown) =>

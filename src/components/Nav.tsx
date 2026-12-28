@@ -16,6 +16,7 @@ const NAV_LINKS = [
   { key: "industries", href: "/#industries" },
   { key: "grants", href: "/grants" },
   { key: "3d", href: "/3d" },
+  { key: "animation", href: "/animation" },
   { key: "custom", href: "/custom" },
   { key: "contact", href: "/#contact" },
 ] as const;
@@ -182,7 +183,10 @@ export default function Nav({ onAskAi }: NavProps) {
       {/* Header bar. The translate-y hide/show is below lg only — lg:translate-y-0
           unconditionally overrides it, since a desktop nav has the room to
           just stay put. The full link row starts at lg (1024 px): six links
-          and the button don't fit narrower (28 Dec 2026, with "3D and CAD"). */}
+          and the button don't fit narrower (28 Dec 2026, with "3D and CAD").
+          With "Animation" added the same day, seven links fit at 1024-1279
+          only without "Contact" there; "Book a preview" beside it goes to
+          the same form, and the menu and footer keep the link. */}
       <header
         className={`fixed top-0 left-0 z-50 w-full transition-all duration-500 lg:translate-y-0 ${
           navHidden ? "-translate-y-full" : "translate-y-0"
@@ -222,7 +226,7 @@ export default function Nav({ onAskAi }: NavProps) {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="nav-shimmer-link whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-normal tracking-wide transition-colors duration-300 xl:px-4 xl:text-base"
+                  className={`nav-shimmer-link whitespace-nowrap rounded-md px-1.5 py-2 text-sm font-normal tracking-wide transition-colors duration-300 xl:px-3 xl:text-base 2xl:px-4${link.key === "contact" ? " hidden xl:inline-block" : ""}`}
                 >
                   {t.nav[link.key]}
                 </Link>

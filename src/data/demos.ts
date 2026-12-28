@@ -48,14 +48,6 @@ export const FORCES_DEMO = {
   files: ["Animated 3D study for your team or website", "Torque and force figures (CSV)", "A short written summary"],
 };
 
-/** /3d: films of places and projects, with the community hub sample. */
-export const PLACES_FILM = {
-  label: "Films and animation",
-  title: "Films of places and projects, from one 3D model.",
-  sub: "A building, a site or a project, shown from every side: what is on each floor, how to get there, and how it looks by day and by night. Landscape for screens and websites, portrait for social media.",
-  points: ["For public agencies, developers, venues and schools", "Floors that lift apart to show what is inside", "Wayfinding from the nearest station or car park", "No words needed, so one film works in every language"],
-};
-
 /** /suite/dispatch and /suite/fleet: the tracking link and dispatch board. */
 export const TRACKING_DEMO = {
   title: "Try it: the link your customer opens, and the board your team watches.",

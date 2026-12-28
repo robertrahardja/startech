@@ -54,10 +54,19 @@ test("the wordless 3D sample film is on the site, with no captions track", async
   for (const f of [s.tall, s.wide, s.poster.tall, s.poster.wide]) assert.ok(existsSync(`public${f}`), `public${f}`);
 });
 
+test("the wordless 3D demos film on /animation is on the site, with no captions track", async () => {
+  const { DEMOS_FILM, filmSources } = await import("../src/data/film.ts");
+  const { existsSync } = await import("node:fs");
+  const s = filmSources(DEMOS_FILM, "ko");
+  assert.equal(s.lang, "en");
+  assert.equal(s.captions, undefined);
+  for (const f of [s.tall, s.wide, s.poster.tall, s.poster.wide]) assert.ok(existsSync(`public${f}`), `public${f}`);
+});
+
 test("each play button shows the running time of the version that plays", async () => {
-  const { PAGE_FILMS, FILM, HUB_FILM, filmSources } = await import("../src/data/film.ts");
+  const { PAGE_FILMS, FILM, HUB_FILM, DEMOS_FILM, filmSources } = await import("../src/data/film.ts");
   const { mp4Seconds, mmss } = await import("../scripts/film-lengths.mjs");
-  for (const film of [FILM, HUB_FILM, ...Object.values(PAGE_FILMS)])
+  for (const film of [FILM, HUB_FILM, DEMOS_FILM, ...Object.values(PAGE_FILMS)])
     for (const lang of film.langs) {
       const s = filmSources(film, lang);
       assert.equal(s.length, mmss(mp4Seconds(`public${s.tall}`)), s.tall);

@@ -19,6 +19,7 @@ export type Page =
   | { type: "grants" }
   | { type: "custom" }
   | { type: "explorer" }
+  | { type: "animation" }
   | { type: "renovation" }
   | { type: "solutions-index" }
   | { type: "solution-page"; solution: Solution };
@@ -93,9 +94,14 @@ export function resolvePage(pathname: string): Page {
     return { type: "grants" };
   }
 
-  // 3D, CAD and animation: drawings, models and films.
+  // 3D and CAD: drawings and interactive 3D models.
   if (pathname === "/3d") {
     return { type: "explorer" };
+  }
+
+  // Animation and films: its own page, for brands, events and public spaces.
+  if (pathname === "/animation") {
+    return { type: "animation" };
   }
 
   // 3D drawings, cutting list and quote for renovation firms.

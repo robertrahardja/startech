@@ -21,6 +21,7 @@ const FOOTER_LINKS = [
   { key: "industries", href: "/#industries" },
   { key: "grants", href: "/grants" },
   { key: "3d", href: "/3d" },
+  { key: "animation", href: "/animation" },
   { key: "custom", href: "/custom" },
   { key: "work", href: "/#work" },
   { key: "solutions", href: "/solutions" },
