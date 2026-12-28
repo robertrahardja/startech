@@ -45,7 +45,8 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;l
 #views{position:relative;min-height:0}
 .view{position:absolute;inset:0;display:none}
 .view.on{display:grid}
-.mapslot{position:relative;min-height:0;overflow:hidden;background:var(--card2)}
+.mapslot{position:relative;min-height:0;overflow:hidden;background:var(--card2);--haze:0}
+.mapslot::before{content:"";position:absolute;left:0;right:0;top:0;height:24%;z-index:1;pointer-events:none;background:linear-gradient(var(--bg),color-mix(in srgb,var(--bg) 55%,transparent) 45%,transparent);opacity:var(--haze)}
 #map{position:absolute;inset:0}
 #map .overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 #msg{position:absolute;inset:0;display:grid;place-content:center;padding:20px;text-align:center;color:var(--dim);pointer-events:none;z-index:1}
@@ -57,6 +58,9 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;l
 .maplibregl-ctrl-group button{width:36px;height:36px}
 .maplibregl-ctrl-group button+button{border-top:1px solid var(--line)}
 :root:not([data-theme=light]) .maplibregl-ctrl-group .maplibregl-ctrl-icon{filter:invert(1)}
+.maplibregl-ctrl-group .mode{font:700 12.5px/1 Inter,sans-serif;letter-spacing:.02em;color:var(--ink)}
+.maplibregl-ctrl-group .mode:hover{color:var(--blue)}
+@media (pointer:coarse){.maplibregl-ctrl-group button{width:44px;height:44px}}
 .chip-btn{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .chip-btn:hover{border-color:var(--dim)}
 .primary{min-height:44px;padding:0 18px;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
@@ -80,7 +84,7 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;l
 .trk-head b{font-size:15px}
 .trk-head span{font-size:12.5px;color:var(--dim);white-space:nowrap}
 #cslot{flex:1 1 auto;min-height:200px}
-#recenter{position:absolute;top:10px;right:10px;z-index:3;min-height:36px;padding:0 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+#recenter{position:absolute;top:10px;left:10px;z-index:3;min-height:36px;padding:0 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 #sheet{flex:0 1 auto;max-height:56%;overflow:auto;padding:16px 18px 28px;border-top:1px solid var(--line);background:var(--bg);overscroll-behavior:contain}
 .eta-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .eta-label{font-size:12.5px;color:var(--dim)}
@@ -126,15 +130,38 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;l
 .demo-only{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--faint)}
 
 /* ---------- dispatch board */
-#v-dispatch{grid-template-columns:340px minmax(0,1fr) 330px;grid-template-areas:"jobs map side"}
+#v-dispatch{--jw:340px;--sw:330px;grid-template-columns:var(--jw) minmax(0,1fr) var(--sw);grid-template-areas:"jobs map side";transition:grid-template-columns .34s cubic-bezier(.3,.7,.2,1)}
+#v-dispatch.fold-jobs{--jw:52px}
+#v-dispatch.fold-side{--sw:52px}
 #dslot{grid-area:map}
 #dpanel{display:contents}
 #dtabs{display:none}
-#jobs{grid-area:jobs;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
-#side{grid-area:side;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
-.phead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 16px 8px}
-.phead h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:26px;line-height:1}
-.phead span{font-size:12.5px;color:var(--dim);white-space:nowrap}
+.panel{position:relative;overflow:hidden;min-height:0;display:flex;flex-direction:column}
+#jobs{grid-area:jobs;border-right:1px solid var(--line)}
+#side{grid-area:side;border-left:1px solid var(--line)}
+.pbody{display:flex;flex-direction:column;min-height:0;flex:1;transition:opacity .22s}
+.phead{display:flex;align-items:center;gap:10px;padding:10px 8px 6px 16px;min-height:58px}
+.phead h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:26px;line-height:1;flex:none}
+.phead span{flex:1;text-align:right;font-size:12.5px;color:var(--dim);white-space:nowrap}
+.fold{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-content:center;color:var(--dim)}
+.fold:hover{color:var(--ink);background:var(--sel)}
+.fold svg,.rail svg,#dclose svg,.opener svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rail{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0;color:var(--dim);opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s}
+.rail:hover{color:var(--ink);background:var(--sel)}
+.rail .rname{writing-mode:vertical-rl;font-weight:600;font-size:14px;color:var(--ink);letter-spacing:.01em}
+.rail .rcount{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;min-width:26px;padding:2px 5px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-align:center}
+.rail .rrisk{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+@media (min-width:1180px){
+  #jobs .pbody{position:absolute;top:0;bottom:0;right:0;width:339px}
+  #side .pbody{position:absolute;top:0;bottom:0;left:0;width:329px}
+  .panel.folded .pbody{opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .34s}
+  .panel.folded .rail{opacity:1;visibility:visible;transition:opacity .25s .12s}
+}
+#openers{position:absolute;left:10px;bottom:10px;z-index:3;display:none;gap:8px}
+.opener{min-height:44px;padding:0 14px 0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);box-shadow:0 6px 18px -6px rgba(0,0,0,.35);display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;white-space:nowrap}
+.opener:hover{border-color:var(--dim)}
+.opener b{font-variant-numeric:tabular-nums;font-weight:600;color:var(--dim)}
+.opener i{font-style:normal;font-size:12px;font-weight:600;color:var(--gold);padding:1px 7px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);font-variant-numeric:tabular-nums}
 #chips{display:flex;gap:6px;padding:2px 16px 10px;flex-wrap:wrap}
 #chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #chips b{font-variant-numeric:tabular-nums}
@@ -212,14 +239,21 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;l
 
 /* ---------- medium screens: map plus one panel with tabs */
 @media (max-width:1179px){
-  #v-dispatch{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"map panel"}
-  #dpanel{display:flex;flex-direction:column;grid-area:panel;border-left:1px solid var(--line);min-height:0}
+  #v-dispatch{--pw:360px;grid-template-columns:minmax(0,1fr) var(--pw);grid-template-areas:"map panel"}
+  #v-dispatch.closed{--pw:0px}
+  #dpanel{display:flex;flex-direction:column;grid-area:panel;border-left:1px solid var(--line);min-height:0;overflow:hidden;transition:visibility 0s}
+  #v-dispatch.closed #dpanel{visibility:hidden;transition:visibility 0s .34s}
+  #v-dispatch.closed #openers{display:flex}
+  #dpanel>*{width:359px}
   #jobs,#side{border:0;flex:1}
-  #dtabs{display:flex;gap:4px;padding:10px 12px 0;border-bottom:1px solid var(--line)}
-  #dtabs button{flex:1;min-height:44px;font-weight:500;color:var(--dim);border-bottom:2px solid transparent;margin-bottom:-1px}
-  #dtabs [aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+  .rail,.phead{display:none}
+  #dtabs{display:flex;align-items:flex-end;gap:4px;padding:6px 6px 0 12px;border-bottom:1px solid var(--line)}
+  #dtablist{flex:1;display:flex;gap:4px}
+  #dtablist button{flex:1;min-height:44px;font-weight:500;color:var(--dim);border-bottom:2px solid transparent;margin-bottom:-1px}
+  #dtablist [aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+  #dclose{flex:none;width:44px;height:44px;margin-bottom:2px;border-radius:10px;display:grid;place-content:center;color:var(--dim)}
+  #dclose:hover{color:var(--ink);background:var(--sel)}
   #v-dispatch[data-tab=jobs] #side,#v-dispatch[data-tab=side] #jobs{display:none}
-  #jobs .phead,#drivers .phead{display:none}
   #chips{padding-top:12px}
 }
 @media (max-width:899px){
@@ -239,13 +273,22 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;l
   .trk-head{padding:10px 16px 8px}
   #cslot{min-height:200px}
   #sheet{padding:14px 16px 16px;max-height:60%}
-  #v-dispatch{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(150px,40%) minmax(0,1fr);grid-template-areas:"map" "panel"}
-  #dpanel{border-left:0;border-top:1px solid var(--line)}
-  #dtabs{padding:4px 8px 0}
+  #v-dispatch{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);grid-template-areas:"map";transition:none}
+  #dpanel{position:absolute;left:0;right:0;bottom:0;height:min(60%,540px);z-index:6;border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;background:var(--bg);box-shadow:0 -18px 40px -16px rgba(0,0,0,.55);transition:transform .32s cubic-bezier(.3,.7,.2,1),visibility 0s}
+  #v-dispatch.closed #dpanel{transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .32s cubic-bezier(.3,.7,.2,1),visibility 0s .32s}
+  #dpanel>*{width:auto}
+  #dtabs{padding:6px 6px 0 10px}
+  #openers{left:10px;right:10px;bottom:28px}
+  .opener{flex:1 1 auto;padding:0 10px;gap:6px}
+  #toast{bottom:auto;top:50px}
+  #v-dispatch:not(.closed) #dslot .maplibregl-ctrl-bottom-right{bottom:min(60%,540px)}
   .phead{padding:10px 14px 6px}
   .phead h2{font-size:22px}
   #chips{padding:2px 14px 8px}
   .jmain{padding-left:14px}
+}
+@media (max-width:359px){
+  .opener svg{display:none}
 }
 @media (min-width:900px){
   .demo-only{display:none}
@@ -346,28 +389,39 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;l
     <div id="dslot" class="mapslot">
       <div id="toast" role="status" aria-live="polite"></div>
       <div id="legend" aria-hidden="true"><span style="--c:var(--blue)"><i></i>On time</span><span style="--c:var(--gold)"><i></i>Running late</span><span style="--c:var(--faint)"><i></i>Depot</span></div>
+      <div id="openers" role="group" aria-label="Lists">
+        <button class="opener" id="open-jobs" aria-controls="dpanel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Jobs</span><b id="op-jobs">0</b><i id="op-risk" hidden></i></button>
+        <button class="opener" id="open-side" aria-controls="dpanel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><span id="op-side-name">Drivers</span><b id="op-side">0</b></button>
+      </div>
     </div>
     <div id="dpanel">
-      <div id="dtabs" role="tablist" aria-label="Board">
-        <button role="tab" id="dtab-jobs" aria-selected="true" aria-controls="jobs">Jobs</button>
-        <button role="tab" id="dtab-side" aria-selected="false" aria-controls="side" tabindex="-1">Drivers</button>
-      </div>
-      <div id="jobs">
-        <div class="phead"><h2>Jobs</h2><span id="jcount"></span></div>
-        <div id="chips" role="group" aria-label="Show jobs">
-          <button class="chip-btn" data-f="open" aria-pressed="true">Open <b>0</b></button>
-          <button class="chip-btn risk-chip" data-f="risk" aria-pressed="false">At risk <b>0</b></button>
-          <button class="chip-btn" data-f="done" aria-pressed="false">Delivered <b>0</b></button>
+      <div id="dtabs">
+        <div id="dtablist" role="tablist" aria-label="Board">
+          <button role="tab" id="dtab-jobs" aria-selected="true" aria-controls="jobs">Jobs</button>
+          <button role="tab" id="dtab-side" aria-selected="false" aria-controls="side" tabindex="-1">Drivers</button>
         </div>
-        <div class="scroll" id="jobscroll"><ul id="joblist" aria-label="Jobs"></ul><p class="empty" id="jempty" hidden>No jobs here right now.</p></div>
+        <button id="dclose" aria-controls="dpanel" aria-expanded="true" aria-label="Close the list" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
-      <div id="side">
-        <div id="drivers" class="side-pane">
-          <div class="phead"><h2>Drivers</h2><span id="dcount"></span></div>
-          <div class="scroll"><ul id="drvlist" aria-label="Drivers"></ul></div>
+      <div id="jobs" class="panel">
+        <button class="rail" id="rail-jobs" aria-controls="jobs-body" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="rname">Jobs</span><span class="rcount" id="rc-jobs">0</span><span class="rcount rrisk" id="rc-risk" hidden>0</span></button>
+        <div class="pbody" id="jobs-body">
+          <div class="phead"><h2>Jobs</h2><span id="jcount"></span><button class="fold" id="fold-jobs" aria-controls="jobs-body" aria-expanded="true" aria-label="Fold away the jobs list" title="Fold away"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+          <div id="chips" role="group" aria-label="Show jobs">
+            <button class="chip-btn" data-f="open" aria-pressed="true">Open <b>0</b></button>
+            <button class="chip-btn risk-chip" data-f="risk" aria-pressed="false">At risk <b>0</b></button>
+            <button class="chip-btn" data-f="done" aria-pressed="false">Delivered <b>0</b></button>
+          </div>
+          <div class="scroll" id="jobscroll"><ul id="joblist" aria-label="Jobs"></ul><p class="empty" id="jempty" hidden>No jobs here right now.</p></div>
         </div>
-        <div id="driver" class="side-pane detail" hidden></div>
-        <div id="job" class="side-pane detail" hidden></div>
+      </div>
+      <div id="side" class="panel">
+        <button class="rail" id="rail-side" aria-controls="side-body" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="rname" id="rn-side">Drivers</span><span class="rcount" id="rc-side">0</span></button>
+        <div class="pbody" id="side-body">
+          <div class="phead"><h2 id="side-title">Drivers</h2><span id="dcount"></span><button class="fold" id="fold-side" aria-controls="side-body" aria-expanded="true" aria-label="Fold away the drivers panel" title="Fold away"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+          <div id="drivers" class="side-pane"><div class="scroll"><ul id="drvlist" aria-label="Drivers"></ul></div></div>
+          <div id="driver" class="side-pane detail" hidden></div>
+          <div id="job" class="side-pane detail" hidden></div>
+        </div>
       </div>
     </div>
   </section>

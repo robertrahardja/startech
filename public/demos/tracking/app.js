@@ -1,13 +1,16 @@
 /* Live tracking demo: the page. Two views of one simulated delivery day
    (sim.js): the link a customer opens, and the dispatcher's board. The map
    is MapLibre with tiles from this folder (map/), so nothing loads from
-   another site; vans, routes and stops are drawn on a canvas above it. */
+   another site; buildings stand up in 3D, and vans, routes and stops are
+   drawn on a canvas above the map. */
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
   const root = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const wideQ = matchMedia('(min-width: 1180px)');
+  const phoneQ = matchMedia('(max-width: 759px)');
+  const TILT = 50, TURN = -18;      // the 3D view: camera tilt and a slight turn, in degrees
   const R = window.ROADS;
   const sim = window.createSim(R);
   let watched = sim.pickWatch();
@@ -34,6 +37,9 @@
   // ------------------------------------------------------------ state
   let view = 'customer', paused = false, rate = calm.matches ? 10 : 30;
   let filter = 'open', selJob = null, selDriver = null, sideMode = 'drivers', from = 'jobs', follow = true;
+  let mode3d = true, custBearing = null;
+  const fold = { jobs: false, side: innerWidth < 1500 };   // wide screens: a folded panel shows as a slim rail; on smaller ones the drivers start folded
+  let paneOpen = !phoneQ.matches;              // narrower screens: one list at a time, open or closed
   const RATES = [10, 30, 60];
 
   let C = {};
@@ -60,25 +66,40 @@
     if (b[0] === 0x3c) return empty;      // a web page (the site's "not found"), not a tile
     return { data: buf };
   }
+  // Building heights in metres (one entry in the data says 451 m, so cap them).
+  // A flat map shows flat footprints instead, or the walls show as dark specks.
+  const metres = key => ['min', ['coalesce', ['get', key], 0], 300];
+  let flat = false;
+  function flatten() {
+    const f = map.getPitch() < 1;
+    if (f === flat || !map.getLayer('building')) return;
+    flat = f;
+    map.setLayoutProperty('building', 'visibility', f ? 'none' : 'visible');
+    map.setLayoutProperty('building-flat', 'visibility', f ? 'visible' : 'none');
+  }
   function style() {
     const c = dark()
-      ? { land: '#0e0e17', park: '#0f1d18', water: '#0d1931', build: '#181824', minor: '#20202e', mid: '#2b2b3c', major: '#3b3652', casing: '#0e0e17', text: '#9e9eb2', halo: '#0e0e17', area: '#b8b8ca' }
-      : { land: '#f1eff7', park: '#dcebd7', water: '#c7d5f4', build: '#e4e1ed', minor: '#ffffff', mid: '#ffffff', major: '#fbefcf', casing: '#d8d3e6', text: '#5e5a79', halo: '#ffffff', area: '#4a4566' };
+      ? { land: '#0e0e17', park: '#0f1d18', water: '#0d1931', build: '#2a2a3e', minor: '#20202e', mid: '#2b2b3c', major: '#3b3652', casing: '#0e0e17', text: '#9e9eb2', halo: '#0e0e17', area: '#b8b8ca', light: .34 }
+      : { land: '#f1eff7', park: '#dcebd7', water: '#c7d5f4', build: '#e3dfef', minor: '#ffffff', mid: '#ffffff', major: '#fbefcf', casing: '#d8d3e6', text: '#5e5a79', halo: '#ffffff', area: '#4a4566', light: .4 };
+    const up = !map || map.getPitch() >= 1;
+    flat = !up;
     const w = (a, b, e) => ['interpolate', ['exponential', 1.6], ['zoom'], 11, a, 14, b, 18, e];
     const cls = list => ['in', ['get', 'class'], ['literal', list]], notTunnel = ['!=', ['get', 'brunnel'], 'tunnel'];
     const road = (id, filter, color, width, minzoom = 0) => ({ id, type: 'line', source: 'osm', 'source-layer': 'transportation', minzoom, filter: ['all', filter, notTunnel], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': color, 'line-width': width } });
     const minor = cls(['minor', 'service']), mid = cls(['secondary', 'tertiary']), major = cls(['motorway', 'trunk', 'primary']);
     return {
       version: 8,
+      light: { anchor: 'viewport', color: '#ffffff', intensity: c.light, position: [1.2, 200, 35] },
       sources: { osm: { type: 'vector', tiles: ['tiles://{z}/{x}/{y}'], minzoom: 11, maxzoom: 14, bounds: R.bounds, attribution: ATTR } },
       layers: [
         { id: 'land', type: 'background', paint: { 'background-color': c.land } },
         { id: 'park', type: 'fill', source: 'osm', 'source-layer': 'park', paint: { 'fill-color': c.park } },
         { id: 'green', type: 'fill', source: 'osm', 'source-layer': 'landcover', paint: { 'fill-color': c.park } },
         { id: 'water', type: 'fill', source: 'osm', 'source-layer': 'water', paint: { 'fill-color': c.water } },
-        { id: 'building', type: 'fill', source: 'osm', 'source-layer': 'building', minzoom: 14, paint: { 'fill-color': c.build, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0, 15, 1] } },
+        { id: 'building-flat', type: 'fill', source: 'osm', 'source-layer': 'building', minzoom: 12, layout: { visibility: up ? 'none' : 'visible' }, paint: { 'fill-color': c.build, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 12, .55, 14.5, .88] } },
         road('minor-case', minor, c.casing, w(0, 2.6, 14), 13), road('mid-case', mid, c.casing, w(1.4, 5, 22)), road('major-case', major, c.casing, w(2, 6.5, 28)),
         road('minor', minor, c.minor, w(0, 1.6, 11), 13), road('mid', mid, c.mid, w(.8, 3.4, 18)), road('major', major, c.major, w(1.2, 4.8, 24)),
+        { id: 'building', type: 'fill-extrusion', source: 'osm', 'source-layer': 'building', minzoom: 12, layout: { visibility: up ? 'visible' : 'none' }, paint: { 'fill-extrusion-color': c.build, 'fill-extrusion-height': ['max', metres('render_height'), 3], 'fill-extrusion-base': metres('render_min_height'), 'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 12, .55, 14.5, .88] } },
         { id: 'names', type: 'symbol', source: 'osm', 'source-layer': 'transportation_name', minzoom: 15, layout: { 'symbol-placement': 'line', 'text-field': ['get', 'name'], 'text-size': 11.5, 'text-font': ['Inter'] }, paint: { 'text-color': c.text, 'text-halo-color': c.halo, 'text-halo-width': 1.5 } },
         { id: 'areas', type: 'symbol', source: 'osm', 'source-layer': 'place', minzoom: 12, maxzoom: 16, filter: ['!=', ['get', 'class'], 'city'], layout: { 'text-field': ['get', 'name'], 'text-size': ['interpolate', ['linear'], ['zoom'], 12, 10.5, 15, 12.5], 'text-font': ['Inter'], 'text-transform': 'uppercase', 'text-letter-spacing': .08, 'symbol-sort-key': ['coalesce', ['get', 'rank'], 99], 'text-padding': 10, 'text-max-width': 8 }, paint: { 'text-color': c.area, 'text-halo-color': c.halo, 'text-halo-width': 1.4, 'text-opacity': .75 } },
       ],
@@ -92,71 +113,183 @@
       maplibregl.addProtocol('tiles', loadTile);
       const [w, s, e, n] = R.bounds;
       map = new maplibregl.Map({
-        container: mapEl, style: style(), bounds: R.roads, maxBounds: [[w, s], [e, n]], minZoom: 11, maxZoom: 18,
-        dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: false, attributionControl: { compact: false }, fadeDuration: calm.matches ? 0 : 200,
+        container: mapEl, style: style(), bounds: R.roads, maxBounds: [[w - .006, s - .02], [e + .006, n + .02]], minZoom: 11, maxZoom: 18, maxPitch: 60,
+        renderWorldCopies: false, attributionControl: { compact: false }, fadeDuration: calm.matches ? 0 : 200, trackResize: false,
       });
     } catch (err) { return fail(); }
-    map.touchZoomRotate.disableRotation();
-    map.keyboard.disableRotation();
-    map.getCanvas().setAttribute('aria-label', 'Map. The lists beside it have the same jobs and drivers as buttons.');
+    map.getCanvas().setAttribute('aria-label', 'Map. Drag to move it. Right-drag, Ctrl-drag or two fingers turn and tilt it. The lists have the same jobs and drivers as buttons.');
     ov = document.createElement('canvas'); ov.className = 'overlay'; ov.setAttribute('aria-hidden', 'true');
     mapEl.appendChild(ov); ctx = ov.getContext('2d');
-    if (view === 'dispatch') addNav();
-    map.on('load', () => { ready = true; $('msg')?.remove(); placeCamera(); });
+    if (view === 'dispatch') addNav(); else map.addControl(modeCtl, 'top-right');
+    new ResizeObserver(onResize).observe(mapEl);
+    map.on('load', () => { ready = true; $('msg')?.remove(); onResize(); placeCamera(); });
     map.on('render', draw);
+    map.on('move', haze);
+    map.on('pitch', flatten);
+    map.on('moveend', flatten);
+    map.on('pitchend', ev => { if (ev.originalEvent && (map.getPitch() > 5) !== mode3d) { mode3d = !mode3d; paintMode(); } });
     map.on('click', onClick);
     map.on('mousemove', ev => hover(ev.point));
     map.on('mouseout', () => hover(null));
     map.on('movestart', ev => { if (ev.originalEvent && view === 'customer') { follow = false; $('recenter').hidden = false; } });
     map.on('error', ev => { if (ev?.error?.name !== 'AbortError' && !ready) fail(); });
   }
-  function addNav() { if (map && !nav) { nav = new maplibregl.NavigationControl({ showCompass: false }); map.addControl(nav, 'top-right'); } }
+  // The 2D/3D button sits under the zoom buttons
+  const modeCtl = {
+    onAdd() { const el = document.createElement('div'); el.className = 'maplibregl-ctrl maplibregl-ctrl-group'; el.innerHTML = '<button type="button" class="mode"></button>'; el.firstChild.onclick = () => setMode(!mode3d); this.el = el; paintMode(); return el; },
+    onRemove() { this.el.remove(); this.el = null; },
+  };
+  function paintMode() {
+    const b = modeCtl.el?.firstChild;
+    if (!b) return;
+    const t = mode3d ? 'Show the map flat, north up' : 'Show the map in 3D';
+    b.textContent = mode3d ? '2D' : '3D'; b.setAttribute('aria-label', t); b.title = t;
+  }
+  function addNav() {
+    if (!map || nav) return;
+    if (modeCtl.el) map.removeControl(modeCtl);
+    nav = new maplibregl.NavigationControl({ showCompass: true, visualizePitch: true });
+    map.addControl(nav, 'top-right'); map.addControl(modeCtl, 'top-right');
+  }
   function dropNav() { if (map && nav) { map.removeControl(nav); nav = null; } }
+  function setMode(on) {
+    mode3d = on; paintMode();
+    if (!ready) return;
+    if (view === 'customer' && follow) { if (calm.matches) snapCustomer(); return; }   // the follow camera glides there
+    map.easeTo({ pitch: on ? TILT : 0, bearing: on ? (view === 'customer' ? custBearing ?? TURN : TURN) : 0, duration: calm.matches ? 0 : 900 });
+  }
+  // A light haze over the far edge of a tilted map
+  let hazeAt = -1;
+  function haze() {
+    const v = Math.round(Math.max(0, Math.min(1, (map.getPitch() - 8) / 34)) * 100) / 100;
+    if (v !== hazeAt || mapEl.parentNode._haze !== v) { hazeAt = v; mapEl.parentNode._haze = v; mapEl.parentNode.style.setProperty('--haze', v); }
+  }
+  // Resize the map with its box. While a panel slides, keep the map still on the screen.
+  let box = null;
+  function onResize() {
+    if (!map) return;
+    const r = mapEl.getBoundingClientRect(), slot = mapEl.parentNode;
+    if (box && box.slot === slot && box.w === r.width && box.h === r.height && box.x === r.left && box.y === r.top) return;
+    const keep = ready && view === 'dispatch' && box && box.slot === slot && box.w > 0 && r.width > 0 && !map.isMoving();
+    const anchor = keep ? map.unproject([box.w / 2, box.h / 2]) : null;
+    map.resize();
+    if (anchor) {
+      const want = [box.x + box.w / 2 - r.left, box.y + box.h / 2 - r.top], now = map.project(anchor);
+      map.jumpTo({ center: map.unproject([r.width / 2 + now.x - want[0], r.height / 2 + now.y - want[1]]) });
+    }
+    box = { slot, w: r.width, h: r.height, x: r.left, y: r.top };
+    if (ready) { map.redraw(); draw(); }
+  }
 
   // ------------------------------------------------------------ cameras
+  const turn = d => ((d % 360) + 540) % 360 - 180;
+  // A camera that shows all the points at the given tilt and turn. MapLibre fits
+  // a flat view, so in 3D the fit is refined on a copy of the camera.
+  function fitView(pts, o) {
+    const w = mapEl.clientWidth, h = mapEl.clientHeight;
+    if (w < 60 || h < 60 || !pts.length) return null;
+    const sx = Math.max(0, Math.min(1, (w - 48) / Math.max(1, o.padding.left + o.padding.right))), sy = Math.max(0, Math.min(1, (h - 48) / Math.max(1, o.padding.top + o.padding.bottom)));
+    const pad = { left: o.padding.left * sx, right: o.padding.right * sx, top: o.padding.top * sy, bottom: o.padding.bottom * sy };
+    const tw = w - pad.left - pad.right, th = h - pad.top - pad.bottom;
+    const bounds = new maplibregl.LngLatBounds(pts[0], pts[0]);
+    for (const p of pts) bounds.extend(p);
+    const flat = map.cameraForBounds(bounds, { padding: pad, bearing: o.bearing, maxZoom: o.maxZoom });
+    if (!flat) return null;
+    let center = maplibregl.LngLat.convert(flat.center), zoom = flat.zoom;
+    if (o.pitch > 0 && map.transform && map.transform.clone) {
+      const tr = map.transform.clone(), ll = pts.map(p => maplibregl.LngLat.convert(p));
+      tr.setBearing(o.bearing); tr.setPitch(o.pitch);
+      for (let i = 0; i < 8; i++) {
+        tr.setZoom(zoom); tr.setCenter(center);
+        let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+        for (const p of ll) { const q = tr.locationToScreenPoint(p); x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); }
+        center = tr.screenPointToLocation(new maplibregl.Point(w / 2 + (x0 + x1) / 2 - (pad.left + tw / 2), h / 2 + (y0 + y1) / 2 - (pad.top + th / 2)));
+        zoom = Math.min(o.maxZoom, zoom + Math.log2(Math.min(tw / Math.max(1, x1 - x0), th / Math.max(1, y1 - y0))) * .85);
+      }
+    }
+    return { center, zoom, pitch: o.pitch, bearing: o.bearing };
+  }
   function custPadding() {
     const h = mapEl.clientHeight, w = mapEl.clientWidth, v = Math.min(60, h * .16), s = Math.min(48, w * .12);
-    return { top: v + 12, bottom: v, left: s, right: s };
+    return { top: v + 12, bottom: v + (mode3d ? 26 : 0), left: s, right: s };   // in 3D the near van looks bigger
   }
+  // The customer's map: in 3D the camera sits behind the van, looking towards their address
   function customerCam() {
     if (!watched) return null;
-    const j = watched, p = sim.locate(j.driver), b = new maplibregl.LngLatBounds(j.at, j.at);
-    if (j.status !== 'delivered') b.extend([p.lng, p.lat]);
-    return map.cameraForBounds(b, { padding: custPadding(), maxZoom: 16 });
+    const j = watched, p = sim.locate(j.driver), done = j.status === 'delivered', pts = [j.at];
+    if (!done) {
+      pts.push([p.lng, p.lat]);
+      const dx = (j.at[0] - p.lng) * Math.cos(p.lat * Math.PI / 180), dy = j.at[1] - p.lat;
+      if (Math.hypot(dx, dy) * 111320 > 80) custBearing = Math.atan2(dx, dy) * 180 / Math.PI;
+    }
+    return fitView(pts, { padding: custPadding(), maxZoom: 16, pitch: mode3d ? TILT : 0, bearing: mode3d ? custBearing ?? TURN : 0 });
   }
-  function snapCustomer() { if (!ready) return; const cam = customerCam(); if (cam) map.jumpTo({ center: cam.center, zoom: cam.zoom }); }
+  function snapCustomer() { if (!ready) return; const cam = customerCam(); if (cam) map.jumpTo(cam); }
   function followCustomer(dt) {
     if (view !== 'customer' || !follow || !watched || map.isMoving()) return;
     const cam = customerCam();
     if (!cam) return;
-    const c = map.getCenter(), z = map.getZoom(), t = maplibregl.LngLat.convert(cam.center);
+    const c = map.getCenter(), z = map.getZoom(), b = map.getBearing(), pt = map.getPitch(), t = cam.center;
     if (calm.matches) {             // no gliding: move only when the van is about to leave the view
       const p = sim.locate(watched.driver), q = map.project([p.lng, p.lat]), w = mapEl.clientWidth, h = mapEl.clientHeight;
       const out = q.x < w * .12 || q.x > w * .88 || q.y < h * .12 || q.y > h * .88;
-      if (out || Math.abs(cam.zoom - z) > 1.2) map.jumpTo({ center: t, zoom: cam.zoom });
+      if (out || Math.abs(cam.zoom - z) > 1.2 || Math.abs(cam.pitch - pt) > 1 || Math.abs(turn(cam.bearing - b)) > 45) map.jumpTo(cam);
       return;
     }
-    const a = 1 - Math.exp(-dt * 2.2), dz = cam.zoom - z, dx = t.lng - c.lng, dy = t.lat - c.lat;
-    if (Math.abs(dz) < .002 && Math.abs(dx) < 2e-6 && Math.abs(dy) < 2e-6) return;
-    map.jumpTo({ center: [c.lng + dx * a, c.lat + dy * a], zoom: z + dz * a });
+    const a = 1 - Math.exp(-dt * 2.2), dz = cam.zoom - z, dx = t.lng - c.lng, dy = t.lat - c.lat, db = turn(cam.bearing - b), dp = cam.pitch - pt;
+    if (Math.abs(dz) < .002 && Math.abs(dx) < 2e-6 && Math.abs(dy) < 2e-6 && Math.abs(db) < .05 && Math.abs(dp) < .05) return;
+    map.jumpTo({ center: [c.lng + dx * a, c.lat + dy * a], zoom: z + dz * a, bearing: b + db * a, pitch: pt + dp * a });
+  }
+  // Room left around the board's map: the legend, the zoom buttons, and the list sheet on phones
+  function boardPadding() {
+    const w = mapEl.clientWidth, h = mapEl.clientHeight, side = Math.min(60, w * .1);
+    if (phoneQ.matches && paneOpen) return { top: 52, bottom: $('dpanel').offsetHeight + 14, left: 24, right: 60 };
+    const under = !wideQ.matches && !paneOpen ? 60 : 0;
+    return { top: Math.min(64, h * .22), bottom: Math.min(48, h * .16) + under, left: side, right: side + 34 };
+  }
+  // The board's first view: every van, or in 2D the whole service area
+  function homeCam() {
+    const [W, S, E, N] = R.roads, pts = [];
+    if (mode3d) for (const d of sim.drivers) { const p = sim.locate(d); pts.push([p.lng, p.lat], ...d.queue.slice(0, 3).map(j => j.at)); }
+    else pts.push([W, S], [E, S], [E, N], [W, N]);
+    const cam = fitView(pts, { padding: boardPadding(), maxZoom: 15, pitch: mode3d ? TILT : 0, bearing: mode3d ? TURN : 0 });
+    if (cam && mode3d && mapEl.clientWidth < 600) cam.zoom = Math.max(cam.zoom, 12.6);   // a phone: close enough to read, the far vans a swipe away
+    return cam;
   }
   function frameDriver(d, j) {
     if (!ready || view !== 'dispatch') return;
-    const p = sim.locate(d), b = new maplibregl.LngLatBounds([p.lng, p.lat], [p.lng, p.lat]);
-    for (const x of d.queue) b.extend(x.at);
-    if (j) b.extend(j.at);
-    const w = mapEl.clientWidth, h = mapEl.clientHeight, side = Math.min(60, w * .1);   // clear of the legend and zoom buttons
-    map.fitBounds(b, { padding: { top: Math.min(64, h * .22), bottom: Math.min(48, h * .16), left: side, right: side + 34 }, maxZoom: 15.5, duration: calm.matches ? 0 : 700 });
+    if (busy) { settle = () => frameDriver(d, j); return; }    // wait for a sliding panel to stop
+    const p = sim.locate(d), pts = [[p.lng, p.lat], ...d.queue.map(x => x.at)];
+    if (j) pts.push(j.at);
+    const cam = fitView(pts, { padding: boardPadding(), maxZoom: 15.5, pitch: map.getPitch(), bearing: map.getBearing() });
+    if (cam) map.easeTo({ ...cam, duration: calm.matches ? 0 : 700 });
   }
   function placeCamera() {
     if (!ready) return;
-    if (view === 'dispatch') { if (cams.dispatch) map.jumpTo(cams.dispatch); else map.fitBounds(R.roads, { padding: 12, duration: 0 }); }
-    else { follow = true; $('recenter').hidden = true; snapCustomer(); }
+    haze();
+    if (view === 'dispatch') {
+      const c = cams.dispatch;
+      if (!c) { const cam = homeCam(); if (cam) map.jumpTo(cam); }
+      else map.jumpTo(c.pitch > 5 === mode3d ? c : { ...c, pitch: mode3d ? TILT : 0, bearing: mode3d ? TURN : 0 });
+    } else { follow = true; $('recenter').hidden = true; snapCustomer(); }
   }
 
   // ------------------------------------------------------------ drawing on the map
   let hits = [];
   const P = p => map.project(p);
+  // Ground offsets in metres, for headings and sizes as seen on a tilted map
+  const mLng = lat => 111320 * Math.cos(lat * Math.PI / 180);
+  const step = (lng, lat, deg, m) => { const a = deg * Math.PI / 180; return [lng + Math.sin(a) * m / mLng(lat), lat + Math.cos(a) * m / 110574]; };
+  let across = 1;                    // pixels for 10 m across the view at its centre
+  function depth(lng, lat) {         // far things on a tilted map are drawn a little smaller
+    if (map.getPitch() < 1) return 1;
+    const a = P([lng, lat]), b = P(step(lng, lat, map.getBearing() + 90, 10));
+    return Math.min(1.15, Math.max(.7, Math.sqrt(Math.hypot(b.x - a.x, b.y - a.y) / across)));
+  }
+  function facing(p) {               // the way the van points, as drawn on the screen
+    const a = P([p.lng, p.lat]), b = P(step(p.lng, p.lat, p.heading, 10));
+    return Math.atan2(b.x - a.x, a.y - b.y);
+  }
   function path(pts) { ctx.beginPath(); pts.forEach((p, i) => { const q = P(p); if (i) ctx.lineTo(q.x, q.y); else ctx.moveTo(q.x, q.y); }); }
   function route(pts, color, width, dashed) {
     if (pts.length < 2) return;
@@ -166,9 +299,9 @@
     ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke();
   }
   function rr(x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); }
-  function van(x, y, heading, color, k, ring) {
+  function van(x, y, angle, color, k, ring) {
     if (ring) { ctx.beginPath(); ctx.arc(x, y, 19 * k, 0, 7); ctx.fillStyle = alpha(color, .16); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = color; ctx.stroke(); }
-    ctx.save(); ctx.translate(x, y); ctx.rotate((heading - map.getBearing()) * Math.PI / 180); ctx.scale(k, k);
+    ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.scale(k, k);
     ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 4;
     rr(-7, -12, 14, 24, 4); ctx.fillStyle = color; ctx.fill();
     ctx.shadowBlur = 0; ctx.lineWidth = 1.6; ctx.strokeStyle = dark() ? '#07070c' : '#ffffff'; ctx.stroke();
@@ -209,6 +342,8 @@
     if (ov.width !== Math.round(w * dpr) || ov.height !== Math.round(h * dpr)) { ov.width = Math.round(w * dpr); ov.height = Math.round(h * dpr); }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
     hits = [];
+    const c = map.getCenter(), a = P(c), b = P(step(c.lng, c.lat, map.getBearing() + 90, 10));
+    across = Math.max(.01, Math.hypot(b.x - a.x, b.y - a.y));
     const z = map.getZoom(), k = Math.min(1.25, Math.max(.8, .8 + (z - 12) * .14));
     if (view === 'customer') drawCustomer(k); else drawDispatch(k, z);
   }
@@ -224,7 +359,7 @@
       const f = (performance.now() / 1600) % 1;
       ctx.beginPath(); ctx.arc(q.x, q.y, 12 + f * 22, 0, 7); ctx.fillStyle = alpha(C.blue, .22 * (1 - f)); ctx.fill();
     }
-    van(q.x, q.y, p.heading, C.blue, k * 1.15, false);
+    van(q.x, q.y, facing(p), C.blue, k * 1.15 * depth(p.lng, p.lat), false);
   }
   function drawDispatch(k, z) {
     const dp = P(sim.depot);
@@ -242,16 +377,17 @@
       let prev = d.state === 'drive' ? d.leg.end : d.node;
       for (let i = startAt; i < d.queue.length; i++) { route(sim.route(prev, d.queue[i].node), alpha(C.blue, .85), 3, true); prev = d.queue[i].node; }
       route(sim.ahead(d), d.queue.some(j => j.late) && d.target?.late ? C.gold : C.blue, 5);
-      d.queue.forEach((j, i) => { const q = P(j.at); numbered(q.x, q.y, i + 1, j.late ? C.gold : C.blue, k, j === selJob); hits.push({ x: q.x, y: q.y, r: 14, job: j }); });
+      d.queue.forEach((j, i) => { const q = P(j.at); numbered(q.x, q.y, i + 1, j.late ? C.gold : C.blue, k * depth(j.at[0], j.at[1]), j === selJob); hits.push({ x: q.x, y: q.y, r: 14, job: j }); });
     }
     if (selJob && selJob.driver !== d) { const q = P(selJob.at); pin(q.x, q.y, C.pink, false); }
     if (selJob && selJob.status === 'delivered') { const q = P(selJob.at); pin(q.x, q.y, C.green, true); }
-    const shown = sim.drivers.map(v => { const p = sim.locate(v); return { v, p, q: P([p.lng, p.lat]) }; });
-    for (const { v, p, q } of shown) { van(q.x, q.y, p.heading, vanColour(v), k, v === selDriver); hits.push({ x: q.x, y: q.y, r: 18, driver: v }); }
+    const shown = sim.drivers.map(v => { const p = sim.locate(v); return { v, p, q: P([p.lng, p.lat]), s: k * depth(p.lng, p.lat) }; });
+    for (const { v, p, q, s } of shown) { van(q.x, q.y, facing(p), vanColour(v), s, v === selDriver); hits.push({ x: q.x, y: q.y, r: 18, driver: v }); }
     const placed = [];
-    if (z >= 12.8) tag(dp.x, dp.y + 13, 'Depot', placed);
+    const named = z >= (map.getPitch() > 20 ? 12.3 : 12.8);
+    if (named) tag(dp.x, dp.y + 13, 'Depot', placed);
     const rank = v => (v === d ? 2 : v.queue.some(j => j.late) ? 1 : 0);
-    for (const { v, q } of shown.sort((a, b) => rank(b.v) - rank(a.v))) if (z >= 12.8 || v === d) tag(q.x, q.y + 15 * k, v.first, placed);
+    for (const { v, q, s } of shown.sort((a, b) => rank(b.v) - rank(a.v))) if (named || v === d) tag(q.x, q.y + 15 * s, v.first, placed);
   }
   function hitAt(pt) {
     let best = null, bd = 1e9;
@@ -277,7 +413,7 @@
   // ------------------------------------------------------------ top bar
   function setView(v) {
     if (v !== 'customer' && v !== 'dispatch') v = 'customer';
-    if (ready) cams[view] = { center: map.getCenter(), zoom: map.getZoom() };
+    if (ready) cams[view] = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing() };
     view = v;
     for (const [id, on] of [['customer', v === 'customer'], ['dispatch', v === 'dispatch']]) {
       const tab = $('tab-' + id), sec = $('v-' + id);
@@ -287,7 +423,7 @@
     (v === 'customer' ? $('cslot') : $('dslot')).appendChild(mapEl);
     if (v === 'dispatch') addNav(); else dropNav();
     hover(null);
-    if (map) { map.resize(); placeCamera(); }
+    if (map) { onResize(); placeCamera(); }
     try { history.replaceState(null, '', '#' + v); } catch (e) { /* a sandboxed frame may refuse */ }
     render();
   }
@@ -317,7 +453,7 @@
 
   // ------------------------------------------------------------ customer's link
   const steps = [...$('c-steps').children];
-  function another() { watched = sim.pickWatch(watched); follow = true; $('recenter').hidden = true; snapCustomer(); renderCustomer(); }
+  function another() { watched = sim.pickWatch(watched); custBearing = null; follow = true; $('recenter').hidden = true; snapCustomer(); renderCustomer(); }
   $('another').onclick = another;
   $('another2').onclick = another;
   $('to-board').onclick = () => setView('dispatch');
@@ -410,6 +546,10 @@
     let open = 0, risk = 0, done = 0;
     for (const j of all) { if (j.status === 'delivered') done++; else { open++; if (j.late) risk++; } }
     for (const b of $('chips').children) { const n = { open, risk, done }[b.dataset.f]; text(b.lastElementChild, String(n)); b.setAttribute('aria-pressed', b.dataset.f === filter); }
+    const said = `${open} open${risk ? `, ${risk} at risk` : ''}`;
+    text('rc-jobs', String(open)); text('rc-risk', String(risk)); $('rc-risk').hidden = !risk;
+    text('op-jobs', String(open)); text('op-risk', `${risk} at risk`); $('op-risk').hidden = !risk;
+    if ($('rail-jobs').dataset.said !== said) { $('rail-jobs').dataset.said = said; $('rail-jobs').setAttribute('aria-label', `Show the jobs list: ${said}`); $('open-jobs').setAttribute('aria-label', `Jobs: ${said}`); }
     text('jcount', filter === 'done' ? 'Latest first' : filter === 'risk' ? 'By time slot' : 'At risk first, then by slot');
     if (view !== 'dispatch') return;
     const show = all.filter(j => (filter === 'done' ? j.status === 'delivered' : j.status !== 'delivered' && (filter === 'open' || j.late)))
@@ -449,7 +589,6 @@
     return { d, b, sub, bar: bar.firstChild, count };
   });
   function renderDrivers() {
-    text('dcount', `${sim.drivers.length} vans`);
     for (const r of drows) {
       const d = r.d, late = d.queue.filter(j => j.late).length;
       r.b.style.setProperty('--c', vanColour(d));
@@ -496,7 +635,9 @@
   }
   function renderSide() {
     $('drivers').hidden = sideMode !== 'drivers'; $('driver').hidden = sideMode !== 'driver'; $('job').hidden = sideMode !== 'job';
-    text('dtab-side', sideMode === 'job' ? 'Job' : sideMode === 'driver' ? 'Driver' : 'Drivers');
+    const title = sideMode === 'job' ? 'Job' : sideMode === 'driver' ? 'Driver' : 'Drivers', n = String(sim.drivers.length);
+    text('dtab-side', title); text('side-title', title); text('dcount', sideMode === 'drivers' ? `${n} vans` : '');
+    text('rc-side', n); text('op-side', n);
     if (sideMode === 'drivers') renderDrivers();
     else if (sideMode === 'driver') patch($('driver'), driverHtml(selDriver));
     else patch($('job'), jobHtml(selJob));
@@ -504,20 +645,71 @@
   function setTab(t) {
     $('v-dispatch').dataset.tab = t;
     for (const [id, on] of [['dtab-jobs', t === 'jobs'], ['dtab-side', t === 'side']]) { $(id).setAttribute('aria-selected', on); $(id).tabIndex = on ? 0 : -1; }
+    applyPanels();
   }
   $('dtab-jobs').onclick = () => setTab('jobs');
   $('dtab-side').onclick = () => setTab('side');
-  tabKeys($('dtabs'), t => setTab(t.id === 'dtab-jobs' ? 'jobs' : 'side'));
+  tabKeys($('dtablist'), t => setTab(t.id === 'dtab-jobs' ? 'jobs' : 'side'));
+
+  // ------------------------------------------------------------ dispatch: panels that fold away or close
+  let busy = false, busyTimer = 0, settle = null;
+  function sliding() {              // a panel is moving: the map resizes as it goes, and once more at the end
+    busy = true; clearTimeout(busyTimer);
+    busyTimer = setTimeout(() => {
+      busy = false;
+      if (map) { onResize(); map.resize(); if (ready) map.redraw(); }
+      const next = settle; settle = null; if (next) next();
+    }, calm.matches ? 0 : 380);
+  }
+  function applyPanels() {
+    const v = $('v-dispatch'), wide = wideQ.matches, tab = v.dataset.tab;
+    for (const k of ['jobs', 'side']) {
+      v.classList.toggle('fold-' + k, fold[k]); $(k).classList.toggle('folded', fold[k]);
+      $('fold-' + k).setAttribute('aria-expanded', !fold[k]); $('rail-' + k).setAttribute('aria-expanded', !fold[k]);
+      $(k + '-body').inert = wide && fold[k];
+      $('open-' + k).setAttribute('aria-expanded', paneOpen && tab === k);
+    }
+    v.classList.toggle('closed', !paneOpen);
+    $('dpanel').inert = !wide && !paneOpen;
+    $('dclose').setAttribute('aria-expanded', paneOpen);
+  }
+  function setFold(k, folded, focus) {
+    if (fold[k] !== folded) { fold[k] = folded; applyPanels(); if (wideQ.matches && view === 'dispatch') sliding(); }
+    if (focus) $((folded ? 'rail-' : 'fold-') + k).focus({ preventScroll: true });
+  }
+  function setPane(open, tab, focus) {
+    if (tab) setTab(tab);
+    if (paneOpen !== open) {
+      paneOpen = open; applyPanels();
+      if (!wideQ.matches && !phoneQ.matches && view === 'dispatch') sliding();
+      // on a phone the sheet covers the lower map: move the map up to the part still in view
+      if (phoneQ.matches && view === 'dispatch' && ready) map.panBy([0, (open ? 1 : -1) * $('dpanel').offsetHeight / 2], { duration: calm.matches ? 0 : 320 });
+    }
+    const t = $('v-dispatch').dataset.tab;
+    if (focus) $(open ? (t === 'jobs' ? 'dtab-jobs' : 'dtab-side') : 'open-' + t).focus({ preventScroll: true });
+  }
+  function reveal(tab) {            // make sure the list or panel with this tab can be seen
+    if (wideQ.matches) setFold(tab, false);
+    else if (!paneOpen) setPane(true, tab);
+  }
+  $('fold-jobs').onclick = () => setFold('jobs', true, true);
+  $('rail-jobs').onclick = () => setFold('jobs', false, true);
+  $('fold-side').onclick = () => setFold('side', true, true);
+  $('rail-side').onclick = () => setFold('side', false, true);
+  $('dclose').onclick = () => setPane(false, null, true);
+  $('open-jobs').onclick = () => setPane(true, 'jobs', true);
+  $('open-side').onclick = () => setPane(true, 'side', true);
+
   function selectJob(j, fly, came) {
     if (came) from = came === 'driver' ? 'driver' : came;
-    selJob = j; selDriver = j.driver; sideMode = 'job'; setTab('side');
+    selJob = j; selDriver = j.driver; sideMode = 'job'; setTab('side'); reveal('side');
     renderSide(); renderJobs();
     if (fly) frameDriver(j.driver, j);
     if (came !== 'map' && !wideQ.matches) $('job').scrollTop = 0;
   }
   function selectDriver(d, fly, came) {
     from = came || 'drivers';
-    selDriver = d; selJob = null; sideMode = 'driver'; setTab('side');
+    selDriver = d; selJob = null; sideMode = 'driver'; setTab('side'); reveal('side');
     renderSide(); renderJobs();
     if (fly) frameDriver(d);
   }
@@ -527,7 +719,7 @@
     selJob = null; selDriver = null; sideMode = 'drivers'; renderSide(); renderJobs();
     if (toJobs && !wideQ.matches) setTab('jobs');
   }
-  function openLink(j) { watched = j; sim.watched = j; setView('customer'); follow = true; snapCustomer(); renderCustomer(); }
+  function openLink(j) { watched = j; sim.watched = j; custBearing = null; setView('customer'); follow = true; snapCustomer(); renderCustomer(); }
   $('job').addEventListener('click', ev => {
     const b = ev.target.closest('button');
     if (!b) return;
@@ -547,7 +739,11 @@
     if (b.dataset.k === 'back') back();
     else if (b.dataset.j) selectJob(sim.jobs.get(+b.dataset.j), false, 'driver');
   });
-  addEventListener('keydown', ev => { if (ev.key === 'Escape' && view === 'dispatch' && sideMode !== 'drivers') back(); });
+  addEventListener('keydown', ev => {
+    if (ev.key !== 'Escape' || view !== 'dispatch') return;
+    if (sideMode !== 'drivers') back();
+    else if (!wideQ.matches && paneOpen) setPane(false, null, true);
+  });
 
   // ------------------------------------------------------------ the clock
   function render() {
@@ -566,8 +762,10 @@
     if (now - uiAt > 250) { uiAt = now; render(); }
   }
   new MutationObserver(() => { readColours(); if (map) map.setStyle(style()); draw(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-  wideQ.addEventListener('change', () => { if (wideQ.matches) setTab('jobs'); render(); });
+  wideQ.addEventListener('change', () => { if (wideQ.matches) setTab('jobs'); applyPanels(); render(); });
+  phoneQ.addEventListener('change', () => { paneOpen = !phoneQ.matches; applyPanels(); });
 
+  applyPanels();
   setView(location.hash.replace('#', '') || 'customer');
   addEventListener('hashchange', () => { const v = location.hash.replace('#', ''); if (v !== view && (v === 'customer' || v === 'dispatch')) setView(v); });
   setPaused(false);
@@ -575,5 +773,5 @@
   requestAnimationFrame(frame);
   // Map labels are drawn from the page font, so start the map once Inter is here
   Promise.race([document.fonts.load('400 12px Inter'), new Promise(ok => setTimeout(ok, 1500))]).catch(() => {}).then(initMap);
-  window.trackingDemo = { sim, get map() { return map; }, setView, selectJob: j => selectJob(j, true, 'jobs'), get watched() { return watched; }, setPaused, openLink };
+  window.trackingDemo = { sim, get map() { return map; }, setView, selectJob: j => selectJob(j, true, 'jobs'), selectDriver: d => selectDriver(d, true, 'drivers'), get watched() { return watched; }, setPaused, openLink, setMode, setFold, setPane, get mode3d() { return mode3d; } };
 })();
