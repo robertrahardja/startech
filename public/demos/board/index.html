@@ -9,6 +9,7 @@
 <script src="/demos/theme-sync.js"></script>
 <style>
 @font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(/fonts/instrument-serif-latin.woff2) format("woff2");font-display:swap}
 :root{color-scheme:dark;--bg:#07070c;--ink:#f2f3f6;--dim:#a3a8b4;--line:#262633;--hot:#6d86ff;--on:#07070c;--card:#16161f;--gold:#d4a853;--row:#1b1b26;
 --s-bg:#0e0e17;--s-body:#e0826d;--s-fill:#1d1b29;--s-field:#5fc4bd;--s-pin:#e99a87;--s-wire:#4cc46a;--s-label:#e6e6ee;--s-note:#93a8ff;
 --b-fr4:#4a4930;--b-fcu:#d68f47;--b-bcu:#5d86e2;--b-mask:#0f6a3b;--b-silk:#f3f3ec;--b-edge:#e6cd58}
@@ -21,7 +22,7 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 340px;overflow:hidden}
 header{padding:18px 24px 0}
 .title{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
-h1{font-size:clamp(22px,3vw,34px);line-height:1.1;font-weight:600;margin:0}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;font-size:clamp(25px,3.4vw,39px);line-height:1.05;margin:0}
 .badge{flex:none;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 header p{margin:6px 0 0;color:var(--dim);max-width:720px}header p strong{color:var(--ink);font-weight:600}.short{display:none}
 button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}
@@ -113,7 +114,7 @@ body.poster{grid-template:minmax(0,1fr)/minmax(0,1fr);background:transparent}:ro
 @media(max-height:640px) and (min-width:721px){#pane-parts{overflow:auto}.scroll{flex:none;overflow:visible}}
 @media(max-width:720px){
 body{grid-template:auto minmax(150px,1fr) auto auto/minmax(0,1fr)}
-header{padding:10px 16px 0}.title{gap:4px 10px}h1{font-size:19px}.badge{font-size:11px;padding:0 8px}header p{font-size:13px;margin-top:2px;line-height:1.4}.long{display:none}.short{display:inline}
+header{padding:10px 16px 0}.title{gap:4px 10px}h1{font-size:22px}.badge{font-size:11px;padding:0 8px}header p{font-size:13px;margin-top:2px;line-height:1.4}.long{display:none}.short{display:inline}
 #views{margin-top:6px}#views [role=tab]{flex:1;padding:0 8px}
 #zoom{right:8px;bottom:auto;top:50%;transform:translateY(-50%);flex-direction:column}
 #bar:has(#boardctl:not([hidden])) #hint{display:none}
