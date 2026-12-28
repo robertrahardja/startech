@@ -50,4 +50,6 @@ export const FAQ_KEY: Record<string, string> = {
 /** /animation: what makes one commission cover every screen. */
 export const ANIMATION_KEY: Record<string, string> = {
   commission: "Every version comes from the same scenes",
+  /** Set in italic gold in the cartoon heading. */
+  cartoons: "without a word",
 };

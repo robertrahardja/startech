@@ -1919,6 +1919,37 @@
   }
   .who-fold > summary::-webkit-details-marker { display: none; }
   .who-fold > summary:focus-visible { outline: 2px solid #6d86ff; outline-offset: 2px; border-radius: 1rem; }
+  /* /animation cartoons: a letterboxed still; gold is the one accent. On
+     hover a thin gold light runs once along the edge, like the site's link
+     cards; the play disc only breathes (its turning ring is left out). */
+  .cartoon-frame {
+    background: #030306;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07), 0 26px 60px -30px rgb(47 107 255 / 0.4);
+  }
+  .cartoon-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(105deg, transparent 38%, var(--color-st-gold-light) 50%, transparent 62%) 160% 0 / 260% 100% no-repeat;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.4s ease, background-position 1.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+    pointer-events: none;
+  }
+  .cartoon-frame:hover::after, .cartoon-frame:focus-visible::after { opacity: 1; background-position: -60% 0; }
+  .cartoon-frame:focus-visible { outline: 2px solid #6d86ff; outline-offset: 3px; }
+  .cartoon-frame .film-disc { animation-duration: 4.2s; }
+  .cartoon-frame .film-disc::before { display: none; }
+  .cartoon-accent { color: var(--color-st-gold-light); }
+  .cartoon-use-icon { color: var(--color-st-gold-light); }
+  @media (prefers-reduced-motion: reduce) {
+    .cartoon-frame::after { transition: opacity 0.2s ease; }
+    .cartoon-frame img { transition: none; }
+  }
   .commission-icon {
     color: var(--color-st-text);
     background: linear-gradient(135deg, rgb(47 107 255 / 0.22), rgb(197 140 224 / 0.20));
@@ -2231,6 +2262,7 @@
   [data-theme="light"] .film-stage::before {
     background: radial-gradient(closest-side in oklab, rgb(155 107 216 / 0.30), rgb(240 166 208 / 0.18) 55%, transparent);
   }
+  [data-theme="light"] .cartoon-frame { box-shadow: 0 1px 1px rgb(var(--st-shadow) / 0.06), 0 22px 50px -26px rgb(110 70 210 / 0.4); }
   [data-theme="light"] .commission-icon {
     color: #3a2f86;
     background: linear-gradient(135deg in oklab, rgb(59 107 255 / 0.14), rgb(240 166 208 / 0.30));

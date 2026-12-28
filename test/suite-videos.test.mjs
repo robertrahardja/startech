@@ -63,10 +63,22 @@ test("the wordless 3D demos film on /animation is on the site, with no captions 
   for (const f of [s.tall, s.wide, s.poster.tall, s.poster.wide]) assert.ok(existsSync(`public${f}`), `public${f}`);
 });
 
+test("the cartoon plays landscape everywhere, from its one 16:9 file", async () => {
+  const { CARTOON_FILM, filmSources } = await import("../src/data/film.ts");
+  const { existsSync } = await import("node:fs");
+  const s = filmSources(CARTOON_FILM, "zh-Hant");
+  assert.equal(s.lang, "en");
+  assert.equal(s.captions, undefined);
+  assert.equal(s.tall, s.wide);
+  assert.equal(s.poster.tall, s.poster.wide);
+  for (const f of [s.wide, s.poster.wide]) assert.ok(existsSync(`public${f}`), `public${f}`);
+  assert.doesNotMatch(CARTOON_FILM.title, /for kids/i);
+});
+
 test("each play button shows the running time of the version that plays", async () => {
-  const { PAGE_FILMS, FILM, HUB_FILM, DEMOS_FILM, filmSources } = await import("../src/data/film.ts");
+  const { PAGE_FILMS, FILM, HUB_FILM, DEMOS_FILM, CARTOON_FILM, filmSources } = await import("../src/data/film.ts");
   const { mp4Seconds, mmss } = await import("../scripts/film-lengths.mjs");
-  for (const film of [FILM, HUB_FILM, DEMOS_FILM, ...Object.values(PAGE_FILMS)])
+  for (const film of [FILM, HUB_FILM, DEMOS_FILM, CARTOON_FILM, ...Object.values(PAGE_FILMS)])
     for (const lang of film.langs) {
       const s = filmSources(film, lang);
       assert.equal(s.length, mmss(mp4Seconds(`public${s.tall}`)), s.tall);

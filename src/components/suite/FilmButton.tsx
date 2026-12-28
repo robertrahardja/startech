@@ -57,7 +57,7 @@ export function FilmDialog({ film, onClose }: { film: Film; onClose: () => void 
   const dialog = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [wideScreen, setWide] = useState(() => window.matchMedia(WIDE).matches);
-  const wide = wideScreen && Boolean(src.wide);
+  const wide = (wideScreen || Boolean(film.landscapeOnly)) && Boolean(src.wide);
   const [ended, setEnded] = useState(false);
   const [closing, setClosing] = useState(false);
 

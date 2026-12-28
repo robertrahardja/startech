@@ -13,8 +13,9 @@ import { useSuite, useTr } from "../i18n/suiteText";
 /**
  * /animation: animation and films (data/animation.ts). Built to be short:
  * about 1.5 screens on a computer and 2.5 on a phone. One large film in the
- * hero, a compact grid of the other films, one row of what clients can
- * commission, one contact band. Every film opens in the site's pop-up
+ * hero, a compact grid of the other films, the character cartoons (one
+ * letterboxed still, a serif heading with a gold italic accent, three
+ * quiet uses), one row of what clients can commission, one contact band. Every film opens in the site's pop-up
  * player (FilmDialog) and only when pressed: nothing plays or downloads
  * before that. The films stay on a dark "cinema" ground in both themes,
  * since they are made on black.
@@ -24,8 +25,8 @@ import { useSuite, useTr } from "../i18n/suiteText";
 const MADE_WITH = "Blender · Manim · HyperFrames";
 
 function useFilms(): Record<AnimationFilmKey, Film> {
-  const { HUB_FILM, DEMOS_FILM, FILM } = useSuite();
-  return { hub: HUB_FILM, demos: DEMOS_FILM, about: FILM };
+  const { HUB_FILM, DEMOS_FILM, FILM, CARTOON_FILM } = useSuite();
+  return { hub: HUB_FILM, demos: DEMOS_FILM, about: FILM, cartoon: CARTOON_FILM };
 }
 
 /** The small ruled label used above headings across the site. */
@@ -92,7 +93,7 @@ function FilmCard({ card, films }: { card: AnimationCard; films: Record<Animatio
     // A film still in production: a quiet placeholder, no invented frames.
     return (
       <li className="col-span-2 lg:col-span-1">
-        <div className="film-soon relative flex aspect-[21/9] w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-xl lg:aspect-video">
+        <div className="film-soon relative flex aspect-[3/1] w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-xl lg:aspect-video">
           <svg viewBox="0 0 24 24" aria-hidden="true" className="h-7 w-7 text-white/70" fill="none" stroke="currentColor" strokeWidth={1.5}>
             <path strokeLinejoin="round" d="M3.5 9.5h17v10a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-10Z" />
             <path strokeLinejoin="round" d="m3.3 9.4-.6-3a1 1 0 0 1 .8-1.2l14.7-2.8a1 1 0 0 1 1.2.8l.5 2.9L3.3 9.4Z" />
@@ -157,6 +158,109 @@ const ICONS: Record<string, ReactNode> = {
   ),
 };
 
+/** Line icons for the cartoon uses: a few loose strokes, drawn in gold. */
+const USE_ICONS: Record<string, ReactNode> = {
+  school: (
+    <>
+      <path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5Z" />
+      <path d="M7 11.6v4.1c0 1.2 2.2 2.6 5 2.6s5-1.4 5-2.6v-4.1M21 9.5v5" />
+    </>
+  ),
+  campaign: (
+    <>
+      <path d="M4 10v4l3 .4L17 19V5L7 9.6 4 10Z" />
+      <path d="m7.5 14.6 1.3 4.6M20 9.5c.8.7.8 4.3 0 5" />
+    </>
+  ),
+  mascot: (
+    <>
+      <circle cx="12" cy="12.5" r="6.5" />
+      <path d="M7.6 7.7 6 4.8M16.4 7.7 18 4.8M9.6 11.8v.4M14.4 11.8v.4M9.8 15.1c1.3 1 3.1 1 4.4 0" />
+    </>
+  ),
+};
+
+/** The heading with its accent phrase set in gold italic (if the
+ *  translation keeps the phrase word for word; otherwise plain). */
+function Accented({ text, accent }: { text: string; accent: string }) {
+  const at = text.indexOf(accent);
+  if (!accent || at < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, at)}
+      <em className="cartoon-accent italic">{accent}</em>
+      {text.slice(at + accent.length)}
+    </>
+  );
+}
+
+/**
+ * Character cartoons: the "After you" still as a wide, letterboxed panel
+ * that opens the film, beside a serif heading and three quiet uses. Shown
+ * without any fade-in; the only motion is the play disc's slow breath and a
+ * gold light along the panel's edge on hover.
+ */
+function Cartoons({ film }: { film: Film }) {
+  const { ANIMATION } = useSuite();
+  const tr = useTr();
+  const { locale } = useI18n();
+  const [open, setOpen] = useState(false);
+  const c = ANIMATION.cartoons;
+  const src = filmSources(film, locale);
+  return (
+    <section id="cartoons" className="relative py-6 sm:py-8">
+      <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 sm:gap-7 sm:px-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
+        <div className="min-w-0 lg:order-2">
+          <Label>{c.label}</Label>
+          <h2 className="mt-3 font-display text-[1.85rem] leading-[1.12] tracking-[-0.03em] text-st-text sm:text-[2.6rem]" style={{ textWrap: "balance" }}>
+            <Accented text={c.title} accent={tr(ANIMATION_KEY.cartoons)} />
+          </h2>
+          <p className="mt-3 text-[15px] leading-[1.6] text-st-text-muted">{c.intro}</p>
+          <ul className="mt-4 divide-y divide-st-border border-y border-st-border">
+            {c.uses.map((u) => (
+              <li key={u.icon} className="flex items-center gap-4 py-2.5 sm:items-start">
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="cartoon-use-icon h-6 w-6 shrink-0 sm:mt-0.5" fill="none" stroke="currentColor" strokeWidth={1.35} strokeLinecap="round" strokeLinejoin="round">
+                  {USE_ICONS[u.icon]}
+                </svg>
+                <div className="min-w-0">
+                  <h3 className="text-[14px] leading-snug font-medium text-st-text">{u.title}</h3>
+                  <p className="mt-0.5 hidden text-[13px] leading-[1.5] text-st-text-muted sm:block">{u.body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <figure className="min-w-0 lg:order-1">
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-haspopup="dialog"
+            aria-label={`${tr("Play the film")}: ${film.title} (${src.length})`}
+            className="cartoon-frame group relative block aspect-[2.2/1] w-full overflow-hidden rounded-2xl text-left"
+          >
+            <img
+              src={src.poster.wide}
+              alt={c.alt}
+              loading="lazy"
+              className="absolute inset-x-0 top-[7%] bottom-[7%] h-[86%] w-full object-cover object-[50%_46%] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]"
+            />
+            <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
+              <PlayDisc />
+            </span>
+          </button>
+          <figcaption className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+            <span className="font-display text-xl text-st-text">{c.film.title}</span>
+            <span className="text-[12.5px] text-st-text-muted">
+              {c.film.kind} · {src.length}
+            </span>
+          </figcaption>
+          {open && <FilmDialog film={film} onClose={() => setOpen(false)} />}
+        </figure>
+      </div>
+    </section>
+  );
+}
+
 export default function AnimationPage() {
   const { ANIMATION, ANIMATION_FORM } = useSuite();
   const tr = useTr();
@@ -202,6 +306,8 @@ export default function AnimationPage() {
           </ul>
         </div>
       </section>
+
+      <Cartoons film={films.cartoon} />
 
       {/* What clients can commission: one row, no paragraphs. */}
       <section id="commission" className="relative py-6 sm:py-8">

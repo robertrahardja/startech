@@ -16,6 +16,9 @@ export interface Film {
   wideLangs: readonly string[];
   /** No spoken words: no captions file and no captions track. */
   wordless?: boolean;
+  /** Only a 16:9 version: plays landscape everywhere, letterboxed on an
+   *  upright phone (no tall file). */
+  landscapeOnly?: boolean;
   /** "Book a preview"-style next step on the end card. */
   next?: { text: string; href: string };
 }
@@ -51,6 +54,19 @@ export const DEMOS_FILM: Film = {
   wordless: true,
 };
 
+/** "After you" (28 Dec 2026), the first character cartoon shown in public,
+ *  approved by Robert ("mark it for schools children explanations etc"):
+ *  wordless, music only, 16:9 only, with the house end card appended by
+ *  startech_marketing gtm/channels/video/cartoons/after-you/endcard.py. */
+export const CARTOON_FILM: Film = {
+  title: "After you: a sample cartoon for schools, children's programmes and explainers",
+  dir: "/videos/after-you",
+  langs: ["en"],
+  wideLangs: ["en"],
+  wordless: true,
+  landscapeOnly: true,
+};
+
 /** The Suite series (approved 30 Nov 2026), keyed like PAGE_VIDEOS. */
 export const PAGE_FILMS: Record<string, Film> = {
   suite: { title: "StarTech Suite", dir: "/videos/p00-suite", langs: ALL, wideLangs: ALL },
@@ -71,6 +87,7 @@ export const PAGE_FILMS: Record<string, Film> = {
  *  versions run longer than English: up to half a minute in Japanese. */
 const FILM_LENGTHS: Record<string, Record<string, string>> = {
   "/videos/3d-demos": { en: "0:29" },
+  "/videos/after-you": { en: "0:21" },
   "/videos/a00": { en: "0:58", es: "0:59", ja: "1:04", ko: "0:56", pt: "1:01", "zh-Hans": "0:55", "zh-Hant": "0:56" },
   "/videos/g02-edge": { en: "1:04", es: "1:11", ja: "1:32", ko: "1:21", pt: "1:12", "zh-Hans": "1:14", "zh-Hant": "1:13" },
   "/videos/g03-charities": { en: "1:10", es: "1:20", ja: "1:36", ko: "1:23", pt: "1:23", "zh-Hans": "1:17", "zh-Hant": "1:17" },
@@ -93,10 +110,10 @@ export function filmSources(film: Film, locale: string) {
     lang,
     /** Shown on the play button. */
     length: FILM_LENGTHS[d][lang],
-    tall: `${d}/${lang}-tall.mp4`,
+    tall: film.landscapeOnly ? `${d}/${lang}-wide.mp4` : `${d}/${lang}-tall.mp4`,
     wide: film.wideLangs.includes(lang) ? `${d}/${lang}-wide.mp4` : undefined,
     captions: film.wordless ? undefined : `${d}/${lang}.vtt`,
-    poster: { tall: `${d}/${lang}-tall.webp`, wide: film.wideLangs.includes(lang) ? `${d}/${lang}-wide.webp` : undefined },
+    poster: { tall: film.landscapeOnly ? `${d}/${lang}-wide.webp` : `${d}/${lang}-tall.webp`, wide: film.wideLangs.includes(lang) ? `${d}/${lang}-wide.webp` : undefined },
   };
 }
 

@@ -30,4 +30,5 @@ test("ways to buy, how StarTech works and FAQ phrases are in their text", () => 
 
 test("the /animation key phrase is in its sentence", () => {
   check("commission", ANIMATION.commission.sub, keys.ANIMATION_KEY.commission);
+  check("cartoons", ANIMATION.cartoons.title, keys.ANIMATION_KEY.cartoons);
 });

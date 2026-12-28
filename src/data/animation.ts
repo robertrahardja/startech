@@ -9,7 +9,7 @@
  */
 
 /** Which film a card plays (data/film.ts), or none for a card still in production. */
-export type AnimationFilmKey = "hub" | "demos" | "about";
+export type AnimationFilmKey = "hub" | "demos" | "about" | "cartoon";
 
 export interface AnimationCard {
   /** Absent: a film in production, shown as a placeholder (no fake content). */
@@ -34,6 +34,22 @@ export const ANIMATION = {
     ] as AnimationCard[],
     soon: "Coming soon",
     soonNote: "In production",
+  },
+  /** Character cartoons (Robert, 28 Dec 2026: approved "After you" for its
+   *  first public showing, "mark it for schools children explanations etc",
+   *  "be creative but elegant"). Never "for kids" in titles or meta: see
+   *  startech_marketing gtm/buyers/cartoon-animation-2026-12.md. */
+  cartoons: {
+    label: "Character cartoons",
+    title: "Short cartoons that make a point without a word.",
+    intro: "Simple 3D characters and visual comedy. With no dialogue, one film works in any language and for any age.",
+    uses: [
+      { icon: "school", title: "Schools, children's programmes and explainers", body: "Kindness, safety and cyber wellness explained as a short story a class can discuss." },
+      { icon: "campaign", title: "Campaigns and public messages", body: "One clear message for agencies, charities and community events, for screens and social media." },
+      { icon: "mascot", title: "Promotions and mascots", body: "A new mascot for a brand, or an existing one brought to life, for social posts, launches and events." },
+    ],
+    film: { title: "After you", kind: "For schools, children and explainers" },
+    alt: "After you, a sample cartoon for schools, children's programmes and explainers: at a bus stop, a robot covers its face with its hand beside a bear in a raincoat",
   },
   commission: {
     label: "What you can commission",

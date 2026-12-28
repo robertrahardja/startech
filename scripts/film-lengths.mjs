@@ -40,8 +40,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const root = "public/videos";
   const table = {};
   for (const dir of readdirSync(root).sort()) {
-    const tall = readdirSync(`${root}/${dir}`).filter((f) => f.endsWith("-tall.mp4"));
-    const times = tall.map((f) => [f.slice(0, -"-tall.mp4".length), mmss(mp4Seconds(`${root}/${dir}/${f}`))]);
+    // A landscape-only film (film.ts landscapeOnly) has no tall version.
+    const files = readdirSync(`${root}/${dir}`);
+    const kind = files.some((f) => f.endsWith("-tall.mp4")) ? "-tall.mp4" : "-wide.mp4";
+    const times = files.filter((f) => f.endsWith(kind)).map((f) => [f.slice(0, -kind.length), mmss(mp4Seconds(`${root}/${dir}/${f}`))]);
     table[`/videos/${dir}`] = Object.fromEntries(times.sort(([a], [b]) => (a === "en" ? -1 : b === "en" ? 1 : 0)));
   }
   const key = (k) => (/^[a-z]+$/.test(k) ? k : JSON.stringify(k));
