@@ -81,7 +81,7 @@ export default function CustomPage() {
             <ArrowLink href="/#work">{tr("See the work")}</ArrowLink>
           </div>
           <div className="mt-2">
-            <ArrowLink href="/3d">{tr("New: 3D product explorer, from your CAD files")}</ArrowLink>
+            <ArrowLink href="/3d">{tr("3D, CAD and animation: drawings, models and films")}</ArrowLink>
           </div>
           <div className="mt-2">
             <ArrowLink href="/renovation">{tr("New: 3D drawings and quotes for renovation firms")}</ArrowLink>

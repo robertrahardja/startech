@@ -12,8 +12,45 @@ export const PARTS_DEMO = {
   tips: ["Search by part name or number", "Add parts to a quote request", "Open Work steps for a step-by-step guide", "Steps are generated from the parts list"],
 };
 
+/** /3d: a part from drawing to workshop files (public/demos/drawing/). */
+export const DRAWING_DEMO = {
+  label: "Drawings",
+  title: "Try it: one part, from drawing to workshop files.",
+  sub: "A sample bracket with its dimensioned drawing, a 3D model and the files a workshop uses to make it.",
+  tips: ["Zoom into the drawing", "Fold and unfold the part in 3D", "Download the PDF, DXF and STEP files"],
+  files: ["Dimensioned drawing (PDF)", "Cutting file for laser and CNC (DXF)", "3D file for machining and CAD (STEP)", "File for 3D printing (STL)"],
+};
+
+/** /3d: a small circuit board, schematic to files (public/demos/board/). */
+export const BOARD_DEMO = {
+  label: "Circuit boards",
+  title: "Try it: a small sensor board, from schematic to files.",
+  sub: "A sample low-voltage board with its schematic, board layers, 3D view and parts list. Not built or tested.",
+  tips: ["Turn the board layers on and off", "Click a part to find it on the board", "Download the files a board maker needs"],
+  files: ["Schematic (PDF)", "Gerber and drill files for the board maker", "Parts list and placement file for the assembler", "3D model of the board"],
+};
+
+/** /3d: a building model in IFC with a room schedule (public/demos/building/). */
+export const BUILDING_DEMO = {
+  label: "Building models",
+  title: "Try it: a small clinic, as a building model.",
+  sub: "A sample floor in IFC, the open format architects and facility managers use. Click any room, wall, door or window to see its details.",
+  tips: ["Lower the walls to see every room", "Click a room in the schedule", "Download the IFC model"],
+  files: ["Building model (IFC)", "Room schedule with areas (CSV)", "3D view for your website"],
+};
+
+/** /3d: a mechanism under load, simulated (public/demos/forces/). */
+export const FORCES_DEMO = {
+  label: "Force studies",
+  title: "Try it: a mechanism under load, through one turn.",
+  sub: "A sample mechanism, simulated at several loads, with the motor torque traced turn by turn and checked by hand. The figures explain how a design behaves; they are not a safety check.",
+  tips: ["Change the load", "Watch where the torque peaks", "See the hand calculation next to the result"],
+  files: ["Animated 3D study for your team or website", "Torque and force figures (CSV)", "A short written summary"],
+};
+
 /** /3d: films of places and projects, with the community hub sample. */
 export const PLACES_FILM = {
+  label: "Films and animation",
   title: "Films of places and projects, from one 3D model.",
   sub: "A building, a site or a project, shown from every side: what is on each floor, how to get there, and how it looks by day and by night. Landscape for screens and websites, portrait for social media.",
   points: ["For public agencies, developers, venues and schools", "Floors that lift apart to show what is inside", "Wayfinding from the nearest station or car park", "No words needed, so one film works in every language"],

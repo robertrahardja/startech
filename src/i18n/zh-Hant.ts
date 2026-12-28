@@ -16,6 +16,7 @@ export const zhHant: Messages = {
     suite: "StarTech Suite",
     grants: "政府補助",
     custom: "客製化開發",
+    "3d": "3D 與 CAD",
     bookPreview: "預約預覽",
     solutions: "解決方案",
     industries: "產業",

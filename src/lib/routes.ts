@@ -93,7 +93,7 @@ export function resolvePage(pathname: string): Page {
     return { type: "grants" };
   }
 
-  // The 3D product explorer service.
+  // 3D, CAD and animation: drawings, models and films.
   if (pathname === "/3d") {
     return { type: "explorer" };
   }

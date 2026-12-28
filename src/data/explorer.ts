@@ -1,56 +1,68 @@
 import { FILM, type Film } from "./film";
 
-/** /3d: the 3D product explorer service. Plain, professional, no prices. */
+/**
+ * /3d: 3D, CAD and animation (Robert, 28 Dec 2026: "1 ok 2 ok 3 build all
+ * and offer", on the note gtm/buyers/3d-cad-clients-2026-12/
+ * engineering-suite-question.md in startech_marketing). One page for every
+ * kind of drawing, model and film, grouped by what the client gets, each
+ * with a live sample. Never "engineering" services: StarTech has no
+ * professional engineer, so the client's engineer checks the work
+ * (Professional Engineers Act s 15(6)). Plain, professional, no prices.
+ */
 export const EXPLORER = {
-  eyebrow: "3D product explorer",
-  headline: "Let buyers take your product apart, on your own website.",
+  eyebrow: "3D, CAD and animation",
+  headline: "Drawings, 3D models and films, made from your design.",
   intro:
-    "StarTech turns your CAD files into an interactive 3D model on your website. Visitors turn it, take it apart, and click any part to see its name, quantity, material, size and purpose. The same model becomes a short explainer film for your sales team and social media.",
+    "StarTech makes dimensioned drawings, cutting files, take-apart 3D models, spare-parts catalogues, circuit boards, building models, force studies and films from your design. Each one below is a live sample you can try.",
+  index: {
+    title: "What StarTech makes.",
+    sub: "Every item opens a live sample on this page.",
+    items: [
+      { id: "drawings", title: "Drawings and workshop files", body: "Dimensioned drawings, laser-cutting files and 3D files for machining." },
+      { id: "demo", title: "Take-apart 3D for your website", body: "Buyers turn your product and click any part to see what it is." },
+      { id: "parts", title: "Spare-parts catalogues", body: "Find a part by clicking it, then ask for a quote." },
+      { id: "boards", title: "Circuit boards", body: "Schematic, board layout and the files a board maker needs." },
+      { id: "buildings", title: "Building models", body: "IFC models with every room, wall and door, and a room schedule." },
+      { id: "forces", title: "Force studies", body: "How a mechanism behaves under load, through every turn." },
+      { id: "films", title: "Films and animation", body: "3D films of products, places and projects." },
+      { id: "maps", title: "Live maps", body: "Your vehicles on a map, for your customers and your team." },
+    ],
+  },
   demo: {
     title: "Try it: a motor on a bracket, 18 parts.",
     sub: "A real CAD assembly, running in your browser. Nothing to install.",
     tips: ["Press Take apart, or use the slider", "Drag to turn, scroll or pinch to zoom", "Click a part to see it alone", "Press Run to turn the moving parts"],
+    files: ["Interactive 3D page for your website", "Short explainer film", "A neutral CAD copy for engineers"],
   },
-  get: {
-    title: "One model, three ways to use it.",
-    items: [
-      {
-        title: "Interactive exploded view",
-        body: "Your product on your website, in true CAD detail, built from your own files.",
-        points: ["Numbered parts with name, quantity, material, size and purpose", "Take apart and put back with one click or a slider", "Moving parts can turn on request", "Works on desktop and phone"],
-      },
-      {
-        title: "Explainer film",
-        body: "A short film that shows how the product goes together and why it matters.",
-        points: ["Landscape for websites, portrait for social media", "Voice-over and captions", "In the languages you sell in", "Played from your site, with no ads around it"],
-      },
-      {
-        title: "Files you own",
-        body: "Plain web files that sit on your own site. No subscription and no outside platform.",
-        points: ["Fast to load and easy to host", "A neutral CAD copy for engineers", "Reusable for catalogues, trade shows and tenders", "Updated when the design changes, by quote"],
-      },
-    ],
+  maps: {
+    title: "Live maps, for your customers and your team.",
+    sub: "A tracking link your customer opens, and a dispatch board your team watches, on a 3D map of Singapore. It is part of StarTech Suite.",
+    link: "Try the live tracking demo",
   },
   who: {
-    title: "For products that are easier to show than to describe.",
-    sub: "Anything with parts a buyer wants to understand before asking for a quote.",
+    title: "For work that is easier to show than to describe.",
+    sub: "Anything a workshop, a buyer or a team needs to see before it is made, bought or fixed.",
     items: [
-      { title: "Precision engineering", body: "Assemblies, fixtures and machined parts, shown the way an engineer checks them." },
+      { title: "Metal shops and machinists", body: "Drawings, cutting files and 3D files that match, from one model." },
+      { title: "Machine and equipment makers", body: "Take-apart models, spare-parts catalogues and force studies." },
+      { title: "Electronics and hardware makers", body: "Boards, enclosures and fasteners, from schematic to 3D." },
       { title: "Medical and lab devices", body: "How a device goes together, for buyers, trainers and service teams." },
-      { title: "Electronics and enclosures", body: "Boards, housings and fasteners, layer by layer." },
-      { title: "Industrial equipment", body: "Pumps, motors, valves and machines that are hard to bring to a meeting." },
-      { title: "Consumer products", body: "What is inside, and why it lasts, for product pages and launches." },
-      { title: "Distributors and spare parts", body: "Find the right part by clicking it, with its name and quantity." },
+      { title: "Building owners and facility managers", body: "Building models with every room, door and area, ready to explore." },
+      { title: "Distributors and spare parts", body: "Find the right part by clicking it, with its number and quantity." },
     ],
   },
   how: {
-    title: "From your CAD files to your website.",
+    title: "From your design to finished files.",
     steps: [
-      { title: "Send the files", body: "A STEP file with separate parts is best. Drawings or dimensions also work; parts are then modelled for you." },
-      { title: "Check every part", body: "Each part is listed and checked for overlaps. Anything that cannot be read from the file is asked, never guessed." },
-      { title: "Review privately", body: "You try the model and the film on a private link and ask for changes." },
-      { title: "Go live", body: "The files go on your site, or on ours, on an agreed date." },
+      { title: "Send what you have", body: "A STEP file, drawings, a sketch with dimensions or a floor plan. Anything missing is asked, never guessed." },
+      { title: "Every number checked", body: "Sizes, holes and areas are checked by script and by eye, and measured again in the exported files." },
+      { title: "Review privately", body: "You try the drawings, models and films on a private link and ask for changes." },
+      { title: "Hand over", body: "You receive the files, or they go live on your site, on an agreed date." },
     ],
+  },
+  engineer: {
+    title: "Your engineer stays in charge.",
+    body: "StarTech draws, models and animates from your design and dimensions. Your engineer or architect checks every drawing, board and figure before anything is made or built. StarTech does not sign off or certify designs.",
   },
   privacy: {
     title: "Your designs stay yours.",
@@ -60,10 +72,10 @@ export const EXPLORER = {
 };
 
 export const EXPLORER_FORM = {
-  label: "3D product explorer",
-  title: "Tell us about your product.",
-  subtitle: "Say what the product is and what files you have. Robert replies within one working day.",
-  placeholder: "What is the product? Do you have STEP or other CAD files? Where will the model be shown?",
+  label: "3D, CAD and animation",
+  title: "Tell us what you need made.",
+  subtitle: "Say what it is and what files you have. Robert replies within one working day.",
+  placeholder: "What is it: a part, a product, a board, a building or a film? What files or drawings do you have?",
   send: "Ask for a quote",
   reassurance: "No charge and no commitment. Every quote is in writing, before any work starts.",
 };

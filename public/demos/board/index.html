@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Circuit board review: Tessmere TH-1 room sensor node</title>
+<meta name="description" content="A small USB-C temperature and humidity sensor board, drawn in KiCad 10: review the schematic, the board layers, the 3D model and the parts list, and download the files a board maker and assembler need. Sample design, not built or tested.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/assets/startech-mark.svg">
+<script src="/demos/theme-sync.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#07070c;--ink:#f2f3f6;--dim:#a3a8b4;--line:#262633;--hot:#6d86ff;--on:#07070c;--card:#16161f;--gold:#d4a853;--row:#1b1b26;
+--s-bg:#0e0e17;--s-body:#e0826d;--s-fill:#1d1b29;--s-field:#5fc4bd;--s-pin:#e99a87;--s-wire:#4cc46a;--s-label:#e6e6ee;--s-note:#93a8ff;
+--b-fr4:#4a4930;--b-fcu:#d68f47;--b-bcu:#5d86e2;--b-mask:#0f6a3b;--b-silk:#f3f3ec;--b-edge:#e6cd58}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f1fa;--ink:#17142f;--dim:#575272;--line:#d6d1ea;--hot:#3557ea;--on:#ffffff;--card:#ffffff;--gold:#8a6211;--row:#e9e5f6;
+--s-bg:#fbfaf6;--s-body:#840000;--s-fill:#fffbd6;--s-field:#006464;--s-pin:#a90000;--s-wire:#008a00;--s-label:#0f0f0f;--s-note:#0000c2;
+--b-fr4:#5b5a3a;--b-fcu:#c97f35;--b-bcu:#3f6fd6;--b-mask:#13703f;--b-silk:#ffffff;--b-edge:#b8930c}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 340px;overflow:hidden}
+header{padding:18px 24px 0}
+.title{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+h1{font-size:clamp(22px,3vw,34px);line-height:1.1;font-weight:600;margin:0}
+.badge{flex:none;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+header p{margin:6px 0 0;color:var(--dim);max-width:720px}header p strong{color:var(--ink);font-weight:600}.short{display:none}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+[role=tablist]{display:flex;flex:none;border-bottom:1px solid var(--line);padding:6px 8px 0}
+[role=tab]{flex:1;border:0;border-bottom:2px solid transparent;border-radius:6px 6px 0 0;margin-bottom:-1px;min-height:46px;padding:0 6px;color:var(--dim);font-weight:500;white-space:nowrap}
+[role=tab]:hover{color:var(--ink)}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--hot)}
+[role=tab]:focus-visible{outline-offset:-3px}
+#views{margin-top:12px;padding:0;gap:4px}#views [role=tab]{flex:0 0 auto;padding:0 18px}
+#stage{position:relative;grid-column:1;overflow:hidden}
+.view{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;outline-offset:-3px}
+.view:active{cursor:grabbing}
+.view>svg{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none}
+.view canvas{display:block;width:100%;height:100%}
+.msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--dim);padding:24px;pointer-events:none}
+#zoom{position:absolute;right:14px;bottom:14px;display:flex;gap:6px}
+#zoom button{min-width:44px;padding:0 12px;background:var(--bg);font-size:18px;line-height:1}#zoom #zfit{font-size:15px}
+#bar{grid-column:1;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px 24px 18px;min-height:74px}
+#hint{flex:1 1 260px;margin:0;color:var(--dim);font-size:14px;line-height:1.4}
+#boardctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;flex:none}.seg button{border-radius:0;padding:0 14px}
+.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
+.seg [aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--on);font-weight:600}
+.tog{display:inline-flex;align-items:center;gap:8px;padding:0 12px;white-space:nowrap;color:var(--dim)}
+.tog i{width:14px;height:14px;border-radius:3px;border:1.5px solid var(--c);box-shadow:0 0 0 1px var(--line);flex:none}
+.tog[aria-pressed=true]{color:var(--ink);border-color:var(--dim)}.tog[aria-pressed=true] i{background:var(--c)}
+.tog:hover{border-color:var(--ink)}
+aside{grid-column:2;grid-row:1/4;border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+[role=tabpanel].pane{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+#info{flex:none;padding:14px 16px 16px;border-bottom:1px solid var(--line)}
+h2{font-size:21px;line-height:1.2;font-weight:600;margin:0 0 6px}
+h3{font-size:16px;font-weight:600;margin:18px 0 6px}
+#info p{margin:0 0 10px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin:0 0 10px;font-size:15px}dt{color:var(--dim)}dd{margin:0}
+.uses{margin:0 0 4px;display:grid;gap:6px;font-size:14px}.uses b{font-weight:600}
+#nav{display:flex;gap:8px;margin-top:12px}#nav button{padding:0 12px}#all{flex:1}
+ol,ul{list-style:none;margin:0;padding:0}
+.scroll{flex:1;min-height:0;overflow:auto}#list{padding:6px 0}
+#list button{display:flex;gap:12px;align-items:center;width:100%;border:0;border-radius:0;padding:6px 16px;min-height:56px;text-align:left}
+#list button:hover{background:var(--row)}
+#list button:focus-visible{outline-offset:-3px}
+#list .nm{flex:1;display:flex;flex-direction:column;line-height:1.3}
+#list small{font-size:13px;color:var(--dim)}
+#list .q{flex:none;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+#list [aria-current=true]{color:var(--hot);font-weight:600}
+#list [aria-current=true] small,#list [aria-current=true] .q{color:var(--hot);font-weight:500}
+.also{margin:10px 16px 16px;font-size:13px;color:var(--dim)}
+#pane-files{overflow:auto;padding:14px 16px 20px}
+#pane-files>p{margin:0 0 12px;color:var(--dim);font-size:14px}
+#files{display:grid;gap:8px}
+#files a{display:flex;flex-direction:column;gap:2px;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;text-decoration:none}
+#files a:hover{border-color:var(--ink)}
+#files .fn{display:flex;gap:8px;justify-content:space-between;font-weight:600}
+#files .sz{font-weight:400;font-size:13px;color:var(--dim);white-space:nowrap}
+#files small{font-size:13px;color:var(--dim);line-height:1.35}
+.checks{display:grid;gap:4px;font-size:14px}
+.checks li{padding-left:18px;position:relative}
+.checks li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:5px;border-left:2px solid var(--hot);border-bottom:2px solid var(--hot);transform:rotate(-45deg)}
+.checks.not li::before{width:8px;height:0;border-left:0;top:.75em;transform:none;border-bottom-color:var(--dim)}
+.note{margin:14px 0 0;padding:10px 12px;border-left:3px solid var(--gold);font-size:14px;background:var(--card);border-radius:0 6px 6px 0}
+/* schematic: KiCad's colours, recoloured to the page's theme */
+#v-sch{background:var(--s-bg)}
+#v-sch [style*="fill:#F5F4EF"]{fill:var(--s-bg)!important;stroke:var(--s-bg)!important}
+#v-sch [style*="stroke:#840000"]{stroke:var(--s-body)!important}#v-sch [style*="fill:#840000"]{fill:var(--s-body)!important}
+#v-sch [style*="fill:#FFFFC2"]{fill:var(--s-fill)!important;stroke:var(--s-fill)!important}
+#v-sch [style*="stroke:#006464"]{stroke:var(--s-field)!important}
+#v-sch [style*="stroke:#A90000"]{stroke:var(--s-pin)!important}
+#v-sch [style*="stroke:#009600"]{stroke:var(--s-wire)!important}#v-sch [style*="fill:#009600"]{fill:var(--s-wire)!important}
+#v-sch [style*="stroke:#0F0F0F"]{stroke:var(--s-label)!important}
+#v-sch [style*="stroke:#0000C2"],#v-sch [style*="stroke:#000084"]{stroke:var(--s-note)!important}
+/* board: layers coloured here, so the toggles and the theme can change them */
+#v-board{background:var(--bg)}
+.fr4{fill:var(--b-fr4)}
+.ly-fcu{color:var(--b-fcu)}.ly-bcu{color:var(--b-bcu)}.under{opacity:.5}
+.ly-mask{fill:var(--b-mask);opacity:.74}
+.ly-silk{color:var(--b-silk)}
+.holes{fill:var(--bg);stroke:var(--bg);stroke-linecap:round}
+.ly-edge{fill:none;stroke:var(--b-edge);stroke-width:.14}
+.pcb.bottom .side-top,.pcb:not(.bottom) .side-bottom{display:none}
+.pcb.no-fcu .ly-fcu,.pcb.no-bcu .ly-bcu,.pcb.no-silk .ly-silk,.pcb.no-mask .ly-mask,.pcb.no-edge .ly-edge{display:none}
+.hl rect{fill:var(--hot);fill-opacity:.16;stroke:var(--hot)}
+.hl text{fill:var(--hot);font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-linejoin:round}
+#v-sch .hl text{stroke:var(--s-bg)}
+[hidden]{display:none!important}
+body.poster header,body.poster aside,body.poster #bar,body.poster #zoom{display:none!important}
+body.poster{grid-template:minmax(0,1fr)/minmax(0,1fr);background:transparent}:root:has(body.poster){color-scheme:normal;background:transparent}
+@media(max-height:640px) and (min-width:721px){#pane-parts{overflow:auto}.scroll{flex:none;overflow:visible}}
+@media(max-width:720px){
+body{grid-template:auto minmax(150px,1fr) auto auto/minmax(0,1fr)}
+header{padding:10px 16px 0}.title{gap:4px 10px}h1{font-size:19px}.badge{font-size:11px;padding:0 8px}header p{font-size:13px;margin-top:2px;line-height:1.4}.long{display:none}.short{display:inline}
+#views{margin-top:6px}#views [role=tab]{flex:1;padding:0 8px}
+#zoom{right:8px;bottom:auto;top:50%;transform:translateY(-50%);flex-direction:column}
+#bar:has(#boardctl:not([hidden])) #hint{display:none}
+#bar{padding:6px 16px 8px;gap:8px;flex-wrap:nowrap;overflow-x:auto;min-height:0}
+#hint{font-size:13px;flex:1 0 auto;max-width:100%}
+#boardctl{flex-wrap:nowrap;flex:none}#boardctl>*{flex:none}
+aside{grid-column:1;grid-row:4;border-left:0;border-top:1px solid var(--line);height:min(46vh,400px);height:min(46svh,400px)}
+[role=tablist]{padding-top:2px}
+#pane-parts{overflow:auto}.scroll{flex:none;overflow:visible}
+#info{padding-top:8px}h2{font-size:19px}
+}
+@media(max-width:720px) and (max-height:720px){aside{height:min(42vh,400px);height:min(42svh,400px)}}
+</style>
+<script type="importmap">{"imports":{"three":"/demos/vendor/three/build/three.module.js","three/addons/":"/demos/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+<div class="title"><h1>Tessmere TH-1 room sensor node</h1><span class="badge">Sample data</span></div>
+<p><strong>Sample design: not built or tested.</strong> <span class="long">A made-up USB-C temperature and humidity sensor, drawn in KiCad 10. Review it the way you would before a board is made: circuit, layers, 3D and parts.</span><span class="short">A made-up USB-C sensor board.</span></p>
+<div id="views" role="tablist" aria-label="Views">
+<button role="tab" id="t-sch" aria-controls="v-sch" aria-selected="true">Schematic</button>
+<button role="tab" id="t-board" aria-controls="v-board" aria-selected="false" tabindex="-1">Board</button>
+<button role="tab" id="t-3d" aria-controls="v-3d" aria-selected="false" tabindex="-1">3D</button>
+</div>
+</header>
+<main id="stage">
+<section id="v-sch" class="view" role="tabpanel" aria-labelledby="t-sch" tabindex="0" aria-roledescription="zoomable drawing" aria-describedby="hint"><div class="msg" role="status">Loading the schematic…</div></section>
+<section id="v-board" class="view" role="tabpanel" aria-labelledby="t-board" tabindex="0" aria-roledescription="zoomable drawing" aria-describedby="hint" hidden><div class="msg" role="status">Loading the board…</div></section>
+<section id="v-3d" class="view" role="tabpanel" aria-labelledby="t-3d" aria-describedby="hint" hidden><div class="msg" id="msg3d" role="status">Loading the 3D model…</div></section>
+<div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit the view">Fit</button></div>
+</main>
+<div id="bar">
+<p id="hint"></p>
+<div id="boardctl" hidden>
+<div class="seg" role="group" aria-label="Side shown"><button id="sideTop" aria-pressed="true">Top</button><button id="sideBottom" aria-pressed="false">Bottom</button></div>
+<button class="tog" data-ly="fcu" aria-pressed="true" style="--c:var(--b-fcu)"><i></i>Top copper</button>
+<button class="tog" data-ly="bcu" aria-pressed="true" style="--c:var(--b-bcu)"><i></i>Bottom copper</button>
+<button class="tog" data-ly="silk" aria-pressed="true" style="--c:var(--b-silk)"><i></i>Silkscreen</button>
+<button class="tog" data-ly="mask" aria-pressed="true" style="--c:var(--b-mask)"><i></i>Solder mask</button>
+<button class="tog" data-ly="edge" aria-pressed="true" style="--c:var(--b-edge)"><i></i>Outline</button>
+</div>
+</div>
+<aside>
+<div role="tablist" aria-label="Details">
+<button role="tab" id="tab-parts" aria-controls="pane-parts" aria-selected="true">Parts</button>
+<button role="tab" id="tab-files" aria-controls="pane-files" aria-selected="false" tabindex="-1">Files</button>
+</div>
+<section id="pane-parts" class="pane" role="tabpanel" aria-labelledby="tab-parts">
+<section id="info" aria-live="polite">
+<h2 id="name">Parts list</h2>
+<div id="detail"><p id="intro">Loading…</p></div>
+<div id="nav" hidden><button id="prev" aria-label="Previous line">←</button><button id="all">Show all parts</button><button id="next" aria-label="Next line">→</button></div>
+</section>
+<div class="scroll"><ol id="list" aria-label="Parts list"></ol>
+<p class="also">Also on the board: five test pads underneath (TP1 to TP5) for loading the firmware, and four M2.5 mounting holes. All part numbers are made up.</p></div>
+</section>
+<section id="pane-files" class="pane" role="tabpanel" aria-labelledby="tab-files" hidden>
+<p>All from the same KiCad 10 project, so the drawings, files and parts list agree.</p>
+<ul id="files"></ul>
+<h3>What was checked</h3>
+<ul class="checks" id="checks"></ul>
+<h3>Not done</h3>
+<ul class="checks not"><li>Nothing has been built, so nothing has been measured.</li><li>No heat, radio-interference (EMC) or USB tests.</li></ul>
+<p class="note">Sample design from a made-up brief. On a real job, your engineer checks it before anything is made.</p>
+</section>
+</aside>
+<script type="module">
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const poster = new URLSearchParams(location.search).get('poster');
+const HINTS = {
+  sch: 'Drag to move, scroll or pinch to zoom. Click a part to see what it does.',
+  board: 'Turn layers on and off, or flip to the bottom side. Click a part to see what it does.',
+  '3d': 'Drag to turn, scroll or pinch to zoom. Pick a part in the list to find it.',
+};
+const data = await fetch('board.json').then(r => { if (!r.ok) throw new Error('board.json: ' + r.status); return r.json(); });
+const [W, H] = data.board;
+const lineOf = {};
+data.bom.forEach((b, i) => b.refs.forEach(r => { lineOf[r] = i; }));
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; };
+let current = null, side = 'top', view = 'sch', three = null;
+const views = {}, list = $('list');
+
+// --- Tabs (both tab lists): click or arrow keys
+function tabs(list, onPick) {
+  const all = [...list.querySelectorAll('[role=tab]')];
+  const pick = (t, focus) => {
+    for (const x of all) { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !on; }
+    if (focus) t.focus();
+    onPick?.(t.id);
+  };
+  for (const t of all) {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', e => {
+      const i = all.indexOf(t), n = all.length;
+      const j = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i + n - 1) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+      if (j >= 0) { e.preventDefault(); pick(all[j], true); }
+    });
+  }
+  return id => pick($(id));
+}
+
+// --- Pan and zoom for an SVG drawing: drag, wheel, pinch, keys and the zoom buttons
+function panZoom(host, svg, base, onTap) {
+  let vb = null, fitted = true, width = 0;
+  const box = () => host.getBoundingClientRect();
+  const apply = () => svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  function fit() {                     // whole drawing, clear of the zoom buttons
+    const r = box(); if (!r.width || !r.height) return;
+    const [aw, ah] = freeArea(r);
+    const s = Math.max(base[2] * 1.04 / aw, base[3] * 1.04 / ah);
+    vb = { w: r.width * s, h: r.height * s };
+    vb.x = base[0] + base[2] / 2 - aw / 2 * s; vb.y = base[1] + base[3] / 2 - ah / 2 * s;
+    fitted = true; width = r.width; apply();
+  }
+  function resize() {
+    const r = box(); if (!r.width || !r.height) return;
+    if (!vb || fitted) return fit();
+    const s = vb.w / width, cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2;
+    vb.w = r.width * s; vb.h = r.height * s; vb.x = cx - vb.w / 2; vb.y = cy - vb.h / 2;
+    width = r.width; apply();
+  }
+  function zoomAt(f, px, py) {
+    const r = box(); if (!vb) return;
+    if (px === undefined) { px = r.width / 2; py = r.height / 2; }
+    const w = Math.min(Math.max(vb.w / f, base[2] / 40), base[2] * 3), k = w / vb.w;
+    const sx = vb.x + px / r.width * vb.w, sy = vb.y + py / r.height * vb.h;
+    vb.x = sx - (sx - vb.x) * k; vb.y = sy - (sy - vb.y) * k; vb.w = w; vb.h *= k;
+    fitted = false; apply();
+  }
+  function pan(dx, dy) { const r = box(); vb.x -= dx * vb.w / r.width; vb.y -= dy * vb.h / r.height; fitted = false; apply(); }
+  const pts = new Map(); let moved = 0;
+  host.addEventListener('pointerdown', e => {
+    if (e.button > 0) return;
+    host.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    moved = pts.size > 1 ? 99 : 0;
+  });
+  host.addEventListener('pointermove', e => {
+    const p = pts.get(e.pointerId); if (!p || !vb) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y;
+    if (pts.size === 1) { moved += Math.abs(dx) + Math.abs(dy); if (moved > 4) pan(dx, dy); }
+    else if (pts.size === 2) {
+      const o = [...pts.values()].find(q => q !== p), r = box();
+      const d0 = Math.hypot(p.x - o.x, p.y - o.y), d1 = Math.hypot(e.clientX - o.x, e.clientY - o.y);
+      if (d0 > 0) zoomAt(d1 / d0, (e.clientX + o.x) / 2 - r.left, (e.clientY + o.y) / 2 - r.top);
+      pan(dx / 2, dy / 2);
+    }
+    p.x = e.clientX; p.y = e.clientY;
+  });
+  const end = e => {
+    if (pts.size === 1 && moved <= 4 && e.type === 'pointerup' && onTap && vb) {
+      const r = box(); onTap(vb.x + (e.clientX - r.left) / r.width * vb.w, vb.y + (e.clientY - r.top) / r.height * vb.h);
+    }
+    pts.delete(e.pointerId);
+  };
+  host.addEventListener('pointerup', end); host.addEventListener('pointercancel', end);
+  host.addEventListener('wheel', e => { e.preventDefault(); const r = box(); zoomAt(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016)), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+  host.addEventListener('keydown', e => {
+    const r = box(), step = 60;
+    const k = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[e.key];
+    if (k) pan(...k);
+    else if (e.key === '+' || e.key === '=') zoomAt(1.3);
+    else if (e.key === '-' || e.key === '_') zoomAt(1 / 1.3);
+    else if (e.key === '0') fit();
+    else return;
+    e.preventDefault();
+  });
+  new ResizeObserver(resize).observe(host);
+  resize();
+  return { fit, zoomIn: () => zoomAt(1.4), zoomOut: () => zoomAt(1 / 1.4), resize };
+}
+
+// the part of a view not covered by the zoom buttons: beside them on phones, above them otherwise
+function freeArea(r) {
+  const z = $('zoom').getBoundingClientRect();
+  if (!z.width) return [r.width, r.height];
+  if (z.height > z.width) return [Math.max(r.width / 2, z.left - r.left - 8), r.height];
+  return [r.width, Math.max(r.height / 2, z.top - r.top - 8)];
+}
+
+// smallest box that holds a point: what a click on a drawing picks
+function hit(x, y, boxOf) {
+  let best = null, area = Infinity;
+  for (const ref in lineOf) {
+    const b = boxOf(ref); if (!b) continue;
+    if (x >= b[0] && x <= b[0] + b[2] && y >= b[1] && y <= b[1] + b[3] && b[2] * b[3] < area) { best = ref; area = b[2] * b[3]; }
+  }
+  return best;
+}
+const setDetails = tabs(document.querySelector('aside [role=tablist]'));
+function tapPick(ref) { if (ref) { select(lineOf[ref]); setDetails('tab-parts'); $(`line-${lineOf[ref]}`)?.scrollIntoView({ block: 'nearest' }); } else select(null); }
+
+// --- Schematic
+async function loadSvg(host, url) {
+  const text = await fetch(url).then(r => { if (!r.ok) throw new Error(url + ': ' + r.status); return r.text(); });
+  const svg = document.importNode(new DOMParser().parseFromString(text, 'image/svg+xml').documentElement, true);
+  svg.removeAttribute('width'); svg.removeAttribute('height');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+  svg.setAttribute('aria-hidden', 'true');
+  host.replaceChildren(svg);
+  return svg;
+}
+const sch = await loadSvg($('v-sch'), 'files/th1-schematic.svg').catch(() => { $('v-sch').querySelector('.msg').textContent = 'The schematic could not load.'; });
+if (sch) {
+  const vb = sch.viewBox.baseVal;
+  views.sch = { svg: sch, hl: el('g', { class: 'hl' }, sch),
+    pz: panZoom($('v-sch'), sch, [vb.x, vb.y, vb.width, vb.height], (x, y) => tapPick(hit(x, y, r => data.parts[r]?.sch))) };
+  $('v-sch').setAttribute('aria-label', 'Schematic of the TH-1 sensor node. Arrow keys move, plus and minus zoom, 0 fits. The parts list has the same parts as buttons.');
+}
+
+// --- Board
+const pcb = await loadSvg($('v-board'), 'board.svg').catch(() => { $('v-board').querySelector('.msg').textContent = 'The board could not load.'; });
+if (pcb) {
+  pcb.classList.add('pcb');
+  views.board = { svg: pcb, hl: el('g', { class: 'hl' }, pcb),
+    pz: panZoom($('v-board'), pcb, [0, 0, W, H], (x, y) => tapPick(hit(side === 'top' ? x : W - x, y, r => data.parts[r]?.side === side ? data.parts[r].box : null))) };
+  $('v-board').setAttribute('aria-label', 'Board layout, 50 by 26 mm, two copper layers. Arrow keys move, plus and minus zoom, 0 fits. The parts list has the same parts as buttons.');
+}
+function setSide(s) {
+  side = s;
+  pcb?.classList.toggle('bottom', s === 'bottom');
+  pcb?.querySelector('.flip')?.setAttribute('transform', s === 'bottom' ? `translate(${W} 0) scale(-1 1)` : '');
+  $('sideTop').setAttribute('aria-pressed', s === 'top'); $('sideBottom').setAttribute('aria-pressed', s === 'bottom');
+  draw2d();
+}
+$('sideTop').addEventListener('click', () => setSide('top'));
+$('sideBottom').addEventListener('click', () => setSide('bottom'));
+for (const b of document.querySelectorAll('.tog')) b.addEventListener('click', () => {
+  const on = b.getAttribute('aria-pressed') !== 'true';
+  b.setAttribute('aria-pressed', on); pcb?.classList.toggle('no-' + b.dataset.ly, !on);
+});
+
+// --- Highlights on the drawings
+function draw2d() {
+  const refs = current === null ? [] : data.bom[current].refs;
+  if (views.sch) {
+    views.sch.hl.replaceChildren();
+    for (const r of refs) { const b = data.parts[r]?.sch; if (!b) continue; el('rect', { x: b[0], y: b[1], width: b[2], height: b[3], rx: 1, 'stroke-width': .5 }, views.sch.hl); }
+  }
+  if (views.board) {
+    views.board.hl.replaceChildren();
+    for (const r of refs) {
+      const p = data.parts[r]; if (!p || p.side !== side) continue;
+      const [x, y, w, h] = p.box, bx = side === 'top' ? x : W - x - w;
+      el('rect', { x: bx - .25, y: y - .25, width: w + .5, height: h + .5, rx: .4, 'stroke-width': .22 }, views.board.hl);
+      const t = el('text', { x: bx + w / 2, y: y - .7, 'text-anchor': 'middle', 'font-size': 1.5, 'stroke-width': .35 }, views.board.hl);
+      if (y < 2.2) { t.setAttribute('y', y + h + 1.9); }
+      t.textContent = r;
+    }
+  }
+}
+
+// --- Parts list
+data.bom.forEach((b, i) => {
+  const li = document.createElement('li'), btn = document.createElement('button');
+  btn.id = `line-${i}`;
+  btn.innerHTML = `<span class="nm"><span></span><small></small></span><span class="q"></span>`;
+  btn.querySelector('.nm span').textContent = `${b.value} · ${b.desc.replace(/,? (0603|0805|1206)$/, '')}`;
+  btn.querySelector('small').textContent = `${b.refs.join(', ')} · ${b.partno}`;
+  btn.querySelector('.q').textContent = `× ${b.qty}`;
+  btn.setAttribute('aria-label', `${b.refs.join(', ')}: ${b.desc}, quantity ${b.qty}`);
+  btn.addEventListener('click', () => select(current === i ? null : i));
+  li.append(btn); list.append(li);
+});
+const total = data.bom.reduce((n, b) => n + b.qty, 0);
+const introText = `${total} parts on ${data.bom.length} lines. Pick a line to see where those parts sit on the schematic, the board and in 3D, and what each one does.`;
+$('intro').textContent = introText;
+function select(i) {
+  current = i ?? null;
+  for (const [j, li] of [...list.children].entries()) li.firstChild.setAttribute('aria-current', j === current);
+  const d = $('detail');
+  if (current === null) {
+    $('name').textContent = 'Parts list';
+    d.innerHTML = '<p></p>'; d.firstChild.textContent = introText;
+    $('nav').hidden = true;
+  } else {
+    const b = data.bom[current];
+    $('name').textContent = b.refs.join(', ');
+    d.innerHTML = '<p></p><dl><dt>Part no.</dt><dd></dd><dt>Package</dt><dd></dd><dt>Quantity</dt><dd></dd></dl><ul class="uses"></ul>';
+    d.querySelector('p').textContent = b.desc;
+    const dd = d.querySelectorAll('dd'); dd[0].textContent = b.partno + ' (made up)'; dd[1].textContent = b.package; dd[2].textContent = b.qty;
+    for (const u of b.uses) {
+      const li = document.createElement('li');
+      if (b.uses.length > 1) { const k = document.createElement('b'); k.textContent = u.refs.join(', ') + ': '; li.append(k); }
+      li.append(u.text); d.querySelector('.uses').append(li);
+    }
+    $('nav').hidden = false;
+  }
+  draw2d(); glow3d();
+}
+$('prev').addEventListener('click', () => select(((current ?? 0) + data.bom.length - 1) % data.bom.length));
+$('next').addEventListener('click', () => select(((current ?? -1) + 1) % data.bom.length));
+$('all').addEventListener('click', () => select(null));
+
+// --- Files and checks
+for (const f of data.files) {
+  const li = document.createElement('li'), a = document.createElement('a');
+  a.href = f.file; a.download = '';
+  a.innerHTML = '<span class="fn"><span class="lab"></span><span class="sz"></span></span><small></small>';
+  a.querySelector('.lab').textContent = f.label;
+  a.querySelector('.sz').textContent = f.size;
+  a.setAttribute('aria-label', `Download ${f.label}, ${f.size}. ${f.who}`);
+  a.querySelector('small').textContent = f.who;
+  li.append(a); $('files').append(li);
+}
+const c = data.checks;
+for (const t of [
+  `Electrical rules (ERC): ${c.erc} errors, 0 warnings.`,
+  `Design rules (DRC): ${c.drc} violations, ${c.unconnected} unconnected pads.`,
+  `Schematic and board match: ${c.parity} differences.`,
+  `By hand: status light ${c.led_mA.toFixed(1)} mA; sensor bus rises in about ${c.rise_ns} ns, under the 300 ns limit.`,
+]) { const li = document.createElement('li'); li.textContent = t; $('checks').append(li); }
+
+// --- 3D, loaded the first time the 3D view opens
+async function open3d() {
+  if (three) return three;
+  three = (async () => {
+    const [THREE, { OrbitControls }, { GLTFLoader }, { RoomEnvironment }] = await Promise.all([
+      import('three'), import('three/addons/controls/OrbitControls.js'),
+      import('three/addons/loaders/GLTFLoader.js'), import('three/addons/environments/RoomEnvironment.js')]);
+    const host = $('v-3d');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: !!poster });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    const canvas = renderer.domElement;
+    canvas.tabIndex = 0; canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', '3D model of the TH-1 board with its parts. Arrow keys turn it, plus and minus zoom, 0 resets. The parts list has the same parts as buttons.');
+    host.prepend(canvas);
+    const scene = new THREE.Scene();
+    scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+    const camera = new THREE.PerspectiveCamera(30, 1, 1, 3000);
+    const sun = new THREE.DirectionalLight(0xffffff, 1.4); camera.add(sun); sun.position.set(-1, 2, 1.5); scene.add(camera);
+    const gltf = await new GLTFLoader().loadAsync('files/th1.glb');
+    const model = gltf.scene; model.scale.setScalar(1000);          // metres to millimetres
+    scene.add(model); model.updateMatrixWorld(true);
+    const parts = {};
+    model.traverse(o => {
+      if (o.isMesh) { o.material = o.material.clone(); }
+      if (o.name && lineOf[o.name] !== undefined) parts[o.name] = o;
+    });
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = !calm.matches; controls.minDistance = 20; controls.maxDistance = 400;
+    let queued = false;
+    const draw = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; controls.update(); renderer.render(scene, camera); }); };
+    controls.addEventListener('change', draw);
+    const HOME = new THREE.Vector3(-0.35, 1, 1.05).normalize();
+    function home() {
+      const r = host.getBoundingClientRect(), [aw] = freeArea(r);
+      const fov = camera.fov * Math.PI / 180, fit = Math.max(W / (aw / r.height), H * 1.4) / 2 / Math.tan(fov / 2) * (poster ? 1.12 : 1.35);
+      controls.target.set(0, 0, 0); camera.position.copy(HOME).multiplyScalar(Math.max(fit, 60)); controls.update(); draw();
+    }
+    function resize() {
+      const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+      renderer.setSize(w, h, false); camera.aspect = w / h;
+      const [aw] = freeArea(host.getBoundingClientRect());     // centre the model in the free part
+      if (aw < w) camera.setViewOffset(w, h, (w - aw) / 2, 0, w, h); else camera.clearViewOffset();
+      camera.updateProjectionMatrix(); draw();
+    }
+    const boxes = [];
+    function glow() {
+      const hot = new THREE.Color().setStyle(getComputedStyle(document.body).getPropertyValue('--hot').trim());
+      const refs = current === null ? [] : data.bom[current].refs;
+      for (const b of boxes) { scene.remove(b); b.geometry.dispose(); }
+      boxes.length = 0;
+      for (const [ref, node] of Object.entries(parts)) {
+        const on = refs.includes(ref);
+        node.traverse(o => { if (o.isMesh) { o.material.emissive.copy(on ? hot : new THREE.Color(0)); o.material.emissiveIntensity = on ? .55 : 0; } });
+        if (on) { const b = new THREE.BoxHelper(node, hot); boxes.push(b); scene.add(b); }
+      }
+      draw();
+    }
+    function theme() { scene.environmentIntensity = document.documentElement.dataset.theme === 'light' ? .8 : .9; glow(); }
+    function zoom(f) { camera.position.sub(controls.target).multiplyScalar(1 / f).add(controls.target); controls.update(); draw(); }
+    function turn(az, pol) {
+      const off = camera.position.clone().sub(controls.target), s = new THREE.Spherical().setFromVector3(off);
+      s.theta += az; s.phi = Math.min(Math.max(s.phi + pol, 0.05), Math.PI - 0.05);
+      camera.position.copy(controls.target).add(off.setFromSpherical(s)); controls.update(); draw();
+    }
+    canvas.addEventListener('keydown', e => {
+      const k = { ArrowLeft: [-.15, 0], ArrowRight: [.15, 0], ArrowUp: [0, -.12], ArrowDown: [0, .12] }[e.key];
+      if (k) turn(...k); else if (e.key === '+' || e.key === '=') zoom(1.25); else if (e.key === '-' || e.key === '_') zoom(1 / 1.25); else if (e.key === '0') home(); else return;
+      e.preventDefault();
+    });
+    new ResizeObserver(resize).observe(host);
+    resize(); home(); theme();
+    new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    $('msg3d').remove();
+    return { glow, home, zoom, draw, camera, controls, parts, renderer };
+  })();
+  three.catch(fail3d);
+  return three;
+}
+function fail3d() { const m = $('msg3d'); if (m) m.textContent = 'The 3D view could not start. It needs WebGL, and the page must be opened from the website.'; }
+function glow3d() { three?.then(t => t.glow()).catch(() => {}); }
+
+// --- Views and zoom buttons
+const setView = tabs($('views'), id => {
+  view = id.slice(2);
+  $('hint').textContent = HINTS[view];
+  $('boardctl').hidden = view !== 'board';
+  $('zfit').setAttribute('aria-label', view === '3d' ? 'Reset the 3D view' : 'Fit the view');
+  $('zfit').textContent = view === '3d' ? 'Reset' : 'Fit';
+  if (view === '3d') open3d(); else views[view]?.pz.resize();
+});
+$('zin').addEventListener('click', () => view === '3d' ? three?.then(t => t.zoom(1.3)) : views[view]?.pz.zoomIn());
+$('zout').addEventListener('click', () => view === '3d' ? three?.then(t => t.zoom(1 / 1.3)) : views[view]?.pz.zoomOut());
+$('zfit').addEventListener('click', () => view === '3d' ? three?.then(t => t.home()) : views[view]?.pz.fit());
+$('hint').textContent = HINTS.sch;
+
+// Links can open a view or a part: #board, #3d, #files or #part-U2
+const start = location.hash.slice(1);
+if (start === 'board' || start === '3d') setView('t-' + start);
+else if (start === 'files') setDetails('tab-files');
+else if (/^part-[A-Z]+\d+$/.test(start) && lineOf[start.slice(5)] !== undefined) select(lineOf[start.slice(5)]);
+if (poster) { document.body.classList.add('poster'); setView('t-3d'); await open3d(); }
+window.viewer = { data, select, setView: v => setView('t-' + v), setSide, get current() { return current; }, get view() { return view; }, three: () => three };
+</script>
+<script>
+addEventListener('unhandledrejection', fail); addEventListener('error', fail, true);
+function fail() { var m = document.querySelector('.msg'); if (m) m.textContent = 'Part of this page could not load. It must be opened from the website.'; }
+</script>
+</body>
+</html>

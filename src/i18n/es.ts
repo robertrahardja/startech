@@ -17,6 +17,7 @@ export const es: Messages = {
     suite: "StarTech Suite",
     grants: "Subvenciones",
     custom: "A medida",
+    "3d": "3D y CAD",
     bookPreview: "Reservar una vista previa",
     solutions: "Soluciones",
     industries: "Sectores",

@@ -16,6 +16,7 @@ export const zhHans: Messages = {
     suite: "StarTech Suite",
     grants: "政府补助",
     custom: "定制开发",
+    "3d": "3D 与 CAD",
     bookPreview: "预约预览",
     solutions: "解决方案",
     industries: "行业",

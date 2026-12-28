@@ -16,6 +16,7 @@ export const ja: Messages = {
     suite: "StarTech Suite",
     grants: "助成金",
     custom: "カスタム開発",
+    "3d": "3D・CAD",
     bookPreview: "プレビューを予約",
     solutions: "ソリューション",
     industries: "業種",

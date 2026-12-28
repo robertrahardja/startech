@@ -7,16 +7,86 @@ import { useI18n } from "../i18n";
 import { useSuite, useTr } from "../i18n/suiteText";
 
 /**
- * /3d: the 3D product explorer service (Robert, 25 Dec 2026: "offer this
- * also as a service to build. Wow the client"). The live demo is the pitch:
- * a real CAD assembly in our own viewer (public/demos/motor/, three.js
- * hosted on this site), framed here. It loads only when the visitor asks,
- * so the page stays light. No prices on the site.
+ * /3d: 3D, CAD and animation. One page for every kind of drawing, model and
+ * film StarTech makes, grouped by what the client gets (Robert, 28 Dec
+ * 2026: "1 ok 2 ok 3 build all and offer"). Each group has a live sample
+ * from public/demos/, which loads only when the visitor opens it, so the
+ * page stays light. The tools are named only in small print: buyers choose
+ * by result, not by software. No prices on the site.
  */
+
+/** The tools behind each sample. Product names, so never translated. */
+const MADE_WITH: Record<string, string> = {
+  drawings: "build123d · ezdxf · three.js",
+  demo: "build123d · three.js",
+  parts: "build123d · three.js",
+  boards: "KiCad · three.js",
+  buildings: "ArchLang · IfcOpenShell · three.js",
+  forces: "build123d · MuJoCo · three.js · TanStack Charts",
+  films: "Blender · Manim · HyperFrames",
+  maps: "MapLibre · OpenFreeMap",
+};
+
+interface DemoBlock {
+  id: string;
+  label: string;
+  title: string;
+  sub: string;
+  tips: readonly string[];
+  files?: string[];
+  src: string;
+  frameTitle: string;
+  cta: string;
+  note: string;
+}
+
+function MadeWith({ id }: { id: string }) {
+  const tr = useTr();
+  return (
+    <p className="text-[12px] text-st-text-muted">
+      {tr("Made with")} {MADE_WITH[id]}
+    </p>
+  );
+}
+
+function DemoSection({ block }: { block: DemoBlock }) {
+  const tr = useTr();
+  const dir = block.src.replace(/index\.html$/, "");
+  return (
+    <Section id={block.id}>
+      <SectionHead label={block.label} title={block.title} sub={block.sub} />
+      <Reveal className="mt-10">
+        <Demo3D src={block.src} poster={`${dir}poster.webp`} posterLight={`${dir}poster-light.webp`} title={block.frameTitle} cta={block.cta} sub={block.note} />
+      </Reveal>
+      <DemoTips items={block.tips} />
+      {block.files && (
+        <div className="mt-8 grid grid-cols-1 gap-6 border-t border-st-border pt-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+          <div className="min-w-0">
+            <h3 className="text-[12px] font-medium tracking-[0.2em] text-st-gold-light uppercase">{tr("Files you get")}</h3>
+            <Bullets items={block.files} className="mt-3" />
+          </div>
+          <MadeWith id={block.id} />
+        </div>
+      )}
+    </Section>
+  );
+}
+
 export default function ProductExplorerPage() {
-  const { EXPLORER, EXPLORER_FORM, PARTS_DEMO, PLACES_FILM, HUB_FILM } = useSuite();
+  const { EXPLORER, EXPLORER_FORM, PARTS_DEMO, PLACES_FILM, HUB_FILM, DRAWING_DEMO, BOARD_DEMO, BUILDING_DEMO, FORCES_DEMO } = useSuite();
   const tr = useTr();
   const { locale } = useI18n();
+  const phones = tr("Works on phones · sample data");
+
+  const demos: DemoBlock[] = [
+    { id: "drawings", ...DRAWING_DEMO, src: "/demos/drawing/index.html", frameTitle: tr("Interactive demo: drawing, 3D model and workshop files"), cta: tr("Open the drawing"), note: phones },
+    { id: "demo", label: tr("Take-apart 3D"), ...EXPLORER.demo, src: "/demos/motor/index.html", frameTitle: tr("Interactive 3D demo: motor and bracket, 18 parts"), cta: tr("Open the 3D model"), note: tr("Loads about 2 MB · works on phones") },
+    { id: "parts", label: tr("Spare parts"), ...PARTS_DEMO, src: "/demos/parts/index.html", frameTitle: tr("Interactive demo: spare-parts catalogue with work steps"), cta: tr("Open the parts catalogue"), note: phones },
+    { id: "boards", ...BOARD_DEMO, src: "/demos/board/index.html", frameTitle: tr("Interactive demo: circuit board, schematic to files"), cta: tr("Open the circuit board"), note: phones },
+    { id: "buildings", ...BUILDING_DEMO, src: "/demos/building/index.html", frameTitle: tr("Interactive demo: building model with room schedule"), cta: tr("Open the building model"), note: phones },
+    { id: "forces", ...FORCES_DEMO, src: "/demos/forces/index.html", frameTitle: tr("Interactive demo: force study of a mechanism"), cta: tr("Open the force study"), note: phones },
+  ];
+
   return (
     <EnglishPage>
       <PageIntro
@@ -33,51 +103,49 @@ export default function ProductExplorerPage() {
           </a>
         }
       >
-        <PageActions secondary={{ href: "#demo", label: tr("Try the live demo") }} />
+        <PageActions secondary={{ href: "#makes", label: tr("See what StarTech makes") }} />
       </PageIntro>
 
-      <Section id="demo">
-        <SectionHead label={tr("Live demo")} title={EXPLORER.demo.title} sub={EXPLORER.demo.sub} />
-        <Reveal className="mt-10">
-          <Demo3D src="/demos/motor/index.html" poster="/demos/motor/poster.webp" posterLight="/demos/motor/poster-light.webp" title={tr("Interactive 3D demo: motor and bracket, 18 parts")} cta={tr("Open the 3D model")} sub={tr("Loads about 2 MB · works on phones")} />
-        </Reveal>
-        <DemoTips items={EXPLORER.demo.tips} />
-      </Section>
-
-      <Section id="parts">
-        <SectionHead label={tr("Spare parts")} title={PARTS_DEMO.title} sub={PARTS_DEMO.sub} />
-        <Reveal className="mt-10">
-          <Demo3D src="/demos/parts/index.html" poster="/demos/parts/poster.webp" posterLight="/demos/parts/poster-light.webp" title={tr("Interactive demo: spare-parts catalogue with work steps")} cta={tr("Open the parts catalogue")} sub={tr("Works on phones · sample data")} />
-        </Reveal>
-        <DemoTips items={PARTS_DEMO.tips} />
-      </Section>
-
-      <Section>
-        <SectionHead label={tr("What you get")} title={EXPLORER.get.title} />
-        <div className="mt-10 grid grid-cols-1 gap-3 lg:grid-cols-3">
-          {EXPLORER.get.items.map((item, i) => (
-            <Reveal as="article" key={item.title} className="card flex flex-col rounded-2xl p-6 sm:p-8">
-              <span className="font-display text-5xl leading-none text-st-gold-light/80">0{i + 1}</span>
-              <h3 className="mt-6 font-display text-3xl leading-tight tracking-[-0.02em] text-st-text">{item.title}</h3>
-              <p className="mt-3 text-[15px] leading-[1.7] text-st-text-muted">{item.body}</p>
-              <Bullets items={item.points} className="mt-5" />
+      <Section id="makes">
+        <SectionHead label={tr("Live samples")} title={EXPLORER.index.title} sub={EXPLORER.index.sub} />
+        <ol className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {EXPLORER.index.items.map((item, i) => (
+            <Reveal as="li" key={item.id}>
+              <a href={`#${item.id}`} className="card flex h-full flex-col rounded-2xl p-5 transition-colors hover:border-st-gold-light/60 sm:p-6">
+                <span className="font-display text-4xl leading-none text-st-gold-light/80">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-5 font-display text-2xl leading-tight tracking-[-0.01em] text-st-text">{item.title}</h3>
+                <p className="mt-2 text-[14px] leading-[1.6] text-st-text-muted">{item.body}</p>
+              </a>
             </Reveal>
           ))}
-        </div>
-        <Reveal className="mt-8">
-          <WatchButton film={EXPLORER.film} label={tr("Watch an explainer film")} sub={tr("StarTech in one minute · made the same way")} />
-        </Reveal>
+        </ol>
       </Section>
+
+      {demos.map((block) => (
+        <DemoSection key={block.id} block={block} />
+      ))}
 
       <Section id="films">
         <div className="film-band grid grid-cols-1 items-center gap-8 rounded-2xl border border-st-border p-7 sm:p-10 md:grid-cols-[minmax(0,1fr)_auto] md:gap-14">
           <div className="min-w-0">
-            <SectionHead label={tr("3D films")} title={PLACES_FILM.title} sub={PLACES_FILM.sub} />
+            <SectionHead label={PLACES_FILM.label} title={PLACES_FILM.title} sub={PLACES_FILM.sub} />
             <Bullets items={PLACES_FILM.points} className="mt-6" />
+            <div className="mt-6">
+              <MadeWith id="films" />
+            </div>
           </div>
-          <Reveal>
+          <Reveal className="flex flex-col gap-4">
             <WatchButton film={HUB_FILM} label={tr("Watch the sample film")} sub={`${tr("A community hub, in 3D")} · ${filmSources(HUB_FILM, locale).length}`} large />
+            <WatchButton film={EXPLORER.film} label={tr("Watch an explainer film")} sub={tr("StarTech in one minute · made the same way")} />
           </Reveal>
+        </div>
+      </Section>
+
+      <Section id="maps">
+        <SectionHead label={tr("Live maps")} title={EXPLORER.maps.title} sub={EXPLORER.maps.sub} />
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <ArrowLink href="/suite/dispatch#demo">{EXPLORER.maps.link}</ArrowLink>
+          <MadeWith id="maps" />
         </div>
       </Section>
 
@@ -104,10 +172,14 @@ export default function ProductExplorerPage() {
             </Reveal>
           ))}
         </ol>
-        <Reveal className="mt-12 max-w-3xl rounded-2xl border border-st-border p-6 sm:p-8">
-          <h3 className="font-display text-2xl text-st-text">{EXPLORER.privacy.title}</h3>
-          <p className="mt-3 text-[15px] leading-[1.7] text-st-text-muted">{EXPLORER.privacy.body}</p>
-        </Reveal>
+        <div className="mt-12 grid grid-cols-1 gap-3 md:grid-cols-2">
+          {[EXPLORER.engineer, EXPLORER.privacy].map((card) => (
+            <Reveal key={card.title} className="rounded-2xl border border-st-border p-6 sm:p-8">
+              <h3 className="font-display text-2xl text-st-text">{card.title}</h3>
+              <p className="mt-3 text-[15px] leading-[1.7] text-st-text-muted">{card.body}</p>
+            </Reveal>
+          ))}
+        </div>
         <div className="mt-8">
           <ArrowLink href="/renovation">{tr("For renovation firms: 3D drawings, cutting list and quote")}</ArrowLink>
         </div>

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Building model (IFC): Selvane Family Clinic</title>
+<meta name="description" content="A made-up 150 m² clinic unit modelled as a real IFC4 building model. Turn it in 3D, cut the walls down to see the rooms, read the floor plan, click any wall, door, window or room for its properties, and download the IFC file and room schedule. Sample data.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/assets/startech-mark.svg">
+<script src="/demos/theme-sync.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#07070c;--ink:#f2f3f6;--dim:#a3a8b4;--line:#262633;--hot:#6d86ff;--on:#07070c;--card:#16161f;--gold:#d4a853;--row:#1b1b26;
+--floor:#15151f;--wall:#c9cad6;--sel:rgba(109,134,255,.34);--over:rgba(109,134,255,.15);--glass:#8fb0ff;--door:#d8d9e2;--fit:#8e93a3}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f1fa;--ink:#17142f;--dim:#575272;--line:#d6d1ea;--hot:#3557ea;--on:#ffffff;--card:#ffffff;--gold:#8a6211;--row:#e9e5f6;
+--floor:#ffffff;--wall:#2c2846;--sel:rgba(53,87,234,.2);--over:rgba(53,87,234,.09);--glass:#3557ea;--door:#2c2846;--fit:#6e6a86}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 360px;overflow:hidden}
+header{padding:18px 24px 0}
+.title{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+h1{font-size:clamp(22px,3vw,34px);line-height:1.1;font-weight:600;margin:0}
+.badge{flex:none;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+header p{margin:6px 0 0;color:var(--dim);max-width:700px}.short{display:none}
+#stage{position:relative;grid-column:1;overflow:hidden}
+canvas{display:block;position:absolute;inset:0;touch-action:none;cursor:grab;outline-offset:-3px}
+canvas:active{cursor:grabbing}
+#tags{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+#tags text{fill:var(--ink);font-size:13px;font-weight:600;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+#tags text.hot{font-weight:700}
+#plan{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;outline-offset:-3px;display:block}
+#plan path{vector-effect:non-scaling-stroke}
+.room{fill:var(--floor);stroke:none}
+.room.over{fill:var(--over)}.room.sel{fill:var(--sel)}
+.wall{fill:var(--wall)}
+.wall.over{fill:var(--hot);opacity:.7}.wall.sel{fill:var(--hot);opacity:1}
+.fit{fill:none;stroke:var(--fit);stroke-width:1.2}
+.fit.over,.fit.sel{stroke:var(--hot);stroke-width:2.5}
+.wbox{fill:var(--floor);stroke:var(--wall);stroke-width:1}
+.glass{stroke:var(--glass);stroke-width:2;fill:none}
+.win.high .glass{stroke-dasharray:4 3}
+.win.over .wbox{fill:var(--over)}.win.sel .wbox{fill:var(--hot)}.win.sel .glass{stroke:var(--on)}
+.dbox{fill:transparent;stroke:none}
+.door path.sw{fill:none;stroke:var(--door);stroke-width:1.2}
+.door.over path.sw{stroke:var(--hot);stroke-width:2}
+.door.sel path.sw{stroke:var(--hot);stroke-width:2.6}.door.sel .dbox{fill:var(--hot)}
+.slabo{fill:none;stroke:none}.slabo.sel{stroke:var(--hot);stroke-width:3}
+.dim line{stroke:var(--dim);stroke-width:1;vector-effect:non-scaling-stroke}
+.dim text,.lab text{font-family:Inter,ui-sans-serif,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.dim text{fill:var(--dim)}
+.lab text{fill:var(--ink);font-weight:500;pointer-events:none}
+.lab text.a{fill:var(--dim);font-weight:400}
+#msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--dim);padding:24px;pointer-events:none}
+#tip{position:absolute;left:0;top:0;background:var(--ink);color:var(--bg);padding:3px 9px;border-radius:4px;font-size:14px;pointer-events:none;white-space:nowrap}
+#bar{grid-column:1;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px 24px 18px}
+.seg{display:inline-flex;flex:none}
+.seg button{border-radius:0;min-width:64px}
+.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
+#legend{flex:1 1 200px;margin:0;color:var(--dim);font-size:14px;line-height:1.4}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}button:disabled:hover{border-color:var(--line)}
+button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--on);font-weight:600;position:relative}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+aside{grid-column:2;grid-row:1/4;border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+[role=tablist]{display:flex;flex:none;border-bottom:1px solid var(--line);padding:6px 8px 0}
+[role=tab]{flex:1 1 auto;border:0;border-bottom:2px solid transparent;border-radius:6px 6px 0 0;margin-bottom:-1px;min-height:46px;padding:0 6px;color:var(--dim);font-weight:500;white-space:nowrap}
+[role=tab]:hover{color:var(--ink)}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--hot)}
+[role=tab]:focus-visible{outline-offset:-3px}
+[role=tabpanel]{flex:1;min-height:0;overflow:auto}
+#info{padding:14px 16px 16px;border-bottom:1px solid var(--line)}
+.kind{margin:0 0 2px;font-size:13px;color:var(--dim);font-weight:500;letter-spacing:.02em}
+h2{font-size:21px;line-height:1.2;font-weight:600;margin:0 0 8px}
+#info > p{margin:0 0 10px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin:0 0 12px;font-size:15px}dt{color:var(--dim)}dd{margin:0}
+.rel{margin:0 0 10px}
+.rel > span{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:0 12px;font-size:14px;text-align:left;line-height:1.25}
+h3{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:16px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.ps{margin:8px 0 2px;font-size:13px;font-weight:600;color:var(--ink)}
+.psets dl{font-size:14px;margin-bottom:6px}
+.gid{margin:10px 0 0;font-size:13px;color:var(--dim)}
+.gid code{display:block;color:var(--ink);font:500 14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+#nav{display:flex;gap:8px;margin-top:14px}#nav button{padding:0 12px}#all{flex:1}
+ul,ol{list-style:none;margin:0;padding:0}
+.grp{margin:0;padding:12px 16px 4px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.grp span{font-weight:500;letter-spacing:0}
+#list button{display:flex;gap:12px;align-items:center;width:100%;border:0;border-radius:0;padding:4px 16px;min-height:48px;text-align:left}
+#list button:hover,#rooms tbody button:hover{background:var(--row)}
+#list button:focus-visible,#rooms button:focus-visible{outline-offset:-3px}
+#list b{flex:none;min-width:46px;padding:1px 6px;border:1px solid var(--line);border-radius:4px;font-size:12px;font-weight:600;text-align:center;color:var(--dim)}
+#list .nm{flex:1;line-height:1.3}
+#list i{font-style:normal;color:var(--dim);font-size:14px;white-space:nowrap}
+#list [aria-current=true]{color:var(--hot);font-weight:600}
+#list [aria-current=true] b{border-color:var(--hot);color:var(--hot)}
+#pane-rooms{padding:0 0 16px}
+#pane-rooms > p{margin:0;padding:14px 16px 6px;color:var(--dim);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th{font-size:13px;font-weight:600;color:var(--dim);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{padding-left:16px}th:last-child,td:last-child{padding-right:16px;text-align:right}
+td{padding:0 6px;border-bottom:1px solid var(--line)}
+#rooms tbody td:nth-child(2){padding:0}
+#rooms tbody button{display:block;width:100%;border:0;border-radius:0;min-height:44px;padding:0 6px;text-align:left}
+#rooms tr.on td,#rooms tr.on button{color:var(--hot);font-weight:600}
+#rooms tr.on{background:var(--row)}
+tfoot td{font-weight:600;padding-top:10px;padding-bottom:10px;border-bottom:0}
+.note{margin:12px 16px 0;font-size:14px;color:var(--dim)}
+#pane-files{padding:16px}
+.file{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:12px 14px 14px;margin-bottom:12px}
+.file h2{font-size:17px;margin:0 0 2px;word-break:break-all}
+.file .meta{margin:0 0 6px;font-size:13px;color:var(--dim)}
+.file p{margin:0 0 10px}
+a.get{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:var(--hot);color:var(--on);font-weight:600;text-decoration:none}
+a.get:hover{filter:brightness(1.08)}
+#pane-files > p{margin:0 0 10px;font-size:14px;color:var(--dim)}
+[hidden]{display:none!important}
+@media(max-height:640px) and (min-width:721px){header p{display:none}}
+@media(max-width:720px){
+body{grid-template:auto minmax(150px,1fr) auto auto/minmax(0,1fr)}
+header{padding:10px 16px 0}.title{gap:4px 10px}h1{font-size:19px}.badge{font-size:11px;padding:0 8px}header p{font-size:13px;margin-top:2px;line-height:1.4}.long{display:none}.short{display:inline}
+#bar{padding:6px 16px 8px;gap:8px;flex-wrap:nowrap}#bar button{padding:0 12px}.seg button{min-width:52px}
+#legend{display:none}#reset{margin-left:auto}
+aside{grid-column:1;grid-row:4;border-left:0;border-top:1px solid var(--line);height:min(46vh,400px);height:min(46svh,400px)}
+[role=tablist]{padding-top:2px}
+h2{font-size:19px}
+dl{font-size:14px}
+}
+@media(max-width:720px) and (max-height:720px){aside{height:min(42vh,400px);height:min(42svh,400px)}}
+@media(max-width:380px){.wide{display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"/demos/vendor/three/build/three.module.js","three/addons/":"/demos/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+<div class="title"><h1 id="title">Selvane Family Clinic</h1><span class="badge">Sample data</span></div>
+<p><span class="long">Building model demo: a made-up 150 m² clinic unit as an IFC4 file. Drag to turn, and pick any wall, door, window or room for its properties.</span><span class="short">Made-up clinic as an IFC model. Tap any part.</span></p>
+</header>
+<main id="stage">
+<svg id="plan" hidden role="img" aria-label="Floor plan of the clinic. The Elements and Rooms panels list the same walls, doors, windows and rooms as buttons."></svg>
+<svg id="tags" aria-hidden="true"></svg>
+<div id="msg" role="status">Loading the building model…</div><div id="tip" hidden></div>
+</main>
+<div id="bar">
+<div class="seg" role="group" aria-label="View"><button id="v3d" aria-pressed="true" disabled>3D</button><button id="v2d" aria-pressed="false" disabled>Plan</button></div>
+<button id="cut" aria-pressed="false" disabled>Cut walls</button>
+<p id="legend">Drag to turn, scroll or pinch to zoom.</p>
+<button id="reset" disabled>Reset<span class="wide"> view</span></button>
+</div>
+<aside>
+<div role="tablist" aria-label="Model">
+<button role="tab" id="tab-elements" aria-controls="pane-elements" aria-selected="true">Elements</button>
+<button role="tab" id="tab-rooms" aria-controls="pane-rooms" aria-selected="false" tabindex="-1">Room schedule</button>
+<button role="tab" id="tab-files" aria-controls="pane-files" aria-selected="false" tabindex="-1">Files</button>
+</div>
+<section id="pane-elements" role="tabpanel" aria-labelledby="tab-elements">
+<section id="info" aria-live="polite"><h2>Elements</h2><p>Loading…</p></section>
+<div id="list"></div>
+</section>
+<section id="pane-rooms" role="tabpanel" aria-labelledby="tab-rooms" hidden>
+<p>Net floor areas, measured inside the walls. Pick a room to find it in the model.</p>
+<table id="rooms"><thead><tr><th scope="col">No.</th><th scope="col">Room</th><th scope="col">Area (m²)</th></tr></thead><tbody></tbody><tfoot><tr><td></td><td>Total</td><td id="total"></td></tr></tfoot></table>
+<p class="note" id="checked"></p>
+</section>
+<section id="pane-files" role="tabpanel" aria-labelledby="tab-files" hidden>
+<div class="file"><h2>clinic.ifc</h2><p class="meta" id="ifcmeta">IFC4 building model</p><p>For architects, engineers and BIM coordinators. It opens in any IFC viewer or BIM program, with each wall, door, window and room as an object with its properties.</p><a class="get" href="clinic.ifc" download>Download the IFC file</a></div>
+<div class="file"><h2>room-schedule.csv</h2><p class="meta" id="csvmeta">Room schedule</p><p>For facility managers and leasing teams. Room numbers, net areas, finishes and IFC ids, ready for a spreadsheet.</p><a class="get" href="room-schedule.csv" download>Download the room schedule</a></div>
+<p>This page shows the same model. When the site was built, the IFC file was turned into a 3D file and a list of element properties, so your browser never has to read IFC itself.</p>
+<p>Sample design from a made-up brief, not prepared for any authority submission. On a real job, your architect or engineer checks the model before anything is built.</p>
+</section>
+</aside>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const $ = id => document.getElementById(id);
+const stage = $('stage'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+const css = name => { const s = document.createElement('i'); s.style.color = `var(${name})`; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return new THREE.Color().setStyle(c); };
+const NS = 'http://www.w3.org/2000/svg';
+const svgEl = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; };
+
+// --- Model and element data, both converted from the IFC file when the site was built
+const [gltf, data] = await Promise.all([
+  new GLTFLoader().loadAsync('model.glb'),
+  fetch('elements.json').then(r => { if (!r.ok) throw new Error('elements.json: ' + r.status); return r.json(); }),
+]);
+const M = data.model, CUT = M.cut, [C0, C1] = M.centre;
+const GROUPS = [['IfcSpace', 'Rooms'], ['IfcWall', 'Walls'], ['IfcDoor', 'Doors'], ['IfcWindow', 'Windows'], ['IfcSlab', 'Floor slab'], ['IfcSanitaryTerminal', 'Fittings']];
+const els = {};
+for (const [cls] of GROUPS) for (const id of data.order[cls]) els[id] = { id, ...data.elements[id] };
+const all = Object.values(els);
+const fact = (e, k) => (e.facts.find(f => f[0] === k) || [])[1];
+
+// --- Scene
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.localClippingEnabled = true;
+stage.prepend(renderer.domElement);
+const canvas = renderer.domElement;
+canvas.tabIndex = 0;
+canvas.setAttribute('role', 'img');
+canvas.setAttribute('aria-label', '3D model of the clinic. The Elements and Rooms panels list the same walls, doors, windows and rooms as buttons.');
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const sun = new THREE.DirectionalLight(0xffffff, 1.4);
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 400);
+camera.add(sun); sun.position.set(-1, 2, 1.5); scene.add(camera);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = !calm.matches;
+controls.maxPolarAngle = Math.PI * 0.48;
+controls.minDistance = 4; controls.maxDistance = 90;
+controls.addEventListener('change', draw);
+controls.addEventListener('start', () => { flight = null; });
+
+// Walls, doors and windows are clipped by this plane when the walls are cut
+const clip = new THREE.Plane(new THREE.Vector3(0, -1, 0), 3.2);
+const KIND = { IfcWall: 'wall', IfcDoor: 'door', IfcWindow: 'glass', IfcSlab: 'slab', IfcSanitaryTerminal: 'fit', IfcSpace: 'space' };
+const root = gltf.scene.getObjectByName('clinic');
+scene.add(root);
+const pickable = [];
+root.traverse(o => {
+  if (!o.isMesh || !els[o.name]) return;
+  const e = els[o.name], k = KIND[e.cls];
+  e.mesh = o;
+  o.material = new THREE.MeshStandardMaterial({ flatShading: true, roughness: .85, metalness: 0, clippingPlanes: [clip],
+    transparent: k === 'glass' || k === 'space', depthWrite: !(k === 'glass' || k === 'space'), side: k === 'space' ? THREE.DoubleSide : THREE.FrontSide,
+    polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+  o.geometry.computeBoundingBox();
+  if (k !== 'space') {
+    e.edges = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 25), new THREE.LineBasicMaterial({ clippingPlanes: [clip] }));
+    o.add(e.edges);
+    pickable.push(o);
+  } else {
+    o.visible = false;
+    e.edges = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 25), new THREE.LineBasicMaterial({ clippingPlanes: [clip], transparent: true, opacity: .8 }));
+    o.add(e.edges);
+  }
+});
+// Shapes from the plan data: room floors (to pick rooms) and wall caps for the cut view
+function shapeGeo(rings, y) {
+  const shapes = rings.map(r => new THREE.Shape(r.map(([x, z]) => new THREE.Vector2(x - C0, -(z - C1)))));
+  const g = new THREE.ShapeGeometry(shapes);
+  g.rotateX(-Math.PI / 2); g.translate(0, y, 0);
+  return g;
+}
+for (const e of all) {
+  if (e.cls === 'IfcSpace') {
+    e.patch = new THREE.Mesh(shapeGeo(e.plan.hit, 0.004), new THREE.MeshStandardMaterial({ roughness: .95, metalness: 0, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
+    e.patch.userData.id = e.id; scene.add(e.patch); pickable.push(e.patch);
+  }
+  if (e.cls === 'IfcWall') {
+    e.cap = new THREE.Mesh(shapeGeo(e.plan.hit, CUT - 0.002), new THREE.MeshBasicMaterial());
+    e.cap.visible = false; e.cap.userData.id = e.id; scene.add(e.cap);
+  }
+}
+const owner = o => els[o.userData.id || o.name];
+const box = new THREE.Box3().setFromObject(root);
+
+// --- Colours follow the page theme
+let hot = css('--hot');
+const PAL = {
+  dark: { wall: 0xb9b8b2, door: 0x8a6446, glass: 0x8fb4e8, slab: 0x4b4f5c, fit: 0xf2f2f2, floor: 0x2a2b38, edge: 0x15151c, edgeGlass: 0x9ab4e8, cap: 0xc9cad6 },
+  light: { wall: 0xe9e6de, door: 0x9a6b43, glass: 0x7aa6dc, slab: 0xb9b6c6, fit: 0xffffff, floor: 0xf7f5fc, edge: 0x2c2846, edgeGlass: 0x3557ea, cap: 0x2c2846 },
+};
+let pal = PAL.dark;
+function paint() {
+  const dark = css('--bg').getHSL({}).l < .3;
+  pal = dark ? PAL.dark : PAL.light; hot = css('--hot');
+  for (const e of all) {
+    const k = KIND[e.cls], m = e.mesh.material;
+    if (k === 'space') { m.color.copy(hot); m.opacity = .13; e.edges.material.color.copy(hot); }
+    else {
+      m.color.setHex(pal[k]);
+      if (e === sel) m.color.lerp(hot, .7);
+      if (k === 'glass') m.opacity = dark ? .5 : .45;
+      e.edges.material.color.setHex(k === 'glass' ? pal.edgeGlass : pal.edge);
+      e.edges.material.opacity = 1;
+    }
+    const lit = e === sel ? .3 : e === hover ? .22 : 0;
+    m.emissive.copy(lit ? hot : new THREE.Color(0)); m.emissiveIntensity = lit;
+    e.mesh.visible = k !== 'space' || e === sel;
+    if (e.patch) e.patch.material.color.copy(e === sel ? new THREE.Color(pal.floor).lerp(hot, .55) : e === hover ? new THREE.Color(pal.floor).lerp(hot, .25) : new THREE.Color(pal.floor));
+    if (e.cap) e.cap.material.color.copy(e === sel ? hot : new THREE.Color(pal.cap));
+  }
+  scene.environmentIntensity = dark ? .85 : .8;
+  draw();
+}
+
+// --- Camera: frame the model from a direction, as in the other demos
+const HOME = new THREE.Vector3(.55, .78, 1), TOP = new THREE.Vector3(.1, 2.4, 1);
+let flight = null, asked = false, cutOn = false, cutH = 3.2, view = '3d';
+function frame(dir) {
+  const z = dir.clone().normalize(), x = new THREE.Vector3(0, 1, 0).cross(z).normalize(), y = z.clone().cross(x);
+  const top = cutOn ? CUT : box.max.y, pts = [], v = new THREE.Vector3();
+  for (let i = 0; i < 8; i++) { v.set(i & 1 ? box.max.x : box.min.x, i & 2 ? top : box.min.y, i & 4 ? box.max.z : box.min.z); pts.push([v.dot(x), v.dot(y), v.dot(z)]); }
+  const mid = k => (Math.min(...pts.map(q => q[k])) + Math.max(...pts.map(q => q[k]))) / 2, c = [mid(0), mid(1), mid(2)];
+  const ty = Math.tan(camera.fov * Math.PI / 360) / 1.03, tx = ty * camera.aspect;
+  const far = Math.max(...pts.map(q => q[2] - c[2] + Math.max(Math.abs(q[0] - c[0]) / tx, Math.abs(q[1] - c[1]) / ty)));
+  for (let n = 0; n < 4; n++) for (const k of [0, 1]) {
+    const seen = pts.map(q => (q[k] - c[k]) / (far - q[2] + c[2]));
+    c[k] += (Math.min(...seen) + Math.max(...seen)) / 2 * far;
+  }
+  return { target: new THREE.Vector3().addScaledVector(x, c[0]).addScaledVector(y, c[1]).addScaledVector(z, c[2]), dir: z, far };
+}
+const ease = k => k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2;
+function fly(dir, ms = 1000, h1 = cutH) {
+  const off = camera.position.clone().sub(controls.target);
+  flight = { a: { target: controls.target.clone(), dir: off.clone().normalize(), far: off.length() }, b: frame(dir ?? off),
+    h0: cutH, h1, start: performance.now(), ms: calm.matches ? 0 : ms };
+  draw();
+}
+
+// --- Drawing, only when something changed
+function draw() { if (!asked) { asked = true; requestAnimationFrame(tick); } }
+function tick(time) {
+  asked = false;
+  if (flight) {
+    const f = flight, k = f.ms ? Math.min(Math.max((time - f.start) / f.ms, 0), 1) : 1, e = ease(k);
+    controls.target.lerpVectors(f.a.target, f.b.target, e);
+    const dir = f.a.dir.clone().lerp(f.b.dir, e).normalize();
+    camera.position.copy(controls.target).addScaledVector(dir, f.a.far + (f.b.far - f.a.far) * e);
+    cutH = f.h0 + (f.h1 - f.h0) * e;
+    if (k === 1) flight = null; else draw();
+  }
+  clip.constant = cutH;
+  const capped = cutOn && !flight;
+  for (const e of all) if (e.cap) e.cap.visible = capped;
+  controls.update();
+  if (view === '3d') { renderer.render(scene, camera); tags(); }
+}
+
+// --- Room names over the cut model
+const tagSvg = $('tags'), rooms = data.order.IfcSpace.map(id => els[id]);
+for (const r of rooms) { r.tag = svgEl('text', {}, tagSvg); r.tag.textContent = r.name; }
+const measure = document.createElement('canvas').getContext('2d');
+const textW = (s, px, weight = 600) => { measure.font = `${weight} ${px}px Inter, ui-sans-serif, system-ui, sans-serif`; return measure.measureText(s).width; };
+function tags() {
+  const show = view === '3d' && cutOn && !flight;
+  tagSvg.style.display = show ? '' : 'none';
+  if (!show) return;
+  const w = stage.clientWidth, h = stage.clientHeight, placed = [], v = new THREE.Vector3();
+  const order = [...rooms].sort((a, b) => (b === sel) - (a === sel) || b.area - a.area);
+  for (const r of order) {
+    const [px, py] = r.plan.label;
+    v.set(px - C0, 0.05, py - C1).project(camera);
+    const x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h, half = textW(r.name, 13) / 2 + 4;
+    const ok = v.z < 1 && x - half > 0 && x + half < w && y > 10 && y < h - 10 && !placed.some(q => Math.abs(q[0] - x) < q[2] + half && Math.abs(q[1] - y) < 18);
+    r.tag.style.display = ok ? '' : 'none';
+    if (!ok) continue;
+    placed.push([x, y, half]);
+    r.tag.setAttribute('x', x); r.tag.setAttribute('y', y);
+    r.tag.setAttribute('class', r === sel ? 'hot' : '');
+  }
+}
+
+// --- Plan, drawn from the same element data
+const plan = $('plan');
+const layer = n => svgEl('g', { class: n }, plan);
+const gRooms = layer('rooms'), gFits = layer('fits'), gWalls = layer('walls'), gWins = layer('wins'), gDoors = layer('doors'), gSlab = layer('slab'), gDims = layer('dim'), gLabs = layer('lab');
+for (const e of all) {
+  const p = e.plan;
+  if (e.cls === 'IfcSpace') e.svg = svgEl('path', { d: p.d, class: 'room' }, gRooms);
+  else if (e.cls === 'IfcWall') e.svg = svgEl('path', { d: p.d, class: 'wall' }, gWalls);
+  else if (e.cls === 'IfcSanitaryTerminal') e.svg = svgEl('path', { d: p.d, class: 'fit' }, gFits);
+  else if (e.cls === 'IfcSlab') e.svg = svgEl('path', { d: p.d, class: 'slabo' }, gSlab);
+  else {
+    const door = e.cls === 'IfcDoor', g = svgEl('g', { class: door ? 'door' : 'win' + (p.high ? ' high' : '') }, door ? gDoors : gWins);
+    svgEl('path', { d: 'M' + p.box.map(q => q.join(' ')).join(' L') + ' Z', class: door ? 'dbox' : 'wbox' }, g);
+    svgEl('path', { d: p.d, class: door ? 'sw' : 'glass' }, g);
+    e.svg = g;
+  }
+}
+const [bx0, by0, bx1, by1] = M.bounds;
+const dimTop = svgEl('g', {}, gDims), dimLeft = svgEl('g', {}, gDims);
+svgEl('line', { x1: bx0, y1: by0 - .7, x2: bx1, y2: by0 - .7 }, dimTop);
+for (const x of [bx0, bx1]) svgEl('line', { x1: x, y1: by0 - .95, x2: x, y2: by0 - .3 }, dimTop);
+svgEl('line', { x1: bx0 - .7, y1: by0, x2: bx0 - .7, y2: by1 }, dimLeft);
+for (const y of [by0, by1]) svgEl('line', { x1: bx0 - .95, y1: y, x2: bx0 - .3, y2: y }, dimLeft);
+const dimW = svgEl('text', {}, dimTop), dimH = svgEl('text', {}, dimLeft), street = svgEl('text', {}, gDims);
+dimW.textContent = `${(bx1 - bx0).toFixed(2)} m`; dimH.textContent = `${(by1 - by0).toFixed(2)} m`;
+const entry = all.find(e => e.cls === 'IfcDoor' && e.rel.rooms.length === 1 && e.plan.box[0][1] > by1 - .5);
+street.textContent = 'Street side, main entrance';
+const VB = { x: bx0 - 1.5, y: by0 - 1.5, w: bx1 - bx0 + 2.7, h: by1 - by0 + 2.6 };   // room for the dimensions, the rear door and the street note
+let vb = { ...VB };
+for (const r of rooms) { r.lab = [0, 1, 2].map(() => svgEl('text', {}, gLabs)); }
+function scale() { const r = plan.getBoundingClientRect(); return Math.min(r.width / vb.w, r.height / vb.h) || 1; }
+function layoutPlan() {
+  plan.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  const s = scale(), px = innerWidth < 721 ? 12 : 13, fs = px / s;
+  for (const t of [dimW, dimH, street]) t.setAttribute('font-size', fs);
+  dimW.setAttribute('x', (bx0 + bx1) / 2); dimW.setAttribute('y', by0 - .7 - fs * .9);
+  dimH.setAttribute('transform', `translate(${bx0 - .7 - fs * .9} ${(by0 + by1) / 2}) rotate(-90)`);
+  const ex = entry ? (entry.plan.box[0][0] + entry.plan.box[1][0]) / 2 : (bx0 + bx1) / 2;
+  street.setAttribute('x', ex); street.setAttribute('y', by1 + .35 + fs);
+  for (const r of rooms) {
+    const w = r.plan.w * s - 10, h = r.plan.h * s - 8, words = r.name.split(' ');
+    let lines = [r.name];
+    if (textW(r.name, px, 500) > w) {
+      let best = null;
+      for (let i = 1; i < words.length; i++) {
+        const a = words.slice(0, i).join(' '), b = words.slice(i).join(' '), m = Math.max(textW(a, px, 500), textW(b, px, 500));
+        if (m <= w && (!best || m < best[2])) best = [a, b, m];
+      }
+      lines = best ? best.slice(0, 2) : [r.number];
+      if (!best && textW(r.number, px, 500) > w) lines = [];
+    }
+    const area = `${r.area.toFixed(2)} m²`, withArea = textW(area, px - 1, 400) <= w && (lines.length + 1) * px * 1.3 <= h;
+    if (lines.length * px * 1.3 > h) lines = [];
+    const rows = withArea ? [...lines, area] : lines, [cx, cy] = r.plan.label, lh = px * 1.3 / s;
+    r.lab.forEach((t, i) => {
+      t.style.display = i < rows.length ? '' : 'none';
+      if (i >= rows.length) return;
+      t.textContent = rows[i];
+      t.setAttribute('x', cx); t.setAttribute('y', cy + (i - (rows.length - 1) / 2) * lh);
+      t.setAttribute('font-size', (withArea && i === rows.length - 1 ? px - 1 : px) / s);
+      t.setAttribute('class', withArea && i === rows.length - 1 ? 'a' : '');
+    });
+  }
+}
+
+// Plan pointer: tap picks, drag pans, wheel or pinch zooms
+function toPlan(e) { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(plan.getScreenCTM().inverse()); return [p.x, p.y]; }
+function inside(pt, ring) { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c; } return c; }
+function dist(pt, ring) {
+  let d = Infinity;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [ax, ay] = ring[j], [bx, by] = ring[i], dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy;
+    const k = l ? Math.max(0, Math.min(1, ((pt[0] - ax) * dx + (pt[1] - ay) * dy) / l)) : 0;
+    d = Math.min(d, Math.hypot(pt[0] - ax - k * dx, pt[1] - ay - k * dy));
+  }
+  return d;
+}
+const PRIORITY = ['IfcDoor', 'IfcWindow', 'IfcSanitaryTerminal', 'IfcWall', 'IfcSpace'];
+function planHit(e, reach) {
+  const pt = toPlan(e), tol = reach / scale();
+  for (const cls of PRIORITY) {
+    let best = null, bd = Infinity;
+    for (const id of data.order[cls]) {
+      const el = els[id];
+      for (const ring of el.plan.hit) {
+        const d = inside(pt, ring) ? 0 : cls === 'IfcSpace' ? Infinity : dist(pt, ring);
+        if (d < bd) { bd = d; best = el; }
+      }
+    }
+    if (best && bd <= (cls === 'IfcSpace' ? 0 : tol)) return best;
+  }
+  return null;
+}
+const ptrs = new Map();
+let pinch = null, moved = false, downAt = null;
+plan.addEventListener('pointerdown', e => {
+  plan.setPointerCapture(e.pointerId);
+  ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 1) { moved = false; downAt = [e.clientX, e.clientY]; }
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), vb: { ...vb } }; moved = true; }
+  $('tip').hidden = true;
+});
+plan.addEventListener('pointermove', e => {
+  if (!ptrs.has(e.pointerId)) {
+    if (e.pointerType !== 'mouse') return;
+    const el = planHit(e, 6); glow(el);
+    tipAt(e, el);
+    return;
+  }
+  const last = ptrs.get(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 2 && pinch) {
+    const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    zoomAt({ clientX: (a[0] + b[0]) / 2, clientY: (a[1] + b[1]) / 2 }, pinch.d / d, pinch);
+    return;
+  }
+  if (!moved && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) moved = true;
+  if (moved && ptrs.size === 1) { const s = scale(); vb.x -= (e.clientX - last[0]) / s; vb.y -= (e.clientY - last[1]) / s; layoutPlan(); }
+});
+function endPtr(e) {
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.delete(e.pointerId);
+  if (ptrs.size < 2) pinch = null;
+  if (e.type === 'pointerup' && !moved && ptrs.size === 0) { const el = planHit(e, e.pointerType === 'mouse' ? 6 : 14); pickFromView(el); }
+}
+plan.addEventListener('pointerup', endPtr);
+plan.addEventListener('pointercancel', endPtr);
+plan.addEventListener('pointerleave', () => { glow(null); $('tip').hidden = true; });
+function zoomAt(e, k, from = null) {
+  const base = from ? from.vb : vb, s0 = base.w;
+  const w = Math.min(Math.max(s0 * k, 2.5), VB.w * 1.6), f = w / s0;
+  const p = toPlan(e);
+  const fx = (p[0] - vb.x) / vb.w, fy = (p[1] - vb.y) / vb.h;
+  vb = { x: p[0] - fx * base.w * f, y: p[1] - fy * base.h * f, w: base.w * f, h: base.h * f };
+  layoutPlan();
+}
+plan.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e, Math.exp(e.deltaY * (e.deltaMode ? .05 : .0015))); }, { passive: false });
+
+// --- Selection, shared by the 3D view, the plan and the panels
+let sel = null, hover = null;
+const NAME = { IfcSpace: 'Room', IfcWall: 'Wall', IfcDoor: 'Door', IfcWindow: 'Window', IfcSlab: 'Slab', IfcSanitaryTerminal: 'Fitting' };
+function glow(e) {
+  if (e === hover) return;
+  hover = e;
+  for (const x of all) x.svg.classList.toggle('over', x === hover && x !== sel);
+  paint();
+}
+function tipAt(ev, e) {
+  const tip = $('tip'), r = stage.getBoundingClientRect();
+  tip.hidden = !e;
+  if (!e) return;
+  tip.textContent = `${e.name} · ${e.cls}`;
+  tip.style.transform = `translate(${Math.max(4, Math.min(ev.clientX - r.left + 14, r.width - tip.offsetWidth - 4))}px,${Math.min(ev.clientY - r.top + 16, r.height - 30)}px)`;
+}
+function pickFromView(e) {
+  const tab = current();
+  if (e && !(tab === 'rooms' && e.cls === 'IfcSpace')) setTab('elements');
+  select(e === sel ? null : e);
+}
+function select(e) {
+  sel = e; hover = null;
+  for (const x of all) { x.svg.classList.toggle('sel', x === sel); x.svg.classList.remove('over'); }
+  if (sel) sel.svg.parentNode.append(sel.svg);   // drawn on top of its neighbours
+  for (const x of all) x.button.setAttribute('aria-current', x === sel);
+  for (const r of rooms) r.row.classList.toggle('on', r === sel);
+  info();
+  paint(); layoutPlan();
+  const above = sel && sel.mesh && cutOn && view === '3d' && sel.mesh.geometry.boundingBox.min.y > CUT;
+  legend(above ? `${sel.name} is above the ${CUT} m cut. Turn off Cut walls to see it.` : null);
+}
+function legend(text) {
+  $('legend').textContent = text || (view === '2d' ? `Plan cut ${CUT} m above the floor. Drag to move, scroll or pinch to zoom.` : cutOn ? `Walls cut ${CUT} m above the floor, like the plan.` : 'Drag to turn, scroll or pinch to zoom.');
+}
+
+// --- Element card
+const yes = v => v === true ? 'Yes' : v === false ? 'No' : v;
+function unit(k, v) {
+  if (typeof v !== 'number') return yes(v);
+  const n = v.toLocaleString('en', { maximumFractionDigits: 3 });
+  return /Area$/.test(k) ? `${n} m²` : /Volume$/.test(k) ? `${n} m³` : /(Length|Width|Height|Perimeter)$/.test(k) ? `${n} m` : n;
+}
+function dlOf(rows) {
+  const dl = document.createElement('dl');
+  for (const [k, v] of rows) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; dl.append(dt, dd); }
+  return dl;
+}
+function chips(label, ids) {
+  const wrap = document.createElement('div'), span = document.createElement('span'), box = document.createElement('div');
+  wrap.className = 'rel'; box.className = 'chips'; span.textContent = label;
+  for (const id of ids) {
+    const b = document.createElement('button'), x = els[id];
+    b.textContent = x.name; b.setAttribute('aria-label', `${NAME[x.cls]}: ${x.name}`);
+    b.onclick = () => { select(x); $('info').focus({ preventScroll: true }); };
+    box.append(b);
+  }
+  wrap.append(span, box);
+  return wrap;
+}
+function info() {
+  const box = $('info');
+  box.replaceChildren();
+  if (!sel) {
+    const h = document.createElement('h2'), p = document.createElement('p');
+    h.textContent = `${all.length} elements`;
+    p.textContent = 'Pick any wall, door, window or room in the 3D view, the plan or the list below.';
+    box.append(h, p);
+    return;
+  }
+  const e = sel, kind = document.createElement('p'), h = document.createElement('h2');
+  kind.className = 'kind';
+  kind.textContent = `${e.cls} · ${e.cls === 'IfcSpace' ? 'room ' + e.number : e.tag}${e.type && !['NOTDEFINED', 'USERDEFINED', 'SPACE', 'DOOR', 'WINDOW'].includes(e.type) ? ' · ' + e.type.toLowerCase().replace(/_/g, ' ') : ''}`;
+  h.textContent = e.name;
+  box.append(kind, h, dlOf([...e.facts, ...(e.material ? [['Material', e.material]] : [])]));
+  const r = e.rel;
+  if (r.wall) box.append(chips('In wall', [r.wall]));
+  if (r.rooms && r.rooms.length) box.append(chips(e.cls === 'IfcWall' ? 'Rooms beside it' : e.cls === 'IfcDoor' && r.rooms.length > 1 ? 'Between' : 'Room', r.rooms));
+  if (r.hosts && r.hosts.length) box.append(chips('Doors and windows in it', r.hosts));
+  if (r.doors) box.append(chips('Doors', r.doors));
+  if (r.windows) box.append(chips('Windows', r.windows));
+  if (r.fittings) box.append(chips('Fittings', r.fittings));
+  const h3 = document.createElement('h3'), ps = document.createElement('div');
+  h3.textContent = 'IFC properties'; ps.className = 'psets';
+  for (const [name, props] of Object.entries(e.psets)) {
+    const p = document.createElement('p'); p.className = 'ps'; p.textContent = name;
+    ps.append(p, dlOf(Object.entries(props).map(([k, v]) => [k, unit(k, v)])));
+  }
+  const gid = document.createElement('p'), code = document.createElement('code');
+  gid.className = 'gid'; gid.textContent = 'GlobalId'; code.textContent = e.id; gid.append(code);
+  const nav = document.createElement('div');
+  nav.id = 'nav';
+  nav.innerHTML = '<button id="prev"></button><button id="all">Show all</button><button id="next"></button>';
+  box.append(h3, ps, gid, nav);
+  const same = data.order[e.cls], i = same.indexOf(e.id), noun = NAME[e.cls].toLowerCase();
+  const [pv, al, nx] = nav.children;
+  pv.textContent = '←'; nx.textContent = '→';
+  pv.setAttribute('aria-label', `Previous ${noun}`); nx.setAttribute('aria-label', `Next ${noun}`);
+  pv.disabled = nx.disabled = same.length < 2;
+  pv.onclick = () => select(els[same[(i - 1 + same.length) % same.length]]);
+  nx.onclick = () => select(els[same[(i + 1) % same.length]]);
+  al.onclick = () => select(null);
+  $('pane-elements').scrollTop = 0;
+}
+$('info').tabIndex = -1;
+
+// --- Element list, by class
+for (const [cls, label] of GROUPS) {
+  const ids = data.order[cls], h = document.createElement('p'), ul = document.createElement('ul');
+  h.className = 'grp'; h.innerHTML = `${label} <span></span>`; h.lastChild.textContent = `(${ids.length})`;
+  for (const id of ids) {
+    const e = els[id], li = document.createElement('li'), b = e.button = document.createElement('button');
+    b.innerHTML = '<b></b><span class="nm"></span><i></i>';
+    b.children[0].textContent = cls === 'IfcSpace' ? e.number : e.tag;
+    b.children[1].textContent = e.name;
+    b.children[2].textContent = cls === 'IfcSpace' ? `${e.area.toFixed(2)} m²` : fact(e, cls === 'IfcWall' || cls === 'IfcSlab' ? 'Thickness' : 'Width') || '';
+    b.onclick = () => select(sel === e ? null : e);
+    b.onpointerenter = ev => { if (ev.pointerType === 'mouse') glow(e); };
+    b.onpointerleave = () => glow(null);
+    li.append(b); ul.append(li);
+  }
+  $('list').append(h, ul);
+}
+
+// --- Room schedule
+const tbody = $('rooms').tBodies[0];
+for (const r of rooms) {
+  const tr = r.row = document.createElement('tr');
+  tr.innerHTML = '<td></td><td><button></button></td><td></td>';
+  tr.cells[0].textContent = r.number;
+  tr.cells[1].firstChild.textContent = r.name;
+  tr.cells[2].textContent = r.area.toFixed(2);
+  tr.cells[1].firstChild.onclick = () => select(sel === r ? null : r);
+  tr.onpointerenter = ev => { if (ev.pointerType === 'mouse') glow(r); };
+  tr.onpointerleave = () => glow(null);
+  tbody.append(tr);
+}
+$('total').textContent = M.net_area.toFixed(2);
+$('checked').textContent = `Checked when the site was built: these areas were measured again from the model's 3D room shapes, and they match the floor plan the model came from to 0.01 m². The IFC file passes IfcOpenShell's validation.`;
+const kb = n => n < 1024 ? `${n} bytes` : `${(n / 1024).toFixed(n < 10240 ? 1 : 0)} KB`;
+$('ifcmeta').textContent = `IFC4 building model · ${kb(M.bytes)} · ${all.length} elements`;
+$('csvmeta').textContent = `Room schedule · ${kb(M.csv_bytes)} · ${rooms.length} rooms`;
+
+// --- Tabs
+const TABS = ['elements', 'rooms', 'files'];
+const current = () => TABS.find(n => $('tab-' + n).getAttribute('aria-selected') === 'true');
+function setTab(name, focus = false) {
+  for (const n of TABS) {
+    const tab = $('tab-' + n), on = n === name;
+    tab.setAttribute('aria-selected', on); tab.tabIndex = on ? 0 : -1;
+    $('pane-' + n).hidden = !on;
+    if (on && focus) tab.focus();
+  }
+}
+for (const n of TABS) {
+  const tab = $('tab-' + n);
+  tab.onclick = () => setTab(n);
+  tab.onkeydown = e => {
+    const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key], i = TABS.indexOf(n);
+    if (k) { e.preventDefault(); setTab(TABS[(i + k + TABS.length) % TABS.length], true); }
+    if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); setTab(TABS[e.key === 'Home' ? 0 : TABS.length - 1], true); }
+  };
+}
+
+// --- View buttons
+function setView(v) {
+  view = v;
+  $('v3d').setAttribute('aria-pressed', v === '3d'); $('v2d').setAttribute('aria-pressed', v === '2d');
+  canvas.hidden = v !== '3d'; plan.toggleAttribute('hidden', v !== '2d'); $('cut').hidden = v !== '3d';   // an svg element has no .hidden property
+  tagSvg.style.display = 'none'; $('tip').hidden = true; hover = null;
+  legend();
+  if (v === '2d') layoutPlan(); else draw();
+}
+function setCut(on) {
+  cutOn = on;
+  $('cut').setAttribute('aria-pressed', on);
+  legend();
+  fly(on ? TOP : HOME, 1100, on ? CUT : 3.2);
+}
+$('v3d').onclick = () => setView('3d');
+$('v2d').onclick = () => setView('2d');
+$('cut').onclick = () => setCut(!cutOn);
+$('reset').onclick = () => { if (view === '2d') { vb = { ...VB }; layoutPlan(); } else fly(cutOn ? TOP : HOME, 800); };
+addEventListener('keydown', e => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.getAttribute?.('role') === 'tab';
+  if (e.key === 'Escape' && sel) select(null);
+  if (typing || !sel || !/^Arrow(Left|Right)$/.test(e.key) || e.target === canvas) return;
+  const same = data.order[sel.cls], i = same.indexOf(sel.id), d = e.key === 'ArrowLeft' ? -1 : 1;
+  select(els[same[(i + d + same.length) % same.length]]);
+});
+
+// --- 3D pointer: hover shows the name, a click picks the element
+const ray = new THREE.Raycaster(), at = new THREE.Vector2();
+function under(e) {
+  const r = canvas.getBoundingClientRect();
+  at.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2);
+  ray.setFromCamera(at, camera);
+  for (const hit of ray.intersectObjects(pickable, false)) {
+    if (hit.point.y > clip.constant + 1e-3) continue;          // cut away
+    return owner(hit.object);
+  }
+  return null;
+}
+let down = null;
+canvas.addEventListener('pointerdown', e => { down = e.isPrimary ? [e.clientX, e.clientY] : null; $('tip').hidden = true; });
+canvas.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+  down = null;
+  pickFromView(under(e));
+});
+canvas.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || e.buttons) return;
+  const el = under(e); glow(el); tipAt(e, el);
+});
+canvas.addEventListener('pointerleave', () => { glow(null); $('tip').hidden = true; });
+
+// --- Size and theme
+let wide = 0, high = 0;
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  if (!w || !h || (w === wide && h === high)) return false;
+  wide = w; high = h;
+  renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+  return true;
+}
+new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+resize();
+{ const f = frame(HOME); controls.target.copy(f.target); camera.position.copy(f.target).addScaledVector(f.dir, f.far); }
+new ResizeObserver(() => { if (resize()) fly(null, 0); if (view === '2d') layoutPlan(); }).observe(stage);
+document.fonts.ready.then(() => { if (view === '2d') layoutPlan(); });
+info(); paint(); legend();
+for (const id of ['v3d', 'v2d', 'cut', 'reset']) $(id).disabled = false;
+$('msg').remove();
+// Links can open a view or a panel: #plan, #cut, #rooms, #files
+const start = location.hash.slice(1);
+if (start === 'plan') setView('2d');
+if (start === 'cut') setCut(true);
+if (start === 'rooms' || start === 'files') setTab(start);
+draw();
+window.viewer = { els, select, setView, setCut, setTab, camera, look: (x, y, z) => fly(new THREE.Vector3(x, y, z), 0), get moving() { return !!flight; }, get view() { return view; } };
+</script>
+<script>
+// If the browser has no WebGL or a file cannot load, say so
+addEventListener('unhandledrejection', fail); addEventListener('error', fail, true);
+function fail() { const m = document.getElementById('msg'); if (m) m.textContent = 'The 3D view could not start. It needs WebGL, and the page must be opened from the website.'; }
+</script>
+</body>
+</html>

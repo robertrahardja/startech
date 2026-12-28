@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Force study: carton pusher</title>
+<meta name="description" content="A force study of a made-up carton pusher. A crank and connecting rod push one carton per turn; the motor torque over one turn is simulated for five carton weights, played back in 3D next to a chart, and checked by hand. Sample data.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/assets/startech-mark.svg">
+<script src="/demos/theme-sync.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#07070c;--ink:#f2f3f6;--dim:#a3a8b4;--line:#262633;--hot:#6d86ff;--on:#07070c;--card:#16161f;--gold:#d4a853;--row:#1b1b26}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f1fa;--ink:#17142f;--dim:#575272;--line:#d6d1ea;--hot:#3557ea;--on:#ffffff;--card:#ffffff;--gold:#8a6211;--row:#e9e5f6}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr) 340px;overflow:hidden}
+header{padding:18px 24px 0}
+.title{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+h1{font-size:clamp(22px,3vw,34px);line-height:1.1;font-weight:600;margin:0}
+.badge{flex:none;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+header p{margin:6px 0 0;color:var(--dim);max-width:880px}.short{display:none}
+#stage{position:relative;grid-column:1;overflow:hidden}
+canvas{display:block;position:absolute;inset:0;touch-action:none;cursor:grab;outline-offset:-3px}
+canvas:active{cursor:grabbing}
+#msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--dim);padding:24px;pointer-events:none}
+#readout{position:absolute;left:24px;top:12px;display:flex;flex-direction:column;gap:0;pointer-events:none;font-variant-numeric:tabular-nums;line-height:1.35}
+#readout .deg{font-size:26px;font-weight:600;line-height:1.15}
+#readout span{color:var(--dim);font-size:14px}#readout b{color:var(--ink);font-weight:600}
+#tag{position:absolute;left:0;top:0;pointer-events:none;transform:translate(-50%,calc(-100% - 12px));background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:2px 9px;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 2px 10px rgb(0 0 0/.18)}
+#tag::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:inherit;border:inherit;border-width:0 1px 1px 0;transform:translateX(-50%) rotate(45deg)}
+#tag.hot{background:var(--hot);border-color:var(--hot);color:var(--on)}
+#bar{grid-column:1;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:10px 24px 8px}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}button:disabled:hover{border-color:var(--line)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.main{background:var(--hot);border-color:var(--hot);color:var(--on);font-weight:600}
+.main:hover{border-color:var(--hot);filter:brightness(1.08)}.main:disabled:hover{border-color:var(--hot);filter:none}
+#play{min-width:104px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#play svg{width:14px;height:14px;fill:currentColor}
+#reset{display:inline-flex;align-items:center;gap:8px}#reset svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+input[type=range]{flex:1 1 140px;max-width:340px;height:44px;margin:0;accent-color:var(--hot);cursor:pointer}
+#plot{grid-column:1;padding:0 24px 12px;display:flex;flex-direction:column}
+.plothead{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:2px}
+h2{font-size:17px;line-height:1.25;font-weight:600;margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;gap:2px}
+.seg button{border:0;border-radius:6px;min-height:40px;padding:0 14px;color:var(--dim);font-weight:500;white-space:nowrap}
+.seg button:hover{color:var(--ink);background:var(--row)}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--bg);font-weight:600}
+#chart{height:clamp(180px,30vh,280px);color:var(--ink);font-size:13px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;touch-action:none}
+#chart svg:focus-visible{outline-offset:-2px}
+aside{grid-column:2;grid-row:1/5;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:16px;overflow:auto;padding:18px 20px 20px}
+.loads .seg{display:flex;margin-top:8px}.loads .seg button{flex:1;padding:0 4px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px;font-variant-numeric:tabular-nums}
+dt{color:var(--dim)}dd{margin:0;font-weight:600;text-align:right;white-space:nowrap}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:14px 16px}
+.card h2{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.card h2 svg{width:18px;height:18px;flex:none;stroke:var(--gold);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sum{margin:0 0 10px;padding:0;list-style:none;font-size:14px;font-variant-numeric:tabular-nums;display:grid;gap:4px}
+.sum li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+.sum small{grid-column:1/3;color:var(--dim);font-size:13px;line-height:1.35}
+.sum .tot{border-top:1px solid var(--line);padding-top:4px;font-weight:600}.sum .tot small{font-weight:400}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.vs div{border-radius:8px;background:var(--row);padding:6px 10px;display:flex;flex-direction:column}
+.vs span{font-size:13px;color:var(--dim)}.vs b{font-size:19px;font-variant-numeric:tabular-nums}
+.card p{margin:0 0 8px;font-size:14px;color:var(--dim);line-height:1.45}.card p:last-child{margin:0}
+.ok{color:var(--ink);font-weight:600}.why{font-size:13px!important}
+.note{margin:0;font-size:14px;line-height:1.45;padding-left:12px;border-left:3px solid var(--gold)}
+.small{margin:0;font-size:13px;color:var(--dim);line-height:1.45}
+#peak .s{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-height:760px) and (min-width:721px){header{padding-top:12px}header p{margin-top:3px}#bar{padding:6px 24px 4px}#chart{height:clamp(160px,27vh,220px)}aside{gap:12px;padding-top:14px}.card{padding:12px 14px}}
+@media(max-width:720px){
+body{grid-template:auto minmax(150px,1fr) auto auto auto/minmax(0,1fr)}
+header{padding:10px 16px 0}.title{gap:4px 10px}h1{font-size:19px}.badge{font-size:11px;padding:0 8px}header p{font-size:13px;margin-top:2px;line-height:1.4}.long{display:none}.short{display:inline}
+#readout{left:16px;top:4px;flex-direction:row;flex-wrap:wrap;gap:0 10px;align-items:baseline}#readout .deg{font-size:15px;order:-1}#readout span{font-size:13px}#readout .cap{display:none}
+#bar{padding:6px 16px 4px;gap:8px;flex-wrap:nowrap}#bar button{padding:0 12px}#play{min-width:92px}.wide{display:none}
+input[type=range]{flex:1 1 60px;max-width:none}
+#plot{padding:0 12px 6px 8px}.plothead{padding-left:8px;flex-wrap:nowrap}h2{font-size:15px}.seg button{min-height:38px;padding:0 10px;font-size:14px}#reset{padding:0;width:44px;justify-content:center}
+#chart{height:150px;font-size:12px}
+aside{grid-column:1;grid-row:5;border-left:0;border-top:1px solid var(--line);height:min(31vh,280px);height:min(31svh,280px);padding:12px 16px 16px;gap:12px}
+}
+@media(max-width:720px) and (max-height:700px){#chart{height:130px}aside{height:min(28vh,240px);height:min(28svh,240px)}}
+@media(max-width:720px) and (max-height:700px){body{grid-template-rows:auto minmax(110px,1fr) auto auto auto}}
+@media(max-width:360px){#peak .l{display:none}#peak .s{display:inline}header p{display:none}h1{font-size:17px}.seg button{padding:0 8px;font-size:13px}#bar{gap:6px}#play{min-width:84px}}
+</style>
+<script type="importmap">{"imports":{"three":"/demos/vendor/three/build/three.module.js","three/addons/":"/demos/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+<div class="title"><h1>Carton pusher: force study</h1><span class="badge">Sample data</span></div>
+<p><span class="long">A made-up pusher for Tarrow &amp; Lune Foods, simulated over one turn of the crank. Play it, or move along the chart.</span><span class="short">Made-up pusher, simulated over one turn of the crank.</span></p>
+</header>
+<main id="stage">
+<div id="msg" role="status">Loading the 3D model…</div>
+<div id="readout" aria-hidden="true"><span class="cap">Crank angle</span><span class="deg"><b id="r-deg">0°</b></span><span>Torque <b id="r-torque"></b></span><span>Rod force <b id="r-rod"></b></span></div>
+<div id="tag" hidden></div>
+</main>
+<div id="bar">
+<button id="play" class="main" disabled aria-label="Play the turn"><svg viewBox="0 0 14 14" aria-hidden="true"><path id="play-icon" d="M2 1l11 6-11 6z"/></svg><span id="play-text">Play</span></button>
+<button id="peak" disabled><span class="l">Go to peak</span><span class="s">Peak</span></button>
+<input id="angle" type="range" min="0" max="359" step="1" value="0" aria-label="Crank angle" disabled>
+<button id="reset" disabled aria-label="Reset the 3D view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg><span class="wide">Reset view</span></button>
+</div>
+<section id="plot" aria-labelledby="plottitle">
+<div class="plothead"><h2 id="plottitle"><span class="long">Torque at the crank over one turn</span><span class="short">Torque, one turn</span></h2>
+<div class="seg" role="radiogroup" aria-label="The chart shows" id="series">
+<button role="radio" aria-checked="true" data-series="torque">Torque</button>
+<button role="radio" aria-checked="false" data-series="rodN" tabindex="-1">Rod force</button>
+</div></div>
+<div id="chart"></div>
+</section>
+<aside>
+<section class="loads" aria-labelledby="loadtitle">
+<h2 id="loadtitle">Carton weight</h2>
+<div class="seg" role="radiogroup" aria-labelledby="loadtitle" id="loads"></div>
+</section>
+<dl id="figures" aria-live="polite">
+<dt>Peak torque</dt><dd id="f-peak"></dd>
+<dt>Average torque</dt><dd id="f-mean"></dd>
+<dt>Peak rod force</dt><dd id="f-rod"></dd>
+<dt>Peak power</dt><dd id="f-power"></dd>
+</dl>
+<p class="note">The figures explain how the design behaves. They are not a safety check; on a real job your engineer confirms them.</p>
+<section class="card" aria-labelledby="handtitle">
+<h2 id="handtitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Checked by hand</h2>
+<ul class="sum" id="sum"></ul>
+<div class="vs"><div><span>By hand</span><b id="h-hand"></b></div><div><span>Simulated</span><b id="h-sim"></b></div></div>
+<p><span id="h-gap" class="ok"></span> <span id="h-curve"></span></p>
+<p class="why">Why check: a simulator can be wrong without looking wrong. On an earlier model, soft friction settings gave an average 65% too low, and only a hand sum caught it.</p>
+</section>
+<p class="small" id="assume"></p>
+</aside>
+<p class="sr" id="status" aria-live="polite"></p>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { forceChart } from './chart.js';
+
+const $ = id => document.getElementById(id);
+const stage = $('stage'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+const css = name => { const s = document.createElement('i'); s.style.color = `var(${name})`; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return new THREE.Color().setStyle(c); };
+const num = (v, d) => v.toFixed(d).replace('-', '−');
+
+// --- Scene
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.NeutralToneMapping;
+stage.prepend(renderer.domElement);
+const canvas = renderer.domElement;
+canvas.tabIndex = 0;
+canvas.setAttribute('role', 'img');
+canvas.setAttribute('aria-label', '3D view of the carton pusher at the chosen crank angle. Drag to turn the view. The chart and the figures give the same information as text.');
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const sun = new THREE.DirectionalLight(0xffffff, 1.5);
+const camera = new THREE.PerspectiveCamera(26, 1, 10, 20000);
+camera.add(sun); sun.position.set(-1, 2, 1.5); scene.add(camera);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = !calm.matches;
+controls.addEventListener('change', draw);
+controls.addEventListener('start', () => { flight = null; });
+
+// --- Model and recorded runs, both from the site
+const [gltf, data] = await Promise.all([
+  new GLTFLoader().loadAsync('mechanism.glb'),
+  fetch('runs.json').then(r => { if (!r.ok) throw new Error('runs.json: ' + r.status); return r.json(); }),
+]);
+const M = data.machine, RUNS = data.runs, R = M.crankMm;
+const root = gltf.scene.getObjectByName('assembly');
+root.scale.setScalar(1);                 // work in millimetres, CAD Z up inside the root
+scene.add(root);
+const G = Object.fromEntries(['frame', 'crank', 'rod', 'slider', 'carton'].map(n => [n, root.getObjectByName(n)]));
+const meshes = [];
+root.traverse(o => {
+  if (o.isMesh) { o.material.polygonOffset = true; o.material.polygonOffsetFactor = 1; o.material.polygonOffsetUnits = 1; meshes.push(o); }
+});
+const edges = []; root.traverse(o => { if (o.isLineSegments) edges.push(o); });
+// The next carton waits at the start while the pushed one fades away
+const next = G.carton.clone(true);
+next.traverse(o => { if (o.material) o.material = o.material.clone(); });
+root.add(next);
+next.position.set(...M.carton0Mm);
+let arcAt = -1;
+const glowing = [G.crank, G.rod].flatMap(g => { const a = []; g.traverse(o => { if (o.isMesh) a.push(o.material); }); return a; });
+
+// The crank's dial: a ring under the crank pin, with ticks every 90° and the peak marked
+const dial = new THREE.Group(); dial.position.z = 25.5; root.add(dial);
+const ringMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: .55, side: THREE.DoubleSide, depthWrite: false });
+dial.add(new THREE.Mesh(new THREE.RingGeometry(186, 189, 160), ringMat));
+const polar = deg => (deg + 180) * Math.PI / 180;        // crank angle -> direction of the pin, CAD XY
+for (const d of [0, 90, 180, 270]) dial.add(new THREE.Mesh(new THREE.RingGeometry(180, 196, 2, 1, polar(d) - .006, .012), ringMat));
+const peakMat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, depthWrite: false, transparent: true });
+const peakArc = new THREE.Mesh(new THREE.RingGeometry(176, 200, 12, 1, 0, 1), peakMat);
+dial.add(peakArc);
+
+// --- State
+let load = RUNS.length - 1, series = 'torque', f = 0, playing = false, hoverPaused = false, asked = false, last = 0, flight = null;
+const run = () => RUNS[load];
+const peakOf = (r, key) => key === 'torque' ? r.peakDeg : r[key].slice(0, 360).reduce((k, v, i, a) => Math.abs(v) > Math.abs(a[k]) ? i : k, 0);
+const at = (arr, x) => { const i = Math.floor(x), t = x - i; return arr[i] + (arr[Math.min(i + 1, 360)] - arr[i]) * t; };
+const wrapGap = (a, b) => { const d = Math.abs(a - b) % 360; return Math.min(d, 360 - d); };
+const SPEED = M.rpm * 6 / 2 / 1000;       // degrees per millisecond, played at half speed
+
+// --- Posing the mechanism from the recorded run
+function fade(group, o) {
+  group.visible = o > .01;
+  group.traverse(m => { if (m.material) { const t = o < .999; if (m.material.transparent !== t) { m.material.transparent = t; m.material.depthWrite = !t; m.material.needsUpdate = true; } m.material.opacity = o; } });
+}
+const v3 = new THREE.Vector3();
+function pose() {
+  const r = run(), a = f * Math.PI / 180;
+  G.crank.rotation.set(0, 0, a);
+  G.rod.position.set(-R * Math.cos(a), -R * Math.sin(a), 0);
+  G.rod.rotation.set(0, 0, at(r.rodDeg, f) * Math.PI / 180);
+  G.slider.position.x = at(r.slider, f);
+  G.carton.position.x = at(r.carton, f);
+  // pushed carton fades out on the way back; the next one fades in at the start
+  fade(G.carton, f < 290 ? 1 : f < 335 ? (335 - f) / 45 : 0);
+  fade(next, f < 335 ? 0 : Math.min((f - 335) / 22, 1));
+  // the moment of the peak: crank and rod glow, the tag names the peak
+  const p = peakOf(r, series), near = wrapGap(f, p), k = Math.max(0, 1 - near / 6);
+  for (const m of glowing) { m.emissive.copy(hot); m.emissiveIntensity = .45 * k; }
+  if (p !== arcAt) { arcAt = p; peakArc.geometry.dispose(); peakArc.geometry = new THREE.RingGeometry(176, 200, 6, 1, polar(p) - .045, .09); }
+  const val = r[series][p], tag = $('tag');
+  tag.classList.toggle('hot', near <= 3);
+  tag.textContent = near > 3 ? `${series === 'rodN' && p <= 3 ? 'Pick-up' : 'Peak'} at ${p}°` : series === 'torque' ? `Peak torque: ${num(val, 1)} N·m` : p <= 3 ? `Pick-up: ${num(Math.abs(val), 0)} N in the rod` : `Peak rod force: ${num(Math.abs(val), 0)} N`;
+  const pa = near <= 3 ? a : p * Math.PI / 180, rad = near <= 3 ? R : 200;
+  v3.set(-rad * Math.cos(pa), -rad * Math.sin(pa), near <= 3 ? 70 : 26);
+  root.localToWorld(v3).project(camera);
+  const w = stage.clientWidth, h = stage.clientHeight;
+  tag.style.left = `${Math.min(Math.max((v3.x + 1) / 2 * w, 80), w - 80)}px`;
+  tag.style.top = `${(1 - v3.y) / 2 * h}px`;
+  tag.hidden = false;
+  // readout
+  const deg = Math.round(f) % 360, rod = r.rodN[deg];
+  $('r-deg').textContent = `${deg}°`;
+  $('r-torque').textContent = `${num(r.torque[deg], 1)} N·m`;
+  $('r-rod').textContent = `${num(Math.abs(rod), 0)} N ${rod > 0.5 ? 'push' : rod < -0.5 ? 'pull' : ''}`.trim();
+}
+const describe = () => { const r = run(), d = Math.round(f) % 360, rod = r.rodN[d]; return `Crank at ${d}°: torque ${num(r.torque[d], 1)} newton metres, rod force ${num(Math.abs(rod), 0)} newtons${rod > 0.5 ? ' pushing' : rod < -0.5 ? ' pulling' : ''}.`; };
+
+// --- Camera: fit the whole machine from a direction
+const box = new THREE.Box3();
+function bounds() {
+  box.makeEmpty();
+  for (const deg of [0, 180]) { const keep = f; f = deg; pose(); root.updateMatrixWorld(true); box.expandByObject(root); f = keep; }
+  pose(); root.updateMatrixWorld(true);
+}
+const HOME = new THREE.Vector3(-.14, .48, 1);
+function frame(dir) {
+  const z = dir.clone().normalize(), x = new THREE.Vector3(0, 1, 0).cross(z).normalize(), y = z.clone().cross(x);
+  const pts = [];
+  for (let i = 0; i < 8; i++) { const v = new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z); pts.push([v.dot(x), v.dot(y), v.dot(z)]); }
+  const mid = k => (Math.min(...pts.map(q => q[k])) + Math.max(...pts.map(q => q[k]))) / 2, c = [mid(0), mid(1), mid(2)];
+  const narrow = stage.clientWidth < 600, ty = Math.tan(camera.fov * Math.PI / 360) / (narrow ? 1.04 : 1.06), tx = ty * camera.aspect;
+  const far = Math.max(...pts.map(q => q[2] - c[2] + Math.max(Math.abs(q[0] - c[0]) / tx, Math.abs(q[1] - c[1]) / ty)));
+  for (let n = 0; n < 4; n++) for (const k of [0, 1]) {
+    const seen = pts.map(q => (q[k] - c[k]) / (far - q[2] + c[2]));
+    c[k] += (Math.min(...seen) + Math.max(...seen)) / 2 * far;
+  }
+  // on a phone the readout is a line across the top: keep the model below it
+  const target = new THREE.Vector3().addScaledVector(x, c[0]).addScaledVector(y, c[1] + (narrow ? .1 : 0) * far * ty).addScaledVector(z, c[2]);
+  return { target, dir: z, far };
+}
+function fly(dir, ms = 900) {
+  const off = camera.position.clone().sub(controls.target);
+  flight = { a: { target: controls.target.clone(), dir: off.clone().normalize(), far: off.length() }, b: frame(dir ?? off), start: performance.now(), ms: calm.matches ? 0 : ms };
+  draw();
+}
+const ease = k => k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2;
+
+// --- Drawing, only when something changed
+function draw() { if (!asked) { asked = true; requestAnimationFrame(tick); } }
+function tick(time) {
+  asked = false;
+  const dt = Math.min(time - last, 50); last = time;
+  if (flight) {
+    const fl = flight, k = fl.ms ? Math.min(Math.max((time - fl.start) / fl.ms, 0), 1) : 1, e = ease(k);
+    controls.target.lerpVectors(fl.a.target, fl.b.target, e);
+    const dir = fl.a.dir.clone().lerp(fl.b.dir, e).normalize();
+    camera.position.copy(controls.target).addScaledVector(dir, fl.a.far + (fl.b.far - fl.a.far) * e);
+    if (k === 1) flight = null; else draw();
+  }
+  if (playing) { f = (f + dt * SPEED) % 360; sync(false); draw(); }
+  controls.update();
+  pose();
+  renderer.render(scene, camera);
+}
+// Angle changed: slider, chart cursor and (when asked) the spoken status
+function sync(announce) {
+  const d = Math.round(f) % 360;
+  $('angle').value = d;
+  $('angle').setAttribute('aria-valuetext', describe());
+  chart.cursor(d);
+  if (announce) $('status').textContent = describe();
+}
+function setPlaying(on) {
+  playing = on; hoverPaused = false;
+  $('play-text').textContent = on ? 'Pause' : 'Play';
+  $('play').setAttribute('aria-label', on ? 'Pause' : 'Play the turn');
+  $('play-icon').setAttribute('d', on ? 'M2 1h3.5v12H2zM8.5 1H12v12H8.5z' : 'M2 1l11 6-11 6z');
+  last = performance.now();
+  if (!on) sync(true);
+  draw();
+}
+function goTo(deg, announce = true) { f = ((deg % 360) + 360) % 360; sync(announce); draw(); }
+
+// --- Chart (TanStack Charts, bundled in chart.js)
+const chart = forceChart($('chart'), {
+  runs: RUNS,
+  onScrub: (deg, source) => {
+    if (playing) { setPlaying(false); hoverPaused = source === 'pointer'; }
+    f = deg % 360; $('angle').value = Math.round(f) % 360; draw();
+  },
+  onLeave: () => { if (hoverPaused) setPlaying(true); },
+});
+chart.set({ load });
+
+// --- Figures and the hand check for the chosen carton weight
+function figures() {
+  const r = run(), g = M.g;
+  $('f-peak').textContent = `${num(r.peakNm, 1)} N·m at ${r.peakDeg}°`;
+  $('f-mean').textContent = `${num(r.meanNm, 2)} N·m`;
+  const rp = peakOf(r, 'rodN');
+  $('f-rod').textContent = `${num(r.peakRodN, 0)} N ${rp <= 3 ? 'at pick-up' : `at ${rp}°`}`;
+  $('f-power').textContent = `${num(r.peakW, 0)} W`;
+  const stroke = M.strokeMm / 1000, rail = M.railN * 2 * stroke, carton = M.mu * r.cartonKg * g * stroke;
+  $('sum').innerHTML = '';
+  const line = (what, value, how, cls) => {
+    const li = document.createElement('li'); if (cls) li.className = cls;
+    const a = document.createElement('span'), b = document.createElement('span'); a.textContent = what; b.textContent = value; li.append(a, b);
+    if (how) { const s = document.createElement('small'); s.textContent = how; li.append(s); }
+    $('sum').append(li);
+  };
+  line('Rail friction', `${num(rail, 2)} J`, `${M.railN} N × ${num(2 * stroke, 1)} m, out and back`);
+  line('Carton friction', `${num(carton, 2)} J`, `${M.mu} × ${r.cartonKg} kg × ${g} m/s² × ${num(stroke, 1)} m, out only`);
+  line('Work per turn', `${num(rail + carton, 2)} J`, null, 'tot');
+  line('Average torque', `${num(r.handNm, 3)} N·m`, `${num(rail + carton, 2)} J ÷ 2π. Gravity does no work: everything moves level.`, 'tot');
+  $('h-hand').textContent = `${num(r.handNm, 3)} N·m`;
+  $('h-sim').textContent = `${num(r.meanNm, 3)} N·m`;
+  const gap = Math.abs(r.meanNm / r.handNm - 1) * 100;
+  $('h-gap').textContent = gap < 0.01 ? 'Within 0.01%.' : `${num(gap, 2)}% apart.`;
+  $('h-curve').textContent = `The whole curve also matches push force × lever arm, degree by degree, to ${num(r.curveOffNm, 2)} N·m.`;
+  $('assume').textContent = `Assumed: the motor holds ${M.rpm} turns a minute; carton friction ${M.mu} of its weight on the steel deck; rail friction ${M.railN} N; bearing and gearbox losses left out. The rod's short spike as the plate picks up the carton depends on how stiff the plate face is, which is estimated. Simulated in MuJoCo; played at half speed.`;
+}
+
+// --- Radio groups: carton weight and chart series
+function radios(group, pick) {
+  const items = [...group.querySelectorAll('[role=radio]')];
+  const choose = (b, focus) => { for (const x of items) { const on = x === b; x.setAttribute('aria-checked', on); x.tabIndex = on ? 0 : -1; } if (focus) b.focus(); pick(b); };
+  for (const b of items) {
+    b.onclick = () => choose(b);
+    b.onkeydown = e => {
+      const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], i = items.indexOf(b);
+      if (k) { e.preventDefault(); choose(items[(i + k + items.length) % items.length], true); }
+      if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); choose(items[e.key === 'Home' ? 0 : items.length - 1], true); }
+    };
+  }
+}
+$('loads').innerHTML = RUNS.map((r, i) => `<button role="radio" aria-checked="${i === load}" tabindex="${i === load ? 0 : -1}" data-i="${i}" aria-label="${r.cartonKg} kilograms">${r.cartonKg} kg</button>`).join('');
+radios($('loads'), b => { load = +b.dataset.i; chart.set({ load }); figures(); sync(false); $('status').textContent = `Carton ${run().cartonKg} kg: peak torque ${num(run().peakNm, 1)} newton metres at ${run().peakDeg}°.`; draw(); });
+radios($('series'), b => {
+  series = b.dataset.series; chart.set({ series });
+  $('plottitle').innerHTML = series === 'torque' ? '<span class="long">Torque at the crank over one turn</span><span class="short">Torque, one turn</span>' : '<span class="long">Force in the connecting rod over one turn</span><span class="short">Rod force, one turn</span>';
+  sync(false); draw();
+});
+
+// --- Controls
+$('play').onclick = () => setPlaying(!playing);
+$('peak').onclick = () => { setPlaying(false); goTo(peakOf(run(), series)); };
+$('angle').oninput = e => { if (playing) setPlaying(false); goTo(+e.target.value, false); };
+$('angle').onchange = () => { $('status').textContent = describe(); };
+$('reset').onclick = () => fly(HOME);
+addEventListener('keydown', e => {
+  if (e.key === ' ' && e.target === canvas) { e.preventDefault(); setPlaying(!playing); }
+});
+
+// --- Size and theme
+let wide = 0, high = 0, hot = css('--hot');
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  if (!w || !h || (w === wide && h === high)) return false;
+  wide = w; high = h;
+  renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+  return true;
+}
+function theme() {
+  const dark = css('--bg').getHSL({}).l < .3;
+  hot = css('--hot');
+  for (const e of edges) e.material.color.set(dark ? 0x9aa1ab : 0x24272c);
+  ringMat.color.copy(css('--dim')); peakMat.color.copy(hot);
+  scene.environmentIntensity = dark ? .9 : .8; draw();
+}
+theme();
+new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', theme);
+resize();
+bounds();
+{ const fr = frame(HOME); controls.target.copy(fr.target); camera.position.copy(fr.target).addScaledVector(fr.dir, fr.far); }
+new ResizeObserver(() => { if (resize()) fly(null, 0); }).observe(stage);
+figures();
+goTo(run().peakDeg, false);              // open on the moment of the peak, paused
+for (const id of ['play', 'peak', 'angle', 'reset']) $(id).disabled = false;
+$('msg').remove();
+draw();
+window.viewer = { runs: RUNS, chart, get angle() { return f; }, get playing() { return playing; }, get load() { return load; }, get series() { return series; }, setPlaying, goTo, get moving() { return !!flight; } };
+</script>
+<script>
+// If the browser has no WebGL or a file cannot load, say so
+addEventListener('unhandledrejection', fail); addEventListener('error', fail, true);
+function fail() { const m = document.getElementById('msg'); if (m) m.textContent = 'The 3D view could not start. It needs WebGL, and the page must be opened from the website.'; }
+</script>
+</body>
+</html>

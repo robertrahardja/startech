@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drawings and files for your workshop: VCW-BR-2041 bracket</title>
+<meta name="description" content="The files a metal shop gets for one made-up bent bracket: a dimensioned A3 drawing, a DXF flat pattern for the laser cutter, and STEP and STL 3D models. Zoom the drawing, fold and unfold the part in 3D, and click a dimension to find it on the part. Sample data.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/assets/startech-mark.svg">
+<script src="/demos/theme-sync.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#07070c;--ink:#f2f3f6;--dim:#a3a8b4;--line:#262633;--hot:#6d86ff;--on:#07070c;--card:#16161f;--gold:#d4a853;--row:#1b1b26;--paper:#11111a;--pen:#dde0e8;--edge:#33334a}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f1fa;--ink:#17142f;--dim:#575272;--line:#d6d1ea;--hot:#3557ea;--on:#ffffff;--card:#ffffff;--gold:#8a6211;--row:#e9e5f6;--paper:#ffffff;--pen:#1a1830;--edge:#cfc9e6}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;display:grid;grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr) 340px;overflow:hidden}
+header{grid-column:1;padding:16px 24px 0}
+.title{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+h1{font-size:clamp(22px,2.6vw,30px);line-height:1.1;font-weight:600;margin:0}
+.badge{flex:none;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+header p{margin:6px 0 0;color:var(--dim);max-width:720px}.short{display:none}
+button,.button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+button:hover,.button:hover{border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}button:disabled:hover{border-color:var(--line)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.main{background:var(--hot);border-color:var(--hot);color:var(--on);font-weight:600}
+.main:hover{border-color:var(--hot);filter:brightness(1.08)}
+[role=tablist]{grid-column:1;display:flex;gap:4px;padding:8px 24px 0;border-bottom:1px solid var(--line)}
+[role=tab]{border:0;border-bottom:2px solid transparent;border-radius:6px 6px 0 0;margin-bottom:-1px;min-height:44px;padding:0 14px;color:var(--dim);font-weight:500}
+[role=tab]:hover{color:var(--ink)}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--hot)}
+[role=tab]:focus-visible{outline-offset:-3px}
+#stage{grid-column:1;position:relative;overflow:hidden}
+[role=tabpanel]{position:absolute;inset:0}
+#paper{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;outline-offset:-3px}
+#paper.drag{cursor:grabbing}
+#msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--dim);padding:24px;pointer-events:none}
+/* The drawing sheet. Line widths are paper widths (mm), never thinner than a screen pixel or so. */
+.sheet{display:block;width:100%;height:100%;--u:.5;user-select:none;-webkit-user-select:none}
+.sheet .paper{fill:var(--paper)}
+.sheet path{fill:none;stroke:var(--pen);stroke-linecap:round;stroke-width:max(.25px,calc(var(--u)*.9px))}
+.sheet .vis{stroke-width:max(.5px,calc(var(--u)*1.5px))}
+.sheet .frame{stroke-width:max(.7px,calc(var(--u)*1.6px))}
+.sheet .thick{stroke-width:max(.5px,calc(var(--u)*1.3px))}
+.sheet .trim{stroke:var(--edge);stroke-width:max(.1px,calc(var(--u)*1px))}
+.sheet .thinsym{stroke-width:max(.35px,calc(var(--u)*1px))}
+.sheet .tan,.sheet .ctr{stroke-width:max(.18px,calc(var(--u)*.75px))}
+.sheet .tan{opacity:.75}
+.sheet .hid{stroke-dasharray:3 1.2;stroke-linecap:butt}
+.sheet .ctr{stroke-dasharray:7 1.2 .6 1.2;stroke-linecap:butt}
+.sheet .bend{stroke-dasharray:12 1.2 .6 1.2 .6 1.2;stroke-linecap:butt}
+.sheet text{fill:var(--pen);font-kerning:none;text-rendering:geometricPrecision}
+.sheet .dia{stroke:var(--pen)}
+.sheet .lab2,.sheet .tbl{opacity:.75}
+.sheet .dim{cursor:pointer}
+.sheet .dim .arrow{fill:var(--pen);stroke:none}
+.sheet .dim .hit{fill:transparent;stroke:none;pointer-events:all}
+.sheet .dim .hitl{stroke:transparent;stroke-width:max(2.2px,calc(var(--u)*16px));pointer-events:stroke}
+.sheet .dim:focus{outline:none}
+.sheet .dim:hover path:not(.hitl),.sheet .dim.rel path:not(.hitl),.sheet .dim.on path:not(.hitl),.sheet .dim:hover .dia,.sheet .dim.rel .dia,.sheet .dim.on .dia{stroke:var(--hot)}
+.sheet .dim:hover text,.sheet .dim.rel text,.sheet .dim.on text,.sheet .dim:hover .arrow,.sheet .dim.rel .arrow,.sheet .dim.on .arrow{fill:var(--hot)}
+.sheet .dim.rel{opacity:.7}
+.sheet .dim.on path:not(.hitl,.arrow){stroke-width:max(.4px,calc(var(--u)*1.6px))}
+.sheet .dim.on .hit{fill:color-mix(in srgb,var(--hot) 16%,transparent)}
+.sheet .dim:focus-visible .hit{stroke:var(--hot);stroke-width:max(.3px,calc(var(--u)*2px))}
+#view3d{position:absolute;inset:0}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-3px}
+canvas:active{cursor:grabbing}
+#cap{position:absolute;left:16px;bottom:12px;right:16px;margin:0;color:var(--dim);font-size:14px;pointer-events:none}
+#pane-files{overflow:auto;padding:20px 24px}
+#files{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.file{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:4px 14px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.ft{grid-row:1/3;width:52px;height:52px;border-radius:8px;display:grid;place-content:center;font-size:13px;font-weight:700;letter-spacing:.04em;background:var(--row);color:var(--ink)}
+.file h3{margin:0;font-size:17px;line-height:1.3;font-weight:600}
+.file .who{margin:0;color:var(--ink)}
+.file .meta{margin:0;color:var(--dim);font-size:14px}
+.file .button{grid-column:1/3;margin-top:10px}
+.fnote{margin:18px 0 0;color:var(--dim);max-width:760px}
+#bar{grid-column:1;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;padding:12px 24px 16px;border-top:1px solid var(--line)}
+body.files #bar{display:none}
+#bar .grp{display:flex;align-items:center;gap:8px}
+#bar .grp[hidden]{display:none}
+.hint{margin:0;color:var(--dim);font-size:14px;flex:1 1 200px}
+#zoomv{min-width:52px;text-align:center;font-variant-numeric:tabular-nums;color:var(--dim);font-size:14px}
+#fold{min-width:112px}#zfit,#reset{gap:0}
+input[type=range]{width:200px;height:44px;margin:0;accent-color:var(--hot);cursor:pointer}
+#deg{min-width:40px;font-variant-numeric:tabular-nums;color:var(--dim);font-size:14px}
+aside{grid-column:2;grid-row:1/5;border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:auto}
+#mini{position:relative;flex:none;height:190px;border-bottom:1px solid var(--line)}
+#mini[hidden]{display:none}
+#mini-tip{position:absolute;left:12px;top:8px;margin:0;font-size:13px;color:var(--dim);pointer-events:none}
+#card{flex:none;padding:16px 18px;border-bottom:1px solid var(--line)}
+#card:focus{outline:none}
+.kick{margin:0 0 2px;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--hot)}
+h2{font-size:20px;line-height:1.25;font-weight:600;margin:0 0 6px}
+#card p{margin:0 0 10px}
+#card .val{font-weight:600}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin:0 0 10px;font-size:14px}dt{color:var(--dim)}dd{margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button{flex:1 1 auto;padding:0 12px}
+.help{margin:0;color:var(--dim);font-size:14px}
+#feats-h{margin:14px 18px 6px;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
+#feats{list-style:none;margin:0;padding:0 12px 16px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#feats button{width:100%;justify-content:flex-start;padding:4px 10px;white-space:normal;text-align:left;line-height:1.25;font-size:14px;min-height:44px}
+#feats button[aria-pressed=true]{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 14%,transparent);font-weight:600}
+[hidden]{display:none!important}
+@media(max-height:640px) and (min-width:721px){#mini{height:150px}}
+@media(max-width:720px){
+body{grid-template:auto auto minmax(150px,1fr) auto auto/minmax(0,1fr)}
+header{padding:10px 16px 0}.title{gap:4px 10px}h1{font-size:19px}.badge{font-size:11px;padding:0 8px}header p{font-size:13px;margin-top:2px;line-height:1.4}.long{display:none}.short{display:inline}
+[role=tablist]{padding:2px 12px 0}[role=tab]{flex:1;padding:0 6px}
+#bar{padding:6px 12px 8px;gap:8px;flex-wrap:nowrap}#bar button{padding:0 12px}.hint{display:none}
+input[type=range]{flex:1 1 60px;width:auto}#bar .grp{flex:1 1 auto}#fold{min-width:0}
+aside{grid-column:1;grid-row:5;border-left:0;border-top:1px solid var(--line);height:min(34vh,300px);height:min(34svh,300px)}
+#mini{display:none}
+#card{padding:10px 16px}h2{font-size:18px}
+#pane-files{padding:14px 12px}#files{grid-template-columns:1fr}
+body.files aside{display:none}
+#cap{font-size:13px;left:12px;bottom:8px}
+}
+@media(max-width:720px){.wide{display:none}}
+@media(max-width:380px){#zoomv{display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"/demos/vendor/three/build/three.module.js","three/addons/":"/demos/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+<div class="title"><h1>Drawings and files for your workshop</h1><span class="badge">Sample data</span></div>
+<p><span class="long">The drawing, laser file and 3D model for one made-up bent bracket. Click any dimension to find it on the part.</span><span class="short">A made-up bracket. Tap a dimension to find it on the part.</span></p>
+</header>
+<div role="tablist" aria-label="View">
+<button role="tab" id="tab-drawing" aria-controls="pane-drawing" aria-selected="true">Drawing</button>
+<button role="tab" id="tab-3d" aria-controls="pane-3d" aria-selected="false" tabindex="-1">3D part</button>
+<button role="tab" id="tab-files" aria-controls="pane-files" aria-selected="false" tabindex="-1">Files</button>
+</div>
+<main id="stage">
+<section id="pane-drawing" role="tabpanel" aria-labelledby="tab-drawing">
+<div id="paper" tabindex="0" aria-label="Drawing sheet. Drag to move it, scroll or pinch to zoom, plus and minus keys zoom. Press Enter to step through the dimensions."></div>
+</section>
+<section id="pane-3d" role="tabpanel" aria-labelledby="tab-3d" hidden>
+<div id="view3d"></div>
+<p id="cap" aria-live="polite"></p>
+</section>
+<section id="pane-files" role="tabpanel" aria-labelledby="tab-files" hidden>
+<ul id="files"></ul>
+<p class="fnote">All four files come from one 3D model, so they agree with each other. Sizes in millimetres, revision A. Sample files from a made-up brief: on a real job, your engineer checks the drawing before anything is made.</p>
+</section>
+<div id="msg" role="status">Loading the drawing…</div>
+</main>
+<div id="bar">
+<div class="grp" id="ctl-drawing">
+<button id="zout" aria-label="Zoom out" disabled>−</button>
+<span id="zoomv" aria-live="off">100%</span>
+<button id="zin" aria-label="Zoom in" disabled>+</button>
+<button id="zfit" disabled>Fit<span class="wide">&nbsp;sheet</span></button>
+</div>
+<p class="hint" id="hint-drawing">Drag to move, scroll to zoom. Click a dimension.</p>
+<div class="grp" id="ctl-3d" hidden>
+<button id="fold" class="main">Unfold</button>
+<input id="bend" type="range" min="0" max="90" step="1" value="90" aria-label="Bend angle in degrees">
+<span id="deg">90°</span>
+<button id="reset">Reset<span class="wide">&nbsp;view</span></button>
+</div>
+<p class="hint" id="hint-3d" hidden>Drag to turn, click a hole or bend. Unfold to see the flat blank.</p>
+<p class="hint" id="hint-files" hidden></p>
+</div>
+<aside aria-label="Part and features">
+<div id="mini"><p id="mini-tip">3D, same part</p></div>
+<section id="card" tabindex="-1" aria-live="polite"></section>
+<h3 id="feats-h">Features</h3>
+<ul id="feats" aria-labelledby="feats-h"></ul>
+</aside>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { folder } from './fold.js';
+
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const phone = matchMedia('(max-width: 720px)');
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+// --- Everything from the site: part data, drawing, mesh
+const [part, svgText, bin] = await Promise.all([
+  fetch('part.json').then(r => { if (!r.ok) throw new Error('part.json ' + r.status); return r.json(); }),
+  fetch('drawing.svg').then(r => { if (!r.ok) throw new Error('drawing.svg ' + r.status); return r.text(); }),
+  fetch('fold.bin').then(r => { if (!r.ok) throw new Error('fold.bin ' + r.status); return r.arrayBuffer(); }),
+]);
+
+// --- Features: what each dimension points at on the part
+const BENDS = ['bend1-out', 'bend1-in', 'bend2-out', 'bend2-in'];
+const FRONT = [0.35, 0.3, 1], ABOVE = [0.3, 1, -0.55], SIDE = [-1, 0.35, -0.35], HOME = [1, 0.85, -1];
+const FEATURES = {
+  holes: { name: 'Mounting holes', value: '4 holes, 5.5 mm', ann: 'holes', tags: ['hole-1', 'hole-2', 'hole-3', 'hole-4'], dir: FRONT },
+  cable: { name: 'Cable hole', value: '20.5 mm hole', ann: 'cable', tags: ['cable'], dir: FRONT },
+  slots: { name: 'Slots', value: '2 slots, 6.6 mm wide', ann: 'slots', tags: ['slot-1', 'slot-2'], dir: ABOVE },
+  bends: { name: 'Bends', value: '2 bends, 90°, R2', ann: 'angle', tags: BENDS, dir: SIDE },
+  lip: { name: 'Top lip', value: '15 mm', ann: 'lip', tags: ['lip-out', 'lip-in', 'lip-edge'], dir: SIDE },
+  base: { name: 'Base depth', value: '50 mm', ann: 'base', tags: ['base-edge', 'web-out'], dir: [-1, 0.5, 0.25] },
+  height: { name: 'Height', value: '70 mm', ann: 'height', tags: ['base-out', 'lip-out'], dir: [-1, 0.2, 0.5] },
+  width: { name: 'Width', value: '100 mm', ann: 'width', tags: ['side'], dir: [0.6, 0.55, 1] },
+  corners: { name: 'Corners', value: 'R5', ann: 'corners', tags: ['corner'], dir: ABOVE },
+  thickness: { name: 'Thickness', value: '2.0 mm sheet', ann: 'thickness', tags: ['base-edge', 'lip-edge'], dir: [-0.6, 0.45, -1] },
+  flat: { name: 'Flat pattern', value: `100 × ${part.flat[1].toFixed(2)} mm`, ann: 'flat-length', tags: ['base-edge', 'lip-edge', 'side'], dir: [0.15, 1, 0.45], t: 0 },
+  'bends-flat': { name: 'Bend lines', value: 'Where the press brake bends', ann: 'bend-lines', tags: BENDS, dir: [0.15, 1, 0.45], t: 0 },
+};
+
+// ================= The drawing: zoom and pan by changing the SVG's viewBox (always crisp)
+const paper = $('paper');
+const svg = document.importNode(new DOMParser().parseFromString(svgText, 'image/svg+xml').documentElement, true);
+paper.append(svg);
+const SW = 420, SH = 297;
+const dims = [...svg.querySelectorAll('.dim')];
+const annOf = Object.fromEntries(dims.map(d => [d.id.slice(2), d]));
+let view = { cx: SW / 2, cy: SH / 2, s: 1 }, fit = 1, anim = null;
+function fitScale() { const r = paper.getBoundingClientRect(); return Math.min(r.width / (SW + 12), r.height / (SH + 12)) || 1; }
+function applyView() {
+  const r = paper.getBoundingClientRect();
+  if (!r.width) return;
+  view.s = Math.min(Math.max(view.s, fit * .9), fit * 14);
+  view.cx = Math.min(Math.max(view.cx, 0), SW); view.cy = Math.min(Math.max(view.cy, 0), SH);
+  const w = r.width / view.s, h = r.height / view.s;
+  svg.setAttribute('viewBox', `${(view.cx - w / 2).toFixed(3)} ${(view.cy - h / 2).toFixed(3)} ${w.toFixed(3)} ${h.toFixed(3)}`);
+  svg.style.setProperty('--u', (1 / view.s).toFixed(4));
+  $('zoomv').textContent = Math.round(view.s / fit * 100) + '%';
+  $('zout').disabled = view.s <= fit * .9 + 1e-6; $('zin').disabled = view.s >= fit * 14 - 1e-6;
+}
+function goView(to, ms = 420) {
+  if (calm.matches || !ms) { anim = null; Object.assign(view, to); applyView(); return; }
+  const from = { ...view }, t0 = performance.now();
+  anim = to;
+  const step = now => {
+    if (anim !== to) return;
+    const k = Math.min((now - t0) / ms, 1), e = 1 - (1 - k) ** 3;
+    view.cx = from.cx + (to.cx - from.cx) * e; view.cy = from.cy + (to.cy - from.cy) * e;
+    view.s = from.s * (to.s / from.s) ** e;
+    applyView();
+    if (k < 1) requestAnimationFrame(step); else anim = null;
+  };
+  requestAnimationFrame(step);
+}
+const fitAll = (ms = 420) => goView({ cx: SW / 2, cy: SH / 2, s: fit }, ms);
+function toSheet(clientX, clientY) {
+  const r = paper.getBoundingClientRect();
+  return [view.cx + (clientX - r.left - r.width / 2) / view.s, view.cy + (clientY - r.top - r.height / 2) / view.s];
+}
+function zoomAt(clientX, clientY, k) {
+  anim = null;
+  const r = paper.getBoundingClientRect(), [mx, my] = toSheet(clientX, clientY);
+  const s = Math.min(Math.max(view.s * k, fit * .9), fit * 14);
+  view.s = s; view.cx = mx - (clientX - r.left - r.width / 2) / s; view.cy = my - (clientY - r.top - r.height / 2) / s;
+  applyView();
+}
+function zoomCentre(k) { const r = paper.getBoundingClientRect(); goView({ cx: view.cx, cy: view.cy, s: Math.min(Math.max(view.s * k, fit * .9), fit * 14) }, 220); }
+// Bring a dimension into view with the others for the same feature, zoomed in enough to read
+function showAnn(el, ms = 450, group = true) {
+  const list = group ? dims.filter(d => d === el || d.dataset.f === el.dataset.f) : [el];
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const d of list) { const b = d.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); }
+  const r = paper.getBoundingClientRect(), w = r.width / view.s, h = r.height / view.s;
+  const vx = view.cx - w / 2, vy = view.cy - h / 2, m = 6 / view.s;
+  const seen = x0 > vx + m && y0 > vy + m && x1 < vx + w - m && y1 < vy + h - m;
+  if (seen && view.s >= fit * 1.4) return;      // already readable on screen
+  const s = Math.max(fit, Math.min(fit * 2.2, r.width / (x1 - x0) / 1.08, r.height / (y1 - y0) / 1.12));
+  goView({ cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, s }, ms);
+}
+
+paper.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016))); }, { passive: false });
+const ptrs = new Map();
+let drag = null, moved = false, lastTap = 0;
+paper.addEventListener('pointerdown', e => {
+  if (e.button > 0) return;
+  ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  paper.setPointerCapture(e.pointerId);
+  anim = null;
+  if (ptrs.size === 1) { drag = { x: e.clientX, y: e.clientY, cx: view.cx, cy: view.cy }; moved = false; }
+  else { const [a, b] = [...ptrs.values()]; drag = { pinch: Math.hypot(a[0] - b[0], a[1] - b[1]), s: view.s }; moved = true; }
+});
+paper.addEventListener('pointermove', e => {
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 1 && drag && !drag.pinch) {
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!moved && Math.hypot(dx, dy) < 5) return;
+    moved = true; paper.classList.add('drag');
+    view.cx = drag.cx - dx / view.s; view.cy = drag.cy - dy / view.s; applyView();
+  } else if (ptrs.size === 2 && drag?.pinch) {
+    const [a, b] = [...ptrs.values()], mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    zoomAt(mid[0], mid[1], drag.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / drag.pinch / view.s);
+  }
+});
+function endPtr(e) {
+  if (!ptrs.delete(e.pointerId)) return;
+  paper.classList.remove('drag');
+  if (ptrs.size === 1) { const [p] = [...ptrs.values()]; drag = { x: p[0], y: p[1], cx: view.cx, cy: view.cy }; return; }
+  if (ptrs.size) return;
+  drag = null;
+  if (moved || e.type === 'pointercancel') return;
+  const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.dim');
+  if (hit && svg.contains(hit)) { pickAnn(hit); return; }
+  if (e.pointerType !== 'mouse') {            // double tap zooms in
+    const now = performance.now();
+    if (now - lastTap < 320) { zoomAt(e.clientX, e.clientY, 2); lastTap = 0; } else lastTap = now;
+  }
+}
+paper.addEventListener('pointerup', endPtr);
+paper.addEventListener('pointercancel', endPtr);
+paper.addEventListener('dblclick', e => { if (!e.target.closest('.dim')) zoomAt(e.clientX, e.clientY, 2); });
+// Keyboard: + - 0 and arrows on the sheet; Enter steps into the dimensions (one tab stop, arrows between them)
+let roving = dims[0];
+roving.tabIndex = 0; paper.tabIndex = 0;
+paper.addEventListener('keydown', e => {
+  if (e.target.closest('.dim')) return;
+  const pan = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (pan) { e.preventDefault(); goView({ cx: view.cx + pan[0] * 60 / view.s, cy: view.cy + pan[1] * 60 / view.s, s: view.s }, 160); }
+  else if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomCentre(1.5); }
+  else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomCentre(1 / 1.5); }
+  else if (e.key === '0') { e.preventDefault(); fitAll(); }
+  else if (e.key === 'Enter') { e.preventDefault(); focusAnn(roving); }
+});
+function focusAnn(el) { roving.tabIndex = -1; roving = el; el.tabIndex = 0; el.focus({ preventScroll: true }); showAnn(el, 260, false); }
+for (const d of dims) {
+  d.addEventListener('keydown', e => {
+    const i = dims.indexOf(d), k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (k) { e.preventDefault(); focusAnn(dims[(i + k + dims.length) % dims.length]); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickAnn(d); }
+    else if (e.key === 'Escape') { e.preventDefault(); paper.focus(); }
+  });
+  d.addEventListener('focus', () => { if (roving !== d) { roving.tabIndex = -1; roving = d; d.tabIndex = 0; } });
+}
+$('zin').onclick = () => zoomCentre(1.5);
+$('zout').onclick = () => zoomCentre(1 / 1.5);
+$('zfit').onclick = () => fitAll();
+
+// ================= The 3D part: one mesh, folded on the fly
+const fold = folder(part.fold);
+const M = part.mesh, O = M.offsets;
+const flatPos = new Float32Array(bin, O.position, M.nv * 3);
+const flatNrm = new Int8Array(bin, O.normal, M.nv * 3);
+const tagOf = new Uint8Array(bin, O.tag, M.nv);
+const index = new Uint16Array(bin, O.index, M.nt * 3);
+const flatEdge = new Float32Array(bin, O.edge, M.ne * 6);
+// Sort triangles by tag so a feature's triangles are one run of the index (for highlighting)
+const byTag = M.tags.map(() => []);
+for (let i = 0; i < M.nt; i++) byTag[tagOf[index[3 * i]]].push(index[3 * i], index[3 * i + 1], index[3 * i + 2]);
+const sorted = new Uint16Array(M.nt * 3), runs = {};
+{ let at = 0; byTag.forEach((list, k) => { sorted.set(list, at); runs[M.tags[k]] = [at, list.length]; at += list.length; }); }
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.NeutralToneMapping;
+const canvas = renderer.domElement;
+canvas.tabIndex = 0;
+canvas.setAttribute('role', 'img');
+canvas.setAttribute('aria-label', '3D model of the bracket. Drag to turn it, click a face to pick its feature. The Features list has the same features as buttons.');
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(28, 1, 1, 5000);
+const sun = new THREE.DirectionalLight(0xffffff, 1.5);
+camera.add(sun); sun.position.set(-1, 2, 1.5); scene.add(camera);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = !calm.matches;
+controls.addEventListener('change', draw);
+controls.addEventListener('start', () => { flight = null; });
+
+const geo = new THREE.BufferGeometry();
+const pos = new Float32Array(M.nv * 3), nrm = new Float32Array(M.nv * 3);
+geo.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
+geo.setAttribute('normal', new THREE.BufferAttribute(nrm, 3).setUsage(THREE.DynamicDrawUsage));
+geo.setIndex(new THREE.BufferAttribute(sorted, 1));
+const steel = new THREE.MeshStandardMaterial({ color: 0xc3c9d2, metalness: .6, roughness: .36, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+const lit = new THREE.MeshStandardMaterial({ metalness: .15, roughness: .45, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+const mesh = new THREE.Mesh(geo, [steel, lit]);
+const egeo = new THREE.BufferGeometry(), epos = new Float32Array(M.ne * 6);
+egeo.setAttribute('position', new THREE.BufferAttribute(epos, 3).setUsage(THREE.DynamicDrawUsage));
+const edges = new THREE.LineSegments(egeo, new THREE.LineBasicMaterial());
+// Bend lines on the inside face, shown while the part is not fully bent
+const bsrc = new Float32Array(part.fold.bendLines.flatMap(u => [0, u, part.fold.T + .02, part.fold.W, u, part.fold.T + .02]));
+const bpos = new Float32Array(bsrc.length), bgeo = new THREE.BufferGeometry();
+bgeo.setAttribute('position', new THREE.BufferAttribute(bpos, 3));
+const bendMat = new THREE.LineDashedMaterial({ dashSize: 4, gapSize: 1.6, transparent: true });
+const bendLines = new THREE.LineSegments(bgeo, bendMat);
+// Rings round the selected holes or slots, on both faces: hole walls alone are too thin to see
+function ringLoop(g, rad, n) {        // points round a circle, or a slot (half = half its centre-to-centre length)
+  const out = [], half = g.half || 0;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2, x = Math.cos(a) * rad, u = Math.sin(a) * rad;
+    out.push([g.c[0] + x, g.c[1] + u + (half ? Math.sign(u || 1) * half : 0)]);
+  }
+  return out;
+}
+const ringSrc = {}, ringObj = {};
+for (const g of part.rings) {
+  const n = 64, inner = ringLoop(g, g.r, n), outer = ringLoop(g, g.r + 1.3, n), list = ringSrc[g.f] ??= [];
+  for (const w of [-0.04, part.fold.T + 0.04]) for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n, q = [inner[i], outer[i], outer[j], inner[i], outer[j], inner[j]];
+    for (const [x, u] of q) list.push(x, u, w);
+  }
+}
+const ringMat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+for (const [f, list] of Object.entries(ringSrc)) {
+  const src = new Float32Array(list), g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(list.length), 3));
+  ringObj[f] = { src, mesh: new THREE.Mesh(g, ringMat) };
+  ringObj[f].mesh.visible = false;
+}
+const group = new THREE.Group();
+group.add(mesh, edges, bendLines, ...Object.values(ringObj).map(r => r.mesh));
+scene.add(group);
+
+let t = 1, goalT = 1, foldAnim = null, sel = null, flight = null, asked = false;
+const box = new THREE.Box3(), centre = new THREE.Vector3(), sphere = new THREE.Sphere();
+function shape(nt) {          // fold everything to amount nt, keep the camera framing in step
+  const prevC = centre.clone(), prevFit = fitDist();
+  fold.mesh(nt, flatPos, pos, flatNrm, nrm);
+  fold.mesh(nt, flatEdge, epos);
+  fold.mesh(nt, bsrc, bpos);
+  geo.attributes.position.needsUpdate = geo.attributes.normal.needsUpdate = egeo.attributes.position.needsUpdate = true;
+  bgeo.attributes.position.needsUpdate = true; bendLines.computeLineDistances();
+  for (const r of Object.values(ringObj)) { const a = r.mesh.geometry.attributes.position; fold.mesh(nt, r.src, a.array); a.needsUpdate = true; r.mesh.geometry.computeBoundingSphere(); }
+  bendLines.visible = nt < .999; bendMat.opacity = Math.min(1, (1 - nt) * 2.2);
+  box.setFromBufferAttribute(geo.attributes.position); box.getCenter(centre); box.getBoundingSphere(sphere);
+  geo.boundingSphere = sphere.clone();
+  t = nt;
+  $('bend').value = Math.round(nt * 90); $('deg').textContent = Math.round(nt * 90) + '°';
+  $('fold').textContent = goalT > .5 ? 'Unfold' : 'Fold';
+  if (started && !flight) {   // the part moved under the camera: follow it, keep the user's zoom
+    const off = camera.position.clone().sub(controls.target), k = fitDist() / prevFit;
+    controls.target.add(centre.clone().sub(prevC));
+    camera.position.copy(controls.target).addScaledVector(off, k);
+  }
+  caption();
+}
+function fitDist(margin = 1.2) {
+  const half = THREE.MathUtils.degToRad(camera.fov / 2), hor = Math.atan(Math.tan(half) * camera.aspect);
+  return sphere.radius * margin / Math.sin(Math.min(half, hor));
+}
+function foldTo(nt, ms = 1500) {
+  goalT = nt; $('fold').textContent = nt > .5 ? 'Unfold' : 'Fold';
+  if (calm.matches || !ms) { foldAnim = null; shape(nt); draw(); return; }
+  foldAnim = { a: t, b: nt, t0: performance.now(), ms: ms * Math.abs(nt - t) + 1 };
+  draw();
+}
+// Fly the camera to look from `dir`. The end point is worked out every frame, so a flight
+// that overlaps a fold still ends on the part as it is then.
+function fly(dir, ms = 900) {
+  const off = camera.position.clone().sub(controls.target);
+  flight = { a: { target: controls.target.clone(), dir: off.clone().normalize(), far: off.length() },
+    dir: new THREE.Vector3(...dir).normalize(), start: performance.now(), ms: calm.matches ? 0 : ms };
+  draw();
+}
+function aim() {             // where to look: the part's centre, leaning a little towards the feature
+  const target = centre.clone();
+  if (sel) { const c = featureCentre(sel); if (c) target.lerp(c, .25); }
+  return target;
+}
+function featureCentre(f) {
+  const c = new THREE.Vector3(), v = new THREE.Vector3(); let n = 0;
+  for (const tag of f.tags) { const [a, len] = runs[tag]; for (let i = a; i < a + len; i += 3) { v.fromArray(pos, sorted[i] * 3); c.add(v); n++; } }
+  return n ? c.divideScalar(n) : null;
+}
+const ease = k => k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2;
+let started = false;
+function draw() { if (!asked) { asked = true; requestAnimationFrame(tick); } }
+function tick(now) {
+  asked = false;
+  if (foldAnim) {
+    const k = Math.min((now - foldAnim.t0) / foldAnim.ms, 1);
+    shape(foldAnim.a + (foldAnim.b - foldAnim.a) * ease(k));
+    if (k >= 1) foldAnim = null;
+  }
+  if (flight) {
+    const f = flight, k = f.ms ? Math.min(Math.max((now - f.start) / f.ms, 0), 1) : 1, e = ease(k);
+    controls.target.lerpVectors(f.a.target, aim(), e);
+    const dir = f.a.dir.clone().lerp(f.dir, e).normalize();
+    camera.position.copy(controls.target).addScaledVector(dir, f.a.far + (fitDist() - f.a.far) * e);
+    if (k === 1) flight = null;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+  if (foldAnim || flight) draw();
+}
+function highlight(f) {
+  for (const [k, r] of Object.entries(ringObj)) r.mesh.visible = !!f && f.ann === FEATURES[k].ann;
+  geo.clearGroups();
+  const spans = (f ? f.tags.map(tag => runs[tag]) : []).filter(r => r[1]).sort((a, b) => a[0] - b[0]);
+  let at = 0;
+  for (const [a, len] of spans) { if (a > at) geo.addGroup(at, a - at, 0); geo.addGroup(a, len, 1); at = a + len; }
+  if (at < sorted.length) geo.addGroup(at, sorted.length - at, 0);
+  draw();
+}
+function caption() {
+  const flat = t < .01, bent = t > .99;
+  $('cap').textContent = sel ? `${sel.name}: ${sel.value}. Highlighted in colour.` : flat ? `Flat blank, 100 × ${part.flat[1].toFixed(2)} mm, as the laser cuts it. Dashed lines: where it bends.`
+    : bent ? `Bent part, 100 × 50 × 70 mm, ${part.materialShort}.` : `Bending: ${Math.round(t * 90)}° of 90°.`;
+}
+// Click a face of the part to pick its feature
+const ray = new THREE.Raycaster(), at2 = new THREE.Vector2();
+const tagFeature = (tag) => tag.startsWith('hole') ? 'holes' : tag === 'cable' ? 'cable' : tag.startsWith('slot') ? 'slots'
+  : tag === 'corner' ? 'corners' : tag.startsWith('bend') ? (t < .5 ? 'bends-flat' : 'bends') : tag.startsWith('lip') ? 'lip'
+  : tag === 'base-edge' ? 'base' : tag === 'side' ? 'width' : null;
+function featureAt(e) {
+  const r = canvas.getBoundingClientRect();
+  at2.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2);
+  ray.setFromCamera(at2, camera);
+  const hit = ray.intersectObject(mesh, false)[0];
+  return hit ? tagFeature(M.tags[tagOf[sorted[hit.faceIndex * 3]]]) : null;
+}
+let down3 = null;
+canvas.addEventListener('pointerdown', e => { down3 = e.isPrimary ? [e.clientX, e.clientY] : null; });
+canvas.addEventListener('pointerup', e => {
+  if (!down3 || Math.hypot(e.clientX - down3[0], e.clientY - down3[1]) > 6) return;
+  down3 = null;
+  const f = featureAt(e);
+  if (f) select(f, null, '3d');
+});
+canvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !e.buttons) canvas.style.cursor = featureAt(e) ? 'pointer' : ''; });
+
+// The one canvas moves between the 3D tab and the small view beside the drawing
+let host = null, wide = 0, high = 0;
+function mount(el) {
+  if (host !== el) { el.prepend(canvas); host = el; wide = 0; }
+  resize3d();
+}
+function resize3d() {
+  const w = host.clientWidth, h = host.clientHeight;
+  if (!w || !h || (w === wide && h === high)) return false;
+  wide = w; high = h;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  if (started && !flight) { const off = camera.position.clone().sub(controls.target).normalize(); camera.position.copy(controls.target).addScaledVector(off, fitDist() * (host === $('mini') ? 1.02 : 1)); }
+  draw();
+  return true;
+}
+function theme() {
+  const dark = !(document.documentElement.dataset.theme === 'light');
+  const hot = new THREE.Color().setStyle(css('--hot'));
+  lit.color.copy(hot); lit.emissive.copy(hot); lit.emissiveIntensity = dark ? .45 : .25;
+  bendMat.color.copy(hot); ringMat.color.copy(hot);
+  edges.material.color.set(dark ? 0xa4abb3 : 0x1b1d20);
+  steel.color.set(dark ? 0xc3c9d2 : 0xaab1bb);
+  scene.environmentIntensity = dark ? .9 : .8;
+  draw();
+}
+
+// ================= Selection: drawing, features list and 3D agree
+const card = $('card');
+function partCard() {
+  card.innerHTML = '';
+  const h = el('h2', `${part.partNo}, revision ${part.rev}`);
+  const p = el('p', `${part.title} for ${part.client}, a made-up client.`);
+  const dl = document.createElement('dl');
+  for (const [k, v] of [['Material', part.materialShort], ['Finish', 'No. 4 brushed'], ['Size', '100 × 50 × 70 mm'], ['Flat blank', `100 × ${part.flat[1].toFixed(2)} mm`], ['Mass', `${part.massKg.toFixed(2)} kg`], ['Drawing', 'A3, first angle, 1:1']]) dl.append(el('dt', k), el('dd', v));
+  card.append(h, p, dl, el('p', phone.matches ? 'Tap a dimension on the drawing, or a feature below.' : 'Click a dimension on the drawing, or pick a feature below.', 'help'));
+}
+function el(tag, text, cls) { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; }
+function pickAnn(d) { select(d.dataset.f, d); }
+function select(fid, annEl = null, from = 'drawing') {
+  const f = fid && FEATURES[fid];
+  if (!f) { sel = null; for (const d of dims) d.classList.remove('on', 'rel'); partCard(); highlight(null); listState(); caption(); return; }
+  sel = f;
+  const a = annEl || annOf[f.ann];
+  for (const d of dims) { d.classList.toggle('on', d === a); d.classList.toggle('rel', d !== a && d.dataset.f === fid); }
+  card.innerHTML = '';
+  card.append(el('p', f.name, 'kick'), el('h2', f.value), el('p', a.getAttribute('aria-label')));
+  const acts = document.createElement('div'); acts.className = 'acts';
+  const go = document.createElement('button');
+  go.className = 'main';
+  if (tab === '3d') { go.textContent = 'Show on drawing'; go.onclick = () => { setTab('drawing'); showAnn(a); }; }
+  else { go.textContent = 'Show in 3D'; go.onclick = () => setTab('3d'); }
+  const clear = document.createElement('button'); clear.textContent = 'Clear';
+  clear.onclick = () => { select(null); (tab === 'drawing' ? paper : $('feats').querySelector('button')).focus(); };
+  acts.append(go, clear); card.append(acts);
+  if (phone.matches) document.querySelector('aside').scrollTop = 0;   // the card sits at the top of the panel
+  listState();
+  highlight(f);
+  if (f.t !== undefined && Math.abs(t - f.t) > .001) foldTo(f.t);
+  else if (f.t === undefined && t < .999 && ['bends', 'lip', 'height', 'base', 'thickness'].includes(fid)) foldTo(1);
+  if (from !== 'drawing' && tab === 'drawing') showAnn(a);
+  caption();
+  setTimeout(() => fly(f.dir, 1000), f.t !== undefined && !calm.matches ? 250 : 0);
+}
+const featList = $('feats');
+for (const [id, f] of Object.entries(FEATURES)) {
+  const li = document.createElement('li'), b = document.createElement('button');
+  b.textContent = f.name; b.dataset.f = id; b.setAttribute('aria-pressed', 'false');
+  b.onclick = () => select(sel === f ? null : id, null, 'list');
+  li.append(b); featList.append(li);
+}
+function listState() { for (const b of featList.querySelectorAll('button')) b.setAttribute('aria-pressed', String(FEATURES[b.dataset.f] === sel)); }
+
+// ================= Files
+const FILES = [
+  ['pdf', 'PDF', 'Drawing sheet', 'PDF: for the shop floor, quoting and inspection. Prints at 1:1 on A3.', 'A3, 1 page, first angle', `${part.partNo}_${part.rev}_drawing.pdf`],
+  ['dxf', 'DXF', 'Flat pattern', 'DXF: for the laser cutter. Cut the CUT layer; bend lines are on the BEND layer.', `100 × ${part.flat[1].toFixed(2)} mm, inside face up`, `${part.partNo}_${part.rev}_flat.dxf`],
+  ['step', 'STEP', '3D model', 'STEP: for CAD and CAM software, and for programming the press brake.', 'One solid, AP214, millimetres', `${part.partNo}_${part.rev}.step`],
+  ['stl', 'STL', '3D mesh', 'STL: for a quick 3D print to check the fit, or for any 3D viewer.', 'Closed mesh, millimetres', `${part.partNo}_${part.rev}.stl`],
+];
+const kb = n => n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1048576).toFixed(1)} MB`;
+for (const [key, type, title, who, meta, name] of FILES) {
+  const f = part.files[key], li = document.createElement('li');
+  li.className = 'file';
+  const a = document.createElement('a');
+  a.className = 'button main'; a.href = f.file; a.download = name; a.textContent = `Download ${type}`;
+  a.setAttribute('aria-label', `Download the ${title.toLowerCase()}, ${type}, ${kb(f.bytes)}`);
+  li.append(el('div', type, 'ft'), el('h3', title), el('p', who, 'who'), el('p', `${meta} · ${kb(f.bytes)}`, 'meta'), a);
+  li.querySelector('.ft').setAttribute('aria-hidden', 'true');
+  li.querySelector('.meta').style.gridColumn = '2';
+  $('files').append(li);
+}
+
+// ================= Tabs
+const TABS = ['drawing', '3d', 'files'];
+let tab = 'drawing';
+function setTab(name, focus = false) {
+  tab = name;
+  for (const n of TABS) {
+    const b = $('tab-' + n), on = n === name;
+    b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+    $('pane-' + n).hidden = !on;
+    $('ctl-' + n) && ($('ctl-' + n).hidden = !on);
+    $('hint-' + n).hidden = !on;
+    if (on && focus) b.focus();
+  }
+  document.body.classList.toggle('files', name === 'files');
+  $('mini').hidden = name === '3d';
+  mount(name === '3d' ? $('view3d') : $('mini'));
+  if (name === 'drawing') { fit = fitScale(); applyView(); }
+  if (sel) select(Object.keys(FEATURES).find(k => FEATURES[k] === sel), dims.find(d => d.classList.contains('on')), 'tab');
+}
+for (const n of TABS) {
+  const b = $('tab-' + n);
+  b.onclick = () => setTab(n);
+  b.onkeydown = e => {
+    const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key], i = TABS.indexOf(n);
+    if (k) { e.preventDefault(); setTab(TABS[(i + k + TABS.length) % TABS.length], true); }
+    if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); setTab(TABS[e.key === 'Home' ? 0 : 2], true); }
+  };
+}
+const FLATVIEW = [0.45, 1.25, 0.9];
+$('fold').onclick = () => {
+  const to = goalT > .5 ? 0 : 1;
+  if (sel && (sel.t !== undefined) !== (to === 0)) select(null);   // a flat-pattern feature no longer fits, or the other way
+  foldTo(to);
+  if (!sel) setTimeout(() => fly(to ? HOME : FLATVIEW, 1100), calm.matches ? 0 : 300);
+};
+$('bend').oninput = e => { foldAnim = null; goalT = +e.target.value / 90; shape(goalT); draw(); };
+$('reset').onclick = () => fly(sel ? sel.dir : HOME, 800);
+addEventListener('keydown', e => { if (e.key === 'Escape' && sel && !e.target.closest?.('.dim')) select(null); });
+
+// ================= Start
+const watch = new ResizeObserver(() => {
+  if (tab === 'drawing') { const old = fit; fit = fitScale(); view.s *= fit / old; applyView(); }
+  if (host) resize3d();
+});
+watch.observe(paper); watch.observe($('view3d')); watch.observe($('mini'));
+theme();
+new MutationObserver(() => theme()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+shape(1);
+mount($('mini'));
+{ const d = new THREE.Vector3(...HOME).normalize(); controls.target.copy(centre); camera.position.copy(centre).addScaledVector(d, fitDist()); }
+started = true;
+fit = fitScale(); view = { cx: SW / 2, cy: SH / 2, s: fit }; applyView();
+partCard(); highlight(null);
+for (const id of ['zin', 'zout', 'zfit']) $(id).disabled = false;
+applyView();
+$('msg').remove();
+const start = location.hash.slice(1);
+if (start === '3d' || start === 'files') setTab(start);
+draw();
+window.viewer = { select, setTab, foldTo, fitAll, goView, fly, get view() { return { ...view, fit }; }, get t() { return t; }, get tab() { return tab; }, get busy() { return !!(foldAnim || flight || anim); }, camera, runs };
+</script>
+<script>
+addEventListener('unhandledrejection', fail); addEventListener('error', fail, true);
+function fail(e) { var m = document.getElementById('msg'); if (m) m.textContent = 'The demo could not start. It needs a current browser with WebGL, opened from the website.'; }
+</script>
+</body>
+</html>

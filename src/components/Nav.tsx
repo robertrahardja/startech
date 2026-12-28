@@ -15,6 +15,7 @@ const NAV_LINKS = [
   { key: "suite", href: "/suite" },
   { key: "industries", href: "/#industries" },
   { key: "grants", href: "/grants" },
+  { key: "3d", href: "/3d" },
   { key: "custom", href: "/custom" },
   { key: "contact", href: "/#contact" },
 ] as const;
@@ -23,7 +24,7 @@ export default function Nav({ onAskAi }: NavProps) {
   const { t } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  // Mobile only (see the header's md: reset below): hidden while scrolling
+  // Phones and tablets (see the header's lg: reset below): hidden while scrolling
   // down, so the bar isn't permanently spending a slice of a small screen
   // on a phone; shown again on any upward scroll, since that's the
   // universal signal for "I want to see where I am" — a visitor orienting
@@ -97,7 +98,7 @@ export default function Nav({ onAskAi }: NavProps) {
       {/* Mobile fullscreen menu — z-60 to sit above everything including floating button */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 flex flex-col bg-st-bg md:hidden"
+          className="fixed inset-0 flex flex-col bg-st-bg lg:hidden"
           style={{ zIndex: 60 }}
         >
           {/* Top bar with close */}
@@ -178,11 +179,12 @@ export default function Nav({ onAskAi }: NavProps) {
         </div>
       )}
 
-      {/* Header bar. The translate-y hide/show is mobile only — md:translate-y-0
+      {/* Header bar. The translate-y hide/show is below lg only — lg:translate-y-0
           unconditionally overrides it, since a desktop nav has the room to
-          just stay put. */}
+          just stay put. The full link row starts at lg (1024 px): six links
+          and the button don't fit narrower (28 Dec 2026, with "3D and CAD"). */}
       <header
-        className={`fixed top-0 left-0 z-50 w-full transition-all duration-500 md:translate-y-0 ${
+        className={`fixed top-0 left-0 z-50 w-full transition-all duration-500 lg:translate-y-0 ${
           navHidden ? "-translate-y-full" : "translate-y-0"
         } ${
           scrolled
@@ -208,19 +210,19 @@ export default function Nav({ onAskAi }: NavProps) {
               className="logo-for-light h-7 w-auto opacity-90 transition-opacity duration-300 hover:opacity-100 lg:h-9"
             />
             {/* The tagline beside the logo, where the bar has room for it. */}
-            <span className="hidden max-w-[13rem] border-l border-st-border pl-4 text-[12px] leading-[1.35] text-st-text-muted [word-break:auto-phrase] xl:block">
+            <span className="hidden max-w-[13rem] border-l border-st-border pl-4 text-[12px] leading-[1.35] text-st-text-muted [word-break:auto-phrase] 2xl:block">
               {t.brand.tagline}
             </span>
           </Link>
 
           {/* Desktop */}
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden items-center gap-1 lg:flex">
             <div className="nav-shimmer-wrap flex items-center gap-1">
               {NAV_LINKS.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="nav-shimmer-link rounded-md px-4 py-2 text-sm font-normal tracking-wide transition-colors duration-300 lg:text-base"
+                  className="nav-shimmer-link whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-normal tracking-wide transition-colors duration-300 xl:px-4 xl:text-base"
                 >
                   {t.nav[link.key]}
                 </Link>
@@ -232,7 +234,7 @@ export default function Nav({ onAskAi }: NavProps) {
               {AI_CHAT_ENABLED ? (
                 <button
                   onClick={onAskAi}
-                  className="hero-btn-primary group relative overflow-hidden rounded-xl px-5 py-2.5 text-sm font-medium tracking-wide text-white transition-all duration-500 lg:text-base"
+                  className="hero-btn-primary group relative overflow-hidden whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-medium tracking-wide text-white transition-all duration-500 xl:text-base"
                 >
                   <span className="ask-us-text-shimmer relative z-10 flex items-center gap-2">
                     <AiIcon className="h-3 w-3 text-white/80 transition-all duration-500 group-hover:text-white" />
@@ -242,7 +244,7 @@ export default function Nav({ onAskAi }: NavProps) {
               ) : (
                 <Link
                   href="/#contact"
-                  className="hero-btn-primary group relative flex items-center overflow-hidden rounded-xl px-5 py-2.5 text-sm font-medium tracking-wide text-white transition-all duration-500 lg:text-base"
+                  className="hero-btn-primary group relative flex items-center overflow-hidden whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-medium tracking-wide text-white transition-all duration-500 xl:text-base"
                 >
                   <span className="relative z-10">{t.nav.bookPreview}</span>
                 </Link>
@@ -254,7 +256,7 @@ export default function Nav({ onAskAi }: NavProps) {
           <button
             onClick={() => setMobileOpen(true)}
             aria-label={t.nav.openMenu}
-            className="ml-auto flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-md md:hidden"
+            className="ml-auto flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-md lg:hidden"
           >
             <span className="block h-px w-4 bg-st-text-muted/60" />
             <span className="block h-px w-4 bg-st-text-muted/60" />

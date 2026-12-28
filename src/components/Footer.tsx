@@ -20,6 +20,7 @@ const FOOTER_LINKS = [
   { key: "suite", href: "/suite" },
   { key: "industries", href: "/#industries" },
   { key: "grants", href: "/grants" },
+  { key: "3d", href: "/3d" },
   { key: "custom", href: "/custom" },
   { key: "work", href: "/#work" },
   { key: "solutions", href: "/solutions" },

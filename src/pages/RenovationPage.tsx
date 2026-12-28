@@ -91,7 +91,7 @@ export default function RenovationPage() {
           ))}
         </ol>
         <div className="mt-10">
-          <ArrowLink href="/3d">{tr("3D product explorer, from your CAD files")}</ArrowLink>
+          <ArrowLink href="/3d">{tr("3D, CAD and animation: drawings, models and films")}</ArrowLink>
         </div>
       </Section>
 

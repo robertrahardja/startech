@@ -14,6 +14,7 @@ export const en = {
     suite: "StarTech Suite",
     grants: "Grants",
     custom: "Custom work",
+    "3d": "3D and CAD",
     bookPreview: "Book a preview",
     solutions: "Solutions",
     industries: "Industries",
