@@ -73,7 +73,6 @@
  "From NCSS. It pays up to 80% of a booking, event, case management, data analytics or AI productivity tool, for up to 3 years.": "Do NCSS. Paga até 80% de uma ferramenta de agendamentos, eventos, gestão de casos, análise de dados ou produtividade com IA, por até 3 anos.",
  "Up to 80% of each tool, within the scheme's limit per tool.": "Até 80% de cada ferramenta, dentro do limite do programa por ferramenta.",
  "One quote is enough: StarTech's, on NCSS's own template. There is no list of approved vendors.": "Basta um orçamento: o da StarTech, no modelo do próprio NCSS. Não há lista de fornecedores aprovados.",
- "For agencies running at least 2 years, with an OHFSS assessment from the last 12 months.": "Para agências com pelo menos 2 anos de atividade e uma avaliação OHFSS dos últimos 12 meses.",
  "{Care}: case and care records": "{Care}: registros de casos e de cuidados",
  "{Assist}: AI staff assistant": "{Assist}: assistente de IA para a equipe",
  "{Bookings}: sign-ups and attendance": "{Bookings}: inscrições e presenças",
@@ -158,7 +157,6 @@
  "Registrations collected by form and message, then consolidated by hand": "Inscrições recebidas por formulário e mensagem, depois consolidadas à mão",
  "Standard letters rewritten from scratch": "Cartas padrão reescritas do zero",
  "Board and funder reports compiled manually each month": "Relatórios para a diretoria e os financiadores montados manualmente todo mês",
- "The NCSS Transformation Sustainability Scheme (Green Lane) pays up to 80%, for up to 3 years. One quote is enough: StarTech's.": "O NCSS Transformation Sustainability Scheme (Green Lane) paga até 80%, por até 3 anos. Basta um orçamento: o da StarTech.",
  "{Care}: social service agencies": "{Care}: agências de serviço social",
  "Quoted for you": "Orçado para você",
  "{Bookings}: social service agencies": "{Bookings}: agências de serviço social",
@@ -699,5 +697,8 @@
  "3D films": "Vídeos 3D",
  "Watch the sample film": "Assistir ao vídeo de exemplo",
  "A community hub, in 3D": "Um centro comunitário, em 3D",
- "Close the demo": "Fechar a demo"
+ "Close the demo": "Fechar a demo",
+ "For agencies running at least 2 years, with a valid OHFSS assessment.": "Para agências com pelo menos 2 anos de atividade e uma avaliação OHFSS válida.",
+ "Applications for this round close on 31 January 2027 and reopen on 1 April 2027.": "As candidaturas desta fase encerram em 31 de janeiro de 2027 e reabrem em 1 de abril de 2027.",
+ "The NCSS Transformation Sustainability Scheme (Green Lane) pays up to 80%, for up to 3 years. One quote is enough: StarTech's. Applications for this round close on 31 January 2027.": "O NCSS Transformation Sustainability Scheme (Green Lane) paga até 80%, por até 3 anos. Basta um orçamento: o da StarTech. As candidaturas desta fase encerram em 31 de janeiro de 2027."
 }

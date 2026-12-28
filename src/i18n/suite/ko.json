@@ -73,7 +73,6 @@
  "From NCSS. It pays up to 80% of a booking, event, case management, data analytics or AI productivity tool, for up to 3 years.": "NCSS의 제도입니다. 예약, 행사, 사례 관리, 데이터 분석 또는 AI 업무 생산성 도구 비용의 최대 80%를 최대 3년간 지원합니다.",
  "Up to 80% of each tool, within the scheme's limit per tool.": "각 도구 비용의 최대 80%를, 제도의 도구별 한도 내에서 지원합니다.",
  "One quote is enough: StarTech's, on NCSS's own template. There is no list of approved vendors.": "NCSS 자체 양식으로 작성한 StarTech 견적서 1부면 충분합니다. 승인된 공급업체 목록은 없습니다.",
- "For agencies running at least 2 years, with an OHFSS assessment from the last 12 months.": "운영 2년 이상이고 최근 12개월 이내에 OHFSS 평가를 받은 기관이 대상입니다.",
  "{Care}: case and care records": "{Care}: 사례 및 돌봄 기록",
  "{Assist}: AI staff assistant": "{Assist}: 직원용 AI 비서",
  "{Bookings}: sign-ups and attendance": "{Bookings}: 신청 접수와 출석",
@@ -158,7 +157,6 @@
  "Registrations collected by form and message, then consolidated by hand": "양식과 메시지로 받은 신청을 손으로 취합",
  "Standard letters rewritten from scratch": "매번 처음부터 다시 쓰는 정형 서신",
  "Board and funder reports compiled manually each month": "매달 수작업으로 만드는 이사회·후원 기관 보고서",
- "The NCSS Transformation Sustainability Scheme (Green Lane) pays up to 80%, for up to 3 years. One quote is enough: StarTech's.": "NCSS Transformation Sustainability Scheme (Green Lane)은 최대 3년간 비용의 최대 80%를 지원합니다. StarTech 견적서 1부면 충분합니다.",
  "{Care}: social service agencies": "{Care}: 사회복지기관",
  "Quoted for you": "개별 견적",
  "{Bookings}: social service agencies": "{Bookings}: 사회복지기관",
@@ -699,5 +697,8 @@
  "3D films": "3D 영상",
  "Watch the sample film": "샘플 영상 보기",
  "A community hub, in 3D": "3D로 보는 커뮤니티 허브",
- "Close the demo": "데모 닫기"
+ "Close the demo": "데모 닫기",
+ "For agencies running at least 2 years, with a valid OHFSS assessment.": "운영 2년 이상이고 유효한 OHFSS 평가를 받은 기관이 대상입니다.",
+ "Applications for this round close on 31 January 2027 and reopen on 1 April 2027.": "이번 차수 신청은 2027년 1월 31일에 마감되며, 2027년 4월 1일에 다시 열립니다.",
+ "The NCSS Transformation Sustainability Scheme (Green Lane) pays up to 80%, for up to 3 years. One quote is enough: StarTech's. Applications for this round close on 31 January 2027.": "NCSS Transformation Sustainability Scheme (Green Lane)은 최대 3년간 비용의 최대 80%를 지원합니다. StarTech 견적서 1부면 충분합니다. 이번 차수 신청은 2027년 1월 31일에 마감됩니다."
 }

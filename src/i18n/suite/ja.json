@@ -73,7 +73,6 @@
  "From NCSS. It pays up to 80% of a booking, event, case management, data analytics or AI productivity tool, for up to 3 years.": "NCSSの制度です。予約、イベント、ケース管理、データ分析、AI業務効率化ツールの費用の最大80%を、最長3年間支払います。",
  "Up to 80% of each tool, within the scheme's limit per tool.": "各ツールの費用の最大80%（制度のツールごとの上限の範囲内）。",
  "One quote is enough: StarTech's, on NCSS's own template. There is no list of approved vendors.": "見積もりは当社の1通で足ります（NCSS所定の書式）。承認済みベンダーの一覧はありません。",
- "For agencies running at least 2 years, with an OHFSS assessment from the last 12 months.": "活動歴2年以上で、直近12か月以内のOHFSS評価がある団体が対象です。",
  "{Care}: case and care records": "{Care}：ケース記録とケア記録",
  "{Assist}: AI staff assistant": "{Assist}：職員向けAIアシスタント",
  "{Bookings}: sign-ups and attendance": "{Bookings}：申し込みと出欠",
@@ -158,7 +157,6 @@
  "Registrations collected by form and message, then consolidated by hand": "申し込みをフォームやメッセージで受け、手作業でまとめている",
  "Standard letters rewritten from scratch": "定型の手紙を毎回一から書き直している",
  "Board and funder reports compiled manually each month": "理事会や資金提供者向けのレポートを毎月手作業で作っている",
- "The NCSS Transformation Sustainability Scheme (Green Lane) pays up to 80%, for up to 3 years. One quote is enough: StarTech's.": "NCSS Transformation Sustainability Scheme (Green Lane)は、費用の最大80%を最長3年間支払います。見積もりは当社の1通で足ります。",
  "{Care}: social service agencies": "{Care}：社会福祉団体",
  "Quoted for you": "個別にお見積もり",
  "{Bookings}: social service agencies": "{Bookings}：社会福祉団体",
@@ -699,5 +697,8 @@
  "3D films": "3D動画",
  "Watch the sample film": "サンプル動画を見る",
  "A community hub, in 3D": "コミュニティ施設を3Dで",
- "Close the demo": "デモを閉じる"
+ "Close the demo": "デモを閉じる",
+ "For agencies running at least 2 years, with a valid OHFSS assessment.": "活動歴2年以上で、有効なOHFSS評価がある団体が対象です。",
+ "Applications for this round close on 31 January 2027 and reopen on 1 April 2027.": "今回の申請受付は2027年1月31日に締め切られ、2027年4月1日に再開されます。",
+ "The NCSS Transformation Sustainability Scheme (Green Lane) pays up to 80%, for up to 3 years. One quote is enough: StarTech's. Applications for this round close on 31 January 2027.": "NCSS Transformation Sustainability Scheme (Green Lane)は、費用の最大80%を最長3年間支払います。見積もりは当社の1通で足ります。今回の申請受付は2027年1月31日に締め切られます。"
 }

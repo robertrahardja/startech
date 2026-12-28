@@ -596,7 +596,7 @@ export const INDUSTRIES: Industry[] = [
     offers: [
       {
         title: "Social service agencies",
-        body: `The ${TSS_NAME} pays up to 80%, for up to 3 years. One quote is enough: StarTech's.`,
+        body: `The ${TSS_NAME} pays up to 80%, for up to 3 years. One quote is enough: StarTech's. Applications for this round close on 31 January 2027.`,
         modules: ["care", "bookings", "assist", "reports"],
         prices: [
           moduleLine("care", 0),
@@ -809,7 +809,8 @@ export const GRANTS = [
     points: [
       "Up to 80% of each tool, within the scheme's limit per tool.",
       "One quote is enough: StarTech's, on NCSS's own template. There is no list of approved vendors.",
-      "For agencies running at least 2 years, with an OHFSS assessment from the last 12 months.",
+      "For agencies running at least 2 years, with a valid OHFSS assessment.",
+      "Applications for this round close on 31 January 2027 and reopen on 1 April 2027.",
     ],
     examples: [
       "{Care}: case and care records",

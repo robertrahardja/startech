@@ -73,7 +73,6 @@
  "From NCSS. It pays up to 80% of a booking, event, case management, data analytics or AI productivity tool, for up to 3 years.": "由 NCSS 提供。預約、活動、個案管理、資料分析或 AI 辦公效率工具，最高可補助 80%，最長 3 年。",
  "Up to 80% of each tool, within the scheme's limit per tool.": "每項工具最高補助 80%，以計畫對每項工具的上限為準。",
  "One quote is enough: StarTech's, on NCSS's own template. There is no list of approved vendors.": "只需一份報價，即 StarTech 的報價，使用 NCSS 自己的範本。沒有核准供應商名單。",
- "For agencies running at least 2 years, with an OHFSS assessment from the last 12 months.": "適用於運作至少 2 年、並在過去 12 個月內完成 OHFSS 評估的機構。",
  "{Care}: case and care records": "{Care}：個案與照護紀錄",
  "{Assist}: AI staff assistant": "{Assist}：員工 AI 助理",
  "{Bookings}: sign-ups and attendance": "{Bookings}：報名與出席",
@@ -158,7 +157,6 @@
  "Registrations collected by form and message, then consolidated by hand": "透過表單和訊息收集報名，再以人工彙整",
  "Standard letters rewritten from scratch": "制式信函每次都從頭重寫",
  "Board and funder reports compiled manually each month": "給董事會與資助單位的報告，每月以人工編製",
- "The NCSS Transformation Sustainability Scheme (Green Lane) pays up to 80%, for up to 3 years. One quote is enough: StarTech's.": "NCSS Transformation Sustainability Scheme (Green Lane) 最高補助 80%，最長 3 年。只需一份報價，即 StarTech 的報價。",
  "{Care}: social service agencies": "{Care}：社會服務機構",
  "Quoted for you": "為您個別報價",
  "{Bookings}: social service agencies": "{Bookings}：社會服務機構",
@@ -699,5 +697,8 @@
  "3D films": "3D 影片",
  "Watch the sample film": "觀看範例影片",
  "A community hub, in 3D": "社區中心，3D 呈現",
- "Close the demo": "關閉示範"
+ "Close the demo": "關閉示範",
+ "For agencies running at least 2 years, with a valid OHFSS assessment.": "適用於運作至少2年、並持有有效OHFSS評估的機構。",
+ "Applications for this round close on 31 January 2027 and reopen on 1 April 2027.": "本輪申請於2027年1月31日截止，2027年4月1日重新開放。",
+ "The NCSS Transformation Sustainability Scheme (Green Lane) pays up to 80%, for up to 3 years. One quote is enough: StarTech's. Applications for this round close on 31 January 2027.": "NCSS Transformation Sustainability Scheme (Green Lane) 最高補助 80%，最長 3 年。只需一份報價，即 StarTech 的報價。本輪申請於2027年1月31日截止。"
 }
