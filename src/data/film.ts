@@ -4,7 +4,8 @@
  * site language with its own voiced version gets it. A language listed in
  * `wideLangs` plays landscape on wide screens and portrait on tall ones.
  * Files per language: <lang>-tall.mp4, <lang>-wide.mp4 (if wide),
- * <lang>-tall.webp / <lang>-wide.webp (posters), <lang>.vtt (spoken words).
+ * <lang>-tall.webp / <lang>-wide.webp (posters), <lang>.vtt (spoken words;
+ * none for a wordless film).
  */
 export interface Film {
   title: string;
@@ -13,6 +14,8 @@ export interface Film {
   langs: readonly string[];
   /** Languages that also have a 16:9 version; others play portrait everywhere. */
   wideLangs: readonly string[];
+  /** No spoken words: no captions file and no captions track. */
+  wordless?: boolean;
   /** "Book a preview"-style next step on the end card. */
   next?: { text: string; href: string };
 }
@@ -26,6 +29,16 @@ export const FILM: Film & { showFrom: string } = {
   langs: ALL,
   wideLangs: ALL,
   showFrom: "2026-12-28T09:00:00+08:00",
+};
+
+/** The wordless 3D sample on /3d (28 Dec 2026): one version for every
+ *  language, since it has no words but the address on its end card. */
+export const HUB_FILM: Film = {
+  title: "A community hub, in 3D",
+  dir: "/videos/hub-sample",
+  langs: ["en"],
+  wideLangs: ["en"],
+  wordless: true,
 };
 
 /** The Suite series (approved 30 Nov 2026), keyed like PAGE_VIDEOS. */
@@ -50,6 +63,7 @@ const FILM_LENGTHS: Record<string, Record<string, string>> = {
   "/videos/a00": { en: "0:58", es: "0:59", ja: "1:04", ko: "0:56", pt: "1:01", "zh-Hans": "0:55", "zh-Hant": "0:56" },
   "/videos/g02-edge": { en: "1:04", es: "1:11", ja: "1:32", ko: "1:21", pt: "1:12", "zh-Hans": "1:14", "zh-Hant": "1:13" },
   "/videos/g03-charities": { en: "1:10", es: "1:20", ja: "1:36", ko: "1:23", pt: "1:23", "zh-Hans": "1:17", "zh-Hant": "1:17" },
+  "/videos/hub-sample": { en: "0:53" },
   "/videos/p00-suite": { en: "1:07", es: "1:16", ja: "1:29", ko: "1:23", pt: "1:15", "zh-Hans": "1:13", "zh-Hant": "1:13" },
   "/videos/p01-assist": { en: "1:12", es: "1:24", ja: "1:34", ko: "1:25", pt: "1:24", "zh-Hans": "1:20", "zh-Hant": "1:20" },
   "/videos/p02-care": { en: "1:05", es: "1:10", ja: "1:26", ko: "1:15", pt: "1:13", "zh-Hans": "1:12", "zh-Hant": "1:07" },
@@ -70,7 +84,7 @@ export function filmSources(film: Film, locale: string) {
     length: FILM_LENGTHS[d][lang],
     tall: `${d}/${lang}-tall.mp4`,
     wide: film.wideLangs.includes(lang) ? `${d}/${lang}-wide.mp4` : undefined,
-    captions: `${d}/${lang}.vtt`,
+    captions: film.wordless ? undefined : `${d}/${lang}.vtt`,
     poster: { tall: `${d}/${lang}-tall.webp`, wide: film.wideLangs.includes(lang) ? `${d}/${lang}-wide.webp` : undefined },
   };
 }

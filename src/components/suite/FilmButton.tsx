@@ -140,7 +140,7 @@ function FilmDialog({ film, onClose }: { film: Film; onClose: () => void }) {
           onEnded={() => setEnded(true)}
           onPlay={() => setEnded(false)}
         >
-          <track kind="captions" src={src.captions} srcLang={src.lang} label={tr("Captions")} />
+          {src.captions && <track kind="captions" src={src.captions} srcLang={src.lang} label={tr("Captions")} />}
         </video>
 
         {ended && (

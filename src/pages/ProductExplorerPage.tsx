@@ -2,6 +2,8 @@ import { Demo3D, DemoTips } from "../components/suite/Demo3D";
 import Contact from "../components/Contact";
 import { WatchButton } from "../components/suite/FilmButton";
 import { ArrowLink, EnglishPage, PageActions, PageIntro, Reveal, Section, SectionHead, Bullets } from "../components/suite/ui";
+import { filmSources } from "../data/film";
+import { useI18n } from "../i18n";
 import { useSuite, useTr } from "../i18n/suiteText";
 
 /**
@@ -12,8 +14,9 @@ import { useSuite, useTr } from "../i18n/suiteText";
  * so the page stays light. No prices on the site.
  */
 export default function ProductExplorerPage() {
-  const { EXPLORER, EXPLORER_FORM, PARTS_DEMO } = useSuite();
+  const { EXPLORER, EXPLORER_FORM, PARTS_DEMO, PLACES_FILM, HUB_FILM } = useSuite();
   const tr = useTr();
+  const { locale } = useI18n();
   return (
     <EnglishPage>
       <PageIntro
@@ -64,6 +67,18 @@ export default function ProductExplorerPage() {
         <Reveal className="mt-8">
           <WatchButton film={EXPLORER.film} label={tr("Watch an explainer film")} sub={tr("StarTech in one minute · made the same way")} />
         </Reveal>
+      </Section>
+
+      <Section id="films">
+        <div className="film-band grid grid-cols-1 items-center gap-8 rounded-2xl border border-st-border p-7 sm:p-10 md:grid-cols-[minmax(0,1fr)_auto] md:gap-14">
+          <div className="min-w-0">
+            <SectionHead label={tr("3D films")} title={PLACES_FILM.title} sub={PLACES_FILM.sub} />
+            <Bullets items={PLACES_FILM.points} className="mt-6" />
+          </div>
+          <Reveal>
+            <WatchButton film={HUB_FILM} label={tr("Watch the sample film")} sub={`${tr("A community hub, in 3D")} · ${filmSources(HUB_FILM, locale).length}`} large />
+          </Reveal>
+        </div>
       </Section>
 
       <Section>
