@@ -11,6 +11,7 @@
 // translated through the dictionaries in src/i18n/suite/ (26 Dec 2026), so
 // they are listed in every locale like the other translated pages.
 
+import { RENOVATION } from "../data/demos";
 import { EXPLORER } from "../data/explorer";
 import { en } from "../i18n/en";
 import { SOLUTIONS } from "../components/solutions/solutionsData";
@@ -94,6 +95,8 @@ function pageMetaWithMarks(page: Page, tr: (english: string) => string): PageMet
       return { title: titled(tr("Customising and custom builds")), description: tr(CUSTOM.description), route: "/custom", indexable: true };
     case "explorer":
       return { title: titled(tr("3D product explorer")), description: leadSentences(tr(EXPLORER.intro)), route: "/3d", indexable: true };
+    case "renovation":
+      return { title: titled(tr("Renovation drawings and quotes")), description: leadSentences(tr(RENOVATION.intro)), route: "/renovation", indexable: true };
     case "solutions-index":
       return { title: titled(SOLUTIONS_TITLE), description: SOLUTIONS_DESCRIPTION, route: "/solutions", indexable: true };
     case "solution-page":
@@ -128,6 +131,7 @@ export const SUITE_ROUTES = [
   "/grants",
   "/custom",
   "/3d",
+  "/renovation",
 ];
 
 /** Routes whose content is English in every locale: listed once, in English. */

@@ -19,6 +19,7 @@ export type Page =
   | { type: "grants" }
   | { type: "custom" }
   | { type: "explorer" }
+  | { type: "renovation" }
   | { type: "solutions-index" }
   | { type: "solution-page"; solution: Solution };
 
@@ -95,6 +96,11 @@ export function resolvePage(pathname: string): Page {
   // The 3D product explorer service.
   if (pathname === "/3d") {
     return { type: "explorer" };
+  }
+
+  // 3D drawings, cutting list and quote for renovation firms.
+  if (pathname === "/renovation") {
+    return { type: "renovation" };
   }
 
   // Customising the Suite, and custom builds.

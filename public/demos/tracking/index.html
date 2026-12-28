@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/assets/startech-mark.svg">
+<script src="/demos/theme-sync.js"></script>
+<title>Live tracking link and dispatch board</title>
+<meta name="description" content="A live delivery tracking demo on real central Singapore streets, with sample data. The customer's link shows the van on the map, the driver's first name, the arrival time and the stops before theirs, then proof of delivery. The dispatch board shows every job and van, flags jobs at risk of being late, and moves a job to another driver.">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<style>
+@font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(/fonts/instrument-serif-latin.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:#07070c;--card:#16161f;--card2:#1e1e2a;--ink:#fff;--dim:#c2c2cc;--faint:#9b9bab;--line:#2a2a38;--blue:#5b8dfb;--pink:#e19cdc;--gold:#d4a853;--green:#4cd18a;--on:#07070c;--risk:rgba(212,168,83,.12);--sel:rgba(91,141,251,.14);--shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+:root[data-theme=light]{color-scheme:light;--bg:#f8f7fc;--card:#fff;--card2:#f1eff8;--ink:#17142f;--dim:#575272;--faint:#6c6788;--line:#dedaee;--blue:#3557ea;--pink:#b13f8f;--gold:#8a6211;--green:#12804c;--on:#fff;--risk:rgba(138,98,17,.09);--sel:rgba(53,87,234,.09);--shadow:0 30px 60px -32px rgba(60,40,140,.35)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+
+#app{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%}
+
+/* ---------- top bar */
+#top{display:flex;align-items:center;gap:10px 18px;padding:10px 18px;border-bottom:1px solid var(--line)}
+.brand{flex:1 1 0;display:flex;flex-direction:column;gap:3px}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.cap{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);white-space:nowrap}
+.sample{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:var(--dim)}
+#clock{font-variant-numeric:tabular-nums}
+#switch{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+#switch button{min-height:40px;padding:0 16px;border-radius:9px;font-weight:500;color:var(--dim);white-space:nowrap}
+#switch button:hover{color:var(--ink)}
+#switch [aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tools{flex:1 1 0;display:flex;justify-content:flex-end;gap:6px}
+.tool{min-height:40px;min-width:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tool:hover{border-color:var(--dim)}
+.tool svg{width:16px;height:16px;flex:none}
+
+/* ---------- views */
+#views{position:relative;min-height:0}
+.view{position:absolute;inset:0;display:none}
+.view.on{display:grid}
+.mapslot{position:relative;min-height:0;overflow:hidden;background:var(--card2)}
+#map{position:absolute;inset:0}
+#map .overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#msg{position:absolute;inset:0;display:grid;place-content:center;padding:20px;text-align:center;color:var(--dim);pointer-events:none;z-index:1}
+#tip{position:absolute;left:0;top:0;z-index:3;background:var(--ink);color:var(--bg);padding:4px 9px;border-radius:6px;font-size:13px;pointer-events:none;white-space:nowrap}
+.maplibregl-ctrl-attrib{font:11px/1.4 Inter,sans-serif}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib{background:color-mix(in srgb,var(--card) 82%,transparent);color:var(--dim);border-radius:6px 0 0 0;margin:0!important}
+.maplibregl-ctrl-attrib a{color:var(--dim)}
+.maplibregl-ctrl-group{background:var(--card);border:1px solid var(--line);box-shadow:none!important}
+.maplibregl-ctrl-group button{width:36px;height:36px}
+.maplibregl-ctrl-group button+button{border-top:1px solid var(--line)}
+:root:not([data-theme=light]) .maplibregl-ctrl-group .maplibregl-ctrl-icon{filter:invert(1)}
+.chip-btn{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip-btn:hover{border-color:var(--dim)}
+.primary{min-height:44px;padding:0 18px;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.primary:hover{filter:brightness(1.08)}
+.secondary{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);font-weight:500;display:inline-flex;align-items:center;justify-content:center}
+.secondary:hover{border-color:var(--dim)}
+
+/* ---------- customer's link */
+#v-customer{grid-template-columns:minmax(0,400px) auto;justify-content:center;align-items:center;gap:56px;padding:22px 28px;overflow:auto}
+#explain .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+#explain h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:38px;line-height:1.05;letter-spacing:-.01em;margin-bottom:14px}
+#explain p{color:var(--dim);margin-bottom:14px;font-size:15px}
+#explain ul{margin:0 0 22px;display:grid;gap:8px}
+#explain li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+#explain li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--pink);margin-top:8px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+#explain .fine{font-size:12.5px;margin:18px 0 0;color:var(--faint)}
+#phone{width:372px;height:min(100%,760px);min-height:560px;border:1px solid var(--line);border-radius:34px;background:var(--bg);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;position:relative}
+#phone::before{content:"";position:absolute;top:8px;left:50%;width:84px;height:5px;margin-left:-42px;border-radius:9px;background:var(--line);z-index:4}
+.trk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 18px 10px}
+.trk-head b{font-size:15px}
+.trk-head span{font-size:12.5px;color:var(--dim);white-space:nowrap}
+#cslot{flex:1 1 auto;min-height:200px}
+#recenter{position:absolute;top:10px;right:10px;z-index:3;min-height:36px;padding:0 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+#sheet{flex:0 1 auto;max-height:56%;overflow:auto;padding:16px 18px 28px;border-top:1px solid var(--line);background:var(--bg);overscroll-behavior:contain}
+.eta-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.eta-label{font-size:12.5px;color:var(--dim)}
+#c-eta{font-family:"Instrument Serif",Georgia,serif;font-size:44px;line-height:1.2;margin-bottom:-4px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#c-in{font-size:13px;color:var(--dim);text-align:right;white-space:nowrap}
+#c-in b{display:block;font-size:20px;color:var(--ink);font-weight:600;line-height:1.15}
+#c-late{margin-top:8px;font-size:13px;color:var(--gold);font-weight:500}
+#c-stops{margin-top:12px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:600}
+#c-stops .dots{display:flex;gap:4px;margin-left:auto}
+#c-stops .dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+#c-stops .dots i.left{background:var(--blue)}
+#c-stops .dots i.you{background:var(--pink)}
+.driver{display:flex;align-items:center;gap:12px;margin-top:14px}
+.avatar{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-content:center;font-weight:700;font-size:17px;color:#fff;background:linear-gradient(135deg,#3557ea,#b13f8f)}
+.driver b{display:block}
+.driver p span{font-size:13px;color:var(--dim)}
+.plate{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#c-steps{margin-top:16px;display:grid}
+#c-steps li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:0 10px;align-items:start;position:relative;padding-bottom:12px}
+#c-steps li:last-child{padding-bottom:0}
+#c-steps li::before{content:"";position:absolute;left:10px;top:20px;bottom:0;width:2px;background:var(--line)}
+#c-steps li:last-child::before{display:none}
+#c-steps li.done::before{background:var(--blue)}
+#c-steps i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-content:center;z-index:1}
+#c-steps li.done i{background:var(--blue);border-color:var(--blue)}
+#c-steps li.now i{border-color:var(--pink);box-shadow:0 0 0 4px color-mix(in srgb,var(--pink) 25%,transparent)}
+#c-steps i svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:3;display:none}
+#c-steps li.done i svg{display:block}
+#c-steps b{font-weight:600;font-size:14px}
+#c-steps small{display:block;font-size:12.5px;color:var(--dim)}
+#c-steps time{font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:1px}
+#c-steps li:not(.done):not(.now) b{color:var(--dim);font-weight:500}
+.addr{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+.addr b{color:var(--ink);font-weight:600}
+#pod{margin-top:12px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+#pod h3{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+#pod h3 svg{width:18px;height:18px;stroke:var(--green);fill:none;stroke-width:2.6;flex:none}
+#pod .pod-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+#pod figure{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card2)}
+#pod figure svg{display:block;width:100%;height:84px}
+#pod figcaption{font-size:11.5px;color:var(--dim);padding:5px 8px;border-top:1px solid var(--line)}
+#c-sig path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.demo-only{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--faint)}
+
+/* ---------- dispatch board */
+#v-dispatch{grid-template-columns:340px minmax(0,1fr) 330px;grid-template-areas:"jobs map side"}
+#dslot{grid-area:map}
+#dpanel{display:contents}
+#dtabs{display:none}
+#jobs{grid-area:jobs;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+#side{grid-area:side;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.phead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 16px 8px}
+.phead h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:26px;line-height:1}
+.phead span{font-size:12.5px;color:var(--dim);white-space:nowrap}
+#chips{display:flex;gap:6px;padding:2px 16px 10px;flex-wrap:wrap}
+#chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#chips b{font-variant-numeric:tabular-nums}
+#chips .risk-chip b{color:var(--gold)}
+#chips .risk-chip[aria-pressed=true] b{color:inherit}
+.scroll{overflow:auto;flex:1;min-height:0;border-top:1px solid var(--line);overscroll-behavior:contain}
+#joblist li{display:flex;border-bottom:1px solid var(--line);position:relative}
+#joblist li.risk{background:var(--risk)}
+#joblist li.risk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+#joblist li.cur{background:var(--sel)}
+#joblist li.cur::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue)}
+.jmain{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1px 8px;text-align:left;padding:9px 6px 9px 16px;min-height:64px;align-content:center}
+.jmain:hover{background:var(--sel)}
+.jid{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;padding-top:1px}
+.jname{font-weight:600;overflow-wrap:anywhere}
+.jeta{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.jsub,.jstate{grid-column:2/4;font-size:12.5px;color:var(--dim);overflow-wrap:anywhere}
+.jstate.warn{color:var(--gold);font-weight:600}
+.jstate.ok{color:var(--green)}
+.jlink{flex:none;width:52px;display:grid;place-content:center;justify-items:center;gap:1px;color:var(--dim);font-size:11px;border-left:1px solid var(--line)}
+.jlink:hover{color:var(--blue);background:var(--sel)}
+.jlink svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+.empty{padding:16px;color:var(--dim)}
+#drivers{display:flex;flex-direction:column;min-height:0;flex:1}
+#drvlist li{border-bottom:1px solid var(--line)}
+.drv{width:100%;text-align:left;padding:10px 16px;display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:2px 10px;align-items:center;min-height:62px}
+.drv:hover{background:var(--sel)}
+.drv .dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.drv b{font-weight:600;overflow-wrap:anywhere}
+.drv .plate{font-size:12px;color:var(--dim);white-space:nowrap}
+.drv .dsub{grid-column:2/4;font-size:12.5px;color:var(--dim);overflow-wrap:anywhere}
+.drv .dsub.warn{color:var(--gold);font-weight:600}
+.drv .bar{grid-column:2/3;height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}
+.drv .bar i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.drv .dcount{font-size:12px;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums;margin-top:4px}
+.drv .dcount.warn{color:var(--gold);font-weight:600}
+.detail{padding:12px 16px 18px;overflow:auto;flex:1;min-height:0;overscroll-behavior:contain}
+.back{min-height:40px;color:var(--dim);font-weight:500;display:inline-flex;align-items:center;gap:6px;margin-bottom:6px}
+.back:hover{color:var(--ink)}
+.kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.detail h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;line-height:1.05;margin:4px 0 2px}
+.detail .where{color:var(--dim);margin-bottom:12px}
+.detail dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin-bottom:14px;font-size:13.5px}
+.detail dt{color:var(--dim)}
+.detail dd{font-variant-numeric:tabular-nums}
+.note{padding:10px 12px;border-radius:10px;font-size:13px;margin-bottom:14px;border:1px solid var(--line);background:var(--card)}
+.note.warn{border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:var(--risk)}
+.note.warn b{color:var(--gold)}
+.detail .primary{width:100%;margin-bottom:18px}
+.detail h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:500;margin-bottom:8px}
+.opts{display:grid;gap:6px}
+.opt{width:100%;text-align:left;padding:9px 12px;border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;min-height:52px;align-items:center}
+.opt:hover{border-color:var(--blue);background:var(--sel)}
+.opt b{font-weight:600;overflow-wrap:anywhere}
+.opt .when{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.opt small{grid-column:1/3;font-size:12.5px;color:var(--dim)}
+.opt small.ok{color:var(--green)}
+.opt small.warn{color:var(--gold)}
+.opt.best{border-color:color-mix(in srgb,var(--green) 55%,transparent)}
+.stops{display:grid;gap:0;margin-top:6px}
+.stops li{border-top:1px solid var(--line)}
+.stop{width:100%;text-align:left;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:8px 0;min-height:50px}
+.stop:hover{background:var(--sel)}
+.stop .n{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--blue);display:grid;place-content:center;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.stop.warn .n{border-color:var(--gold);color:var(--gold)}
+.stop b{font-weight:600;overflow-wrap:anywhere;display:block}
+.stop small{font-size:12.5px;color:var(--dim);overflow-wrap:anywhere;display:block}
+.stop small.warn{color:var(--gold);font-weight:600}
+.stop time{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+#legend{position:absolute;left:10px;top:10px;z-index:2;display:flex;flex-wrap:wrap;gap:4px 12px;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);font-size:12px;color:var(--dim);max-width:calc(100% - 70px)}
+#legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#legend i{width:9px;height:9px;border-radius:3px;background:var(--c)}
+#toast{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);z-index:4;width:max-content;max-width:min(480px,calc(100% - 24px));padding:10px 16px;border-radius:12px;font-size:13.5px;background:var(--ink);color:var(--bg);font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:opacity .25s}
+#toast:empty{display:none}
+
+/* ---------- medium screens: map plus one panel with tabs */
+@media (max-width:1179px){
+  #v-dispatch{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"map panel"}
+  #dpanel{display:flex;flex-direction:column;grid-area:panel;border-left:1px solid var(--line);min-height:0}
+  #jobs,#side{border:0;flex:1}
+  #dtabs{display:flex;gap:4px;padding:10px 12px 0;border-bottom:1px solid var(--line)}
+  #dtabs button{flex:1;min-height:44px;font-weight:500;color:var(--dim);border-bottom:2px solid transparent;margin-bottom:-1px}
+  #dtabs [aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+  #v-dispatch[data-tab=jobs] #side,#v-dispatch[data-tab=side] #jobs{display:none}
+  #jobs .phead,#drivers .phead{display:none}
+  #chips{padding-top:12px}
+}
+@media (max-width:899px){
+  #v-customer{grid-template-columns:auto;gap:0}
+  #explain{display:none}
+}
+/* ---------- phones: everything stacked */
+@media (max-width:759px){
+  #top{flex-wrap:wrap;padding:8px 12px 10px;gap:8px 10px}
+  h1{font-size:24px}
+  #switch{order:3;flex:1 1 100%}
+  #switch button{flex:1;padding:0 8px}
+  #v-customer{padding:0;display:none}
+  #v-customer.on{display:flex}
+  #phone{width:100%;height:100%;min-height:0;border:0;border-radius:0;box-shadow:none}
+  #phone::before{display:none}
+  .trk-head{padding:10px 16px 8px}
+  #cslot{min-height:200px}
+  #sheet{padding:14px 16px 16px;max-height:60%}
+  #v-dispatch{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(150px,40%) minmax(0,1fr);grid-template-areas:"map" "panel"}
+  #dpanel{border-left:0;border-top:1px solid var(--line)}
+  #dtabs{padding:4px 8px 0}
+  .phead{padding:10px 14px 6px}
+  .phead h2{font-size:22px}
+  #chips{padding:2px 14px 8px}
+  .jmain{padding-left:14px}
+}
+@media (min-width:900px){
+  .demo-only{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header id="top">
+  <div class="brand">
+    <h1>Live tracking</h1>
+    <p class="cap"><span class="sample">Sample data</span><span id="clock" aria-label="Time in the demo">10:20 am</span></p>
+  </div>
+  <div id="switch" role="tablist" aria-label="View">
+    <button role="tab" id="tab-customer" aria-selected="true" aria-controls="v-customer">Customer's link</button>
+    <button role="tab" id="tab-dispatch" aria-selected="false" aria-controls="v-dispatch" tabindex="-1">Dispatch board</button>
+  </div>
+  <div class="tools">
+    <button class="tool" id="play" aria-label="Pause the demo" title="Pause"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="play-icon" d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button>
+    <button class="tool" id="speed" aria-label="Speed: 30 times real time. Press to change." title="Change speed">30×</button>
+  </div>
+</header>
+
+<main id="views">
+  <section id="v-customer" class="view on" role="tabpanel" aria-labelledby="tab-customer">
+    <div id="explain">
+      <p class="kicker">What your customer sees</p>
+      <h2>A link that shows where the delivery is</h2>
+      <p>Each customer gets a text message with a link. It opens in the browser, with nothing to install, and shows their van on the map as it moves.</p>
+      <ul>
+        <li>The driver's first name and the van's plate</li>
+        <li>The arrival time, and the stops before theirs</li>
+        <li>A clear note when the van is running late</li>
+        <li>Signature and photo once it is delivered</li>
+      </ul>
+      <div class="actions">
+        <button class="primary" id="another">Track another order</button>
+        <button class="secondary" id="to-board">See the dispatch board</button>
+      </div>
+      <p class="fine">Drivers, customers, orders and plates are made up. The streets are real. The day runs faster than real time.</p>
+    </div>
+    <div id="phone">
+      <div class="trk-head"><b id="c-order">Order</b><span id="c-for"></span></div>
+      <div id="cslot" class="mapslot">
+        <button id="recenter" hidden>Show my delivery</button>
+        <div id="map"><div id="msg" role="status">Loading the map…</div><div id="tip" hidden></div></div>
+      </div>
+      <div id="sheet" aria-live="off">
+        <div id="c-live">
+          <div class="eta-row">
+            <div><p class="eta-label" id="c-eta-label">Arriving around</p><p id="c-eta">–</p></div>
+            <p id="c-in"><b id="c-mins">–</b><span id="c-mins-label">minutes</span></p>
+          </div>
+          <p id="c-late" hidden></p>
+          <div id="c-stops"><span id="c-stops-text">–</span><span class="dots" id="c-dots" aria-hidden="true"></span></div>
+        </div>
+        <div id="pod" hidden>
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span id="pod-title">Delivered</span></h3>
+          <div class="pod-grid">
+            <figure>
+              <svg id="c-sig" viewBox="0 0 170 84" role="img" aria-label="Signature"><path d=""/></svg>
+              <figcaption id="pod-signed">Signed</figcaption>
+            </figure>
+            <figure>
+              <svg viewBox="0 0 170 84" role="img" aria-label="Photo placeholder: a parcel by a door" preserveAspectRatio="xMidYMid slice">
+                <rect width="170" height="84" fill="var(--card2)"/>
+                <rect x="74" y="8" width="52" height="76" rx="2" fill="none" stroke="var(--faint)" stroke-width="1.5"/>
+                <rect x="80" y="14" width="40" height="28" rx="1" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+                <circle cx="117" cy="52" r="2.4" fill="var(--faint)"/>
+                <rect x="34" y="50" width="44" height="34" rx="2" fill="var(--gold)" opacity=".85"/>
+                <path d="M34 60h44M56 50v10" stroke="var(--bg)" stroke-width="2" opacity=".55"/>
+                <path d="M0 83.5h170" stroke="var(--faint)" stroke-width="1"/>
+              </svg>
+              <figcaption>Photo (placeholder)</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="driver">
+          <span class="avatar" id="c-avatar" aria-hidden="true">–</span>
+          <p><b id="c-driver">–</b><span>Van <span class="plate" id="c-plate"></span></span></p>
+        </div>
+        <ol id="c-steps">
+          <li data-step="0"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p><b>Order received</b></p><time></time></li>
+          <li data-step="1"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p><b>Out for delivery</b><small></small></p><time></time></li>
+          <li data-step="2"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p><b>Arriving</b><small></small></p><time></time></li>
+          <li data-step="3"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p><b>Delivered</b><small></small></p><time></time></li>
+        </ol>
+        <p class="addr"><span id="c-addr-label">Delivering to</span> <b id="c-addr">–</b><br>Time slot <span id="c-slot">–</span></p>
+        <div class="demo-only"><span>Demo</span><button class="chip-btn" id="another2">Track another order</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-dispatch" class="view" role="tabpanel" aria-labelledby="tab-dispatch" data-tab="jobs" hidden>
+    <div id="dslot" class="mapslot">
+      <div id="toast" role="status" aria-live="polite"></div>
+      <div id="legend" aria-hidden="true"><span style="--c:var(--blue)"><i></i>On time</span><span style="--c:var(--gold)"><i></i>Running late</span><span style="--c:var(--faint)"><i></i>Depot</span></div>
+    </div>
+    <div id="dpanel">
+      <div id="dtabs" role="tablist" aria-label="Board">
+        <button role="tab" id="dtab-jobs" aria-selected="true" aria-controls="jobs">Jobs</button>
+        <button role="tab" id="dtab-side" aria-selected="false" aria-controls="side" tabindex="-1">Drivers</button>
+      </div>
+      <div id="jobs">
+        <div class="phead"><h2>Jobs</h2><span id="jcount"></span></div>
+        <div id="chips" role="group" aria-label="Show jobs">
+          <button class="chip-btn" data-f="open" aria-pressed="true">Open <b>0</b></button>
+          <button class="chip-btn risk-chip" data-f="risk" aria-pressed="false">At risk <b>0</b></button>
+          <button class="chip-btn" data-f="done" aria-pressed="false">Delivered <b>0</b></button>
+        </div>
+        <div class="scroll" id="jobscroll"><ul id="joblist" aria-label="Jobs"></ul><p class="empty" id="jempty" hidden>No jobs here right now.</p></div>
+      </div>
+      <div id="side">
+        <div id="drivers" class="side-pane">
+          <div class="phead"><h2>Drivers</h2><span id="dcount"></span></div>
+          <div class="scroll"><ul id="drvlist" aria-label="Drivers"></ul></div>
+        </div>
+        <div id="driver" class="side-pane detail" hidden></div>
+        <div id="job" class="side-pane detail" hidden></div>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<script src="vendor/maplibre/maplibre-gl-csp.js" defer></script>
+<script src="roads.js" defer></script>
+<script src="sim.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

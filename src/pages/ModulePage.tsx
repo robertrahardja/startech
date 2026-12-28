@@ -1,4 +1,5 @@
 import Contact from "../components/Contact";
+import { Demo3D, DemoTips } from "../components/suite/Demo3D";
 import { ProductText } from "../components/suite/ProductText";
 import Link from "../components/solutions/Link";
 import { ModuleIcon } from "../components/suite/sections";
@@ -22,6 +23,9 @@ import { useSuite, useTr, useTranslated } from "../i18n/suiteText";
 
 /** Parts sold in a bundle, whose price runs on as a monthly fee from month 13. */
 const IN_BUNDLES = new Set(["bookings", "dispatch", "fleet", "reports"]);
+
+/** Parts whose page carries the live tracking demo (public/demos/tracking/). */
+const WITH_TRACKING_DEMO = new Set(["dispatch", "fleet"]);
 
 /**
  * /suite/<part>: who it is for, the problem it solves, what version 1
@@ -78,6 +82,8 @@ export default function ModulePage({ module }: { module: SuiteModule }) {
 
       <VideoSection video={m.slug} />
 
+      {WITH_TRACKING_DEMO.has(m.slug) && <TrackingDemo board={m.slug === "fleet"} />}
+
       <Section>
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-14">
           <Reveal className="card min-w-0 rounded-2xl p-6 sm:p-8">
@@ -132,5 +138,28 @@ export default function ModulePage({ module }: { module: SuiteModule }) {
 
       <Contact copy={PREVIEW_FORM} topic="preview" />
     </EnglishPage>
+  );
+}
+
+/** The customer's tracking link and the dispatch board, on sample data.
+ *  Fleet opens on the board (all the vans); Dispatch on the customer's link. */
+function TrackingDemo({ board }: { board: boolean }) {
+  const { TRACKING_DEMO } = useSuite();
+  const tr = useTr();
+  return (
+    <Section id="demo">
+      <SectionHead label={tr("Live demo")} title={TRACKING_DEMO.title} sub={TRACKING_DEMO.sub} />
+      <Reveal className="mt-10">
+        <Demo3D
+          src={`/demos/tracking/index.html${board ? "#dispatch" : ""}`}
+          poster="/demos/tracking/poster.webp"
+          posterLight="/demos/tracking/poster-light.webp"
+          title={tr("Interactive demo: customer tracking link and dispatch board")}
+          cta={tr("Open the tracking demo")}
+          sub={tr("Works on phones · sample data")}
+        />
+      </Reveal>
+      <DemoTips items={TRACKING_DEMO.tips} />
+    </Section>
   );
 }

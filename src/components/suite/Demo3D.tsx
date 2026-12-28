@@ -37,3 +37,17 @@ export function Demo3D({ src, poster, posterLight, title, cta, sub }: { src: str
     </div>
   );
 }
+
+/** The short "how to use it" hints under a demo. */
+export function DemoTips({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-[13px] text-st-text-muted">
+      {items.map((t) => (
+        <li key={t} className="flex items-center gap-2">
+          <span className="h-1 w-1 rounded-full bg-st-gold-light" aria-hidden="true" />
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}

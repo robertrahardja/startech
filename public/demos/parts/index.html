@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spare-parts catalogue: Corvane CG-14 gear pump</title>
+<meta name="description" content="An interactive spare-parts catalogue for a made-up gear pump. Take it apart in 3D, click a part for its part number, search, add parts to a quote request, and follow work steps generated from the parts list. Sample data.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/assets/startech-mark.svg">
+<script src="/demos/theme-sync.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#07070c;--ink:#f2f3f6;--dim:#a3a8b4;--line:#262633;--hot:#6d86ff;--on:#07070c;--card:#16161f;--gold:#d4a853;--row:#1b1b26}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f1fa;--ink:#17142f;--dim:#575272;--line:#d6d1ea;--hot:#3557ea;--on:#ffffff;--card:#ffffff;--gold:#8a6211;--row:#e9e5f6}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 340px;overflow:hidden}
+header{padding:18px 24px 0}
+.title{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+h1{font-size:clamp(22px,3vw,34px);line-height:1.1;font-weight:600;margin:0}
+.badge{flex:none;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+header p{margin:6px 0 0;color:var(--dim);max-width:680px}.short{display:none}
+#stage{position:relative;grid-column:1;overflow:hidden}
+canvas{display:block;position:absolute;inset:0;touch-action:none;cursor:grab;outline-offset:-3px}
+canvas:active{cursor:grabbing}
+#tags{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+#tags line{stroke:var(--dim);stroke-width:1}
+#tags circle{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+#tags text{fill:var(--ink);font-size:13px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+#tags .hot circle{fill:var(--hot);stroke:var(--hot)}#tags .hot text{fill:var(--on)}#tags .dim{opacity:.3}
+#msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--dim);padding:24px;pointer-events:none}
+#tip{position:absolute;left:0;top:0;background:var(--ink);color:var(--bg);padding:3px 9px;border-radius:4px;font-size:14px;pointer-events:none;white-space:nowrap}
+#bar{grid-column:1;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px 24px 18px}
+#legend{flex:1 1 220px;margin:0;color:var(--dim);font-size:14px;line-height:1.4}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}button:disabled:hover{border-color:var(--line)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.main{background:var(--hot);border-color:var(--hot);color:var(--on);font-weight:600}
+.main:hover{border-color:var(--hot);filter:brightness(1.08)}.main:disabled:hover{border-color:var(--hot);filter:none}
+#explode{min-width:136px}
+input[type=range]{flex:1 1 120px;max-width:300px;height:44px;margin:0;accent-color:var(--hot);cursor:pointer}
+aside{grid-column:2;grid-row:1/4;border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+[role=tablist]{display:flex;flex:none;border-bottom:1px solid var(--line);padding:6px 8px 0}
+[role=tab]{flex:1;border:0;border-bottom:2px solid transparent;border-radius:6px 6px 0 0;margin-bottom:-1px;min-height:46px;padding:0 6px;color:var(--dim);font-weight:500;white-space:nowrap}
+[role=tab]:hover{color:var(--ink)}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--hot)}
+[role=tab]:focus-visible{outline-offset:-3px}
+.count{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--hot);color:var(--on);font-size:12px;font-weight:600;line-height:20px;text-align:center}
+.count.bump{animation:bump .4s ease}
+@keyframes bump{50%{transform:scale(1.3)}}
+[role=tabpanel]{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.search{flex:none;padding:14px 16px 8px}
+input[type=search],input[type=number]{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;min-height:44px}
+input[type=search]{width:100%;padding:0 12px}
+input[type=search]::placeholder{color:var(--dim);opacity:1}
+#hits{margin:6px 2px 0;font-size:14px;color:var(--dim)}#hits:empty{display:none}
+#info{flex:none;padding:10px 16px 16px;border-bottom:1px solid var(--line);display:flex;flex-direction:column}
+h2{font-size:21px;line-height:1.2;font-weight:600;margin:0 0 6px}
+#info p{margin:0 0 10px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin:0 0 12px;font-size:15px}dt{color:var(--dim)}dd{margin:0}
+.add{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qty{display:inline-flex;flex:none}
+.qty button{min-width:40px;padding:0;border-radius:0;font-size:18px;line-height:1}
+.qty button:first-child{border-radius:6px 0 0 6px}.qty button:last-child{border-radius:0 6px 6px 0}
+.qty input{width:48px;border-radius:0;border-left:0;border-right:0;text-align:center;padding:0;-moz-appearance:textfield;appearance:textfield}
+.qty input::-webkit-inner-spin-button,.qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.add .main{flex:1 0 auto;padding:0 14px;white-space:nowrap}
+.status{margin:8px 0 0;font-size:14px;color:var(--dim)}.status:empty{display:none}
+#nav{display:flex;gap:8px;margin-top:12px}#nav button{padding:0 12px}#all{flex:1}
+ol,ul{list-style:none;margin:0;padding:0}
+#list{flex:1;overflow:auto;padding:6px 0}
+#list button{display:flex;gap:12px;align-items:center;width:100%;border:0;border-radius:0;padding:4px 16px;min-height:52px;text-align:left}
+#list button:hover,#steps button:hover{background:var(--row)}
+#list button:focus-visible,#steps button:focus-visible{outline-offset:-3px}
+#list b{flex:none;width:26px;height:26px;border:1.5px solid;border-radius:50%;font-size:13px;font-weight:600;display:grid;place-content:center}
+#list .nm{flex:1;display:flex;flex-direction:column;line-height:1.3}
+#list small,.pn{font-size:13px;color:var(--dim)}
+dd.pn{font-size:15px;color:var(--ink);font-weight:600}
+#list i{font-style:normal;color:var(--dim)}
+#list [aria-current=true]{color:var(--hot);font-weight:600}
+#list .hit b{background:var(--hot);border-color:var(--hot);color:var(--on)}
+#none{margin:8px 16px;color:var(--dim)}
+#card{flex:none;padding:14px 16px 16px;border-bottom:1px solid var(--line)}
+.pager{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.pager span{flex:1;text-align:center;font-size:14px;color:var(--dim);white-space:nowrap}
+.pager button{padding:0 12px}
+#sfacts{margin:0 0 12px;display:grid;gap:4px}
+#sfacts li{padding-left:14px;position:relative;color:var(--dim)}
+#sfacts li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--dim)}
+#sfacts li:first-child{color:var(--ink)}
+#sadd{width:100%}
+.gen{flex:none;margin:0;padding:10px 16px;font-size:14px;color:var(--dim);border-bottom:1px solid var(--line)}
+#steps{flex:1;overflow:auto;padding:6px 0;counter-reset:s}
+#steps button{display:flex;gap:10px;width:100%;border:0;border-radius:0;padding:8px 16px;min-height:44px;text-align:left;align-items:baseline;line-height:1.35}
+#steps b{flex:none;width:22px;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+#steps [aria-current=true]{color:var(--hot);font-weight:600}#steps [aria-current=true] b{color:var(--hot)}
+#steps .done{color:var(--dim)}
+#pane-quote{overflow:auto;padding:16px}
+#pane-quote > p{margin:0 0 12px;color:var(--dim)}
+#qlines{display:grid;gap:10px;margin:0 0 16px}
+#qlines li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"what x" "qty qty";gap:8px 10px;align-items:start;padding:10px 12px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+#qlines .what{grid-area:what}#qlines .qty{grid-area:qty}
+#qlines .what{display:flex;flex-direction:column;line-height:1.3}
+#qlines .what span{font-weight:600}
+#qlines .x{grid-area:x;padding:0 12px;font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:8px}
+.foot .main{flex:1 1 160px}
+#qdone h2{margin-bottom:8px}
+#qdone p{margin:0 0 12px;color:var(--dim)}
+#qdone:focus,#qhead:focus{outline:none}
+[hidden]{display:none!important}
+@media(max-height:640px) and (min-width:721px){#pane-parts,#pane-steps{overflow:auto}#list,#steps{flex:none;overflow:visible}}
+@media(max-width:720px){
+body{grid-template:auto minmax(150px,1fr) auto auto/minmax(0,1fr)}
+header{padding:10px 16px 0}.title{gap:4px 10px}h1{font-size:19px}.badge{font-size:11px;padding:0 8px}header p{font-size:13px;margin-top:2px;line-height:1.4}.long{display:none}.short{display:inline}
+#bar{padding:6px 16px 8px;gap:8px;flex-wrap:nowrap}#bar button{padding:0 12px}#explode{min-width:0}
+input[type=range]{flex:1 1 60px;max-width:none}
+#legend{font-size:13px}
+aside{grid-column:1;grid-row:4;border-left:0;border-top:1px solid var(--line);height:min(46vh,400px);height:min(46svh,400px)}
+[role=tablist]{padding-top:2px}
+#pane-parts,#pane-steps{overflow:auto}#list,#steps{flex:none;overflow:visible}
+#info{padding-top:4px}#info:not(.one){display:none}h2{font-size:19px}
+dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:0 10px;font-size:14px}
+.search{padding:10px 16px 6px}
+input[type=search],input[type=number]{font-size:16px}
+}
+@media(max-width:720px) and (max-height:720px){aside{height:min(42vh,400px);height:min(42svh,400px)}}
+@media(max-width:380px){.wide{display:none}dl{grid-template-columns:auto minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.count.bump{animation:none}}
+</style>
+<script type="importmap">{"imports":{"three":"/demos/vendor/three/build/three.module.js","three/addons/":"/demos/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+<div class="title"><h1 id="title">Corvane CG-14 gear pump</h1><span class="badge">Sample data</span></div>
+<p><span class="long">Spare-parts catalogue demo. Drag to turn, scroll or pinch to zoom, and pick a part for its part number. The pump and its parts are made up.</span><span class="short">Made-up pump. Tap a part for its part number.</span></p>
+</header>
+<main id="stage"><svg id="tags" aria-hidden="true"></svg><div id="msg" role="status">Loading the 3D model…</div><div id="tip" hidden></div></main>
+<div id="bar">
+<button id="explode" class="main" disabled>Take apart</button>
+<input id="amount" type="range" min="0" max="1" step="0.005" value="0" aria-label="How far apart" disabled>
+<p id="legend" hidden>Steps are generated from the parts list. Parts already removed are hidden.</p>
+<button id="reset" disabled>Reset<span class="wide"> view</span></button>
+</div>
+<aside>
+<div role="tablist" aria-label="Catalogue">
+<button role="tab" id="tab-parts" aria-controls="pane-parts" aria-selected="true">Parts</button>
+<button role="tab" id="tab-steps" aria-controls="pane-steps" aria-selected="false" tabindex="-1">Work steps</button>
+<button role="tab" id="tab-quote" aria-controls="pane-quote" aria-selected="false" tabindex="-1">Quote<span class="count" id="count" hidden></span></button>
+</div>
+
+<section id="pane-parts" role="tabpanel" aria-labelledby="tab-parts">
+<div class="search"><input id="q" type="search" placeholder="Search by name or part number" aria-label="Search parts by name or part number" autocomplete="off" enterkeyhint="search"><p id="hits" aria-live="polite"></p></div>
+<section id="info" aria-live="polite">
+<h2 id="name">Parts</h2>
+<p id="note">Pick a part in the list or the model. Take it apart first to reach the ones inside.</p>
+<dl id="facts" hidden><dt>Part no.</dt><dd id="pn" class="pn"></dd><dt>Quantity</dt><dd id="qty"></dd><dt>Material</dt><dd id="material"></dd><dt>Size</dt><dd id="size"></dd></dl>
+<div class="add" id="add" hidden>
+<div class="qty"><button id="less" aria-label="One fewer">−</button><input id="howmany" type="number" min="1" max="999" value="1" inputmode="numeric" aria-label="Quantity to request"><button id="more" aria-label="One more">+</button></div>
+<button id="addpart" class="main">Add to quote request</button>
+</div>
+<p class="status" id="added"></p>
+<div id="nav" hidden><button id="prev" aria-label="Previous part">←</button><button id="all">Show all parts</button><button id="next" aria-label="Next part">→</button></div>
+</section>
+<ol id="list"></ol>
+<p id="none" hidden></p>
+</section>
+
+<section id="pane-steps" role="tabpanel" aria-labelledby="tab-steps" hidden>
+<div id="card" aria-live="polite">
+<div class="pager"><button id="sprev">Previous</button><span id="stepno">Step 1</span><button id="snext">Next</button></div>
+<h2 id="stitle"></h2>
+<ul id="sfacts"></ul>
+<button id="sadd">Add to quote request</button>
+<p class="status" id="sadded"></p>
+</div>
+<p class="gen" id="gen">All 14 steps below are generated from the parts list and the order the parts go on.</p>
+<ol id="steps"></ol>
+</section>
+
+<section id="pane-quote" role="tabpanel" aria-labelledby="tab-quote" hidden>
+<div id="qform">
+<h2 id="qhead" tabindex="-1">Quote request</h2>
+<p>For the Corvane CG-14 gear pump. <span id="qempty">No parts yet: pick a part and press Add to quote request.</span></p>
+<ul id="qlines"></ul>
+<div class="foot"><button id="send" class="main" disabled>Send request</button><button id="clear" disabled>Clear</button></div>
+</div>
+<div id="qdone" tabindex="-1" hidden>
+<h2>Request ready</h2>
+<p id="qsum"></p>
+<p>This is a demo, so nothing was sent. In a live catalogue the list goes to the parts desk, who reply with a quote.</p>
+<button id="again">Start a new request</button>
+</div>
+</section>
+</aside>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const $ = id => document.getElementById(id);
+const stage = $('stage'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+const css = name => { const s = document.createElement('i'); s.style.color = `var(${name})`; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return new THREE.Color().setStyle(c); };
+
+// --- Scene
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.NeutralToneMapping;
+stage.prepend(renderer.domElement);
+const canvas = renderer.domElement;
+canvas.tabIndex = 0;
+canvas.setAttribute('role', 'img');
+canvas.setAttribute('aria-label', '3D model of the pump. The parts list has the same parts as buttons.');
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+const camera = new THREE.PerspectiveCamera(28, 1, 1, 5000);
+camera.add(sun); sun.position.set(-1, 2, 1.5); scene.add(camera);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = !calm.matches;
+controls.addEventListener('change', draw);
+controls.addEventListener('start', () => { flight = null; });
+
+// --- Model and parts data, both from the site
+const [gltf, cat] = await Promise.all([
+  new GLTFLoader().loadAsync('assembly.glb'),
+  fetch('catalogue.json').then(r => { if (!r.ok) throw new Error('catalogue.json: ' + r.status); return r.json(); }),
+]);
+const root = gltf.scene.getObjectByName('assembly');
+root.scale.setScalar(1);               // work in millimetres
+scene.add(root);
+root.updateMatrixWorld(true);
+const parts = root.children.map(node => {
+  const mesh = node.isMesh ? node : node.children.find(c => c.isMesh);
+  const edges = node.children.find(c => c.isLineSegments);
+  edges.material = edges.material.clone();           // each part fades on its own
+  mesh.geometry.computeBoundingBox();
+  mesh.material.polygonOffset = true; mesh.material.polygonOffsetFactor = 1; mesh.material.polygonOffsetUnits = 1;
+  // Balloon anchor: the top of the part, or of one piece when there are several
+  const pos = mesh.geometry.attributes.position, mid = mesh.geometry.boundingBox.getCenter(new THREE.Vector3()), top = new THREE.Vector3(0, 0, -1e9), v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i); if (v.z > top.z + .01 || (v.z > top.z - .01 && Math.hypot(v.x - mid.x, v.y - mid.y) < Math.hypot(top.x - mid.x, top.y - mid.y))) top.copy(v); }
+  if (node.userData.qty === 1) top.setX(mid.x).setY(mid.y);
+  const data = cat.parts[node.userData.label];
+  return { node, mesh, edges, top, mid, box: mesh.geometry.boundingBox, ...node.userData, ...data,
+    away: new THREE.Vector3(...node.userData.explode), lift: new THREE.Vector3(...data.lift), ghost: false, lit: false };
+});
+const byLabel = Object.fromEntries(parts.map(p => [p.label, p]));
+document.title = `Spare-parts catalogue: ${cat.product}`;
+$('title').textContent = cat.product;
+
+// --- Work steps, generated from the parts data and the order the parts go on
+const order = [...cat.fit].reverse().map(label => byLabel[label]);
+order.forEach((p, i) => { p.step = i; });
+const VERB = { key: 'Tap out', fastener: 'Undo and remove', washer: 'Take off', cover: 'Pull off', bushing: 'Press out', oring: 'Pick out', shaft: 'Draw out', housing: 'Lift off', ring: 'Remove', seal: 'Prise out', base: 'Clean and check' };
+const low = s => s[0].toLowerCase() + s.slice(1);
+const named = (p, count = true) => p.qty > 1 ? `${count ? p.qty + ' ' : ''}${low(p.label)}s` : low(p.label);
+const join = a => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+function workSteps() {
+  return order.map((p, i) => {
+    const carrier = p.seated && p.kind !== 'base' ? byLabel[p.seated] : null;
+    const title = `${VERB[p.kind]} the ${named(p)}${carrier ? ` from the ${low(carrier.label)}` : ''}`;
+    const facts = [`Item ${p.number} · part no. ${p.pn} · ${p.qty} fitted`];
+    if (p.kind === 'base') {
+      facts.push('Every other part is off now.', 'To put the pump back together, follow these steps in reverse.');
+      return { p, title, facts };
+    }
+    facts.push(p.tool === 'By hand' ? 'By hand, no tool needed.' : `Tool: ${low(p.tool)}.`);
+    facts.push(`It comes off ${p.lift.y > 0 ? 'towards the back' : p.lift.y < 0 ? 'towards the front' : 'upwards'}.`);
+    const first = p.after.map(label => byLabel[label]);
+    if (first.some(q => q.step >= i)) throw new Error(`${p.label} is listed before a part that holds it`);
+    if (first.length) facts.push(`Free once the ${join(first.map(q => `${named(q, false)} (step ${q.step + 1})`))} ${first.length > 1 || first[0].qty > 1 ? 'are' : 'is'} off.`);
+    if (p.kind === 'fastener' && p.qty > 2) facts.push('Loosen them a little at a time, in a cross pattern.');
+    if (p.wear) facts.push('Wear part: fit a new one when you put the pump back together.');
+    return { p, title, facts };
+  });
+}
+const STEPS = workSteps();
+$('gen').textContent = `All ${STEPS.length} steps below are generated from the parts list and the order the parts go on.`;
+
+// --- State
+let t = 0, goal = 0, one = null, hover = null, flight = null, asked = false;
+let mode = 'parts', step = 0, s = 0, matches = null;
+const ZERO = new THREE.Vector3();
+const HOME = new THREE.Vector3(.95, .62, 1), BACK = new THREE.Vector3(.95, .62, -1);
+const WIDE = new THREE.Vector3(1, .62, .62), TALL = new THREE.Vector3(.5, .85, 1);
+const spread = () => stage.clientWidth > stage.clientHeight * .95 ? WIDE : TALL;
+const now = () => order[step];
+
+// Where a part is during the work steps: removed parts are hidden, the part for this step
+// moves out by `lift`, and parts seated in it travel with it.
+function pose(p, n, k) {
+  const cur = order[n], carrier = p.seated && byLabel[p.seated];
+  if (p === cur) return { show: true, at: (carrier && carrier.step < n ? carrier.lift.clone() : new THREE.Vector3()).addScaledVector(p.lift, k) };
+  if (p.step < n) return cur.seated === p.label ? { show: true, ghost: true, at: p.lift.clone() } : { show: false };
+  return { show: true, at: carrier === cur ? cur.lift.clone().multiplyScalar(k) : ZERO };
+}
+function look(p) {
+  if (mode === 'steps') return { ...pose(p, step, s), lit: p === now() };
+  const hit = !one && matches && matches.includes(p);
+  return { show: !one || p === one, ghost: !one && !!matches?.length && !hit, lit: !one && (p === hover || !!hit), at: p.away.clone().multiplyScalar(t) };
+}
+let hot = css('--hot');
+function place() {
+  for (const p of parts) {
+    const L = look(p), ghost = !!L.ghost;
+    p.node.visible = L.show;
+    if (!L.show) continue;
+    p.node.position.copy(L.at);
+    if (ghost !== p.ghost) {
+      p.ghost = ghost;
+      for (const m of [p.mesh.material, p.edges.material]) { m.transparent = ghost; m.opacity = ghost ? .14 : 1; m.depthWrite = !ghost; m.needsUpdate = true; }
+    }
+    if (L.lit !== p.lit) { p.lit = L.lit; p.mesh.material.emissive.copy(L.lit ? hot : new THREE.Color(0)); p.mesh.material.emissiveIntensity = .4; }
+  }
+}
+// The view each state is heading for: offsets of the parts that will show
+function target() {
+  if (mode === 'steps') return p => { const L = pose(p, step, 1); return L.show ? L.at : null; };
+  return p => !one || one === p ? p.away.clone().multiplyScalar(goal) : null;
+}
+// Where to look from `dir` so that every shown part fits
+function frame(dir, where) {
+  const z = dir.clone().normalize(), x = new THREE.Vector3(0, 1, 0).cross(z).normalize(), y = z.clone().cross(x);
+  const pts = [], v = new THREE.Vector3();
+  for (const p of parts) {
+    const o = where(p);
+    if (o) for (let i = 0; i < 8; i++) {
+      v.set(i & 1 ? p.box.max.x : p.box.min.x, i & 2 ? p.box.max.y : p.box.min.y, i & 4 ? p.box.max.z : p.box.min.z).add(o).applyQuaternion(root.quaternion);
+      pts.push([v.dot(x), v.dot(y), v.dot(z)]);
+    }
+  }
+  const mid = k => (Math.min(...pts.map(q => q[k])) + Math.max(...pts.map(q => q[k]))) / 2, c = [mid(0), mid(1), mid(2)];
+  const margin = mode === 'steps' ? 1.25 : one ? 1.5 : 1.16, ty = Math.tan(camera.fov * Math.PI / 360) / margin, tx = ty * camera.aspect;
+  const far = Math.max(...pts.map(q => q[2] - c[2] + Math.max(Math.abs(q[0] - c[0]) / tx, Math.abs(q[1] - c[1]) / ty)));
+  for (let n = 0; n < 4; n++) for (const k of [0, 1]) {   // near parts look bigger: re-centre
+    const seen = pts.map(q => (q[k] - c[k]) / (far - q[2] + c[2]));
+    c[k] += (Math.min(...seen) + Math.max(...seen)) / 2 * far;
+  }
+  return { target: new THREE.Vector3().addScaledVector(x, c[0]).addScaledVector(y, c[1]).addScaledVector(z, c[2]), dir: z, far };
+}
+function fly(dir, ms = 1100, s0 = s) {
+  const off = camera.position.clone().sub(controls.target);
+  flight = { a: { target: controls.target.clone(), dir: off.clone().normalize(), far: off.length() }, b: frame(dir ?? off, target()),
+    t0: t, t1: mode === 'steps' ? 0 : goal, s0, s1: mode === 'steps' ? 1 : 0, start: performance.now(), ms: calm.matches ? 0 : ms };
+  draw();
+}
+const ease = k => k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2;
+
+// --- Drawing, only when something changed
+function draw() { if (!asked) { asked = true; requestAnimationFrame(tick); } }
+function tick(time) {
+  asked = false;
+  if (flight) {
+    const f = flight, k = f.ms ? Math.min(Math.max((time - f.start) / f.ms, 0), 1) : 1, e = ease(k);
+    t = f.t0 + (f.t1 - f.t0) * e;
+    s = f.s0 + (f.s1 - f.s0) * e;
+    controls.target.lerpVectors(f.a.target, f.b.target, e);
+    const dir = f.a.dir.clone().lerp(f.b.dir, e).normalize();
+    camera.position.copy(controls.target).addScaledVector(dir, f.a.far + (f.b.far - f.a.far) * e);
+    $('amount').value = t;
+    if (k === 1) flight = null; else draw();
+  }
+  place();
+  controls.update();
+  renderer.render(scene, camera);
+  tags();
+}
+
+// --- Numbered balloons, like the ones on an assembly drawing
+const svg = $('tags');
+svg.innerHTML = parts.map(() => '<g><line/><circle r="12"/><text></text></g>').join('');
+parts.forEach((p, i) => { p.tag = svg.children[i]; p.tag.lastChild.textContent = p.number; });
+function tags() {
+  const w = stage.clientWidth, h = stage.clientHeight, placed = [], v = new THREE.Vector3();
+  const shown = mode === 'steps' ? [now()] : t > .55 && !one ? parts : [];
+  svg.style.opacity = mode === 'steps' ? 1 : shown.length ? Math.min((t - .55) * 4, 1) : 0;
+  for (const p of parts) p.tag.style.display = shown.includes(p) ? '' : 'none';
+  const spots = shown.map(p => {
+    v.copy(p.top).add(p.node.position).applyQuaternion(root.quaternion).project(camera);
+    return { p, x: (v.x + 1) / 2 * w, y: (1 - v.y) / 2 * h };
+  }).sort((a, b) => a.x - b.x);
+  for (const sp of spots) {
+    let x = sp.x, y = sp.y - 30;
+    for (let n = 0; n < 12 && placed.some(q => Math.hypot(q[0] - x, q[1] - y) < 27); n++) y -= 9;
+    y = Math.min(Math.max(y, 14), h - 14); x = Math.min(Math.max(x, 14), w - 14); placed.push([x, y]);
+    const [line, dot, text] = sp.p.tag.children;
+    line.setAttribute('x1', x); line.setAttribute('y1', y); line.setAttribute('x2', sp.x); line.setAttribute('y2', sp.y);
+    dot.setAttribute('cx', x); dot.setAttribute('cy', y); text.setAttribute('x', x); text.setAttribute('y', y);
+    const hit = matches && matches.includes(sp.p);
+    sp.p.tag.setAttribute('class', mode === 'steps' || sp.p === hover || hit ? 'hot' : matches?.length ? 'dim' : '');
+  }
+}
+
+// --- Parts list and choosing parts
+const total = `${parts.length} parts, ${parts.reduce((n, p) => n + p.qty, 0)} pieces`;
+const HINT = 'Pick a part in the list or the model. Take it apart first to reach the ones inside.';
+$('name').textContent = total;
+function glow(p) { if (p !== hover) { hover = p; draw(); } }
+function pick(p, move = true) {
+  hover = null;
+  one = p;
+  $('info').classList.toggle('one', !!p);
+  $('facts').hidden = $('nav').hidden = $('add').hidden = !p;
+  $('added').textContent = '';
+  $('name').textContent = p ? `${p.number}. ${p.label}` : total;
+  $('note').textContent = p ? p.note : HINT;
+  if (p) {
+    $('pn').textContent = p.pn; $('qty').textContent = p.qty; $('material').textContent = p.material; $('size').textContent = p.spec;
+    $('howmany').value = p.qty;
+    $('pane-parts').scrollTop = 0;     // on phones the whole panel scrolls: bring the card into view
+  }
+  parts.forEach(q => q.button.setAttribute('aria-current', q === p));
+  resize();
+  if (move) fly(p || goal === 0 ? HOME : spread(), 800);
+}
+const nextPart = d => pick(parts[(parts.indexOf(one) + d + parts.length) % parts.length]);
+function explode(to) {
+  goal = to; label();
+  if (one) pick(null); else fly(to ? spread() : HOME, 1600);
+}
+const label = () => { $('explode').textContent = goal > 0 ? 'Put together' : 'Take apart'; };
+
+for (const p of parts) {
+  const li = document.createElement('li'), b = p.button = document.createElement('button');
+  b.innerHTML = '<b></b><span class="nm"><span></span><small></small></span><i></i>';
+  b.querySelector('b').textContent = p.number;
+  b.querySelector('.nm span').textContent = p.label;
+  b.querySelector('small').textContent = p.pn;
+  b.querySelector('i').textContent = p.qty > 1 ? `× ${p.qty}` : '';
+  b.onclick = () => pick(one === p ? null : p);
+  b.onpointerenter = e => { if (e.pointerType === 'mouse' && !one) glow(p); };
+  b.onpointerleave = () => glow(null);
+  li.append(b); $('list').append(li);
+}
+
+// --- Search by name or part number: hits light up, the rest fade
+const norm = x => x.toLowerCase().replace(/[^a-z0-9]/g, '');
+function search() {
+  const raw = $('q').value.trim(), q = norm(raw);
+  matches = q ? parts.filter(p => [p.label, p.pn, p.item].some(f => norm(f).includes(q))) : null;
+  if (one && matches && !matches.includes(one)) pick(null, false);
+  for (const p of parts) { p.button.parentElement.hidden = !!matches && !matches.includes(p); p.button.classList.toggle('hit', !!matches && matches.includes(p)); }
+  $('hits').textContent = !matches ? '' : matches.length ? `${matches.length} ${matches.length > 1 ? 'parts match' : 'part matches'}. Press Enter to open the first.` : '';
+  $('none').hidden = !matches || matches.length > 0;
+  $('none').textContent = matches && !matches.length ? `No part matches “${raw}”. Try a name such as seal, or a number such as 301.` : '';
+  draw();
+}
+$('q').addEventListener('input', search);
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter' && matches && matches.length) { e.preventDefault(); pick(matches[0]); } });
+
+// --- Quote request: part numbers and quantities only
+const quote = new Map();
+const clamp = n => Math.min(999, Math.max(1, Math.round(+n) || 1));
+function addToQuote(p, n, out) {
+  const line = quote.get(p.pn) || { pn: p.pn, item: p.item, spec: p.spec, qty: 0 };
+  line.qty = Math.min(999, line.qty + clamp(n));
+  quote.set(p.pn, line);
+  renderQuote(true);
+  out.textContent = `Added ${clamp(n)} × ${p.item} (${p.pn}). Your request has ${quote.size} ${quote.size > 1 ? 'lines' : 'line'}.`;
+}
+function renderQuote(bump) {
+  const ul = $('qlines');
+  ul.replaceChildren(...[...quote.values()].map(line => {
+    const li = document.createElement('li');
+    li.innerHTML = '<div class="what"><small class="pn"></small><span></span><small class="pn"></small></div><div class="qty"><button>−</button><input type="number" min="1" max="999" inputmode="numeric"><button>+</button></div><button class="x">Remove</button>';
+    const [pn, item, spec] = li.querySelector('.what').children, [less, input, more] = li.querySelector('.qty').children, x = li.querySelector('.x');
+    pn.textContent = line.pn; item.textContent = line.item; spec.textContent = line.spec;
+    input.value = line.qty;
+    less.setAttribute('aria-label', `One fewer ${line.item}`); more.setAttribute('aria-label', `One more ${line.item}`);
+    input.setAttribute('aria-label', `Quantity of ${line.item}, ${line.pn}`); x.setAttribute('aria-label', `Remove ${line.item} from the request`);
+    less.disabled = line.qty <= 1;
+    const set = n => { line.qty = clamp(n); input.value = line.qty; less.disabled = line.qty <= 1; };
+    less.onclick = () => set(line.qty - 1);
+    more.onclick = () => set(line.qty + 1);
+    input.onchange = () => set(input.value);
+    x.onclick = () => { quote.delete(line.pn); renderQuote(); $('qhead').focus(); };
+    return li;
+  }));
+  const n = quote.size, c = $('count');
+  c.hidden = !n; c.textContent = n;
+  $('tab-quote').setAttribute('aria-label', n ? `Quote request, ${n} ${n > 1 ? 'lines' : 'line'}` : 'Quote request');
+  if (bump && !calm.matches) { c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }
+  $('qempty').hidden = n > 0;
+  $('send').disabled = $('clear').disabled = !n;
+}
+$('less').onclick = () => { $('howmany').value = clamp(+$('howmany').value - 1); };
+$('more').onclick = () => { $('howmany').value = clamp(+$('howmany').value + 1); };
+$('howmany').onchange = () => { $('howmany').value = clamp($('howmany').value); };
+$('addpart').onclick = () => { if (one) addToQuote(one, $('howmany').value, $('added')); };
+$('clear').onclick = () => { quote.clear(); renderQuote(); };
+$('send').onclick = () => {
+  const pieces = [...quote.values()].reduce((n, l) => n + l.qty, 0);
+  $('qsum').textContent = `${quote.size} ${quote.size > 1 ? 'lines' : 'line'}, ${pieces} ${pieces > 1 ? 'pieces' : 'piece'}, for the ${cat.product}.`;
+  $('qform').hidden = true; $('qdone').hidden = false; $('qdone').focus();
+};
+$('again').onclick = () => { quote.clear(); renderQuote(); $('qdone').hidden = true; $('qform').hidden = false; $('send').focus(); };
+
+// --- Work steps panel
+$('steps').replaceChildren(...STEPS.map((st, i) => {
+  const li = document.createElement('li'), b = document.createElement('button');
+  b.innerHTML = '<b></b><span></span>';
+  b.firstChild.textContent = i + 1; b.lastChild.textContent = st.title;
+  b.onclick = () => go(i);
+  li.append(b); st.button = b;
+  return li;
+}));
+// The camera looks from the side the part ends up on, compared with what is still fitted
+function stepView(n) {
+  const cur = order[n], c = new THREE.Box3(), rest = new THREE.Box3(), v = new THREE.Vector3();
+  for (const p of parts) {
+    const L = pose(p, n, 1);
+    if (!L.show || L.ghost) continue;
+    const b = p.box.clone().translate(L.at);
+    if (p === cur) c.union(b); else if (!(p.seated === cur.label)) rest.union(b);
+  }
+  if (rest.isEmpty()) return HOME;
+  return c.getCenter(v).y > rest.getCenter(new THREE.Vector3()).y ? BACK : HOME;
+}
+function go(n, animate = true) {
+  step = Math.max(0, Math.min(STEPS.length - 1, n));
+  const st = STEPS[step];
+  $('stepno').textContent = `Step ${step + 1} of ${STEPS.length}`;
+  $('stitle').textContent = st.title;
+  $('sfacts').replaceChildren(...st.facts.map(f => { const li = document.createElement('li'); li.textContent = f; return li; }));
+  $('sadd').textContent = `Add ${st.p.qty} to quote request`;
+  $('sadded').textContent = '';
+  $('sprev').disabled = step === 0; $('snext').disabled = step === STEPS.length - 1;
+  STEPS.forEach((x, i) => { x.button.setAttribute('aria-current', i === step); x.button.classList.toggle('done', i < step); });
+  $('pane-steps').scrollTop = 0;     // on phones the whole panel scrolls: bring the step card into view
+  if (mode === 'steps') { hover = null; $('tip').hidden = true; fly(stepView(step), animate ? 1100 : 0, 0); }
+}
+$('sprev').onclick = () => go(step - 1);
+$('snext').onclick = () => go(step + 1);
+$('sadd').onclick = () => addToQuote(now(), now().qty, $('sadded'));
+
+// --- Tabs
+const TABS = ['parts', 'steps', 'quote'];
+function setTab(name, focus = false) {
+  for (const n of TABS) {
+    const tab = $('tab-' + n), on = n === name;
+    tab.setAttribute('aria-selected', on); tab.tabIndex = on ? 0 : -1;
+    $('pane-' + n).hidden = !on;
+    if (on && focus) tab.focus();
+  }
+  const m = name === 'steps' ? 'steps' : 'parts';
+  if (m === mode) return;
+  mode = m;
+  $('explode').hidden = $('amount').hidden = m === 'steps';
+  $('legend').hidden = m !== 'steps';
+  hover = null; $('tip').hidden = true;
+  if (m === 'steps') { if (one) pick(null, false); goal = 0; label(); resize(); go(step); }
+  else { resize(); fly(HOME, 1100); }
+}
+for (const n of TABS) {
+  const tab = $('tab-' + n);
+  tab.onclick = () => setTab(n);
+  tab.onkeydown = e => {
+    const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key], i = TABS.indexOf(n);
+    if (k) { e.preventDefault(); setTab(TABS[(i + k + TABS.length) % TABS.length], true); }
+    if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); setTab(TABS[e.key === 'Home' ? 0 : TABS.length - 1], true); }
+  };
+}
+
+$('explode').onclick = () => explode(goal > 0 ? 0 : 1);
+$('amount').oninput = e => { flight = null; goal = t = +e.target.value; label(); if (one) pick(null, false); const f = frame(camera.position.clone().sub(controls.target), target()); controls.target.copy(f.target); camera.position.copy(f.target).addScaledVector(f.dir, f.far); draw(); };
+$('reset').onclick = () => { if (mode === 'steps') fly(stepView(step), 800); else { if (one) pick(null, false); fly(goal ? spread() : HOME, 800); } };
+$('all').onclick = () => pick(null);
+$('prev').onclick = () => nextPart(-1);
+$('next').onclick = () => nextPart(1);
+addEventListener('keydown', e => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.getAttribute?.('role') === 'tab';
+  if (e.key === 'Escape' && one && mode === 'parts') pick(null);
+  if (typing || !/^Arrow(Left|Right)$/.test(e.key)) return;
+  const d = e.key === 'ArrowLeft' ? -1 : 1;
+  if (mode === 'steps') go(step + d); else if (one) nextPart(d);
+});
+
+// --- Pointer: hover shows the name, a click picks the part (or its step)
+// Thin parts (O-rings, the retaining ring) are a pixel or two wide on a phone: when the exact
+// point misses, try points round it, up to `reach` px away
+const ray = new THREE.Raycaster(), at = new THREE.Vector2(), NEAR = [[0, 0, 0]];
+for (const d of [4, 8, 12]) for (let a = 0; a < 8; a++) NEAR.push([d * Math.cos(a * Math.PI / 4), d * Math.sin(a * Math.PI / 4), d]);
+function under(e, reach = 4) {
+  const r = canvas.getBoundingClientRect(), meshes = parts.filter(p => p.node.visible && !p.ghost).map(p => p.mesh);
+  for (const [dx, dy, d] of NEAR) {
+    if (d > reach) break;
+    at.set((e.clientX + dx - r.left) / r.width * 2 - 1, 1 - (e.clientY + dy - r.top) / r.height * 2);
+    ray.setFromCamera(at, camera);
+    const hit = ray.intersectObjects(meshes, false)[0];
+    if (hit) return parts.find(p => p.mesh === hit.object);
+  }
+  return null;
+}
+let down = null;
+canvas.addEventListener('pointerdown', e => { down = e.isPrimary ? [e.clientX, e.clientY] : null; $('tip').hidden = true; });
+canvas.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+  const p = under(e, e.pointerType === 'mouse' ? 4 : 12); down = null;
+  if (mode === 'steps') { if (p && p !== now()) go(p.step); return; }
+  if (one) { if (!p) pick(null); } else if (p) pick(p);
+});
+canvas.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || e.buttons || one) return;
+  const p = under(e), tip = $('tip'), r = stage.getBoundingClientRect();
+  if (mode === 'parts') glow(p);
+  tip.hidden = !p;
+  if (p) { tip.textContent = mode === 'steps' ? `${p.label}: step ${p.step + 1}` : `${p.label} · ${p.pn}`; tip.style.transform = `translate(${Math.min(e.clientX - r.left + 14, r.width - tip.offsetWidth - 4)}px,${e.clientY - r.top + 16}px)`; }
+});
+canvas.addEventListener('pointerleave', () => { glow(null); $('tip').hidden = true; });
+
+// --- Size and theme
+let wide = 0, high = 0;
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  if (!w || !h || (w === wide && h === high)) return false;
+  wide = w; high = h;
+  renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+  return true;
+}
+function theme() {                     // edge lines and the highlight follow the page's theme
+  const dark = css('--bg').getHSL({}).l < .3;
+  hot = css('--hot');
+  for (const p of parts) { p.edges.material.color.set(dark ? 0xa4abb3 : 0x1b1d20); if (p.lit) p.mesh.material.emissive.copy(hot); }
+  scene.environmentIntensity = dark ? .9 : .8; draw();
+}
+theme();
+new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', theme);
+resize();
+{ const f = frame(HOME, target()); controls.target.copy(f.target); camera.position.copy(f.target).addScaledVector(f.dir, f.far); }
+const watch = new ResizeObserver(() => { if (resize()) fly(null, 0); });
+watch.observe(stage);
+go(0, false);
+renderQuote();
+for (const id of ['explode', 'amount', 'reset']) $(id).disabled = false;
+$('msg').remove();
+// Links can open a panel: #steps, #quote or #part-14
+const start = location.hash.slice(1);
+if (start === 'steps' || start === 'quote') setTab(start);
+else if (/^part-\d+$/.test(start) && parts[+start.slice(5) - 1]) pick(parts[+start.slice(5) - 1]);
+draw();
+window.viewer = { parts, steps: STEPS, quote, pick, explode, go, setTab, camera, get t() { return t; }, get s() { return s; }, get mode() { return mode; }, get step() { return step; }, get moving() { return !!flight; } };
+</script>
+<script>
+// If the browser has no WebGL or a file cannot load, say so
+addEventListener('unhandledrejection', fail); addEventListener('error', fail, true);
+function fail() { const m = document.getElementById('msg'); if (m) m.textContent = 'The 3D view could not start. It needs WebGL, and the page must be opened from the website.'; }
+</script>
+</body>
+</html>

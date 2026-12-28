@@ -1,7 +1,7 @@
-import { Demo3D } from "../components/suite/Demo3D";
+import { Demo3D, DemoTips } from "../components/suite/Demo3D";
 import Contact from "../components/Contact";
 import { WatchButton } from "../components/suite/FilmButton";
-import { EnglishPage, PageActions, PageIntro, Reveal, Section, SectionHead, Bullets } from "../components/suite/ui";
+import { ArrowLink, EnglishPage, PageActions, PageIntro, Reveal, Section, SectionHead, Bullets } from "../components/suite/ui";
 import { useSuite, useTr } from "../i18n/suiteText";
 
 /**
@@ -12,7 +12,7 @@ import { useSuite, useTr } from "../i18n/suiteText";
  * so the page stays light. No prices on the site.
  */
 export default function ProductExplorerPage() {
-  const { EXPLORER, EXPLORER_FORM } = useSuite();
+  const { EXPLORER, EXPLORER_FORM, PARTS_DEMO } = useSuite();
   const tr = useTr();
   return (
     <EnglishPage>
@@ -38,14 +38,15 @@ export default function ProductExplorerPage() {
         <Reveal className="mt-10">
           <Demo3D src="/demos/motor/index.html" poster="/demos/motor/poster.webp" posterLight="/demos/motor/poster-light.webp" title={tr("Interactive 3D demo: motor and bracket, 18 parts")} cta={tr("Open the 3D model")} sub={tr("Loads about 2 MB · works on phones")} />
         </Reveal>
-        <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-[13px] text-st-text-muted">
-          {EXPLORER.demo.tips.map((t) => (
-            <li key={t} className="flex items-center gap-2">
-              <span className="h-1 w-1 rounded-full bg-st-gold-light" aria-hidden="true" />
-              {t}
-            </li>
-          ))}
-        </ul>
+        <DemoTips items={EXPLORER.demo.tips} />
+      </Section>
+
+      <Section id="parts">
+        <SectionHead label={tr("Spare parts")} title={PARTS_DEMO.title} sub={PARTS_DEMO.sub} />
+        <Reveal className="mt-10">
+          <Demo3D src="/demos/parts/index.html" poster="/demos/parts/poster.webp" posterLight="/demos/parts/poster-light.webp" title={tr("Interactive demo: spare-parts catalogue with work steps")} cta={tr("Open the parts catalogue")} sub={tr("Works on phones · sample data")} />
+        </Reveal>
+        <DemoTips items={PARTS_DEMO.tips} />
       </Section>
 
       <Section>
@@ -82,7 +83,7 @@ export default function ProductExplorerPage() {
         <ol className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-4">
           {EXPLORER.how.steps.map((s, i) => (
             <Reveal as="li" key={s.title} className="border-t border-st-border pt-5">
-              <span className="text-[11px] font-medium tracking-[0.2em] text-st-gold-light">STEP {i + 1}</span>
+              <span className="text-[11px] font-medium tracking-[0.2em] text-st-gold-light">{tr("STEP %n%").replace("%n%", String(i + 1))}</span>
               <h3 className="mt-3 font-display text-2xl text-st-text">{s.title}</h3>
               <p className="mt-2 text-[14px] leading-[1.65] text-st-text-muted">{s.body}</p>
             </Reveal>
@@ -92,6 +93,9 @@ export default function ProductExplorerPage() {
           <h3 className="font-display text-2xl text-st-text">{EXPLORER.privacy.title}</h3>
           <p className="mt-3 text-[15px] leading-[1.7] text-st-text-muted">{EXPLORER.privacy.body}</p>
         </Reveal>
+        <div className="mt-8">
+          <ArrowLink href="/renovation">{tr("For renovation firms: 3D drawings, cutting list and quote")}</ArrowLink>
+        </div>
       </Section>
 
       <Contact copy={EXPLORER_FORM} topic="custom" />

@@ -66,7 +66,7 @@ const browser = await chromium.launch({ executablePath: CHROME });
 const page = await browser.newPage();
 let bad = 0;
 
-const ROUTES = ["/", "/flyer", "/charities", "/suite", "/suite/fleet", "/suite/assist", "/industries/schools", "/grants", "/custom", "/3d"];
+const ROUTES = ["/", "/flyer", "/charities", "/suite", "/suite/fleet", "/suite/dispatch", "/suite/assist", "/industries/schools", "/grants", "/custom", "/3d", "/renovation"];
 
 // LOCALES=ja,ko checks only those (to run several at once).
 const LOCALES = (process.env.LOCALES ?? "ja,ko,zh-Hans,zh-Hant,es,pt").split(",");

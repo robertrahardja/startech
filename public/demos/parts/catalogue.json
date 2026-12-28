@@ -1,0 +1,259 @@
+{
+ "product": "Corvane CG-14 gear pump",
+ "note": "Made-up product. Every name, part number, material and size is sample data.",
+ "fit": [
+  "Front cover",
+  "Shaft seal",
+  "Retaining ring",
+  "Front bushing",
+  "Front O-ring",
+  "Body",
+  "Drive gear shaft",
+  "Driven gear shaft",
+  "Rear O-ring",
+  "Rear bushing",
+  "Rear cover",
+  "Washer",
+  "Cover screw",
+  "Shaft key"
+ ],
+ "parts": {
+  "Shaft key": {
+   "pn": "CG-14-502",
+   "item": "Key",
+   "spec": "4 × 4 × 16 mm",
+   "kind": "key",
+   "tool": "Pin punch and soft mallet",
+   "wear": false,
+   "seated": "Drive gear shaft",
+   "after": [],
+   "lift": [
+    0,
+    0,
+    14
+   ]
+  },
+  "Retaining ring": {
+   "pn": "CG-14-501",
+   "item": "Retaining ring",
+   "spec": "Internal, for a Ø24 mm bore, 1 mm thick",
+   "kind": "ring",
+   "tool": "Internal circlip pliers",
+   "wear": true,
+   "seated": "Front cover",
+   "after": [],
+   "lift": [
+    0,
+    -18,
+    0
+   ]
+  },
+  "Shaft seal": {
+   "pn": "CG-14-401",
+   "item": "Shaft seal",
+   "spec": "12 × 24 × 5 mm",
+   "kind": "seal",
+   "tool": "Seal pick",
+   "wear": true,
+   "seated": "Front cover",
+   "after": [
+    "Retaining ring"
+   ],
+   "lift": [
+    0,
+    -20,
+    0
+   ]
+  },
+  "Front cover": {
+   "pn": "CG-14-101",
+   "item": "Front cover",
+   "spec": "102 × 75 × 25 mm, Ø36 mm spigot",
+   "kind": "base",
+   "tool": "",
+   "wear": false,
+   "seated": "",
+   "after": [
+    "Shaft seal",
+    "Front bushing"
+   ],
+   "lift": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Front bushing": {
+   "pn": "CG-14-301",
+   "item": "Bushing",
+   "spec": "Ø12 × Ø15 × 12 mm",
+   "kind": "bushing",
+   "tool": "Bushing puller or small press",
+   "wear": true,
+   "seated": "Front cover",
+   "after": [
+    "Drive gear shaft",
+    "Driven gear shaft"
+   ],
+   "lift": [
+    0,
+    26,
+    0
+   ]
+  },
+  "Front O-ring": {
+   "pn": "CG-14-402",
+   "item": "O-ring",
+   "spec": "47.5 × 1.8 mm",
+   "kind": "oring",
+   "tool": "O-ring pick",
+   "wear": true,
+   "seated": "Body",
+   "after": [
+    "Body"
+   ],
+   "lift": [
+    0,
+    -20,
+    0
+   ]
+  },
+  "Drive gear shaft": {
+   "pn": "CG-14-201",
+   "item": "Drive gear shaft",
+   "spec": "12 teeth, module 2, Ø12 mm shaft, 86.5 mm long",
+   "kind": "shaft",
+   "tool": "By hand",
+   "wear": false,
+   "seated": "",
+   "after": [
+    "Shaft key",
+    "Rear cover"
+   ],
+   "lift": [
+    0,
+    95,
+    0
+   ]
+  },
+  "Driven gear shaft": {
+   "pn": "CG-14-202",
+   "item": "Driven gear shaft",
+   "spec": "12 teeth, module 2, Ø12 mm shaft, 43 mm long",
+   "kind": "shaft",
+   "tool": "By hand",
+   "wear": false,
+   "seated": "",
+   "after": [
+    "Rear cover"
+   ],
+   "lift": [
+    0,
+    60,
+    0
+   ]
+  },
+  "Body": {
+   "pn": "CG-14-102",
+   "item": "Body",
+   "spec": "74 × 56 × 20 mm",
+   "kind": "housing",
+   "tool": "Soft mallet",
+   "wear": false,
+   "seated": "",
+   "after": [
+    "Cover screw",
+    "Drive gear shaft",
+    "Driven gear shaft"
+   ],
+   "lift": [
+    0,
+    45,
+    0
+   ]
+  },
+  "Rear O-ring": {
+   "pn": "CG-14-402",
+   "item": "O-ring",
+   "spec": "47.5 × 1.8 mm",
+   "kind": "oring",
+   "tool": "O-ring pick",
+   "wear": true,
+   "seated": "Body",
+   "after": [
+    "Rear cover"
+   ],
+   "lift": [
+    0,
+    22,
+    0
+   ]
+  },
+  "Rear bushing": {
+   "pn": "CG-14-301",
+   "item": "Bushing",
+   "spec": "Ø12 × Ø15 × 12 mm",
+   "kind": "bushing",
+   "tool": "Bushing puller or small press",
+   "wear": true,
+   "seated": "Rear cover",
+   "after": [
+    "Rear cover"
+   ],
+   "lift": [
+    0,
+    -24,
+    0
+   ]
+  },
+  "Rear cover": {
+   "pn": "CG-14-103",
+   "item": "Rear cover",
+   "spec": "74 × 56 × 16 mm",
+   "kind": "cover",
+   "tool": "Soft mallet",
+   "wear": false,
+   "seated": "",
+   "after": [
+    "Cover screw"
+   ],
+   "lift": [
+    0,
+    60,
+    0
+   ]
+  },
+  "Washer": {
+   "pn": "CG-14-602",
+   "item": "Washer",
+   "spec": "M8, Ø16 × 1.6 mm",
+   "kind": "washer",
+   "tool": "By hand",
+   "wear": false,
+   "seated": "",
+   "after": [
+    "Cover screw"
+   ],
+   "lift": [
+    0,
+    20,
+    0
+   ]
+  },
+  "Cover screw": {
+   "pn": "CG-14-601",
+   "item": "Cover screw",
+   "spec": "M8 × 45, socket head",
+   "kind": "fastener",
+   "tool": "6 mm hex key",
+   "wear": false,
+   "seated": "",
+   "after": [],
+   "lift": [
+    0,
+    60,
+    0
+   ]
+  }
+ }
+}
