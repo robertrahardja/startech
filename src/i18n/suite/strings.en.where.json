@@ -598,6 +598,7 @@
  "StarTech Sites: a clear, fast website that works on every phone": "PAGE_VIDEOS.sites.title",
  "StarTech Sites in about a minute": "PAGE_VIDEOS.sites.heading",
  "A clear, fast website that works on every phone. A short video with captions. The screens shown are previews.": "PAGE_VIDEOS.sites.blurb",
+ "Close the demo": "tr() in src/components/suite/Demo3D.tsx",
  "Watch the film": "tr() in src/components/suite/FilmButton.tsx",
  "Captions": "tr() in src/components/suite/FilmButton.tsx",
  "Close the film": "tr() in src/components/suite/FilmButton.tsx",

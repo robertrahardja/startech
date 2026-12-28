@@ -1747,6 +1747,68 @@
 
   .film-end { animation: film-fade 0.4s ease both; }
 
+  /* a demo's pop-up: as large as the window on a computer, full screen on a phone */
+  .demo-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .demo-dialog:not([open]) { display: none; }
+  .demo-dialog::backdrop {
+    background:
+      radial-gradient(60% 60% at 50% 45%, rgb(47 107 255 / 0.16), transparent 70%),
+      rgb(3 3 8 / 0.78);
+    backdrop-filter: blur(12px) saturate(1.2);
+    animation: film-fade 0.3s ease both;
+  }
+  .demo-dialog.is-closing::backdrop { animation: film-fade 0.22s ease reverse both; }
+  .demo-panel {
+    display: flex;
+    flex-direction: column;
+    width: min(1760px, calc(100vw - 40px));
+    height: calc(100dvh - 40px);
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid var(--color-st-border);
+    background: var(--st-demo-bg);
+    box-shadow:
+      0 30px 120px -20px rgb(47 107 255 / 0.35),
+      0 10px 40px rgb(0 0 0 / 0.5);
+    animation: film-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .demo-dialog.is-closing .demo-panel { animation: film-out 0.22s ease both; }
+  .demo-bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 52px;
+    padding: 0 6px 0 20px;
+    border-bottom: 1px solid var(--color-st-border);
+  }
+  .demo-close { color: var(--color-st-text); transition: background-color 0.3s ease, transform 0.3s ease; }
+  .demo-close:hover { background: rgb(127 127 160 / 0.14); transform: rotate(90deg); }
+  .demo-close:focus-visible { outline: 2px solid #6d86ff; outline-offset: -2px; }
+  @media (max-width: 767px), (max-height: 520px) {
+    .demo-panel { width: 100vw; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
+    .demo-bar { height: calc(48px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 4px 0 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .demo-panel, .demo-dialog::backdrop { animation: none !important; }
+    .demo-close:hover { transform: none; }
+  }
+
   @keyframes film-fade { from { opacity: 0; } to { opacity: 1; } }
   @keyframes film-in {
     from { opacity: 0; transform: translateY(18px) scale(0.94); filter: blur(6px); }
