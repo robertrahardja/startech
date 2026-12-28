@@ -32,6 +32,8 @@ dist/
 # the script removes it itself once it's read entry-server.js out of it.
 dist-ssr/
 build/
+# ...but three.js's own build is served to the 3D demos (public/demos/).
+!public/demos/vendor/three/build/
 .cache/
 
 # Cloudflare
