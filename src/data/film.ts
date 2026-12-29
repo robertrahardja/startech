@@ -60,19 +60,19 @@ export const PAGE_FILMS: Record<string, Film> = {
  *  scripts/film-lengths.mjs from the files (a test checks them). The voiced
  *  versions run longer than English: up to half a minute in Japanese. */
 const FILM_LENGTHS: Record<string, Record<string, string>> = {
-  "/videos/a00": { en: "0:58", es: "0:59", ja: "1:04", ko: "0:56", pt: "1:01", "zh-Hans": "0:55", "zh-Hant": "0:56" },
+  "/videos/a00": { en: "0:56", es: "0:57", ja: "1:03", ko: "0:55", pt: "0:58", "zh-Hans": "0:55", "zh-Hant": "0:55" },
   "/videos/g02-edge": { en: "1:04", es: "1:11", ja: "1:32", ko: "1:21", pt: "1:12", "zh-Hans": "1:14", "zh-Hant": "1:13" },
   "/videos/g03-charities": { en: "1:10", es: "1:20", ja: "1:36", ko: "1:23", pt: "1:23", "zh-Hans": "1:17", "zh-Hant": "1:17" },
   "/videos/hub-sample": { en: "0:53" },
-  "/videos/p00-suite": { en: "1:07", es: "1:16", ja: "1:29", ko: "1:23", pt: "1:15", "zh-Hans": "1:13", "zh-Hant": "1:13" },
-  "/videos/p01-assist": { en: "1:12", es: "1:24", ja: "1:34", ko: "1:25", pt: "1:24", "zh-Hans": "1:20", "zh-Hant": "1:20" },
-  "/videos/p02-care": { en: "1:05", es: "1:10", ja: "1:26", ko: "1:15", pt: "1:13", "zh-Hans": "1:12", "zh-Hant": "1:07" },
-  "/videos/p03-bookings": { en: "1:02", es: "1:13", ja: "1:23", ko: "1:14", pt: "1:12", "zh-Hans": "1:06", "zh-Hant": "1:08" },
-  "/videos/p04-dispatch": { en: "1:05", es: "1:14", ja: "1:27", ko: "1:18", pt: "1:15", "zh-Hans": "1:11", "zh-Hant": "1:12" },
-  "/videos/p05-fleet": { en: "1:09", es: "1:13", ja: "1:29", ko: "1:14", pt: "1:16", "zh-Hans": "1:13", "zh-Hant": "1:13" },
+  "/videos/p00-suite": { en: "1:01", es: "1:09", ja: "1:20", ko: "1:15", pt: "1:07", "zh-Hans": "1:05", "zh-Hant": "1:06" },
+  "/videos/p01-assist": { en: "0:57", es: "1:05", ja: "1:13", ko: "1:06", pt: "1:06", "zh-Hans": "1:03", "zh-Hant": "1:04" },
+  "/videos/p02-care": { en: "0:59", es: "1:04", ja: "1:18", ko: "1:08", pt: "1:06", "zh-Hans": "1:05", "zh-Hant": "1:01" },
+  "/videos/p03-bookings": { en: "0:53", es: "1:01", ja: "1:06", ko: "0:59", pt: "1:00", "zh-Hans": "0:54", "zh-Hant": "0:56" },
+  "/videos/p04-dispatch": { en: "0:55", es: "1:04", ja: "1:13", ko: "1:06", pt: "1:05", "zh-Hans": "1:00", "zh-Hant": "1:02" },
+  "/videos/p05-fleet": { en: "0:59", es: "1:04", ja: "1:15", ko: "1:02", pt: "1:05", "zh-Hans": "1:01", "zh-Hant": "1:03" },
   "/videos/p06-rosters": { en: "1:04", es: "1:09", ja: "1:18", ko: "1:14", pt: "1:10", "zh-Hans": "1:06", "zh-Hant": "1:08" },
-  "/videos/p07-reports": { en: "0:57", es: "1:05", ja: "1:15", ko: "1:08", pt: "1:06", "zh-Hans": "1:02", "zh-Hant": "1:05" },
-  "/videos/p08-sites": { en: "0:58", es: "1:03", ja: "1:16", ko: "1:07", pt: "1:03", "zh-Hans": "1:01", "zh-Hant": "1:04" },
+  "/videos/p07-reports": { en: "0:50", es: "0:56", ja: "1:06", ko: "1:00", pt: "0:57", "zh-Hans": "0:55", "zh-Hant": "0:57" },
+  "/videos/p08-sites": { en: "0:49", es: "0:53", ja: "1:03", ko: "0:56", pt: "0:53", "zh-Hans": "0:52", "zh-Hant": "0:53" },
 };
 
 export function filmSources(film: Film, locale: string) {
