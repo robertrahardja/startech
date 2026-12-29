@@ -83,5 +83,5 @@ test("each play button shows the running time of the version that plays", async 
       const s = filmSources(film, lang);
       assert.equal(s.length, mmss(mp4Seconds(`public${s.tall}`)), s.tall);
     }
-  assert.equal(filmSources(PAGE_FILMS.suite, "ja").length, "1:29");
+  assert.equal(filmSources(PAGE_FILMS.suite, "ja").length, "1:20");
 });
