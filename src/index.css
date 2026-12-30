@@ -1946,6 +1946,19 @@
   .cartoon-frame .film-disc::before { display: none; }
   .cartoon-accent { color: var(--color-st-gold-light); }
   .cartoon-use-icon { color: var(--color-st-gold-light); }
+  /* /medical: the heart, and its tracing (HeartStage.tsx). --heart is the
+     tracing's red, 7:1 on the dark page and 5.6:1 on the light one. */
+  :root { --heart: #ff6f91; }
+  :root[data-theme="light"] { --heart: #b8245c; }
+  .heart-trace, .heart-time { color: var(--heart); }
+  .heart-glow { background: color-mix(in oklab, var(--heart) 15%, transparent); }
+  [data-theme="light"] .heart-glow { display: none; }
+  .heart-slice path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .heart-slice-all { stroke: var(--color-st-text-muted); stroke-width: 1.5; opacity: 0.35; }
+  .heart-slice-now { stroke: var(--heart); stroke-width: 2.5; }
+  .heart-status { background: color-mix(in oklab, var(--heart) 11%, transparent); border: 1px solid color-mix(in oklab, var(--heart) 34%, transparent); }
+  .heart-pause { background: var(--color-st-bg-card); transition: border-color 0.3s ease; }
+  .heart-pause:hover { border-color: var(--color-st-border-hover); }
   /* "New" beside the /animation eyebrow (Keeper launch, 30 Dec 2026). */
   .new-tag {
     color: var(--color-st-gold-light);

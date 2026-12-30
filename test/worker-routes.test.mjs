@@ -154,7 +154,7 @@ test("/sitemap.xml lists translated pages in every language, English-only pages 
   assert.ok(locs.includes("https://startech-innovation.com/ja/flyer"));
   assert.ok(locs.includes("https://startech-innovation.com/zh-Hant/solutions/invoice-scanner"));
   // The homepage and the StarTech Suite pages, translated since 26 Dec 2026.
-  for (const route of ["/", "/suite", "/suite/fleet", "/industries/schools", "/grants", "/custom", "/3d", "/animation"]) {
+  for (const route of ["/", "/suite", "/suite/fleet", "/industries/schools", "/grants", "/custom", "/3d", "/animation", "/medical"]) {
     assert.ok(locs.includes(`https://startech-innovation.com${route}`), route);
     assert.ok(locs.includes(`https://startech-innovation.com/ja${route === "/" ? "/" : route}`), route);
   }
@@ -165,6 +165,10 @@ test("/sitemap.xml lists translated pages in every language, English-only pages 
 test("a translated page under a locale names its own URL as canonical and announces every translation", async () => {
   const { headTags } = await import("../worker/locale-markup.ts");
   // The StarTech Suite pages were English-only until 26 Dec 2026.
+  // /medical has its own link-preview picture; every other page shares one.
+  assert.match(headTags("/medical").join("\n"), /og:image" content="[^"]+\/assets\/medical\/share\.png"/);
+  assert.match(headTags("/3d").join("\n"), /og:image" content="[^"]+\/assets\/startech-share\.png"/);
+
   const suite = headTags("/ja/suite/care").join("\n");
   assert.match(suite, /<link rel="canonical" href="https:\/\/startech-innovation.com\/ja\/suite\/care">/);
   assert.match(suite, /hreflang="ja"/);

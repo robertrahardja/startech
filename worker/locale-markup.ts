@@ -126,15 +126,16 @@ export function headTags(pathname: string): string[] {
     `<link rel="alternate" hreflang="x-default" href="${SITE}${route}">`
   );
 
+  const share = meta.shareImage ? { ...SHARE_IMAGE, url: `${SITE}${meta.shareImage.path}`, alt: meta.shareImage.alt } : SHARE_IMAGE;
   const head = [
     ...alternates,
     `<link rel="canonical" href="${attr(canonical)}">`,
     `<meta property="og:url" content="${attr(canonical)}">`,
     `<meta property="og:site_name" content="${attr(SITE_NAME)}">`,
-    `<meta property="og:image" content="${attr(SHARE_IMAGE.url)}">`,
-    `<meta property="og:image:width" content="${SHARE_IMAGE.width}">`,
-    `<meta property="og:image:height" content="${SHARE_IMAGE.height}">`,
-    `<meta property="og:image:alt" content="${attr(SHARE_IMAGE.alt)}">`,
+    `<meta property="og:image" content="${attr(share.url)}">`,
+    `<meta property="og:image:width" content="${share.width}">`,
+    `<meta property="og:image:height" content="${share.height}">`,
+    `<meta property="og:image:alt" content="${attr(share.alt)}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
   ];
   if (!meta.indexable) head.push(`<meta name="robots" content="noindex">`);

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A beating heart</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- The light heart in the first screen of /medical: closed, see-through ground,
+     0.5 MB. Turn it with a sideways drag (up and down still scrolls the page); a
+     tap or click opens the full one. It beats on the clock (Date.now), like the
+     tracing beside it (components/HeartTrace.tsx), so the two stay together
+     without talking to each other. Files made by startech_ai
+     multimodal/medical-drawings/live/build_site.py. -->
+<script src="/demos/theme-sync.js"></script>
+<style>
+:root{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
+html,body{height:100%;margin:0;background:transparent;overflow:hidden}
+canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .7s;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.on canvas{opacity:1}
+</style>
+<script type="importmap">{"imports":{"three":"/demos/vendor/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { pack, weights, upper, BEAT } from './unpack.js';
+
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+R.setPixelRatio(Math.min(devicePixelRatio, 2));
+document.body.append(R.domElement);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1, 1, 3000), heart = new THREE.Group();
+scene.add(heart, new THREE.HemisphereLight(0xffffff, 0x9a8f8f, 1.5));
+const key = new THREE.DirectionalLight(0xffffff, 2.7), back = new THREE.DirectionalLight(0xc9b6ff, 1.8);
+key.position.set(-120, 180, 220);
+back.position.set(220, 40, -180);
+scene.add(key, back);
+
+const [H, P] = await Promise.all([fetch('hero.json').then((r) => r.json()), pack('hero.pack')]);
+const meshes = H.parts.map((p) => {
+  const vec = (a, k) => { const o = new Float32Array(a.length); for (let i = 0; i < a.length; i += 3) { o[i] = a[i] / k; o[i + 1] = a[i + 2] / k; o[i + 2] = -a[i + 1] / k; } return o; };
+  const G = new THREE.BufferGeometry(), b = vec(P.rows(p.v, 3), H.base), d = [];
+  for (let i = 0; i < p.m; i++) d.push(vec(P.rows(p.v, 3), H.move));
+  if (p.color) G.setAttribute('color', new THREE.BufferAttribute(Float32Array.from(P.rows(p.v, 3), (c) => (c / 255) ** 2.2), 3));
+  G.setIndex(new THREE.BufferAttribute(P.faces(p.f), 1));
+  const nor = (x) => { G.setAttribute('position', new THREE.BufferAttribute(x, 3)); G.computeVertexNormals(); return G.attributes.normal.array.slice(); };
+  const n0 = nor(b), n = d.map((q) => { const m = nor(b.map((v, i) => v + q[i])); return new THREE.BufferAttribute(m.map((v, i) => v - n0[i]), 3); });
+  G.setAttribute('position', new THREE.BufferAttribute(b, 3));
+  G.setAttribute('normal', new THREE.BufferAttribute(n0, 3));
+  G.morphAttributes.position = d.map((q) => new THREE.BufferAttribute(q, 3));
+  G.morphAttributes.normal = n;
+  G.morphTargetsRelative = true;
+  const m = new THREE.Mesh(G, new THREE.MeshPhysicalMaterial({ color: { body: '#fff', arteries: '#d8232f', veins: '#2f6fae' }[p.name], vertexColors: p.color, roughness: 0.46, clearcoat: 0.35, clearcoatRoughness: 0.45 }));
+  m.frustumCulled = false;
+  heart.add(m);
+  return m;
+});
+
+const size = () => {
+  const w = innerWidth, h = innerHeight;
+  if (!w || !h) return;
+  R.setSize(w, h, false);
+  cam.aspect = w / h;
+  cam.position.set(0, 12, 470 * Math.max(1, 0.8 / cam.aspect)); // the whole heart, with room for the turn
+  cam.updateProjectionMatrix();
+};
+let stale = true; // something changed since the last picture
+addEventListener('resize', () => { size(); stale = true; });
+size();
+
+// Turning: drag sideways; let go and it keeps a gentle sway round where you left it.
+let turn = -0.12, spin = 0, held = null, moved = 0;
+const el = R.domElement;
+el.addEventListener('pointerdown', (e) => { held = e.clientX; moved = 0; el.setPointerCapture(e.pointerId); });
+el.addEventListener('pointermove', (e) => { if (held === null) return; const d = e.clientX - held; held = e.clientX; moved += Math.abs(d); spin = d * 0.009; turn += spin; });
+const drop = () => { held = null; };
+el.addEventListener('pointercancel', drop);
+el.addEventListener('pointerup', () => { drop(); if (moved < 6) window.frameElement?.dispatchEvent(new CustomEvent('heart-open')); });
+
+// Off screen it rests. PAUSED is set by the page's pause button.
+let seen = true, t = 0;
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(el);
+const pose = (time) => {
+  const w = weights(H, time), a = upper(time);
+  for (const m of meshes) { w.forEach((x, i) => (m.morphTargetInfluences[i] = x)); m.morphTargetInfluences[H.modes] = a; }
+};
+pose(0);
+const draw = () => {
+  requestAnimationFrame(draw);
+  if (!seen) return;
+  const now = Date.now() / 1000, still = calm || window.PAUSED;
+  if (!still) { t = now % BEAT; pose(t); }
+  if (held === null) { turn += spin; spin *= 0.94; }
+  // Paused, or behind the open heart: draw only while it is being turned.
+  const moving = !still || held !== null || Math.abs(spin) > 1e-4;
+  if (!moving && !stale) return;
+  stale = moving;
+  heart.rotation.set(0.1, turn + (still ? 0 : Math.sin(now * 0.45) * 0.16), 0);
+  R.render(scene, cam);
+};
+draw();
+document.body.classList.add('on');
+window.frameElement?.dispatchEvent(new CustomEvent('heart-ready'));
+</script>
+</body>
+</html>

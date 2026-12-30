@@ -20,6 +20,7 @@ export type Page =
   | { type: "custom" }
   | { type: "explorer" }
   | { type: "animation" }
+  | { type: "medical" }
   | { type: "renovation" }
   | { type: "solutions-index" }
   | { type: "solution-page"; solution: Solution };
@@ -102,6 +103,11 @@ export function resolvePage(pathname: string): Page {
   // Animation and films: its own page, for brands, events and public spaces.
   if (pathname === "/animation") {
     return { type: "animation" };
+  }
+
+  // Medical explainers, with the beating heart that opens.
+  if (pathname === "/medical") {
+    return { type: "medical" };
   }
 
   // 3D drawings, cutting list and quote for renovation firms.

@@ -18,6 +18,7 @@ export const ja: Messages = {
     custom: "カスタム開発",
     "3d": "3D・CAD",
     animation: "アニメーション",
+    medical: "医療向け",
     bookPreview: "プレビューを予約",
     solutions: "ソリューション",
     industries: "業種",

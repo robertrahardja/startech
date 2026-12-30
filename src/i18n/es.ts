@@ -19,6 +19,7 @@ export const es: Messages = {
     custom: "A medida",
     "3d": "3D y CAD",
     animation: "Animación",
+    medical: "Medicina",
     bookPreview: "Reservar una vista previa",
     solutions: "Soluciones",
     industries: "Sectores",
