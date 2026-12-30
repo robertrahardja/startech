@@ -80,8 +80,8 @@ test("what StarTech does never mentions a grant: grants have their own place", a
   const explorer = await import("../src/data/explorer.ts");
   const demos = await import("../src/data/demos.ts");
   const animation = await import("../src/data/animation.ts");
-  const medical = await import("../src/data/medical.ts");
-  const copy = JSON.stringify({ ...product, HOME: home, INDUSTRIES: industries, explorer, demos, animation, medical });
+  const explainers = await import("../src/data/explainers.ts");
+  const copy = JSON.stringify({ ...product, HOME: home, INDUSTRIES: industries, explorer, demos, animation, explainers });
   for (const match of withoutLinks(copy).matchAll(new RegExp(`.{0,40}(${GRANT_WORDS.source}).{0,40}`, "g"))) {
     assert.fail(`grant wording outside /grants: ${match[0]}`);
   }

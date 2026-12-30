@@ -17,7 +17,7 @@ export const ko: Messages = {
     custom: "맞춤 개발",
     "3d": "3D·CAD",
     animation: "애니메이션",
-    medical: "의료",
+    explainers: "3D 설명 자료",
     bookPreview: "미리보기 예약",
     solutions: "솔루션",
     industries: "산업",

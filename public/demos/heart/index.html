@@ -5,8 +5,8 @@
 <title>How your heart beats</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<!-- The heart from /medical, opened. Shapes and movement come from startech_ai
-     multimodal/medical-drawings/live (build_heart.py, build_valves.py, build_blood.py),
+<!-- The heart from /explainers, opened. Shapes and movement come from startech_ai
+     live (build_heart.py, build_valves.py, build_blood.py),
      packed by build_site.py. Change them there, never here. -->
 <script src="/demos/theme-sync.js"></script>
 <style>
@@ -73,7 +73,7 @@ a{color:var(--hot)}
 <div id="time"><div id="ecg"></div><div id="bar"></div><i id="head"></i><input id="seek" type="range" min="0" max="1000" aria-label="Move through one heartbeat"></div>
 <div class="tools"><button id="open">Open the heart</button><button id="half" hidden>See the front half</button><button id="speed" aria-pressed="false">Slow motion</button><button id="play">Pause</button><button id="names" aria-pressed="true">Names</button><button id="reset">Reset view</button></div>
 <div id="key" class="small"></div>
-<details class="small"><summary>A sample, not checked by a doctor yet. Not for diagnosis. Sources</summary><div id="credit"></div></details>
+<details class="small"><summary>A sample, for learning only. No doctor has reviewed it yet. Sources</summary><div id="credit"></div></details>
 </footer>
 <script type="module">
 import * as THREE from 'three';

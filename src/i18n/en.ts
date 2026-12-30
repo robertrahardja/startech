@@ -16,7 +16,7 @@ export const en = {
     custom: "Custom work",
     "3d": "3D and CAD",
     animation: "Animation",
-    medical: "Medical",
+    explainers: "3D explainers",
     bookPreview: "Book a preview",
     solutions: "Solutions",
     industries: "Industries",

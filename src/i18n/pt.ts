@@ -18,7 +18,7 @@ export const pt: Messages = {
     custom: "Sob medida",
     "3d": "3D e CAD",
     animation: "Animação",
-    medical: "Medicina",
+    explainers: "Explicações 3D",
     bookPreview: "Agendar uma prévia",
     solutions: "Soluções",
     industries: "Setores",

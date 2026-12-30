@@ -18,7 +18,7 @@ export const zhHant: Messages = {
     custom: "客製化開發",
     "3d": "3D 與 CAD",
     animation: "動畫",
-    medical: "醫療",
+    explainers: "3D講解",
     bookPreview: "預約預覽",
     solutions: "解決方案",
     industries: "產業",

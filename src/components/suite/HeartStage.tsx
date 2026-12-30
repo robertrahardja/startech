@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTr } from "../../i18n/suiteText";
 
 /**
- * The live heart in the first screen of /medical, and the heart tracing that
+ * The live heart in the first screen of /explainers, and the heart tracing that
  * runs across the page in step with it. Both read the clock (one beat is
  * 0.8 s of Date.now), so they stay together without talking to each other.
  *
@@ -176,7 +176,7 @@ export function LiveHeart({ alt, paused, onPause, onOpen }: { alt: string; pause
   return (
     <div className="relative mx-auto aspect-[640/660] w-full max-w-[640px]">
       <img
-        src="/assets/medical/heart.webp"
+        src="/assets/explainers/heart.webp"
         alt={alt}
         width={960}
         height={990}

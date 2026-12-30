@@ -1,4 +1,4 @@
-/* Reads the .pack files made by startech_ai multimodal/medical-drawings/live/build_site.py:
+/* Reads the .pack files made by startech_ai, live/build_site.py:
    gzipped numbers, each stored as the difference from the one before. */
 export async function pack(url, onBytes) {
   const r = await fetch(url);

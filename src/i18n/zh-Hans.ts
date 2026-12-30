@@ -18,7 +18,7 @@ export const zhHans: Messages = {
     custom: "定制开发",
     "3d": "3D 与 CAD",
     animation: "动画",
-    medical: "医疗",
+    explainers: "3D讲解",
     bookPreview: "预约预览",
     solutions: "解决方案",
     industries: "行业",

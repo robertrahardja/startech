@@ -167,7 +167,7 @@ function DemoTabs({ demos }: { demos: DemoBlock[] }) {
 }
 
 export default function ProductExplorerPage() {
-  const { EXPLORER, EXPLORER_FORM, MEDICAL, PARTS_DEMO, DRAWING_DEMO, BOARD_DEMO, BUILDING_DEMO, FORCES_DEMO } = useSuite();
+  const { EXPLORER, EXPLORER_FORM, EXPLAINERS, PARTS_DEMO, DRAWING_DEMO, BOARD_DEMO, BUILDING_DEMO, FORCES_DEMO } = useSuite();
   const tr = useTr();
   const phones = tr("Works on phones · sample data");
 
@@ -209,11 +209,11 @@ export default function ProductExplorerPage() {
 
       <Section className="!py-8 sm:!py-10">
         <ul className="grid grid-cols-1 gap-3 md:grid-cols-3">
-          <li id="medical" className="card flex flex-col rounded-2xl p-6">
-            <h3 className="font-display text-xl text-st-text">{MEDICAL.card.title}</h3>
-            <p className="mt-2 flex-1 text-[14px] leading-[1.6] text-st-text-muted">{MEDICAL.card.body}</p>
+          <li id="explainers" className="card flex flex-col rounded-2xl p-6">
+            <h3 className="font-display text-xl text-st-text">{EXPLAINERS.card.title}</h3>
+            <p className="mt-2 flex-1 text-[14px] leading-[1.6] text-st-text-muted">{EXPLAINERS.card.body}</p>
             <div className="mt-2">
-              <ArrowLink href="/medical">{MEDICAL.card.link}</ArrowLink>
+              <ArrowLink href="/explainers">{EXPLAINERS.card.link}</ArrowLink>
             </div>
           </li>
           <li id="films" className="card flex flex-col rounded-2xl p-6">

@@ -20,7 +20,7 @@ export type Page =
   | { type: "custom" }
   | { type: "explorer" }
   | { type: "animation" }
-  | { type: "medical" }
+  | { type: "explainers" }
   | { type: "renovation" }
   | { type: "solutions-index" }
   | { type: "solution-page"; solution: Solution };
@@ -105,9 +105,9 @@ export function resolvePage(pathname: string): Page {
     return { type: "animation" };
   }
 
-  // Medical explainers, with the beating heart that opens.
-  if (pathname === "/medical") {
-    return { type: "medical" };
+  // 3D explainers, with the beating heart that opens.
+  if (pathname === "/explainers") {
+    return { type: "explainers" };
   }
 
   // 3D drawings, cutting list and quote for renovation firms.

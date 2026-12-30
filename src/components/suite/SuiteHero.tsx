@@ -31,7 +31,7 @@ function accentFrom(headline: string): number {
 }
 
 export default function SuiteHero() {
-  const { HOME, MEDICAL, STATUS } = useSuite();
+  const { HOME, EXPLAINERS, STATUS } = useSuite();
   const tr = useTr();
   const hero = HOME.hero;
   // "Business software, | shaped to how you work.": the second half in the
@@ -73,12 +73,12 @@ export default function SuiteHero() {
 
         <div className="grid w-full items-center gap-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] xl:grid-cols-[minmax(0,1fr)_28rem] xl:gap-12">
           <div className="min-w-0">
-            {/* What is new: the medical explainers (the beating heart), and the
+            {/* What is new: the 3D explainers (the beating heart), and the
                 animation launch (Keeper; Robert: "Make it a big deal that we do
                 animation too now"), both 30 Dec 2026. */}
             <ul className="mb-6 flex flex-col items-start gap-2 animate-fade-in sm:mb-7">
               {[
-                { href: "/medical", text: MEDICAL.announce },
+                { href: "/explainers", text: EXPLAINERS.announce },
                 { href: "/animation", text: tr("Animated films: watch “Keeper”, the first cinematic short") },
               ].map((item) => (
                 <li key={item.href} className="max-w-full">

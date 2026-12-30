@@ -1946,7 +1946,7 @@
   .cartoon-frame .film-disc::before { display: none; }
   .cartoon-accent { color: var(--color-st-gold-light); }
   .cartoon-use-icon { color: var(--color-st-gold-light); }
-  /* /medical: the heart, and its tracing (HeartStage.tsx). --heart is the
+  /* /explainers: the heart, and its tracing (HeartStage.tsx). --heart is the
      tracing's red, 7:1 on the dark page and 5.6:1 on the light one. */
   :root { --heart: #ff6f91; }
   :root[data-theme="light"] { --heart: #b8245c; }

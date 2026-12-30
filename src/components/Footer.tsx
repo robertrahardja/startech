@@ -22,7 +22,7 @@ const FOOTER_LINKS = [
   { key: "grants", href: "/grants" },
   { key: "3d", href: "/3d" },
   { key: "animation", href: "/animation" },
-  { key: "medical", href: "/medical" },
+  { key: "explainers", href: "/explainers" },
   { key: "custom", href: "/custom" },
   { key: "work", href: "/#work" },
   { key: "solutions", href: "/solutions" },
@@ -83,7 +83,7 @@ export default function Footer({ signup = true }: { signup?: boolean }) {
               "Contact" onto its own wrapped line with a huge gap around
               it. Tight row/column gaps keep wrapped lines reading as one
               group instead of stray rows. */}
-          <div className="flex max-w-[15.5rem] flex-wrap justify-center gap-x-5 gap-y-2 text-[11px] font-medium tracking-wide text-st-text-muted sm:max-w-none sm:justify-start lg:gap-x-3.5 xl:gap-x-4">
+          <div className="flex max-w-[15.5rem] flex-wrap justify-center gap-x-5 gap-y-2 text-[11px] font-medium tracking-wide text-st-text-muted sm:max-w-none sm:justify-start lg:gap-x-2.5 xl:gap-x-3">
             {FOOTER_LINKS.map((link) => (
               <Link
                 key={link.href}

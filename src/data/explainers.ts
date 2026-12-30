@@ -1,24 +1,25 @@
 /**
- * /medical: medical explainers (Robert, 30 Dec 2026: "Can this be put on the
+ * /explainers: 3D explainers (Robert, 30 Dec 2026: "Can this be put on the
  * Startech website? Design well and announce. I don't want the virus but the
  * heart"). One live sample, the beating heart, then what StarTech makes for
- * clinics, teachers and device makers. Plain, professional, no prices, no
+ * clinics, teachers and product makers. Plain, professional, no prices, no
  * grants. It explains; it never diagnoses, treats or advises.
  *
  * Rules for this page:
+ * - Call them "3D explainers" (Robert, 30 Dec 2026: "Just say 3D explainers").
  * - Say what has and has not been checked. No doctor has reviewed the heart
  *   yet (`checked.status`): change that line only when one has signed.
- * - Every figure in FIGURES (pages/MedicalPage.tsx) has a published source.
+ * - Every figure in FIGURES (pages/ExplainersPage.tsx) has a published source.
  * - The credit is required: BodyParts3D is CC BY 4.0.
- * The heart is built in startech_ai multimodal/medical-drawings/live; only
+ * The heart is built in the startech_ai repo; only
  * the finished files are here (public/demos/heart/).
  */
-export const MEDICAL = {
-  eyebrow: "Medical explainers",
+export const EXPLAINERS = {
+  eyebrow: "3D explainers",
   isNew: "New",
   headline: "A beating heart you can open.",
   intro:
-    "StarTech makes interactive 3D explainers for clinics, teachers and medical device makers. This one beats at 75 a minute. Turn it with your finger, then open it and watch the valves work.",
+    "StarTech makes interactive 3D explainers for clinics, teachers and product makers. This one beats at 75 a minute. Turn it with your finger, then open it and watch the valves work.",
   open: "Open the heart",
   ask: "Ask for an explainer",
   note: "Works on phones. About 2 MB when you open it.",
@@ -36,8 +37,8 @@ export const MEDICAL = {
   checked: {
     label: "How close it is",
     title: "Measured against real hearts.",
-    sub: "The shape is a man's anatomy from a public medical atlas. The timing comes from one real heartbeat in an MRI scan. How far each part moves was set to published figures for healthy adults, then measured again on the finished model.",
-    status: "This is a sample to show what StarTech can make. No doctor has reviewed it yet, and it is not for diagnosis.",
+    sub: "The shape is a man's anatomy from a public anatomy atlas. The timing comes from one real heartbeat in an MRI scan. How far each part moves was set to published figures for healthy adults, then measured again on the finished model.",
+    status: "This is a sample to show what StarTech can make, for learning only. No doctor has reviewed it yet.",
     caption: "The model beside healthy adults",
     columns: { measure: "Measured", model: "This heart", people: "Healthy adults" },
     rows: [
@@ -54,34 +55,34 @@ export const MEDICAL = {
     label: "What StarTech makes",
     title: "For what is hard to picture.",
     items: [
-      { title: "Clinics and hospitals", body: "Show a patient what is happening, on a tablet in the room or on a link they open at home." },
+      { title: "Clinics and hospitals", body: "Show people what is happening inside, on a tablet in the room or on a link they open at home." },
       { title: "Teachers and trainers", body: "Let a class stop a heartbeat, turn it and open it, instead of only reading about it." },
-      { title: "Medical device makers", body: "Show where your device sits and what it does, inside a body that moves." },
+      { title: "Product makers", body: "Show where your product fits and what it does, on a model that moves." },
     ],
     formats: "From one model you can have an interactive page, a short film, still pictures and a printed handout.",
   },
-  doctor: {
-    title: "Your doctor has the last word.",
-    body: "StarTech builds from published anatomy, and gives your doctor a checklist of every label, figure and source. Nothing goes live until they approve it. No patient records are needed.",
+  expert: {
+    title: "Your own expert has the last word.",
+    body: "StarTech builds from published sources, and gives your expert a checklist of every label, figure and source. Nothing goes live until they approve it. No personal records are needed.",
   },
   cta: {
-    title: "What do your patients find hard to picture?",
-    sub: "Name the condition, the procedure or the device. Robert replies within one working day.",
+    title: "What do people find hard to picture?",
+    sub: "Name the subject, the process or the product. Robert replies within one working day.",
     button: "Ask for a quote",
   },
   /** The card on /3d and the line on the homepage. */
   card: {
-    title: "Medical explainers",
-    body: "A beating 3D heart that opens to show its valves at work, for clinics, teachers and device makers.",
+    title: "3D explainers",
+    body: "A beating 3D heart that opens to show its valves at work, for clinics, teachers and product makers.",
     link: "See the beating heart",
   },
-  announce: "Open a beating heart: medical explainers in 3D",
+  announce: "3D explainers: open a beating heart",
 };
 
-export const MEDICAL_FORM = {
-  label: "Medical explainers",
+export const EXPLAINERS_FORM = {
+  label: "3D explainers",
   title: "Tell us what you need to explain.",
-  subtitle: "Name the condition, the procedure or the device. Robert replies within one working day.",
+  subtitle: "Name the subject, the process or the product. Robert replies within one working day.",
   placeholder: "What should it explain, and to whom? Where will they see it: in the clinic, in class, on your website? Who will check it?",
   send: "Ask for a quote",
   reassurance: "No charge and no commitment. Every quote is in writing, before any work starts.",
