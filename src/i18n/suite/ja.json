@@ -755,14 +755,11 @@
  "Have a part, a product or a building to show?": "見せたい部品、製品、建物はありますか？",
  "What is it: a part, a product, a board or a building? What files or drawings do you have?": "部品、製品、基板、建物のどれですか？どんなファイルや図面をお持ちですか？",
  "Products, taken apart": "分解して見せる製品",
- "Short films that make an idea easy to see.": "アイデアがひと目で伝わる短編映像。",
  "Commission short animated films, product and explainer animation, cinematic story shorts, LED-wall and event visuals, and motion graphics.": "短編アニメーション、製品・説明アニメーション、映画のようなショートストーリー、LEDウォールやイベント向け映像、モーショングラフィックスをご依頼いただけます。",
  "Place and building film": "施設・建物の映像",
  "Sample films": "サンプル映像",
  "Product animation": "製品アニメーション",
  "Explainer and motion graphics": "説明動画とモーショングラフィックス",
- "Cinematic short": "シネマティック短編",
- "Story short": "ショートストーリー",
  "Coming soon": "近日公開",
  "In production": "制作中",
  "What you can commission": "ご依頼いただける内容",
@@ -804,5 +801,12 @@
  "After you": "お先にどうぞ",
  "For schools, children and explainers": "学校、子ども、説明用に",
  "After you, a sample cartoon for schools, children's programmes and explainers: at a bus stop, a robot covers its face with its hand beside a bear in a raincoat": "学校、子ども向けプログラム、説明用のサンプルカートゥーン「お先にどうぞ」：バス停で、レインコートを着たクマの横で、ロボットが手で顔を覆っています",
- "without a word": "せりふなしで"
+ "without a word": "せりふなしで",
+ "Keeper": "Keeper",
+ "New": "NEW",
+ "StarTech now makes animated films.": "StarTechがアニメーション映像の制作を始めました。",
+ "Cinematic story short, in an anime style": "アニメ調のシネマティック短編",
+ "A storm, the last lighthouse, and the small robot left to keep it.": "嵐の夜、最後の灯台と、そこを守る小さなロボットの物語。",
+ "Music in “Keeper”: “Five Armies” by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.": "「Keeper」の音楽：“Five Armies” Kevin MacLeod（incompetech.com）、CC BY 4.0 ライセンス。",
+ "Animated films: watch “Keeper”, the first cinematic short": "アニメーション映像：初のシネマティック短編「Keeper」を見る"
 }

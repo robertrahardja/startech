@@ -25,8 +25,8 @@ import { useSuite, useTr } from "../i18n/suiteText";
 const MADE_WITH = "Blender · Manim · HyperFrames";
 
 function useFilms(): Record<AnimationFilmKey, Film> {
-  const { HUB_FILM, DEMOS_FILM, FILM, CARTOON_FILM } = useSuite();
-  return { hub: HUB_FILM, demos: DEMOS_FILM, about: FILM, cartoon: CARTOON_FILM };
+  const { HUB_FILM, DEMOS_FILM, FILM, CARTOON_FILM, KEEPER_FILM } = useSuite();
+  return { hub: HUB_FILM, demos: DEMOS_FILM, about: FILM, cartoon: CARTOON_FILM, keeper: KEEPER_FILM };
 }
 
 /** The small ruled label used above headings across the site. */
@@ -276,7 +276,10 @@ export default function AnimationPage() {
         <LightMesh variant="intro" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-6 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
           <div className="min-w-0">
-            <Label>{ANIMATION.eyebrow}</Label>
+            <div className="flex items-center gap-3">
+              <Label>{ANIMATION.eyebrow}</Label>
+              <span className="new-tag rounded-full px-2.5 py-0.5 text-[11px] font-medium tracking-[0.14em] uppercase sm:text-[10px]">{ANIMATION.isNew}</span>
+            </div>
             <h1 className="mt-5 font-display text-[2.35rem] leading-[1.15] tracking-[-0.03em] text-st-text sm:text-5xl sm:leading-[1.08] xl:text-[3.5rem]" style={{ textWrap: "balance" }}>
               {ANIMATION.headline}
             </h1>
@@ -290,7 +293,7 @@ export default function AnimationPage() {
             </div>
           </div>
           <div className="film-stage relative min-w-0">
-            <FilmPoster film={films.hub} title={ANIMATION.hero.title} meta={ANIMATION.hero.kind} large />
+            <FilmPoster film={films.keeper} title={ANIMATION.hero.title} meta={`${ANIMATION.hero.kind} · ${ANIMATION.hero.line}`} large />
           </div>
         </div>
       </section>
@@ -336,7 +339,7 @@ export default function AnimationPage() {
           <div className="mt-5 flex flex-col gap-1 md:flex-row md:items-center md:justify-between md:gap-8">
             <ArrowLink href="/3d">{ANIMATION.threeD}</ArrowLink>
             <p className="text-[11.5px] leading-[1.5] text-st-text-muted md:max-w-md md:text-right">
-              {tr("Made with")} {MADE_WITH}. {ANIMATION.credit}
+              {tr("Made with")} {MADE_WITH}. {ANIMATION.creditKeeper} {ANIMATION.credit}
             </p>
           </div>
         </div>

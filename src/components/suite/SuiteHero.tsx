@@ -73,6 +73,16 @@ export default function SuiteHero() {
 
         <div className="grid w-full items-center gap-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] xl:grid-cols-[minmax(0,1fr)_28rem] xl:gap-12">
           <div className="min-w-0">
+            {/* The animation launch (Keeper, 30 Dec 2026; Robert: "Make it a
+                big deal that we do animation too now"). */}
+            <Link
+              href="/animation"
+              className="announce-pill group mb-6 inline-flex max-w-full items-center gap-2.5 rounded-2xl py-1.5 pr-3.5 pl-1.5 text-[13px] leading-snug text-st-text animate-fade-in sm:mb-7 sm:rounded-full sm:py-1 sm:pl-1"
+            >
+              <span className="new-tag shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-medium tracking-[0.14em] uppercase">{tr("New")}</span>
+              <span className="min-w-0">{tr("Animated films: watch “Keeper”, the first cinematic short")}</span>
+              <span aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-0.5">→</span>
+            </Link>
             <div className="mb-6 flex items-center gap-3 animate-fade-in sm:mb-8">
               <span className="brand-rule h-px w-8 shrink-0 sm:w-10" />
               <span className="product-calm text-[11px] font-medium tracking-[0.18em] uppercase text-st-text-muted sm:text-[10px] sm:tracking-[0.22em]">

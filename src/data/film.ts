@@ -67,6 +67,19 @@ export const CARTOON_FILM: Film = {
   landscapeOnly: true,
 };
 
+/** "Keeper" (30 Dec 2026), the first cinematic story short, in an anime
+ *  style; the hero of /animation (Robert: "Make it a big deal that we do
+ *  animation too now"). Wordless, music only, 16:9 for now; a portrait cut
+ *  follows. Rendered in startech_3d cinematic-short/keeper. */
+export const KEEPER_FILM: Film = {
+  title: "Keeper",
+  dir: "/videos/keeper",
+  langs: ["en"],
+  wideLangs: ["en"],
+  wordless: true,
+  landscapeOnly: true,
+};
+
 /** The Suite series (approved 30 Nov 2026), keyed like PAGE_VIDEOS. */
 export const PAGE_FILMS: Record<string, Film> = {
   suite: { title: "StarTech Suite", dir: "/videos/p00-suite", langs: ALL, wideLangs: ALL },
@@ -92,6 +105,7 @@ const FILM_LENGTHS: Record<string, Record<string, string>> = {
   "/videos/g02-edge": { en: "1:04", es: "1:11", ja: "1:32", ko: "1:21", pt: "1:12", "zh-Hans": "1:14", "zh-Hant": "1:13" },
   "/videos/g03-charities": { en: "1:10", es: "1:20", ja: "1:36", ko: "1:23", pt: "1:23", "zh-Hans": "1:17", "zh-Hant": "1:17" },
   "/videos/hub-sample": { en: "0:53" },
+  "/videos/keeper": { en: "0:49" },
   "/videos/p00-suite": { en: "1:01", es: "1:09", ja: "1:20", ko: "1:15", pt: "1:07", "zh-Hans": "1:05", "zh-Hant": "1:06" },
   "/videos/p01-assist": { en: "0:57", es: "1:05", ja: "1:13", ko: "1:06", pt: "1:06", "zh-Hans": "1:03", "zh-Hant": "1:04" },
   "/videos/p02-care": { en: "0:59", es: "1:04", ja: "1:18", ko: "1:08", pt: "1:06", "zh-Hans": "1:05", "zh-Hant": "1:01" },

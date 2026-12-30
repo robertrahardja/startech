@@ -755,14 +755,11 @@
  "Have a part, a product or a building to show?": "보여 주고 싶은 부품, 제품, 건물이 있으십니까?",
  "What is it: a part, a product, a board or a building? What files or drawings do you have?": "부품, 제품, 기판, 건물 중 무엇입니까? 어떤 파일이나 도면을 갖고 계십니까?",
  "Products, taken apart": "분해해서 보여 주는 제품",
- "Short films that make an idea easy to see.": "아이디어를 한눈에 보여 주는 짧은 영상.",
  "Commission short animated films, product and explainer animation, cinematic story shorts, LED-wall and event visuals, and motion graphics.": "단편 애니메이션, 제품·설명 애니메이션, 영화 같은 단편 스토리, LED 월과 행사용 영상, 모션 그래픽을 의뢰하실 수 있습니다.",
  "Place and building film": "장소·건물 영상",
  "Sample films": "샘플 영상",
  "Product animation": "제품 애니메이션",
  "Explainer and motion graphics": "설명 영상과 모션 그래픽",
- "Cinematic short": "시네마틱 단편",
- "Story short": "단편 스토리",
  "Coming soon": "공개 예정",
  "In production": "제작 중",
  "What you can commission": "의뢰할 수 있는 작업",
@@ -804,5 +801,12 @@
  "After you": "먼저 가세요",
  "For schools, children and explainers": "학교, 어린이, 설명용",
  "After you, a sample cartoon for schools, children's programmes and explainers: at a bus stop, a robot covers its face with its hand beside a bear in a raincoat": "학교, 어린이 프로그램, 설명용 샘플 카툰 ‘먼저 가세요’: 버스 정류장에서 비옷을 입은 곰 옆의 로봇이 손으로 얼굴을 가립니다",
- "without a word": "말 한마디 없이"
+ "without a word": "말 한마디 없이",
+ "Keeper": "Keeper",
+ "New": "NEW",
+ "StarTech now makes animated films.": "StarTech가 이제 애니메이션 영상을 만듭니다.",
+ "Cinematic story short, in an anime style": "애니메이션 스타일의 시네마틱 단편",
+ "A storm, the last lighthouse, and the small robot left to keep it.": "폭풍우 치는 밤, 마지막 등대와 그곳을 지키는 작은 로봇의 이야기.",
+ "Music in “Keeper”: “Five Armies” by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.": "「Keeper」 음악: “Five Armies” Kevin MacLeod(incompetech.com), CC BY 4.0 라이선스.",
+ "Animated films: watch “Keeper”, the first cinematic short": "애니메이션 영상: 첫 시네마틱 단편 「Keeper」 보기"
 }

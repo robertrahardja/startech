@@ -9,7 +9,7 @@
  */
 
 /** Which film a card plays (data/film.ts), or none for a card still in production. */
-export type AnimationFilmKey = "hub" | "demos" | "about" | "cartoon";
+export type AnimationFilmKey = "hub" | "demos" | "about" | "cartoon" | "keeper";
 
 export interface AnimationCard {
   /** Absent: a film in production, shown as a placeholder (no fake content). */
@@ -20,17 +20,19 @@ export interface AnimationCard {
 
 export const ANIMATION = {
   eyebrow: "Animation and films",
-  headline: "Short films that make an idea easy to see.",
+  /** The "New" tag beside the eyebrow (30 Dec 2026 launch of Keeper). */
+  isNew: "New",
+  headline: "StarTech now makes animated films.",
   intro:
     "Commission short animated films, product and explainer animation, cinematic story shorts, LED-wall and event visuals, and motion graphics.",
-  /** The film in the hero. */
-  hero: { title: "A community hub, in 3D", kind: "Place and building film" },
+  /** The film in the hero: Keeper, the first cinematic short. */
+  hero: { title: "Keeper", kind: "Cinematic story short, in an anime style", line: "A storm, the last lighthouse, and the small robot left to keep it." },
   films: {
     label: "Sample films",
     cards: [
       { film: "demos", title: "Products, taken apart", kind: "Product animation" },
       { film: "about", title: "StarTech in one minute", kind: "Explainer and motion graphics" },
-      { title: "Cinematic short", kind: "Story short" },
+      { film: "hub", title: "A community hub, in 3D", kind: "Place and building film" },
     ] as AnimationCard[],
     soon: "Coming soon",
     soonNote: "In production",
@@ -72,6 +74,7 @@ export const ANIMATION = {
   },
   /** CC BY 4.0 asks for this credit wherever the film is shown. */
   credit: "Music in “Products, taken apart”: “Clean Soul” by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.",
+  creditKeeper: "Music in “Keeper”: “Five Armies” by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.",
 };
 
 export const ANIMATION_FORM = {

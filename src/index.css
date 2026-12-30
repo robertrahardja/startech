@@ -1946,6 +1946,18 @@
   .cartoon-frame .film-disc::before { display: none; }
   .cartoon-accent { color: var(--color-st-gold-light); }
   .cartoon-use-icon { color: var(--color-st-gold-light); }
+  /* "New" beside the /animation eyebrow (Keeper launch, 30 Dec 2026). */
+  .new-tag {
+    color: var(--color-st-gold-light);
+    border: 1px solid color-mix(in oklab, var(--color-st-gold) 55%, transparent);
+    background: color-mix(in oklab, var(--color-st-gold) 12%, transparent);
+  }
+  .announce-pill {
+    border: 1px solid var(--color-st-border);
+    background: var(--color-st-surface);
+    transition: border-color 0.3s ease;
+  }
+  .announce-pill:hover, .announce-pill:focus-visible { border-color: color-mix(in oklab, var(--color-st-gold) 60%, transparent); }
   @media (prefers-reduced-motion: reduce) {
     .cartoon-frame::after { transition: opacity 0.2s ease; }
     .cartoon-frame img { transition: none; }
