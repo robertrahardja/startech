@@ -492,7 +492,7 @@ export const BUNDLES = [
 /** What every bundle includes, and what it costs from month 13. */
 export const BUNDLE_TERMS = {
   includes:
-    "Each bundle quote covers setup with your data, staff training and the first 12 months. Invoices with a PayNow QR code, sent to Xero, come with every bundle.",
+    "Each bundle quote covers setup with your data and the first 12 months. Invoices with a PayNow QR code, sent to Xero, come with every bundle.",
   monthlyUsers: `For up to ${MONTHLY_OFFICE_USERS} office users. Drivers and field staff who use the phone link are free.`,
   monthly: `From month 13, each bundle has a monthly fee for up to ${MONTHLY_OFFICE_USERS} office users. Drivers and field staff who use the phone link are free.`,
   monthlyCovers: "It covers hosting, backups, updates, support, and a full export of your data at any time.",
@@ -536,7 +536,7 @@ export interface Industry {
 }
 
 const BUNDLE_LINE: PriceLine = {
-  who: "Setup, training and the first 12 months",
+  who: "Setup and the first 12 months",
   price: QUOTED,
 };
 
@@ -819,7 +819,7 @@ export const GRANT_STEPS = [
   { lead: "Book a preview", detail: "Twenty minutes: the planned screens, and which grant fits you." },
   { lead: "Get the quotation", detail: "StarTech prepares it in the form your application needs, at no charge." },
   { lead: "You apply", detail: "Nothing is started, invoiced or paid before your application goes in." },
-  { lead: "Live on an agreed date", detail: "Once approved: setup with your data, and training for your staff." },
+  { lead: "Live on an agreed date", detail: "Once approved: setup with your data." },
   { lead: "The grant pays you back", detail: "You pay StarTech, then claim the grant's share from the grant body." },
 ];
 
@@ -911,7 +911,7 @@ export const HOW_STARTECH_WORKS = [
   },
   {
     lead: "Live on an agreed date",
-    detail: "Once you approve the quote, your system is set up with your data and your staff are trained.",
+    detail: "Once you approve the quote, your system is set up with your data.",
   },
 ];
 
@@ -920,7 +920,7 @@ export const HOW_STEPS = [
   { lead: "Preview call", detail: "Twenty minutes. See the planned screens and say how you work." },
   { lead: "Fixed quote", detail: "The parts you need and any customising, in writing." },
   { lead: "Approval", detail: "Yours, in writing. No work starts before it." },
-  { lead: "Setup and training", detail: "Your data moved in and your staff trained before go-live." },
+  { lead: "Setup", detail: "Your data moved in before go-live." },
   { lead: "Support", detail: "Updates, backups and help from the same person." },
 ];
 

@@ -67,7 +67,7 @@ export default function SuitePage() {
               <div className="mt-6 border-t border-st-border pt-4">
                 <div className="gradient-text font-display text-3xl leading-none">{tr("Quoted for you")}</div>
                 <div className="mt-2 text-[13px] leading-[1.5] text-st-text-muted">
-                  {tr("Setup, training and the first 12 months")}
+                  {tr("Setup and the first 12 months")}
                 </div>
               </div>
               <div className="mt-2">
