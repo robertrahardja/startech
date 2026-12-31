@@ -3,6 +3,9 @@
 @import "./components/home/business-card.css" layer(components);
 @import "./components/suite/opening.css" layer(components);
 
+/* Not the other work copies kept in this folder: their classes are not ours. */
+@source not "../.claude";
+
 /* ─── Self-hosted fonts ─────────────────────────────────────────────────────
    These were loaded from fonts.googleapis.com via a <link rel="stylesheet">
    in the head, which blocks the first paint: measured at 195ms to fetch,
