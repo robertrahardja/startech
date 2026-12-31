@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import Contact from "../components/Contact";
-import LightMesh from "../components/LightMesh";
 import { VideoSection } from "../components/suite/VideoSection";
 import { useInView } from "../hooks/useInView";
 import { useI18n } from "../i18n";
+import { Actions, PageIntro } from "../components/suite/ui";
 
 /**
  * /charities: the two grants that pay most of a Singapore charity's or social
@@ -52,39 +52,16 @@ export default function CharitiesPage() {
   return (
     <>
       {/* The promise */}
-      <section className="relative overflow-hidden pt-32 pb-14 sm:pt-40 sm:pb-16">
-        <LightMesh variant="intro" />
-        <div className="relative mx-auto max-w-7xl px-6 sm:px-8">
-          <Reveal className="max-w-3xl">
-            <SectionLabel>{c.eyebrow}</SectionLabel>
-            <h1 className="font-display text-4xl leading-[1.1] tracking-[-0.03em] text-st-text sm:text-5xl md:text-6xl">
-              {c.title}
-            </h1>
-            <p className="mt-6 max-w-2xl text-[16px] leading-[1.7] text-st-text-muted sm:text-[17px]">{c.intro}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href="#contact"
-                className="hero-btn-primary inline-flex min-h-[46px] items-center justify-center rounded-xl px-6 py-3 text-[13px] font-normal tracking-wide text-st-text"
-              >
-                {c.ctaQuote}
-              </a>
-              <a
-                href="#grants"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-st-border px-6 py-3 text-[13px] font-normal tracking-wide text-st-text-muted transition-colors duration-300 hover:border-st-border-hover hover:text-st-text"
-              >
-                {c.ctaWhich}
-              </a>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <PageIntro model="grants" detail="charities" eyebrow={c.eyebrow} title={c.title} intro={c.intro}>
+        <Actions primary={{ href: "#contact", label: c.ctaQuote }} secondary={{ href: "#grants", label: c.ctaWhich }} />
+      </PageIntro>
 
       {/* Which grant fits */}
       <section id="grants" className="relative scroll-mt-24 py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <Reveal>
             <SectionLabel>{c.grantsEyebrow}</SectionLabel>
-            <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.03em] text-st-text sm:text-4xl">
+            <h2 className="font-display text-3xl leading-[1.15] tracking-[-0.03em] text-st-text sm:text-4xl md:text-5xl">
               {c.grantsTitle}
             </h2>
           </Reveal>
@@ -124,7 +101,7 @@ export default function CharitiesPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <Reveal>
             <SectionLabel>{c.examplesEyebrow}</SectionLabel>
-            <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.03em] text-st-text sm:text-4xl">
+            <h2 className="font-display text-3xl leading-[1.15] tracking-[-0.03em] text-st-text sm:text-4xl md:text-5xl">
               {c.examplesTitle}
             </h2>
           </Reveal>
@@ -154,7 +131,7 @@ export default function CharitiesPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <Reveal className="card rounded-2xl p-7 sm:p-10">
             <SectionLabel>{c.stepsEyebrow}</SectionLabel>
-            <h2 className="font-display max-w-3xl text-3xl leading-[1.2] tracking-[-0.03em] text-st-text sm:text-4xl">
+            <h2 className="font-display max-w-3xl text-3xl leading-[1.15] tracking-[-0.03em] text-st-text sm:text-4xl md:text-5xl">
               {c.stepsTitle}
             </h2>
             <ol className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -175,7 +152,7 @@ export default function CharitiesPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <Reveal className="max-w-3xl">
             <SectionLabel>{c.rulesEyebrow}</SectionLabel>
-            <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.03em] text-st-text sm:text-4xl">
+            <h2 className="font-display text-3xl leading-[1.15] tracking-[-0.03em] text-st-text sm:text-4xl md:text-5xl">
               {c.rulesTitle}
             </h2>
             <ul className="mt-6 space-y-3 text-[14.5px] leading-[1.65] text-st-text-muted">

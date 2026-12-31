@@ -12,13 +12,16 @@ import type { Messages } from "./en";
  */
 export const zhHant: Messages = {
   nav: {
+    make: "我們的服務",
     work: "案例",
     suite: "StarTech Suite",
+    sites: "StarTech Sites",
+    marketing: "行銷",
     grants: "政府補助",
     custom: "客製化開發",
-    "3d": "3D 與 CAD",
+    "3d": "3D",
+    all3d: "查看全部 3D",
     animation: "動畫",
-    explainers: "3D講解",
     bookPreview: "預約預覽",
     solutions: "解決方案",
     industries: "產業",
@@ -35,7 +38,7 @@ export const zhHant: Messages = {
 
   // The tagline beside the logo in the menu and the footer.
   brand: {
-    tagline: "貼合您工作方式的業務軟體。",
+    tagline: "客製化軟體、網站、3D 與影片，貼合您的工作方式。",
   },
 
   // Shown above a page whose content is written in English only so far.
@@ -668,7 +671,6 @@ export const zhHant: Messages = {
   },
 
   footer: {
-    location: "新加坡",
     rights: "StarTech Innovation Pte. Ltd.",
   },
 

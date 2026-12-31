@@ -98,7 +98,7 @@ function pageMetaWithMarks(page: Page, tr: (english: string) => string): PageMet
     case "custom":
       return { title: titled(tr("Customising and custom builds")), description: tr(CUSTOM.description), route: "/custom", indexable: true };
     case "explorer":
-      return { title: titled(tr("3D and CAD")), description: leadSentences(tr(EXPLORER.intro)), route: "/3d", indexable: true };
+      return { title: titled(tr("3D drawings, models and explainers")), description: leadSentences(tr(EXPLORER.intro)), route: "/3d", indexable: true };
     case "animation":
       return { title: titled(tr("Animation and films")), description: leadSentences(tr(ANIMATION.intro)), route: "/animation", indexable: true };
     case "explainers":

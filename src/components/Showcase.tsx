@@ -6,7 +6,7 @@ import ConicBorderCard from "./showcase/ConicBorderCard";
 import AnimatedMetric from "./showcase/AnimatedMetric";
 import MagneticCta from "./showcase/MagneticCta";
 import { SHOWCASE_DEMOS, type ShowcaseDemo } from "./showcase/showcaseMeta";
-import { SectionHeader } from "./SectionHeader";
+import { SectionHead } from "./suite/ui";
 
 const ICONS: Record<string, React.ReactNode> = {
   scan: (
@@ -154,10 +154,11 @@ export default function Showcase() {
   return (
     <section id="showcase" className="relative py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
-        <SectionHeader
+        <SectionHead
+          className="mb-10 sm:mb-12"
           label={t.showcase.eyebrow}
           title={t.showcase.title}
-          subtitle={t.showcase.sub}
+          sub={t.showcase.sub}
         />
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -168,7 +169,7 @@ export default function Showcase() {
 
         <div
           ref={ref}
-          className={`mt-12 flex flex-col items-center gap-4 text-center transition-all duration-700 ${isInView ? "reveal visible" : "reveal"}`}
+          className={`mt-10 flex flex-col items-start gap-5 transition-all duration-700 ${isInView ? "reveal visible" : "reveal"}`}
         >
           <p className="max-w-xl text-[13px] font-normal leading-[1.7] text-st-text-muted/80">
             {t.showcase.disclaimer}

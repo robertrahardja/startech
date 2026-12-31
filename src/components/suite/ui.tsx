@@ -6,7 +6,7 @@ import Link from "../solutions/Link";
 import { getModule, type ModuleSlug } from "../../data/suite";
 import { useSuite, useTr } from "../../i18n/suiteText";
 import { ProductText } from "./ProductText";
-import LightMesh from "../LightMesh";
+import Opening from "./Opening";
 
 export { GrantsLink, PriceList, PricesFinal } from "./PriceList";
 
@@ -95,36 +95,6 @@ export function SectionHead({
   );
 }
 
-const BUTTON_BASE =
-  "inline-flex min-h-[46px] items-center justify-center rounded-xl px-6 py-3 text-center text-[14px] font-medium tracking-wide transition-colors duration-300 sm:text-[13px]";
-
-/** The page's main action, or a quieter second one. Internal paths keep the locale. */
-function ButtonLink({
-  href,
-  children,
-  primary = false,
-}: {
-  href: string;
-  children: ReactNode;
-  primary?: boolean;
-}) {
-  const className = primary
-    ? `hero-btn-primary relative overflow-hidden text-white ${BUTTON_BASE}`
-    : `border border-st-border text-st-text-muted hover:border-st-border-hover hover:text-st-text ${BUTTON_BASE}`;
-  if (href.startsWith("#")) {
-    return (
-      <a href={href} className={className}>
-        <span className="relative z-10">{children}</span>
-      </a>
-    );
-  }
-  return (
-    <Link href={href} className={className}>
-      <span className="relative z-10">{children}</span>
-    </Link>
-  );
-}
-
 /** A text link with an arrow, for "see more" lines. */
 export function ArrowLink({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -140,61 +110,80 @@ export function ArrowLink({ href, children }: { href: string; children: ReactNod
   );
 }
 
-/** The opening of a Suite page: label, heading, lead, actions. */
+/** The way back, above a page's title. */
+export function Breadcrumb({ href, parent, current }: { href: string; parent: ReactNode; current: ReactNode }) {
+  const tr = useTr();
+  return (
+    <nav aria-label={tr("Breadcrumb")} className="opening-crumbs product-calm">
+      <Link href={href}>{parent}</Link>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{current}</span>
+    </nav>
+  );
+}
+
+/** The opening of a page: label, heading, lead and buttons, beside the page's
+ *  own live model (or `aside`, a picture of its own). */
 export function PageIntro({
   breadcrumb,
   eyebrow,
   title,
   intro,
   children,
-  aside,
+  ...picture
 }: {
   breadcrumb?: ReactNode;
-  eyebrow: ReactNode;
+  eyebrow?: ReactNode;
   title: string;
   intro: string;
   children?: ReactNode;
-  /** A picture beside the text on large screens (below it on phones). */
-  aside?: ReactNode;
-}) {
+} & Omit<Parameters<typeof Opening>[0], "children">) {
   return (
-    <section className="relative overflow-hidden pt-32 pb-12 sm:pt-40 sm:pb-16">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="glow-breathe absolute -top-40 -left-20 h-[520px] w-[760px] rounded-full bg-st-blue/[0.11] blur-[150px]" />
-      </div>
-      <LightMesh variant="intro" />
-      <div className={`relative mx-auto max-w-7xl px-6 sm:px-8${aside ? " grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : ""}`}>
-        <Reveal className="max-w-3xl">
-          {breadcrumb}
-          <SectionLabel>{typeof eyebrow === "string" ? <ProductText>{eyebrow}</ProductText> : eyebrow}</SectionLabel>
-          <h1
-            className="font-display text-[2.5rem] leading-[1.26] tracking-[-0.03em] text-st-text sm:text-5xl sm:leading-[1.08] md:text-6xl"
-            style={{ textWrap: "balance" }}
-          >
-            <ProductText>{title}</ProductText>
-          </h1>
-          <p className="mt-6 max-w-2xl text-[16px] leading-[1.7] text-st-text-muted sm:text-[17px]">
-            <ProductText>{intro}</ProductText>
-          </p>
-          {children}
-        </Reveal>
-        {aside}
-      </div>
-    </section>
+    <Opening {...picture}>
+      {breadcrumb}
+      {eyebrow && <SectionLabel>{typeof eyebrow === "string" ? <ProductText>{eyebrow}</ProductText> : eyebrow}</SectionLabel>}
+      <h1>
+        <ProductText>{title}</ProductText>
+      </h1>
+      <p className="opening-lead">
+        <ProductText>{intro}</ProductText>
+      </p>
+      {children}
+    </Opening>
+  );
+}
+
+interface Action {
+  href: string;
+  label: ReactNode;
+  /** Saves the file instead of opening it. */
+  download?: boolean;
+}
+
+/** The two buttons of an opening. */
+export function Actions({ primary, secondary }: { primary: Action; secondary?: Action }) {
+  const button = ({ href, label, download }: Action, className: string) =>
+    download || href.startsWith("#") ? (
+      <a href={href} download={download || undefined} className={className}>
+        {label}
+      </a>
+    ) : (
+      <Link href={href} className={className}>
+        {label}
+      </Link>
+    );
+  return (
+    <div className="opening-actions">
+      {button(primary, "story-go hero-btn-primary")}
+      {secondary && button(secondary, "story-go opening-second")}
+    </div>
   );
 }
 
 /** The two buttons every Suite page opens with. */
-export function PageActions({ secondary }: { secondary: { href: string; label: string } }) {
+export function PageActions({ secondary }: { secondary: Action }) {
   const tr = useTr();
-  return (
-    <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-      <ButtonLink href="#contact" primary>
-        {tr("Book a preview")}
-      </ButtonLink>
-      <ButtonLink href={secondary.href}>{secondary.label}</ButtonLink>
-    </div>
-  );
+  return <Actions primary={{ href: "#contact", label: tr("Book a preview") }} secondary={secondary} />;
 }
 
 /** What exists today, said on every page (suite-positioning.md). */

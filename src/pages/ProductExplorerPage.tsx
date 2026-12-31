@@ -1,18 +1,19 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { DemoDialog, DemoTile, DemoTips } from "../components/suite/Demo3D";
+import { DemoDialog, DemoPicture, DemoTips } from "../components/suite/Demo3D";
 import { ContactFold } from "../components/suite/ContactFold";
 import { ArrowLink, Bullets, EnglishPage, PageActions, PageIntro, Section } from "../components/suite/ui";
 import { ProductText } from "../components/suite/ProductText";
 import { useSuite, useTr } from "../i18n/suiteText";
 
 /**
- * /3d: 3D and CAD. One page for every kind of drawing and model StarTech
+ * /3d: 3D. One page for every kind of drawing and model StarTech
  * makes, grouped by what the client gets (Robert, 28 Dec 2026: "1 ok 2 ok 3
  * build all and offer"). Short since the same day ("make it so I dont have
- * to scroll down too much"): the six live samples sit in the hero as small
+ * to scroll down too much"): the live samples sit in the hero as small
  * covers, each opening its demo in a pop-up; the detail of each (what it
  * shows, how to use it, the files you get) is one tab below; the films
- * moved to /animation. The demos load only when opened, so the page stays
+ * moved to /animation. The seventh sample, the heart, has its own page too
+ * (/explainers), which this page is the way to (Robert, 31 Dec 2026). The demos load only when opened, so the page stays
  * light. Tools are named only in small print: buyers choose by result, not
  * by software. No prices on the site.
  */
@@ -25,6 +26,7 @@ const MADE_WITH: Record<string, string> = {
   boards: "KiCad · three.js",
   buildings: "ArchLang · IfcOpenShell · three.js",
   forces: "build123d · MuJoCo · three.js · TanStack Charts",
+  explainers: "Blender · BodyParts3D (CC BY 4.0) · three.js",
   maps: "MapLibre · OpenFreeMap",
 };
 
@@ -37,9 +39,13 @@ interface DemoBlock {
   tips: readonly string[];
   files?: string[];
   src: string;
+  /** Replaces the demo's own cover on its tab. */
+  picture?: string;
   frameTitle: string;
   cta: string;
   note: string;
+  /** A page of its own, for the sample that has one. */
+  more?: string;
 }
 
 /** A section heading that is always shown (no fade-in): this page's
@@ -93,6 +99,11 @@ function DemoPanel({ block, selected }: { block: DemoBlock; selected: boolean })
             </button>
             <span className="text-[12.5px] text-st-text-muted">{block.note}</span>
           </div>
+          {block.more && (
+            <div className="mt-3">
+              <ArrowLink href={`/${block.id}`}>{block.more}</ArrowLink>
+            </div>
+          )}
         </div>
         {block.files && (
           <div className="min-w-0 border-t border-st-border pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-10">
@@ -112,6 +123,7 @@ function DemoPanel({ block, selected }: { block: DemoBlock; selected: boolean })
 /** The samples' details, one tab each; arrow keys move between tabs. */
 function DemoTabs({ demos }: { demos: DemoBlock[] }) {
   const [current, setCurrent] = useState(demos[0].id);
+  const [jump, setJump] = useState<{ to: string } | null>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   // A link to /3d#forces (or a hash change) opens that tab and shows it.
@@ -120,12 +132,17 @@ function DemoTabs({ demos }: { demos: DemoBlock[] }) {
       const id = window.location.hash.slice(1);
       if (!demos.some((d) => d.id === id)) return;
       setCurrent(id);
-      window.requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
+      setJump({ to: id });
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
   }, [demos]);
+
+  // Once the tab is on the page: a hidden one cannot be scrolled to.
+  useEffect(() => {
+    if (jump) document.getElementById(jump.to)?.scrollIntoView({ block: "start" });
+  }, [jump]);
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const i = demos.findIndex((d) => d.id === current);
@@ -139,7 +156,7 @@ function DemoTabs({ demos }: { demos: DemoBlock[] }) {
 
   return (
     <>
-      <div role="tablist" aria-orientation="horizontal" onKeyDown={onKey} className="mt-8 flex flex-wrap gap-2">
+      <div role="tablist" aria-orientation="horizontal" onKeyDown={onKey} className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3 lg:grid-cols-7">
         {demos.map((d, i) => (
           <button
             key={d.id}
@@ -153,9 +170,10 @@ function DemoTabs({ demos }: { demos: DemoBlock[] }) {
             aria-controls={d.id}
             tabIndex={current === d.id ? 0 : -1}
             onClick={() => setCurrent(d.id)}
-            className="demo-tab inline-flex min-h-[44px] items-center rounded-full border border-st-border px-3.5 text-[13px] text-st-text-muted sm:px-4"
+            className="demo-tab group overflow-hidden rounded-xl border text-left"
           >
-            {d.label}
+            <DemoPicture src={d.src} picture={d.picture} />
+            <span className="flex min-h-[44px] items-center px-3 text-[14px] leading-snug">{d.label}</span>
           </button>
         ))}
       </div>
@@ -178,6 +196,7 @@ export default function ProductExplorerPage() {
     { id: "boards", ...BOARD_DEMO, src: "/demos/board/index.html", frameTitle: tr("Interactive demo: circuit board, schematic to files"), cta: tr("Open the circuit board"), note: phones },
     { id: "buildings", ...BUILDING_DEMO, src: "/demos/building/index.html", frameTitle: tr("Interactive demo: building model with room schedule"), cta: tr("Open the building model"), note: phones },
     { id: "forces", ...FORCES_DEMO, src: "/demos/forces/index.html", frameTitle: tr("Interactive demo: force study of a mechanism"), cta: tr("Open the force study"), note: phones },
+    { id: "explainers", ...EXPLAINERS.sample, src: "/demos/heart/index.html", picture: "/assets/explainers/heart.webp", frameTitle: tr("Interactive 3D demo: a beating heart that opens"), cta: EXPLAINERS.open, note: tr("Loads about 2 MB · works on phones") },
   ];
 
   return (
@@ -186,18 +205,7 @@ export default function ProductExplorerPage() {
         eyebrow={EXPLORER.eyebrow}
         title={EXPLORER.headline}
         intro={EXPLORER.intro}
-        aside={
-          <div className="min-w-0">
-            <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3" aria-label={tr("Live samples")}>
-              {demos.map((d) => (
-                <li key={d.id}>
-                  <DemoTile src={d.src} label={d.label} title={d.frameTitle} />
-                </li>
-              ))}
-            </ul>
-            <p className="mt-3 text-[12.5px] text-st-text-muted">{phones}</p>
-          </div>
-        }
+        model="3d"
       >
         <PageActions secondary={{ href: "#samples", label: tr("See what StarTech makes") }} />
       </PageIntro>
@@ -208,14 +216,7 @@ export default function ProductExplorerPage() {
       </Section>
 
       <Section className="!py-8 sm:!py-10">
-        <ul className="grid grid-cols-1 gap-3 md:grid-cols-3">
-          <li id="explainers" className="card flex flex-col rounded-2xl p-6">
-            <h3 className="font-display text-xl text-st-text">{EXPLAINERS.card.title}</h3>
-            <p className="mt-2 flex-1 text-[14px] leading-[1.6] text-st-text-muted">{EXPLAINERS.card.body}</p>
-            <div className="mt-2">
-              <ArrowLink href="/explainers">{EXPLAINERS.card.link}</ArrowLink>
-            </div>
-          </li>
+        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <li id="films" className="card flex flex-col rounded-2xl p-6">
             <h3 className="font-display text-xl text-st-text">{EXPLORER.films.title}</h3>
             <p className="mt-2 flex-1 text-[14px] leading-[1.6] text-st-text-muted">{EXPLORER.films.body}</p>

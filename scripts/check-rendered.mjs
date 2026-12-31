@@ -60,18 +60,22 @@ const PROPER_NOUNS = ["Enterprise Singapore", "Charities Capability Fund"];
 // Uses the Chromium already on this machine rather than pinning a download:
 // the playwright package and the installed browser builds drift apart, and a
 // version mismatch fails with a download prompt rather than a useful result.
+// English words that are also the right word in that language.
+const SAME_WORD = { es: ["Marketing"], pt: ["Marketing"] };
+
 const CHROME = process.env.CHROME_PATH ?? "/usr/bin/chromium";
 
 const browser = await chromium.launch({ executablePath: CHROME });
 const page = await browser.newPage();
 let bad = 0;
 
-const ROUTES = ["/", "/flyer", "/charities", "/suite", "/suite/fleet", "/suite/dispatch", "/suite/assist", "/industries/schools", "/grants", "/custom", "/3d", "/animation", "/explainers", "/renovation"];
+const ROUTES = ["/", "/flyer", "/charities", "/suite", "/suite/fleet", "/suite/dispatch", "/suite/assist", "/suite/sites", "/industries/schools", "/grants", "/custom", "/3d", "/animation", "/explainers", "/renovation"];
 
 // LOCALES=ja,ko checks only those (to run several at once).
 const LOCALES = (process.env.LOCALES ?? "ja,ko,zh-Hans,zh-Hant,es,pt").split(",");
 
 for (const loc of LOCALES) {
+  const shared = SAME_WORD[loc] ?? [];
   const withSuite = [...needles, ...suiteNeedles(loc)];
   for (const route of ROUTES) {
     // The main pages' sentences only on the main pages: the flyer shows demo
@@ -83,13 +87,15 @@ for (const loc of LOCALES) {
       console.log(`${loc}${route}: English only for now, skipped`);
       continue;
     }
+    // The business card in the footer is in English everywhere, as printed.
+    await page.evaluate(() => document.querySelector(".bizcard-ink")?.remove());
     // Official names stay in their own script in every language; "Enterprise
     // Singapore" would otherwise read as a stray English "Singapore".
     const text = PROPER_NOUNS.reduce(
       (acc, name) => acc.replaceAll(name, ""),
       await page.evaluate(() => document.body.innerText)
     );
-    const hits = all.filter((n) => standalone(n).test(text));
+    const hits = all.filter((n) => !shared.includes(n) && standalone(n).test(text));
     if (hits.length) {
       bad += hits.length;
       console.log(`\n${loc}${route}: ${hits.length} English string(s) visible`);

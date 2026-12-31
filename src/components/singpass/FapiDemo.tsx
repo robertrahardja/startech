@@ -30,7 +30,7 @@ const emptySteps = (): Steps => {
 const BUTTON_PRIMARY =
   "hero-btn-primary inline-flex min-h-[46px] items-center justify-center rounded-xl px-6 py-3 text-[13px] font-normal tracking-wide text-st-text disabled:cursor-not-allowed disabled:opacity-60";
 const BUTTON_SECONDARY =
-  "inline-flex min-h-[46px] items-center justify-center rounded-xl border border-st-border px-6 py-3 text-[13px] font-normal tracking-wide text-st-text-muted transition-colors duration-300 hover:border-st-border-hover hover:text-st-text";
+  "inline-flex min-h-[46px] items-center justify-center rounded-full border border-st-border px-6 py-3 text-[13px] font-normal tracking-wide text-st-text-muted transition-colors duration-300 hover:border-st-border-hover hover:text-st-text";
 
 export default function FapiDemo() {
   const { t } = useI18n();

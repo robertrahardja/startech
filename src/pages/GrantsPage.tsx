@@ -30,7 +30,7 @@ export default function GrantsPage() {
   const tr = useTr();
   return (
     <EnglishPage>
-      <PageIntro eyebrow={GRANTS_PAGE.eyebrow} title={GRANTS_PAGE.headline} intro={GRANTS_PAGE.intro}>
+      <PageIntro model="grants" eyebrow={GRANTS_PAGE.eyebrow} title={GRANTS_PAGE.headline} intro={GRANTS_PAGE.intro}>
         <PageActions secondary={{ href: "#check", label: tr("See which grant fits") }} />
       </PageIntro>
 

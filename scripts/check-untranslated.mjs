@@ -30,6 +30,7 @@ const SHARED = [
   /^StarTech/,
   /^UEN /,
   /^[\d.,+%\s]+$/,
+  /^3D$/,
 ];
 
 /** Walks a nested object, yielding [dottedKey, value] for every string. */

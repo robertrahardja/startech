@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useForm } from "@tanstack/react-form";
 import { useI18n } from "../i18n";
+import { Actions, PageIntro, Section } from "../components/suite/ui";
 
 /**
  * Where a client leaves a testimonial: /testimonial, reached by a link we
@@ -82,27 +83,20 @@ export default function TestimonialPage() {
   });
 
   return (
-    <section className="relative pt-32 pb-20 sm:pt-40 sm:pb-24">
-      <div className="mx-auto max-w-2xl px-6 sm:px-8">
-        <div className="mb-5 flex items-center gap-3">
-          <span className="brand-rule h-px w-10" />
-          <span className="text-[11px] font-medium tracking-[0.2em] uppercase text-st-text-muted sm:text-[10px] sm:tracking-[0.22em]">
-            {m.eyebrow}
-          </span>
-        </div>
-        <h1 className="font-display text-3xl leading-[1.15] tracking-[-0.02em] text-st-text sm:text-4xl">
-          {m.title}
-        </h1>
-        <p className="mt-5 text-[15px] leading-[1.7] text-st-text-muted">{m.intro}</p>
-
+    <>
+      <PageIntro model="words" eyebrow={m.eyebrow} title={m.title} intro={m.intro}>
+        <Actions primary={{ href: "#start", label: m.quote }} />
+      </PageIntro>
+      <Section id="start">
+      <div className="max-w-2xl">
         {status === "success" ? (
-          <div className="card mt-10 rounded-2xl p-7 sm:p-8" role="status">
+          <div className="card rounded-2xl p-7 sm:p-8" role="status">
             <h2 className="font-display text-xl text-st-text">{m.thanksTitle}</h2>
             <p className="mt-3 text-[14px] leading-[1.7] text-st-text-muted">{m.thanksBody}</p>
           </div>
         ) : (
           <form
-            className="mt-10 space-y-5"
+            className="space-y-5"
             noValidate
             onSubmit={(e) => {
               e.preventDefault();
@@ -274,7 +268,8 @@ export default function TestimonialPage() {
           </form>
         )}
       </div>
-    </section>
+      </Section>
+    </>
   );
 }
 

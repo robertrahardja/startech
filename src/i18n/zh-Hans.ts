@@ -12,13 +12,16 @@ import type { Messages } from "./en";
  */
 export const zhHans: Messages = {
   nav: {
+    make: "我们的服务",
     work: "案例",
     suite: "StarTech Suite",
+    sites: "StarTech Sites",
+    marketing: "营销",
     grants: "政府补助",
     custom: "定制开发",
-    "3d": "3D 与 CAD",
+    "3d": "3D",
+    all3d: "查看全部 3D",
     animation: "动画",
-    explainers: "3D讲解",
     bookPreview: "预约预览",
     solutions: "解决方案",
     industries: "行业",
@@ -35,7 +38,7 @@ export const zhHans: Messages = {
 
   // The tagline beside the logo in the menu and the footer.
   brand: {
-    tagline: "贴合您工作方式的业务软件。",
+    tagline: "定制软件、网站、3D 与影片，贴合您的工作方式。",
   },
 
   // Shown above a page whose content is written in English only so far.
@@ -668,7 +671,6 @@ export const zhHans: Messages = {
   },
 
   footer: {
-    location: "新加坡",
     rights: "StarTech Innovation Pte. Ltd.",
   },
 

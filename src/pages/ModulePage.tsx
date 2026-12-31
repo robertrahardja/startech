@@ -1,7 +1,7 @@
+import { useEffect } from "react";
 import Contact from "../components/Contact";
 import { Demo3D, DemoTips } from "../components/suite/Demo3D";
 import { ProductText } from "../components/suite/ProductText";
-import Link from "../components/solutions/Link";
 import { ModuleIcon } from "../components/suite/sections";
 import { VideoSection } from "../components/suite/VideoSection";
 import {
@@ -11,6 +11,7 @@ import {
   GrantsLink,
   ModulePills,
   PageActions,
+  Breadcrumb,
   PageIntro,
   PriceList,
   PricesFinal,
@@ -37,29 +38,25 @@ export default function ModulePage({ module }: { module: SuiteModule }) {
   const m = useTranslated(module);
   const { BUNDLE_TERMS, PREVIEW_FORM } = useSuite();
   const tr = useTr();
+
+  // A link to one section (/suite/sites#marketing) arrives before this page
+  // has rendered, so the browser found nothing to jump to: do it now.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "instant" }));
+    return () => cancelAnimationFrame(frame);
+  }, [module.slug]);
+
   return (
     <EnglishPage>
       <PageIntro
-          breadcrumb={
-            <nav aria-label={tr("Breadcrumb")} className="product-calm -mt-3 mb-4 text-[13px] text-st-text-muted">
-              <Link
-                href="/suite"
-                className="inline-flex min-h-[44px] items-center text-st-text-muted underline-offset-4 hover:text-st-text hover:underline"
-              >
-                StarTech Suite
-              </Link>
-              <span aria-hidden="true" className="mx-2 text-st-text-muted/60">
-                /
-              </span>
-              <span aria-current="page">
-                <ProductText>{`{${m.name}}`}</ProductText>
-              </span>
-            </nav>
-          }
+          model={m.slug}
+          breadcrumb={<Breadcrumb href="/suite" parent="StarTech Suite" current={<ProductText>{`{${m.name}}`}</ProductText>} />}
           eyebrow={
             <span className="inline-flex items-center gap-2">
               <ModuleIcon slug={m.slug} className="h-4 w-4" />
-              <ProductText>{`StarTech ${m.name} · ${m.category}${m.addOn ? ` · ${tr("Add-on")}` : ""}`}</ProductText>
+              <ProductText>{`${m.category}${m.addOn ? ` · ${tr("Add-on")}` : ""}`}</ProductText>
             </span>
           }
           title={m.headline}
@@ -112,6 +109,8 @@ export default function ModulePage({ module }: { module: SuiteModule }) {
         </div>
       </Section>
 
+      {m.slug === "sites" && <Marketing />}
+
       <Section id="price">
         <SectionHead label={tr("Price")} title={tr("How StarTech %name% is priced").replace("%name%", m.name)} />
         <div className="mt-8 max-w-4xl">
@@ -138,6 +137,29 @@ export default function ModulePage({ module }: { module: SuiteModule }) {
 
       <Contact copy={PREVIEW_FORM} topic="preview" />
     </EnglishPage>
+  );
+}
+
+/** What StarTech runs for a client once the website is up. */
+function Marketing() {
+  const { MARKETING } = useSuite();
+  const tr = useTr();
+  return (
+    <Section id="marketing">
+      <SectionHead label={MARKETING.label} title={MARKETING.title} sub={MARKETING.sub} />
+      <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {MARKETING.items.map((item) => (
+          <Reveal key={item.title} className="card min-w-0 rounded-2xl p-6">
+            <h3 className="font-display text-xl leading-[1.3] text-st-text">{item.title}</h3>
+            <p className="mt-3 text-[14.5px] leading-[1.7] text-st-text-muted">{item.body}</p>
+          </Reveal>
+        ))}
+      </div>
+      <Reveal className="mt-10 max-w-3xl">
+        <h3 className="font-display text-2xl leading-[1.2] tracking-[-0.02em] text-st-text">{tr("How it works")}</h3>
+        <Bullets items={MARKETING.terms} className="mt-5" />
+      </Reveal>
+    </Section>
   );
 }
 

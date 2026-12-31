@@ -3,11 +3,13 @@
 export const SITE_URL = "https://startech-innovation.com";
 export const SITE_NAME = "StarTech Innovation";
 
-// The tagline, chosen by Robert on 29 Nov 2026; it replaced "Business.
-// Finance. Tech." everywhere (startech_marketing gtm/playbooks/
-// suite-positioning.md). The translated chrome reads it from the catalogue
-// (brand.tagline); page titles and link previews use this English one.
-export const TAGLINE = "Custom software, built around how you work.";
+// The words on the business card, and the line under them (approved by Robert,
+// 31 Dec 2026; they replaced "Custom software, built around how you work.").
+// The slogan is never translated: it is printed in English on the card. The
+// line is, in the catalogue (brand.tagline); page titles and link previews
+// use this English one.
+export const SLOGAN = "Business. Finance. Tech.";
+export const TAGLINE = "Custom software, websites, 3D and films, shaped to how you work.";
 
 // StarTech's own accounts (opened 13 Nov 2026, see
 // startech_marketing/gtm/channels/social/profiles.md). The profiles link

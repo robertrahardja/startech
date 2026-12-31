@@ -165,7 +165,7 @@ export function IndustryTiles() {
       <p className="mt-6 text-[14px] leading-[1.7] text-st-text-muted">
         <ProductText>{HOME.industries.other}</ProductText>{" "}
         <a href="#contact" className="inline-flex min-h-[44px] items-center text-st-blue-light underline-offset-4 hover:underline">
-          {HOME.hero.primary}
+          {HOME.story.primary}
         </a>
       </p>
     </Section>
@@ -242,8 +242,8 @@ export function Faq() {
 
   return (
     <Section id="faq">
-      <SectionHead label={HOME.faq.eyebrow} title={HOME.faq.title} className="mx-auto" />
-      <div className="mx-auto mt-10 max-w-3xl space-y-3">
+      <SectionHead label={HOME.faq.eyebrow} title={HOME.faq.title} />
+      <div className="mt-10 max-w-4xl space-y-3">
         {FAQ.map((item, i) => {
           const isOpen = open === i;
           const panel = `faq-answer-${i}`;

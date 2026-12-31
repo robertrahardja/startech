@@ -66,7 +66,7 @@ export const ANIMATION = {
     ],
   },
   /** The one link to /3d. */
-  threeD: "For drawings and interactive 3D models, see 3D and CAD",
+  threeD: "3D drawings, models and explainers",
   cta: {
     title: "Have a film in mind?",
     sub: "Say what it is for, where it will be shown and roughly how long it should run. Robert replies within one working day.",

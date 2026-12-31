@@ -1,6 +1,8 @@
 import Link from "./solutions/Link";
 import { useI18n } from "../i18n";
+import { useSuite, useTr } from "../i18n/suiteText";
 import { SOCIAL_PROFILES } from "../lib/site";
+import BusinessCard from "./home/BusinessCard";
 import UpdatesSignup from "./UpdatesSignup";
 
 // The icon for each of StarTech's accounts in SOCIAL_PROFILES (lib/site).
@@ -15,94 +17,64 @@ const ICON_PATHS: Record<(typeof SOCIAL_PROFILES)[number]["name"], string> = {
     "M6.9 8.8H3.6V20h3.3V8.8zM5.3 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.6c0-3-.6-5.1-4.1-5.1-1.7 0-2.8.9-3.3 1.8h-.1V8.8H9.8V20h3.3v-5.5c0-1.5.3-2.9 2.1-2.9 1.8 0 1.8 1.7 1.8 3V20h3.3l.1-6.4z",
 };
 
-/** The footer's links: the Suite pages first, then the work and the demos. */
+/** The rest of the footer's links, after the pages of what StarTech makes
+ *  (MAKES in data/suite.ts). */
 const FOOTER_LINKS = [
-  { key: "suite", href: "/suite" },
-  { key: "industries", href: "/#industries" },
-  { key: "grants", href: "/grants" },
-  { key: "3d", href: "/3d" },
-  { key: "animation", href: "/animation" },
-  { key: "explainers", href: "/explainers" },
-  { key: "custom", href: "/custom" },
-  { key: "work", href: "/#work" },
-  { key: "solutions", href: "/solutions" },
-  { key: "contact", href: "/#contact" },
+  { id: "industries", href: "/#industries" },
+  { id: "grants", href: "/grants" },
+  { id: "work", href: "/#work" },
+  { id: "solutions", href: "/solutions" },
+  { id: "contact", href: "/#contact" },
 ] as const;
 
-/** `signup`: false on /updates, which shows the same form itself. */
+/** Black in both themes, like the business card in it, which can be turned.
+ *  `signup`: false on /updates, which shows the same form itself. */
 export default function Footer({ signup = true }: { signup?: boolean }) {
   const { t } = useI18n();
+  const { MAKES } = useSuite();
+  const tr = useTr();
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-st-border">
+    <footer className="over-black border-t border-st-border bg-st-bg">
       <div className="mx-auto max-w-7xl px-6 py-12 sm:px-8">
         {signup && (
           <section aria-labelledby="footer-updates" className="mb-10 border-b border-st-border pb-10 sm:mb-12 sm:pb-12">
-            <div className="mx-auto max-w-xl">
-              <h2 id="footer-updates" className="font-display text-xl text-st-text">
-                {t.updates.title}
-              </h2>
-              <p className="mt-2 text-[13px] leading-[1.7] text-st-text-muted">{t.updates.footerLead}</p>
-              <div className="mt-4">
-                <UpdatesSignup />
+            <div className="grid gap-x-16 gap-y-6 md:grid-cols-2">
+              <div>
+                <h2 id="footer-updates" className="text-2xl tracking-[-0.02em] text-st-text sm:text-3xl">
+                  {t.updates.title}
+                </h2>
+                <p className="mt-3 text-[15px] leading-[1.6] text-st-text-muted">{t.updates.footerLead}</p>
+                <Link
+                  href="/updates"
+                  className="mt-1 inline-flex min-h-[44px] items-center text-[14px] text-st-blue-light underline-offset-4 hover:underline"
+                >
+                  {t.updates.more}
+                </Link>
               </div>
-              <Link
-                href="/updates"
-                className="mt-1 inline-flex min-h-[44px] items-center text-[13px] text-st-blue-light underline-offset-4 hover:underline"
-              >
-                {t.updates.more}
-              </Link>
+              <UpdatesSignup />
             </div>
           </section>
         )}
 
-        <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
-          <div className="flex flex-col items-center gap-2.5 sm:items-start">
-            <img
-              src="/assets/startech-logo-full.svg"
-              alt="StarTech Innovation"
-              className="logo-for-dark h-6 w-auto opacity-70"
-            />
-            <img
-              src="/assets/startech-logo-light.svg"
-              alt="StarTech Innovation"
-              className="logo-for-light h-6 w-auto opacity-80"
-            />
-            <p className="max-w-[16rem] text-center text-[12px] leading-relaxed text-st-text-muted [word-break:auto-phrase] sm:text-left">
-              {t.brand.tagline}
-            </p>
-            <p className="text-center text-[11px] font-medium leading-relaxed text-st-text-muted sm:text-left">
-              {t.footer.location}
-            </p>
-          </div>
-
-          {/* One wrapped block, not five separately-tall touch targets — a
-              footer link doesn't need the same 44px minimum as a primary
-              nav item, and giving each one that much height is what forced
-              "Contact" onto its own wrapped line with a huge gap around
-              it. Tight row/column gaps keep wrapped lines reading as one
-              group instead of stray rows. */}
-          <div className="flex max-w-[15.5rem] flex-wrap justify-center gap-x-5 gap-y-2 text-[11px] font-medium tracking-wide text-st-text-muted sm:max-w-none sm:justify-start lg:gap-x-2.5 xl:gap-x-3">
-            {FOOTER_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center transition-colors duration-300 hover:text-st-text"
+        <div className="site-foot-card">
+          <BusinessCard />
+          <div>
+            <p className="site-foot-line">{t.brand.tagline}</p>
+            <p className="mt-6 text-[17px] text-st-text-muted">
+              <a href="tel:+6590693236" className="inline-flex min-h-[44px] items-center transition-colors duration-300 hover:text-st-text">
+                +65 9069 3236
+              </a>
+              <br />
+              <a
+                href="mailto:info@startech-innovation.com"
+                className="inline-flex min-h-[44px] items-center transition-colors duration-300 hover:text-st-text"
               >
-                {t.nav[link.key]}
-              </Link>
-            ))}
-          </div>
-
-          <div className="text-center text-[11px] font-medium text-st-text-muted sm:text-right">
-            <a
-              href="mailto:info@startech-innovation.com"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center transition-colors duration-300 hover:text-st-text"
-            >
-              info@startech-innovation.com
-            </a>
-            <ul className="mt-1 flex justify-center gap-1 sm:justify-end">
+                info@startech-innovation.com
+              </a>
+            </p>
+            <ul className="-ml-3 mt-2 flex gap-1">
               {SOCIAL_PROFILES.map((s) => (
                 <li key={s.name}>
                   <a
@@ -120,12 +92,28 @@ export default function Footer({ signup = true }: { signup?: boolean }) {
                 </li>
               ))}
             </ul>
+            <a href="/assets/robert-rahardja-startech.vcf" download className="story-go opening-second mt-6">
+              {tr("Save contact")}
+            </a>
           </div>
         </div>
 
-        <div className="mt-8 text-center text-[11px] font-medium tracking-wide text-st-text-muted/80 sm:mt-10">
-          &copy; {year} {t.footer.rights}
-        </div>
+        <ul className="flex flex-wrap gap-x-7 border-t border-st-border pt-6 text-[14px] text-st-text-muted">
+          {[...MAKES.flatMap((make) => [...make.pages]), ...FOOTER_LINKS].map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                className="inline-flex min-h-[44px] min-w-[44px] items-center transition-colors duration-300 hover:text-st-text"
+              >
+                {t.nav[link.id === "all3d" ? "3d" : link.id]}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-6 text-[13px] text-st-text-muted">
+          &copy; {year} {t.footer.rights} · UEN 202110461R
+        </p>
       </div>
     </footer>
   );

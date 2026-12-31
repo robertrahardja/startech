@@ -95,7 +95,7 @@ export function resolvePage(pathname: string): Page {
     return { type: "grants" };
   }
 
-  // 3D and CAD: drawings and interactive 3D models.
+  // 3D: drawings, models and explainers.
   if (pathname === "/3d") {
     return { type: "explorer" };
   }

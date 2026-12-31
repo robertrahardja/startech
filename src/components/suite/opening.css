@@ -1,0 +1,179 @@
+/* The first screen of every page but the homepage (Opening.tsx), in the
+   homepage's language: story.css has the black and the buttons. Imported by
+   index.css into the components layer. */
+
+.opening {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  background: #000;
+  font: 400 18px/1.55 var(--font-display);
+  word-break: auto-phrase;
+}
+/* The light comes from the model's side, so the homepage's wave is mirrored;
+   it fades into the page below. */
+.opening-wave {
+  position: absolute;
+  inset: 0;
+  /* Darker behind the words. */
+  background:
+    linear-gradient(to left, rgb(0 0 0 / 0.72) 28%, transparent 62%),
+    url("/assets/home/wave.webp") center / 100% 100% no-repeat;
+  scale: -1 1;
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+.opening-stage {
+  position: absolute;
+  inset: 0 0 0 48%;
+}
+/* The ruler line fades out under the header and at the foot. */
+.opening-stage canvas,
+.opening-ruler { mask-image: linear-gradient(transparent 70px, #000 140px, #000 82%, transparent 98%); }
+/* The same line behind a film or the heart, through the middle of its column. */
+.opening-ruler {
+  --inner: calc(min(100vw, 80rem) - 64px - clamp(28px, 4vw, 64px));
+  position: absolute;
+  inset-block: 0;
+  left: calc(50% + min(50vw, 40rem) - 32px - var(--inner) * var(--half, 0.25));
+  width: 14px;
+  background:
+    linear-gradient(#fff 0 0) left / 1.5px 100% no-repeat,
+    repeating-linear-gradient(#fff 0 1px, transparent 1px 65px),
+    repeating-linear-gradient(#fff 0 1px, transparent 1px 13px) left / 6px 100% no-repeat;
+}
+.opening-film { --half: calc(7 / 24); }
+/* The heart is a little see-through, so the line stops above it and goes on
+   below. */
+.opening-heart .opening-ruler {
+  mask-image: linear-gradient(transparent 70px, #000 120px, #000 24%, transparent 25%, transparent 76%, #000 78%, transparent 96%);
+}
+.opening-stage :is(canvas, img) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.opening-stage img { object-fit: contain; }
+.opening-stage canvas {
+  opacity: 0;
+  cursor: grab;
+  transition: opacity 0.6s;
+  touch-action: pan-y;
+}
+.opening-stage canvas.dragging { cursor: grabbing; }
+.opening[data-mode="live"] canvas { opacity: 1; }
+
+/* The words let a drag through to the model behind them. */
+.opening-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+  width: 100%;
+  max-width: 80rem;
+  min-height: min(100svh, 900px);
+  margin: 0 auto;
+  padding: 118px 32px 70px;
+  pointer-events: none;
+}
+.opening-compact .opening-grid { min-height: min(78svh, 640px); }
+.opening-words { min-width: 0; }
+.opening :is(a, button),
+.opening-aside { pointer-events: auto; }
+.opening-aside { min-width: 0; }
+
+.opening h1 {
+  font-size: clamp(38px, 4.5vw, 68px);
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.opening-lead {
+  margin-top: 24px;
+  max-width: 44ch;
+  color: #d5d8e8;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.5;
+}
+.opening-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.opening-second {
+  border: 1px solid rgb(255 255 255 / 0.42);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.3);
+  transition: background-color 0.25s, border-color 0.25s;
+}
+.opening-second:hover {
+  border-color: #fff;
+  background: rgb(255 255 255 / 0.09);
+}
+.opening :is(a, button):focus-visible {
+  outline: 2px solid #8fb0ff;
+  outline-offset: 4px;
+}
+.opening-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: -14px 0 8px;
+  color: #a9aec6;
+  font-size: 15px;
+}
+.opening-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 5px;
+}
+.opening-crumbs a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* /explainers: the heart's own tracing runs along the foot of the opening. */
+.opening-behind {
+  position: absolute;
+  inset: auto 0 5%;
+  height: 150px;
+  pointer-events: none;
+}
+.opening-film .opening-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+
+@media (max-width: 819px) {
+  .opening-film .opening-grid { grid-template-columns: minmax(0, 1fr); }
+  .opening-stage {
+    inset: 52px 0 auto;
+    height: 40svh;
+  }
+  .opening-stage canvas { mask-image: linear-gradient(transparent, #000 34px, #000 86%, transparent); }
+  .opening-wave {
+    bottom: auto;
+    height: 76svh;
+    background: url("/assets/home/wave.webp") center / 100% 100% no-repeat;
+  }
+  .opening-ruler { left: 50%; bottom: auto; height: 46svh; }
+  .opening-film .opening-ruler { height: 60vw; }
+  .opening-heart .opening-grid { padding-bottom: 150px; }
+  .opening-behind { bottom: 24px; height: 100px; }
+  .opening-aside { order: -1; }
+  .opening:not(:has(.opening-stage)) .opening-grid { gap: 24px; }
+  .opening-grid,
+  .opening-compact .opening-grid {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    min-height: 0;
+    padding: calc(40svh + 60px) 24px 52px;
+  }
+  .opening:not(:has(.opening-stage)) .opening-grid { padding-top: 84px; }
+  .opening h1 { font-size: clamp(34px, 10vw, 46px); }
+  .opening-lead { margin-top: 16px; }
+  .opening-actions { margin-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening * { transition: none !important; }
+}

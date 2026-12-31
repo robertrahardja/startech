@@ -1,7 +1,7 @@
 import { useState, useCallback, useRef } from "react";
 import { useI18n } from "../i18n";
 import { useInView } from "../hooks/useInView";
-import { SectionHeader } from "./SectionHeader";
+import { SectionHead } from "./suite/ui";
 import { ProductText } from "./suite/ProductText";
 import { plainProductText } from "../lib/productLinks";
 import { getUtm } from "../lib/utm";
@@ -154,15 +154,16 @@ export default function Contact({ variant = "default", copy, topic: pageTopic }:
   return (
     <section id="contact" className="relative py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
-        <SectionHeader
+        <SectionHead
+          className="mb-10 sm:mb-12"
           label={header.label}
           title={header.title}
-          subtitle={header.subtitle}
+          sub={header.subtitle}
         />
 
         <div
           ref={ref}
-          className={`mx-auto grid max-w-5xl grid-cols-1 items-start gap-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12 ${
+          className={`grid grid-cols-1 items-start gap-8 md:grid-cols-2 lg:gap-16 ${
             isInView ? "reveal visible" : "reveal"
           }`}
         >

@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from "react";
-import LightMesh from "../components/LightMesh";
+import Opening from "../components/suite/Opening";
 import { ContactFold } from "../components/suite/ContactFold";
 import { FilmDialog } from "../components/suite/FilmButton";
 import { ProductText } from "../components/suite/ProductText";
-import { ArrowLink, EnglishPage } from "../components/suite/ui";
+import { Actions, ArrowLink, EnglishPage } from "../components/suite/ui";
 import type { AnimationCard, AnimationFilmKey } from "../data/animation";
 import { filmSources, type Film } from "../data/film";
 import { ANIMATION_KEY } from "../data/keyPhrases";
@@ -14,7 +14,7 @@ import { useSuite, useTr } from "../i18n/suiteText";
  * /animation: animation and films (data/animation.ts). Built to be short:
  * about 1.5 screens on a computer and 2.5 on a phone. One large film in the
  * hero, a compact grid of the other films, the character cartoons (one
- * letterboxed still, a serif heading with a gold italic accent, three
+ * letterboxed still, a heading with one phrase in the logo's colours, three
  * quiet uses), one row of what clients can commission, one contact band. Every film opens in the site's pop-up
  * player (FilmDialog) and only when pressed: nothing plays or downloads
  * before that. The films stay on a dark "cinema" ground in both themes,
@@ -73,7 +73,7 @@ function FilmPoster({ film, title, meta, large = false }: { film: Film; title: s
           <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-3 sm:p-6">
             <span className="min-w-0">
               <span className="block font-display text-lg leading-tight text-white sm:text-2xl">{title}</span>
-              <span className="mt-1 hidden text-[12.5px] text-white/75 sm:block">{meta}</span>
+              <span className="mt-1 hidden text-[12.5px] text-white/75 lg:block">{meta}</span>
             </span>
             <span className="shrink-0 rounded-full border border-white/20 bg-black/40 px-2.5 py-1 text-[12px] tabular-nums text-white/90 backdrop-blur">{src.length}</span>
           </span>
@@ -158,7 +158,7 @@ const ICONS: Record<string, ReactNode> = {
   ),
 };
 
-/** Line icons for the cartoon uses: a few loose strokes, drawn in gold. */
+/** Line icons for the cartoon uses: a few loose strokes, drawn in the logo's violet. */
 const USE_ICONS: Record<string, ReactNode> = {
   school: (
     <>
@@ -180,7 +180,7 @@ const USE_ICONS: Record<string, ReactNode> = {
   ),
 };
 
-/** The heading with its accent phrase set in gold italic (if the
+/** The heading with its accent phrase in the logo's colours (if the
  *  translation keeps the phrase word for word; otherwise plain). */
 function Accented({ text, accent }: { text: string; accent: string }) {
   const at = text.indexOf(accent);
@@ -188,7 +188,7 @@ function Accented({ text, accent }: { text: string; accent: string }) {
   return (
     <>
       {text.slice(0, at)}
-      <em className="cartoon-accent italic">{accent}</em>
+      <em className="gradient-text not-italic">{accent}</em>
       {text.slice(at + accent.length)}
     </>
   );
@@ -268,35 +268,25 @@ export default function AnimationPage() {
 
   return (
     <EnglishPage>
-      {/* Hero: the line, and one large film beside it. */}
-      <section className="relative overflow-hidden pt-28 pb-6 sm:pt-32 sm:pb-8">
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="glow-breathe absolute -top-40 -left-20 h-[520px] w-[760px] rounded-full bg-st-blue/[0.11] blur-[150px]" />
-        </div>
-        <LightMesh variant="intro" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-6 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
-          <div className="min-w-0">
-            <div className="flex items-center gap-3">
-              <Label>{ANIMATION.eyebrow}</Label>
-              <span className="new-tag rounded-full px-2.5 py-0.5 text-[11px] font-medium tracking-[0.14em] uppercase sm:text-[10px]">{ANIMATION.isNew}</span>
-            </div>
-            <h1 className="mt-5 font-display text-[2.35rem] leading-[1.15] tracking-[-0.03em] text-st-text sm:text-5xl sm:leading-[1.08] xl:text-[3.5rem]" style={{ textWrap: "balance" }}>
-              {ANIMATION.headline}
-            </h1>
-            <p className="mt-5 max-w-xl text-[16px] leading-[1.65] text-st-text-muted sm:text-[17px]">
-              <ProductText>{ANIMATION.intro}</ProductText>
-            </p>
-            <div className="mt-7 hidden sm:block">
-              <a href="#contact" className="hero-btn-primary relative inline-flex min-h-[46px] items-center justify-center overflow-hidden rounded-xl px-6 py-3 text-[14px] font-medium tracking-wide text-white sm:text-[13px]">
-                <span className="relative z-10">{ANIMATION.cta.button}</span>
-              </a>
-            </div>
-          </div>
+      {/* The line, and one large film beside it. */}
+      <Opening
+        className="opening-film"
+        aside={
           <div className="film-stage relative min-w-0">
             <FilmPoster film={films.keeper} title={ANIMATION.hero.title} meta={`${ANIMATION.hero.kind} · ${ANIMATION.hero.line}`} large />
           </div>
+        }
+      >
+        <div className="mb-5 flex items-center gap-3">
+          <Label>{ANIMATION.eyebrow}</Label>
+          <span className="new-tag rounded-full px-2.5 py-0.5 text-[11px] font-medium tracking-[0.14em] uppercase sm:text-[10px]">{ANIMATION.isNew}</span>
         </div>
-      </section>
+        <h1>{ANIMATION.headline}</h1>
+        <p className="opening-lead">
+          <ProductText>{ANIMATION.intro}</ProductText>
+        </p>
+        <Actions primary={{ href: "#contact", label: ANIMATION.cta.button }} secondary={{ href: "#films", label: ANIMATION.films.label }} />
+      </Opening>
 
       {/* The other films. */}
       <section id="films" className="relative py-6 sm:py-8">

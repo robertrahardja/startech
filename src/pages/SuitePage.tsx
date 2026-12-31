@@ -29,7 +29,7 @@ export default function SuitePage() {
   const tr = useTr();
   return (
     <EnglishPage>
-      <PageIntro eyebrow={SUITE_PAGE.eyebrow} title={SUITE_PAGE.headline} intro={SUITE_PAGE.intro}>
+      <PageIntro model="suite" eyebrow={SUITE_PAGE.eyebrow} title={SUITE_PAGE.headline} intro={SUITE_PAGE.intro}>
         <PageActions secondary={{ href: "#parts", label: tr("See the ready parts") }} />
         <StatusNote long />
       </PageIntro>

@@ -114,7 +114,7 @@ export default function DemoShell({ demoType, title, children }: DemoShellProps)
                 type="button"
                 onClick={() => handleDownloadPdf(cachedData)}
                 disabled={pdfLoading}
-                className="relative overflow-hidden rounded-xl border border-st-gold/30 bg-st-gold/15 px-6 py-3 text-[13px] font-normal tracking-wide text-st-gold-light transition-all duration-500 hover:bg-st-gold/25 hover:border-st-gold/50 disabled:opacity-40"
+                className="hero-btn-secondary relative overflow-hidden px-6 py-3 text-[13px] font-normal tracking-wide disabled:opacity-40"
               >
                 {pdfLoading ? (
                   <span className="flex items-center gap-2">
@@ -226,7 +226,7 @@ export default function DemoShell({ demoType, title, children }: DemoShellProps)
                 type="button"
                 onClick={() => handleDownloadPdf(result)}
                 disabled={pdfLoading}
-                className="relative overflow-hidden rounded-xl border border-st-gold/30 bg-st-gold/15 px-6 py-3 text-[13px] font-normal tracking-wide text-st-gold-light transition-all duration-500 hover:bg-st-gold/25 hover:border-st-gold/50 disabled:opacity-40"
+                className="hero-btn-secondary relative overflow-hidden px-6 py-3 text-[13px] font-normal tracking-wide disabled:opacity-40"
               >
                 {pdfLoading ? (
                   <span className="flex items-center gap-2">
@@ -302,8 +302,8 @@ function FullVersionCta() {
         Get a custom implementation tailored to your business.
       </p>
       <a
-        href="#contact"
-        className="hero-btn-primary inline-block overflow-hidden rounded-xl px-6 py-3 text-[13px] font-normal tracking-wide text-st-text transition-all duration-500"
+        href="/#contact"
+        className="hero-btn-primary inline-block overflow-hidden rounded-xl px-6 py-3 text-[13px] font-normal tracking-wide transition-all duration-500"
       >
         Contact us
       </a>

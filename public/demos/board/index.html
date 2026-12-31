@@ -9,11 +9,11 @@
 <script src="/demos/theme-sync.js"></script>
 <style>
 @font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Instrument Serif";src:url(/fonts/instrument-serif-latin.woff2) format("woff2");font-display:swap}
-:root{color-scheme:dark;--bg:#07070c;--ink:#f2f3f6;--dim:#a3a8b4;--line:#262633;--hot:#6d86ff;--on:#07070c;--card:#16161f;--gold:#d4a853;--row:#1b1b26;
+@font-face{font-family:Outfit;src:url(/fonts/outfit-latin.woff2) format("woff2");font-weight:100 900;size-adjust:86%;font-display:swap}
+:root{color-scheme:dark;--bg:#07070c;--ink:#f2f3f6;--dim:#a3a8b4;--line:#2a3468;--hot:#6d86ff;--on:#07070c;--card:#0e1433;--gold:#c9acf5;--row:#141b45;
 --s-bg:#0e0e17;--s-body:#e0826d;--s-fill:#1d1b29;--s-field:#5fc4bd;--s-pin:#e99a87;--s-wire:#4cc46a;--s-label:#e6e6ee;--s-note:#93a8ff;
 --b-fr4:#4a4930;--b-fcu:#d68f47;--b-bcu:#5d86e2;--b-mask:#0f6a3b;--b-silk:#f3f3ec;--b-edge:#e6cd58}
-:root[data-theme=light]{color-scheme:light;--bg:#f3f1fa;--ink:#17142f;--dim:#575272;--line:#d6d1ea;--hot:#3557ea;--on:#ffffff;--card:#ffffff;--gold:#8a6211;--row:#e9e5f6;
+:root[data-theme=light]{color-scheme:light;--bg:#f3f1fa;--ink:#17142f;--dim:#575272;--line:#d6d1ea;--hot:#3557ea;--on:#ffffff;--card:#ffffff;--gold:#6a3fb0;--row:#e9e5f6;
 --s-bg:#fbfaf6;--s-body:#840000;--s-fill:#fffbd6;--s-field:#006464;--s-pin:#a90000;--s-wire:#008a00;--s-label:#0f0f0f;--s-note:#0000c2;
 --b-fr4:#5b5a3a;--b-fcu:#c97f35;--b-bcu:#3f6fd6;--b-mask:#13703f;--b-silk:#ffffff;--b-edge:#b8930c}
 :root[data-theme=dark]{color-scheme:dark}
@@ -22,7 +22,7 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 340px;overflow:hidden}
 header{padding:18px 24px 0}
 .title{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
-h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;font-size:clamp(25px,3.4vw,39px);line-height:1.05;margin:0}
+h1{font-family:Outfit,Inter,sans-serif;font-weight:400;letter-spacing:-.01em;font-size:clamp(25px,3.4vw,39px);line-height:1.05;margin:0}
 .badge{flex:none;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 header p{margin:6px 0 0;color:var(--dim);max-width:720px}header p strong{color:var(--ink);font-weight:600}.short{display:none}
 button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}

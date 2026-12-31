@@ -37,7 +37,7 @@ test("the Suite pages have their own title and description, and are listed in ev
     assert.ok(meta.description.length <= 240, `${route}: description is ${meta.description.length} characters`);
     assert.ok(INDEXED_ROUTES.includes(route), route);
   }
-  assert.match(pageMeta({ type: "home" }).title, /Custom software, built around how you work\./);
+  assert.match(pageMeta({ type: "home" }).title, /Custom software, websites, 3D and films, shaped to how you work\./);
 });
 
 test("no dollar amounts: the pages give quotes, not prices", async () => {

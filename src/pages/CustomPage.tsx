@@ -28,7 +28,7 @@ export default function CustomPage() {
 
   return (
     <EnglishPage>
-      <PageIntro eyebrow={CUSTOM.eyebrow} title={CUSTOM.headline} intro={CUSTOM.intro}>
+      <PageIntro model="custom" eyebrow={CUSTOM.eyebrow} title={CUSTOM.headline} intro={CUSTOM.intro}>
         <PageActions secondary={{ href: "/suite", label: tr("See the ready parts") }} />
       </PageIntro>
 
@@ -83,7 +83,7 @@ export default function CustomPage() {
             <ArrowLink href="/#work">{tr("See the work")}</ArrowLink>
           </div>
           <div className="mt-2">
-            <ArrowLink href="/3d">{tr("3D and CAD: drawings and interactive 3D models")}</ArrowLink>
+            <ArrowLink href="/3d">{tr("3D drawings, models and explainers")}</ArrowLink>
           </div>
           <div className="mt-2">
             <ArrowLink href="/animation">{tr("Animation and films: product, explainer and event films")}</ArrowLink>

@@ -31,7 +31,7 @@ const LABEL = "mb-1.5 block text-[11px] font-medium tracking-wide text-st-text-m
 const FIELD =
   "w-full min-h-[46px] rounded-lg border border-st-field bg-st-field-bg px-3.5 py-3 text-[14px] font-normal text-st-text placeholder-st-text-muted/50 outline-none transition-all duration-300 hover:border-st-border-hover focus:border-st-blue-light focus:bg-st-bg-elevated focus:ring-2 focus:ring-st-blue/25";
 const BUTTON_SECONDARY =
-  "inline-flex min-h-[44px] items-center justify-center rounded-xl border border-st-border px-4 py-2.5 text-[13px] text-st-text-muted transition-colors duration-300 hover:border-st-border-hover hover:text-st-text";
+  "inline-flex min-h-[44px] items-center justify-center rounded-full border border-st-border px-4 py-2.5 text-[13px] text-st-text-muted transition-colors duration-300 hover:border-st-border-hover hover:text-st-text";
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const SAMPLE_CSV_HREF = `data:text/csv;charset=utf-8,${encodeURIComponent(SAMPLE_CSV)}`;
 

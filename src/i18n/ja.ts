@@ -12,13 +12,16 @@ import type { Messages } from "./en";
  */
 export const ja: Messages = {
   nav: {
+    make: "サービス内容",
     work: "実績",
     suite: "StarTech Suite",
+    sites: "StarTech Sites",
+    marketing: "集客",
     grants: "助成金",
     custom: "カスタム開発",
-    "3d": "3D・CAD",
+    "3d": "3D",
+    all3d: "3Dをすべて見る",
     animation: "アニメーション",
-    explainers: "3D解説",
     bookPreview: "プレビューを予約",
     solutions: "ソリューション",
     industries: "業種",
@@ -35,7 +38,7 @@ export const ja: Messages = {
 
   // The tagline beside the logo in the menu and the footer.
   brand: {
-    tagline: "あなたの働き方に合わせた業務ソフトウェア。",
+    tagline: "カスタムソフトウェア、ウェブサイト、3D、映像を、あなたの働き方に合わせて。",
   },
 
   // Shown above a page whose content is written in English only so far.
@@ -675,7 +678,6 @@ export const ja: Messages = {
   },
 
   footer: {
-    location: "シンガポール",
     rights: "StarTech Innovation Pte. Ltd.",
   },
 

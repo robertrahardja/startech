@@ -450,11 +450,16 @@ export const MODULES: SuiteModule[] = [
         price: QUOTED,
       },
       { who: "Other organisations", price: QUOTED },
+      {
+        who: "Marketing, any organisation",
+        scope: "Monthly, by the number of posts and pages",
+        price: QUOTED,
+      },
     ],
     priceNotes: [],
     related: ["bookings", "reports", "assist"],
     description:
-      "StarTech Sites: a clear, fast, mobile-friendly website of 5 to 8 pages, including the first year of hosting.",
+      "StarTech Sites: a clear, fast, mobile-friendly website of 5 to 8 pages, including the first year of hosting. StarTech can run your social posts, short videos and Google listing too.",
   },
 ];
 
@@ -990,16 +995,87 @@ export const CUSTOM = {
     "Customising StarTech Suite to how you work, and custom builds when nothing fits. Quoted per job or per project, by the same person from start to finish.",
 };
 
+/** The marketing StarTech runs around a website, on /suite/sites (Robert, 31
+ *  Dec 2026: "we should say that we do all the social marketing etc").
+ *  Google's rules for anyone who looks after a client's listing: the client
+ *  stays its owner, and nobody promises first place
+ *  (support.google.com/business/answer/7353941). */
+export const MARKETING = {
+  label: "Marketing",
+  title: "StarTech can run your marketing too.",
+  sub: "A website works better when people hear about it. StarTech writes, designs and posts for you every month, and you deal with the same person for both.",
+  items: [
+    { title: "Social posts", body: "Written and designed for the pages your customers use, such as Facebook, Instagram and LinkedIn." },
+    { title: "Short videos", body: "Made from your photos and clips, or animated by StarTech, in the right shape for each page." },
+    { title: "Your Google listing", body: "Opening hours, photos and news kept correct on Google Search and Maps." },
+    { title: "A monthly report", body: "What went out, how many people saw it, and what to do next month." },
+  ],
+  terms: [
+    "You approve every post before it goes out.",
+    "Your pages and your Google listing stay in your name. StarTech helps run them, and you can remove StarTech at any time.",
+    "No promise of first place on Google: Google itself says nobody can guarantee it.",
+    "Running adverts and answering messages are quoted separately. Advert money is paid straight to Facebook or Google.",
+  ],
+};
+
+/**
+ * The four things StarTech makes, under one name (Robert, 31 Dec 2026: "This
+ * is one company"). The homepage's opening shows one step for each; the menu
+ * and the footer list their pages. `pages[].id` is the page's name in the
+ * catalogue (t.nav). 3D is one name with one link (Robert, 31 Dec 2026: "why
+ * 3D and CAD then 3D Explainers? why separate"): /3d shows every sample, and
+ * /explainers is reached from there.
+ */
+export const MAKES = [
+  {
+    id: "software",
+    name: "Business software",
+    line: "StarTech Suite: bookings, jobs, invoices and records in one system",
+    sub: "Bookings, jobs, rosters, vehicles, records and reports in one system. Nothing is typed twice.",
+    note: "This is an ERP: one system that runs your bookings, jobs and invoices together. Need something else? StarTech builds it in. Shown with sample records.",
+    pages: [
+      { id: "suite", href: "/suite" },
+      { id: "custom", href: "/custom" },
+    ],
+  },
+  {
+    id: "websites",
+    name: "Websites and marketing",
+    line: "Your website, social posts and Google listing",
+    sub: "StarTech builds a clear, fast website that works on phones, then runs the marketing around it: social posts, short videos and your Google listing.",
+    note: "You approve every post, and your pages stay in your name. Shown with a sample organisation.",
+    pages: [
+      { id: "sites", href: "/suite/sites" },
+      { id: "marketing", href: "/suite/sites#marketing" },
+    ],
+  },
+  {
+    id: "3d",
+    name: "3D",
+    line: "Drawings, take-apart models and explainers you can turn",
+    sub: "Dimensioned drawings, 3D models you can take apart, and explainers for what is hard to picture.",
+    note: "These are samples. The gear turns at its true ratio. Heart shape: BodyParts3D, CC BY 4.0.",
+    pages: [{ id: "all3d", href: "/3d" }],
+  },
+  {
+    id: "films",
+    name: "Films",
+    line: "For launches, campaigns and websites",
+    sub: "Short animated films, for launches, campaigns and websites.",
+    note: "On the screen: Keeper, a StarTech film.",
+    pages: [{ id: "animation", href: "/animation" }],
+  },
+] as const;
+
 /** The homepage, top to bottom. */
 export const HOME = {
-  hero: {
-    eyebrow: "Custom software · Singapore",
-    headline: "Custom software, built around how you work.",
-    sub: "StarTech Innovation designs and builds systems around your processes, your rules and your reporting. Proven modules from StarTech Suite, from bookings and case records to rostering, dispatch and analytics, shorten delivery and lower cost. From a focused improvement to a complete enterprise system.",
+  /** The opening (components/home/HomeStory); its four steps are MAKES. */
+  story: {
+    logo: "The StarTech logo in 3D. Drag to turn it.",
     primary: PREVIEW.label,
-    secondary: "How a custom build works",
     note: PREVIEW.what,
-    cardPromise: "You deal with one person, from the first call to support.",
+    closing: "You deal with one person, from the first call to support.",
+    person: "Robert Rahardja, Managing Director",
   },
   modules: {
     eyebrow: "StarTech Suite",

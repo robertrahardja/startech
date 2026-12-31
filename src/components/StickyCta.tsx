@@ -40,7 +40,8 @@ export default function StickyCta({ onVisibilityChange }: StickyCtaProps) {
 
     const contactObserver = new IntersectionObserver(
       ([entry]) => {
-        atContact = entry.isIntersecting;
+        // Only the footer follows the form, so once past it the bar stays away.
+        atContact = entry.isIntersecting || entry.boundingClientRect.top < 0;
         apply();
       },
       { threshold: 0, rootMargin: "0px 0px -25% 0px" }
@@ -55,7 +56,7 @@ export default function StickyCta({ onVisibilityChange }: StickyCtaProps) {
     const settle = window.setTimeout(() => {
       heroGone = hero.getBoundingClientRect().bottom <= 120;
       const rect = contact.getBoundingClientRect();
-      atContact = rect.top < window.innerHeight * 0.75 && rect.bottom > 0;
+      atContact = rect.top < window.innerHeight * 0.75;
       apply();
     }, 350);
 

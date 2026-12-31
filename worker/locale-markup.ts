@@ -13,14 +13,14 @@
 
 import { pageMeta } from "../src/lib/pageMeta";
 import { resolvePage } from "../src/lib/routes";
-import { SITE_NAME, SITE_URL as SITE, SOCIAL_PROFILES } from "../src/lib/site";
+import { SITE_NAME, SITE_URL as SITE, SLOGAN, SOCIAL_PROFILES, TAGLINE } from "../src/lib/site";
 
 /** The image link previews show, 1200 x 630 (public/assets/). */
 const SHARE_IMAGE = {
-  url: `${SITE}/assets/startech-share.png`,
+  url: `${SITE}/assets/startech-share.jpg`,
   width: "1200",
   height: "630",
-  alt: "StarTech Innovation: Business software, shaped to how you work.",
+  alt: `${SITE_NAME}. ${SLOGAN} ${TAGLINE}`,
 };
 
 /**

@@ -1,6 +1,6 @@
 import CaseStudies from "../components/CaseStudies";
 import Contact from "../components/Contact";
-import SuiteHero from "../components/suite/SuiteHero";
+import HomeStory from "../components/home/HomeStory";
 import {
   Faq,
   GrantsBand,
@@ -13,11 +13,11 @@ import { ArrowLink, EnglishPage, Section, SectionHead, StatusNote } from "../com
 import { useSuite } from "../i18n/suiteText";
 
 /**
- * The homepage, built around StarTech Suite (Robert, 29 Nov 2026: the
- * products become the main offer, customisation stays part of it, and the
- * page is "generic enough for all"). Copy and prices: data/suite.ts.
+ * The homepage: what StarTech makes (Robert, 31 Dec 2026: one company, in the
+ * look of his business card), then StarTech Suite in detail (29 Nov 2026).
+ * Copy and prices: data/suite.ts.
  *
- *   SuiteHero     the headline, the supporting line, Book a preview
+ *   HomeStory     the slogan, then software, websites, 3D and films in 3D
  *   Parts         the eight parts, each linking to its page
  *   Ways to buy   Ready, Customised, Custom build
  *   Industries    the four industry pages
@@ -36,7 +36,7 @@ export default function HomePage() {
   const { HOME, PREVIEW_FORM } = useSuite();
   return (
     <EnglishPage>
-      <SuiteHero />
+      <HomeStory />
 
       <Section id="suite">
         <SectionHead label={HOME.modules.eyebrow} title={HOME.modules.title} sub={HOME.modules.sub} />

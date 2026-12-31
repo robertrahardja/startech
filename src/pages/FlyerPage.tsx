@@ -4,6 +4,7 @@ import Link from "../components/solutions/Link";
 import { useInView } from "../hooks/useInView";
 import { useI18n } from "../i18n";
 import { SOLUTIONS } from "../components/solutions/solutionsData";
+import { Actions, PageIntro } from "../components/suite/ui";
 
 /**
  * The digital flyer: one page, in the order a reader decides.
@@ -46,39 +47,9 @@ export default function FlyerPage() {
   return (
     <>
       {/* 1. Who it is for */}
-      <section className="relative pt-32 pb-16 sm:pt-40 sm:pb-20">
-        <div className="mx-auto max-w-7xl px-6 sm:px-8">
-          <Reveal className="max-w-3xl">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="brand-rule h-px w-10" />
-              <span className="text-[11px] font-medium tracking-[0.2em] uppercase text-st-text-muted sm:text-[10px] sm:tracking-[0.22em]">
-                {f.eyebrow}
-              </span>
-            </div>
-            <h1 className="font-display text-4xl leading-[1.1] tracking-[-0.03em] text-st-text sm:text-5xl md:text-6xl">
-              {f.headline}
-            </h1>
-            <p className="mt-6 max-w-2xl text-[16px] leading-[1.7] text-st-text-muted sm:text-[17px]">
-              {f.who}
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href="#contact"
-                className="hero-btn-primary inline-flex min-h-[46px] items-center justify-center rounded-xl px-6 py-3 text-[13px] font-normal tracking-wide text-st-text"
-              >
-                {f.ctaOffer}
-              </a>
-              <a
-                href={deckHref}
-                download
-                className="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-st-border px-6 py-3 text-[13px] font-normal tracking-wide text-st-text-muted transition-colors duration-300 hover:border-st-border-hover hover:text-st-text"
-              >
-                {f.ctaDeck}
-              </a>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <PageIntro model="spreadsheet" eyebrow={f.eyebrow} title={f.headline} intro={f.who}>
+        <Actions primary={{ href: "#contact", label: f.ctaOffer }} secondary={{ href: deckHref, label: f.ctaDeck, download: true }} />
+      </PageIntro>
 
       {/* 2. Proof */}
       <section className="relative py-16 sm:py-20">
@@ -109,7 +80,7 @@ export default function FlyerPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <Reveal>
             <SectionLabel>{f.demosEyebrow}</SectionLabel>
-            <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.03em] text-st-text sm:text-4xl">
+            <h2 className="font-display text-3xl leading-[1.15] tracking-[-0.03em] text-st-text sm:text-4xl md:text-5xl">
               {f.demosTitle}
             </h2>
             <p className="mt-4 max-w-2xl text-[14px] leading-[1.7] text-st-text-muted/70">
@@ -159,7 +130,7 @@ export default function FlyerPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <Reveal className="card rounded-2xl p-7 sm:p-10">
             <SectionLabel>{f.offerEyebrow}</SectionLabel>
-            <h2 className="font-display max-w-3xl text-3xl leading-[1.2] tracking-[-0.03em] text-st-text sm:text-4xl">
+            <h2 className="font-display max-w-3xl text-3xl leading-[1.15] tracking-[-0.03em] text-st-text sm:text-4xl md:text-5xl">
               {f.offerTitle}
             </h2>
             <p className="mt-4 max-w-2xl text-[15px] leading-[1.7] text-st-text-muted">

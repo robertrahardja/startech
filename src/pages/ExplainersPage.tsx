@@ -1,10 +1,11 @@
 import { useCallback, useState, type ReactNode } from "react";
-import LightMesh from "../components/LightMesh";
+import Opening from "../components/suite/Opening";
 import { ContactFold } from "../components/suite/ContactFold";
 import { DemoDialog } from "../components/suite/Demo3D";
 import { BeatSlice, HeartTrace, LiveHeart } from "../components/suite/HeartStage";
 import { ProductText } from "../components/suite/ProductText";
-import { EnglishPage, Section } from "../components/suite/ui";
+import { ArrowLink, EnglishPage, Section } from "../components/suite/ui";
+import { useI18n } from "../i18n";
 import { useSuite } from "../i18n/suiteText";
 
 /**
@@ -57,6 +58,7 @@ function SourceLink({ href, children }: { href: string; children: ReactNode }) {
 
 export default function ExplainersPage() {
   const { EXPLAINERS, EXPLAINERS_FORM } = useSuite();
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [paused, setPaused] = useState(false);
   const show = useCallback(() => setOpen(true), []);
@@ -64,51 +66,30 @@ export default function ExplainersPage() {
 
   return (
     <EnglishPage>
-      <section className="relative overflow-hidden pt-28 pb-10 sm:pt-32 sm:pb-14">
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="heart-glow absolute top-[12%] right-[-6%] h-[560px] w-[720px] rounded-full blur-[150px]" />
+      <Opening
+        className="opening-heart"
+        aside={<LiveHeart alt={EXPLAINERS.alt} paused={paused || open} onPause={() => setPaused((p) => !p)} onOpen={show} />}
+        behind={<HeartTrace paused={paused || open} />}
+      >
+        <div className="mb-5 flex items-center gap-3">
+          <span className="brand-rule h-px w-10 shrink-0" />
+          <span className="product-calm text-[11px] font-medium tracking-[0.2em] text-st-text-muted uppercase sm:text-[10px] sm:tracking-[0.22em]">{EXPLAINERS.eyebrow}</span>
+          <span className="new-tag rounded-full px-2.5 py-0.5 text-[11px] font-medium tracking-[0.14em] uppercase sm:text-[10px]">{EXPLAINERS.isNew}</span>
         </div>
-        <LightMesh variant="intro" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-[86px] h-[120px] sm:bottom-[72px] sm:h-[150px]">
-          <HeartTrace paused={paused || open} />
+        <h1>{EXPLAINERS.headline}</h1>
+        <p className="opening-lead">
+          <ProductText>{EXPLAINERS.intro}</ProductText>
+        </p>
+        <div className="opening-actions">
+          <button type="button" onClick={show} aria-haspopup="dialog" className="story-go hero-btn-primary">
+            {EXPLAINERS.open}
+          </button>
+          <a href="#contact" className="story-go opening-second">
+            {EXPLAINERS.ask}
+          </a>
         </div>
-        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
-          <div className="min-w-0 lg:pb-48">
-            <div className="flex items-center gap-3">
-              <span className="brand-rule h-px w-10 shrink-0" />
-              <span className="product-calm text-[11px] font-medium tracking-[0.2em] text-st-text-muted uppercase sm:text-[10px] sm:tracking-[0.22em]">{EXPLAINERS.eyebrow}</span>
-              <span className="new-tag rounded-full px-2.5 py-0.5 text-[11px] font-medium tracking-[0.14em] uppercase sm:text-[10px]">{EXPLAINERS.isNew}</span>
-            </div>
-            <h1
-              className="mt-5 font-display text-[2.75rem] leading-[1.06] tracking-[-0.03em] text-st-text sm:text-6xl xl:text-7xl"
-              style={{ textWrap: "balance" }}
-            >
-              {EXPLAINERS.headline}
-            </h1>
-            <p className="mt-5 max-w-xl text-[16px] leading-[1.65] text-st-text-muted sm:text-[17px]">
-              <ProductText>{EXPLAINERS.intro}</ProductText>
-            </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <button
-                type="button"
-                onClick={show}
-                aria-haspopup="dialog"
-                className="hero-btn-primary relative inline-flex min-h-[48px] items-center justify-center overflow-hidden rounded-xl px-7 py-3 text-[15px] font-medium tracking-wide text-white sm:text-[14px]"
-              >
-                <span className="relative z-10">{EXPLAINERS.open}</span>
-              </button>
-              <a
-                href="#contact"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-st-border px-6 py-3 text-[15px] font-medium tracking-wide text-st-text-muted transition-colors duration-300 hover:border-st-border-hover hover:text-st-text sm:text-[14px]"
-              >
-                {EXPLAINERS.ask}
-              </a>
-            </div>
-            <p className="mt-4 text-[13px] text-st-text-muted">{EXPLAINERS.note}</p>
-          </div>
-          <LiveHeart alt={EXPLAINERS.alt} paused={paused || open} onPause={() => setPaused((p) => !p)} onOpen={show} />
-        </div>
-      </section>
+        <p className="mt-4 text-[14px] text-st-text-muted">{EXPLAINERS.note}</p>
+      </Opening>
 
       <Section id="inside">
         <Head label={steps.label} title={steps.title} />
@@ -195,6 +176,9 @@ export default function ExplainersPage() {
           ))}
         </ul>
         <p className="mt-8 text-[15px] leading-[1.65] text-st-text">{uses.formats}</p>
+        <div className="mt-3">
+          <ArrowLink href="/3d">{t.nav.all3d}</ArrowLink>
+        </div>
         <div className="mt-12 rounded-2xl border border-st-border p-6 sm:p-9">
           <h3 className="font-display text-2xl leading-tight tracking-[-0.02em] text-st-text sm:text-3xl">{expert.title}</h3>
           <p className="mt-3 max-w-3xl text-[15px] leading-[1.7] text-st-text-muted sm:text-[16px]">{expert.body}</p>

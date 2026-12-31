@@ -12,13 +12,16 @@ import type { Messages } from "./en";
  */
 export const pt: Messages = {
   nav: {
+    make: "O que fazemos",
     work: "Projetos",
     suite: "StarTech Suite",
+    sites: "StarTech Sites",
+    marketing: "Marketing digital",
     grants: "Subsídios",
     custom: "Sob medida",
-    "3d": "3D e CAD",
+    "3d": "3D",
+    all3d: "Ver tudo em 3D",
     animation: "Animação",
-    explainers: "Explicações 3D",
     bookPreview: "Agendar uma prévia",
     solutions: "Soluções",
     industries: "Setores",
@@ -35,7 +38,7 @@ export const pt: Messages = {
 
   // The tagline beside the logo in the menu and the footer.
   brand: {
-    tagline: "Software de gestão, moldado à sua forma de trabalhar.",
+    tagline: "Software sob medida, sites, 3D e filmes, moldados à sua forma de trabalhar.",
   },
 
   // Shown above a page whose content is written in English only so far.
@@ -676,7 +679,6 @@ export const pt: Messages = {
   },
 
   footer: {
-    location: "Singapura",
     rights: "StarTech Innovation Pte. Ltd.",
   },
 

@@ -70,13 +70,15 @@ export const EXPLAINERS = {
     sub: "Name the subject, the process or the product. Robert replies within one working day.",
     button: "Ask for a quote",
   },
-  /** The card on /3d and the line on the homepage. */
-  card: {
-    title: "3D explainers",
-    body: "A beating 3D heart that opens to show its valves at work, for clinics, teachers and product makers.",
-    link: "See the beating heart",
+  /** The seventh sample on /3d, beside the drawings and models. */
+  sample: {
+    label: "Explainers",
+    title: "Try it: a beating heart you can open.",
+    sub: "This heart beats at 75 a minute. Open it to watch the chambers and valves work. It is a sample for learning only, and no doctor has reviewed it yet.",
+    tips: ["Press Open the heart to see inside", "Tap a name to read what it does", "Press Slow motion to follow one beat", "Drag to turn, scroll or pinch to zoom"],
+    files: ["Interactive 3D page for your website", "Short explainer film", "Still pictures", "Printed handout"],
+    more: "More about explainers",
   },
-  announce: "3D explainers: open a beating heart",
 };
 
 export const EXPLAINERS_FORM = {

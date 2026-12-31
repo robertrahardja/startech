@@ -32,7 +32,7 @@ export default function IndustryPage({ industry: original }: { industry: Industr
 
   return (
     <EnglishPage>
-      <PageIntro eyebrow={industry.eyebrow} title={industry.headline} intro={industry.intro}>
+      <PageIntro model={industry.slug} eyebrow={industry.eyebrow} title={industry.headline} intro={industry.intro}>
         <PageActions secondary={{ href: "#offer", label: tr("Price") }} />
         <StatusNote long />
       </PageIntro>

@@ -8,7 +8,7 @@ export default function DemoSection({ slug, title }: { slug: string; title: stri
 
   return (
     <section id="try-it" className="py-8 sm:py-10">
-      <div className="mx-auto max-w-4xl px-6 sm:px-8">
+      <div className="mx-auto max-w-7xl px-6 sm:px-8">
         <Suspense
           fallback={
             <div className="flex items-center justify-center py-12">

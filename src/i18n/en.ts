@@ -10,13 +10,16 @@
  */
 export const en = {
   nav: {
+    make: "What we make",
     work: "Work",
     suite: "StarTech Suite",
+    sites: "StarTech Sites",
+    marketing: "Marketing",
     grants: "Grants",
     custom: "Custom work",
-    "3d": "3D and CAD",
+    "3d": "3D",
+    all3d: "See all 3D",
     animation: "Animation",
-    explainers: "3D explainers",
     bookPreview: "Book a preview",
     solutions: "Solutions",
     industries: "Industries",
@@ -33,7 +36,7 @@ export const en = {
 
   // The tagline beside the logo in the menu and the footer.
   brand: {
-    tagline: "Custom software, built around how you work.",
+    tagline: "Custom software, websites, 3D and films, shaped to how you work.",
   },
 
   // Shown above a page whose content is written in English only so far.
@@ -685,7 +688,6 @@ export const en = {
   },
 
   footer: {
-    location: "Singapore",
     rights: "StarTech Innovation Pte. Ltd.",
   },
 

@@ -3,6 +3,7 @@ import AiIcon from "./AiIcon";
 import Link from "./solutions/Link";
 import { AI_CHAT_ENABLED } from "../lib/features";
 import { useI18n } from "../i18n";
+import { useSuite } from "../i18n/suiteText";
 import LanguageSwitcher, { LanguageRow } from "./LanguageSwitcher";
 import ThemeSwitcher, { ThemeRow } from "./ThemeSwitcher";
 
@@ -10,19 +11,21 @@ interface NavProps {
   onAskAi: () => void;
 }
 
-/** Keyed rather than literal, so the labels follow the active language. */
+/** Beside "What we make", whose panel lists every product page (MAKES in
+ *  data/suite.ts). Keyed, so the labels follow the active language. */
 const NAV_LINKS = [
-  { key: "suite", href: "/suite" },
   { key: "industries", href: "/#industries" },
   { key: "grants", href: "/grants" },
-  { key: "3d", href: "/3d" },
-  { key: "animation", href: "/animation" },
-  { key: "custom", href: "/custom" },
   { key: "contact", href: "/#contact" },
 ] as const;
 
 export default function Nav({ onAskAi }: NavProps) {
   const { t } = useI18n();
+  const { MAKES } = useSuite();
+  const [makeOpen, setMakeOpen] = useState(false);
+  // White on black over a page's opening and over the footer, in both themes.
+  const [onBlack, setOnBlack] = useState(true);
+  const header = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   // Phones and tablets (see the header's lg: reset below): hidden while scrolling
@@ -49,6 +52,14 @@ export default function Nav({ onAskAi }: NavProps) {
 
       setScrolled((prev) => (prev === y > 40 ? prev : y > 40));
 
+      // Every page opens on black.
+      setOnBlack(
+        y < 40 || [...document.querySelectorAll(".story, .opening, footer")].some((el) => {
+          const r = el.getBoundingClientRect();
+          return r.top < 40 && r.bottom > 40;
+        }),
+      );
+
       // Ignore the top of the page entirely — the bar should never hide
       // itself before a visitor has even started reading, and overscroll
       // bounce near y=0 on iOS would otherwise flicker it.
@@ -74,12 +85,30 @@ export default function Nav({ onAskAi }: NavProps) {
       frame = requestAnimationFrame(measure);
     };
 
+    measure();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
       if (frame) cancelAnimationFrame(frame);
     };
   }, []);
+
+  // The panel closes on a click outside it, or Esc.
+  useEffect(() => {
+    if (!makeOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (!header.current?.contains(e.target as Node)) setMakeOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMakeOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [makeOpen]);
 
   // A menu you just opened should never be the thing that then hides
   // itself out from under you.
@@ -103,7 +132,11 @@ export default function Nav({ onAskAi }: NavProps) {
           style={{ zIndex: 60 }}
         >
           {/* Top bar with close */}
-          <div className="flex items-center justify-end px-6 py-5">
+          <div className="flex items-center justify-between px-6 py-5">
+            <Link href="/" onClick={() => setMobileOpen(false)} className="site-name">
+              <img src="/assets/startech-mark.svg" alt="" />
+              StarTech Innovation
+            </Link>
             <button
               onClick={() => setMobileOpen(false)}
               aria-label={t.nav.closeMenu}
@@ -117,36 +150,43 @@ export default function Nav({ onAskAi }: NavProps) {
 
           {/* Links fill the sheet; the CTA and language row anchor the foot,
               so seven languages cannot push the menu into overflow. */}
-          <div className="flex flex-1 flex-col items-center justify-center gap-7 overflow-y-auto py-4">
-            <Link
-              href="/"
-              onClick={() => setMobileOpen(false)}
-              className="mb-4 flex items-center justify-center"
-            >
-              <img
-                src="/assets/startech-logo-full.svg"
-                alt="StarTech Innovation"
-                className="logo-for-dark h-32 w-auto"
-              />
-              <img
-                src="/assets/startech-logo-light.svg"
-                alt="StarTech Innovation"
-                className="logo-for-light h-32 w-auto"
-              />
-            </Link>
-            <p className="-mt-4 mb-2 max-w-[18rem] px-6 text-center text-[13px] leading-[1.5] text-st-text-muted [word-break:auto-phrase]">
-              {t.brand.tagline}
-            </p>
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="font-display text-2xl text-st-text transition-colors duration-300 hover:text-st-text-muted"
-              >
-                {t.nav[link.key]}
-              </Link>
-            ))}
+          <div className="site-nav flex flex-1 flex-col overflow-y-auto px-6 pb-6">
+            <p className="text-[14px] text-st-text-muted">{t.nav.make}</p>
+            <ul className="mb-7 mt-1">
+              {MAKES.map((make) => (
+                <li key={make.id} className="flex flex-wrap items-center justify-between gap-x-4 border-b border-st-border/60 py-1.5">
+                  <Link
+                    href={make.pages[0].href}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex min-h-[46px] items-center text-[27px] leading-tight tracking-[-0.015em] text-st-text"
+                  >
+                    {make.name}
+                  </Link>
+                  {make.pages.slice(1).map((page) => (
+                    <Link
+                      key={page.href}
+                      href={page.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="flex min-h-[46px] items-center text-[15px] text-st-text-muted"
+                    >
+                      {t.nav[page.id]}
+                    </Link>
+                  ))}
+                </li>
+              ))}
+            </ul>
+            <div className="mb-7 flex flex-col items-start gap-1">
+              {NAV_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex min-h-[44px] items-center text-[19px] text-st-text"
+                >
+                  {t.nav[link.key]}
+                </Link>
+              ))}
+            </div>
             {AI_CHAT_ENABLED ? (
               <button
                 onClick={() => {
@@ -164,9 +204,9 @@ export default function Nav({ onAskAi }: NavProps) {
               <Link
                 href="/#contact"
                 onClick={() => setMobileOpen(false)}
-                className="hero-btn-primary group relative overflow-hidden rounded-xl px-8 py-3.5 text-[15px] font-medium tracking-wide text-white transition-all duration-500"
+                className="hero-btn-primary flex min-h-[50px] items-center justify-center px-8 text-[17px] font-medium"
               >
-                <span className="relative z-10">{t.nav.bookPreview}</span>
+                {t.nav.bookPreview}
               </Link>
             )}
           </div>
@@ -182,16 +222,15 @@ export default function Nav({ onAskAi }: NavProps) {
 
       {/* Header bar. The translate-y hide/show is below lg only — lg:translate-y-0
           unconditionally overrides it, since a desktop nav has the room to
-          just stay put. The full link row starts at lg (1024 px): six links
-          and the button don't fit narrower (28 Dec 2026, with "3D and CAD").
-          With "Animation" added the same day, seven links fit at 1024-1279
-          only without "Contact" there; "Book a preview" beside it goes to
-          the same form, and the menu and footer keep the link. */}
+          just stay put. */}
       <header
-        className={`fixed top-0 left-0 z-50 w-full transition-all duration-500 lg:translate-y-0 ${
+        ref={header}
+        className={`site-nav fixed top-0 left-0 z-50 w-full transition-all duration-500 lg:translate-y-0 ${
+          onBlack ? "over-black" : ""
+        } ${
           navHidden ? "-translate-y-full" : "translate-y-0"
         } ${
-          scrolled
+          scrolled || makeOpen
             ? "nav-blur border-b border-st-border bg-st-bg/80"
             : "bg-transparent"
         }`}
@@ -199,48 +238,39 @@ export default function Nav({ onAskAi }: NavProps) {
         <nav className="mx-auto flex w-full max-w-[1800px] items-center justify-between px-6 py-5 sm:px-8">
           {/* 76rem: the sections' text column (80rem less 2rem padding a side). */}
           <div className="mx-auto flex w-full max-w-[76rem] items-center justify-between">
-          <Link
-            href="/"
-            className="flex min-h-[44px] min-w-[44px] items-center gap-4"
-          >
-            <img
-              src="/assets/startech-logo-full.svg"
-              alt="StarTech Innovation"
-              className="logo-for-dark h-7 w-auto opacity-90 transition-opacity duration-300 hover:opacity-100 lg:h-9"
-            />
-            <img
-              src="/assets/startech-logo-light.svg"
-              alt="StarTech Innovation"
-              className="logo-for-light h-7 w-auto opacity-90 transition-opacity duration-300 hover:opacity-100 lg:h-9"
-            />
-            {/* The tagline beside the logo, where the bar has room for it. */}
-            <span className="hidden max-w-[13rem] border-l border-st-border pl-4 text-[12px] leading-[1.35] text-st-text-muted [word-break:auto-phrase] 2xl:block">
-              {t.brand.tagline}
-            </span>
+          <Link href="/" className="site-name">
+            <img src="/assets/startech-mark.svg" alt="" />
+            StarTech Innovation
           </Link>
 
           {/* Desktop */}
           <div className="hidden items-center gap-1 lg:flex">
-            <div className="nav-shimmer-wrap flex items-center gap-1">
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`nav-shimmer-link whitespace-nowrap rounded-md px-1.5 py-2 text-sm font-normal tracking-wide transition-colors duration-300 xl:px-3 xl:text-base 2xl:px-4${link.key === "contact" ? " hidden xl:inline-block" : ""}`}
-                >
-                  {t.nav[link.key]}
-                </Link>
-              ))}
-            </div>
+            <button
+              type="button"
+              onClick={() => setMakeOpen((open) => !open)}
+              aria-expanded={makeOpen}
+              aria-controls="make-panel"
+              className="site-nav-link"
+            >
+              {t.nav.make}
+              <svg className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth={1.6} viewBox="0 0 12 12" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="m2 4 4 4 4-4" />
+              </svg>
+            </button>
+            {NAV_LINKS.map((link) => (
+              <Link key={link.href} href={link.href} onClick={() => setMakeOpen(false)} className="site-nav-link">
+                {t.nav[link.key]}
+              </Link>
+            ))}
             <ThemeSwitcher className="ml-1" />
             <LanguageSwitcher />
-            <div className="ask-us-glow relative ml-2 rounded-xl">
+            <div className="ml-2">
               {AI_CHAT_ENABLED ? (
                 <button
                   onClick={onAskAi}
                   className="hero-btn-primary group relative overflow-hidden whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-medium tracking-wide text-white transition-all duration-500 xl:text-base"
                 >
-                  <span className="ask-us-text-shimmer relative z-10 flex items-center gap-2">
+                  <span className="relative z-10 flex items-center gap-2">
                     <AiIcon className="h-3 w-3 text-white/80 transition-all duration-500 group-hover:text-white" />
                     {t.nav.ask}
                   </span>
@@ -248,9 +278,9 @@ export default function Nav({ onAskAi }: NavProps) {
               ) : (
                 <Link
                   href="/#contact"
-                  className="hero-btn-primary group relative flex items-center overflow-hidden whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-medium tracking-wide text-white transition-all duration-500 xl:text-base"
+                  className="hero-btn-primary flex min-h-[44px] items-center whitespace-nowrap px-5 text-[15px] font-medium"
                 >
-                  <span className="relative z-10">{t.nav.bookPreview}</span>
+                  {t.nav.bookPreview}
                 </Link>
               )}
             </div>
@@ -268,6 +298,22 @@ export default function Nav({ onAskAi }: NavProps) {
           </button>
           </div>
         </nav>
+
+        <div id="make-panel" hidden={!makeOpen} className="make-panel max-lg:hidden">
+          <ul>
+            {MAKES.map((make) => (
+              <li key={make.id}>
+                <b>{make.name}</b>
+                <p>{make.line}</p>
+                {make.pages.map((page) => (
+                  <Link key={page.href} href={page.href} onClick={() => setMakeOpen(false)}>
+                    {t.nav[page.id]}
+                  </Link>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </div>
       </header>
     </>
   );

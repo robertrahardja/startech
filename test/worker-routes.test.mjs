@@ -167,7 +167,7 @@ test("a translated page under a locale names its own URL as canonical and announ
   // The StarTech Suite pages were English-only until 26 Dec 2026.
   // /explainers has its own link-preview picture; every other page shares one.
   assert.match(headTags("/explainers").join("\n"), /og:image" content="[^"]+\/assets\/explainers\/share\.png"/);
-  assert.match(headTags("/3d").join("\n"), /og:image" content="[^"]+\/assets\/startech-share\.png"/);
+  assert.match(headTags("/3d").join("\n"), /og:image" content="[^"]+\/assets\/startech-share\.jpg"/);
 
   const suite = headTags("/ja/suite/care").join("\n");
   assert.match(suite, /<link rel="canonical" href="https:\/\/startech-innovation.com\/ja\/suite\/care">/);

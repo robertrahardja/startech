@@ -1,0 +1,355 @@
+/* The homepage's opening (HomeStory.tsx) and the black it shares with the
+   header and the footer. Imported by index.css into the components layer. */
+
+/* A black island in both themes, like the printed card: the dark theme's
+   colours, whatever the page around it uses. */
+.over-black {
+  color-scheme: dark;
+  --color-st-bg: #000000;
+  --color-st-bg-elevated: #0a0f26;
+  --color-st-bg-card: #0e1433;
+  --color-st-surface: rgba(255, 255, 255, 0.06);
+  --color-st-border: #4d5a94;
+  --color-st-border-hover: #7383c8;
+  --color-st-text: #ffffff;
+  --color-st-text-muted: #c2c2cc;
+  --color-st-blue: #0a68f9;
+  --color-st-blue-light: #8fa9ff;
+  --color-st-pink: #e19cdc;
+  --color-st-gold: #9b6bd8;
+  --color-st-gold-light: #c9acf5;
+  --color-st-accent: #0a68f9;
+  --color-st-field: #6773a8;
+  --color-st-field-bg: #0b1029;
+  --st-hi: 255 255 255;
+  color: var(--color-st-text);
+}
+
+.story {
+  position: relative;
+  scroll-snap-align: none !important;
+  background: #000;
+  font: 400 18px/1.55 var(--font-display);
+  /* Japanese and Korean lines break between phrases, not inside a word. */
+  word-break: auto-phrase;
+}
+
+/* The picture stays while the steps scroll over it, and leaves with the last. */
+.story-track {
+  position: absolute;
+  inset: 0;
+}
+.story-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  background: #000 url("/assets/home/wave.webp") center / 100% 100% no-repeat;
+}
+.story-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s;
+  touch-action: pan-y;
+}
+.story-stage canvas.turns { cursor: grab; }
+.story-stage canvas.dragging { cursor: grabbing; }
+.story[data-mode="live"] canvas { opacity: 1; }
+
+/* The flat logo holds the 3D one's place until it is up. */
+.story-flat {
+  position: absolute;
+  left: 24.5%;
+  top: 50%;
+  width: min(29vw, 52vh);
+  translate: -50% -50%;
+  opacity: 0.16;
+  transition: opacity 0.5s;
+}
+.story[data-mode="live"] .story-flat { opacity: 0; }
+.story:is([data-mode="flat"], [data-mode="lost"]) .story-flat { opacity: 1; }
+
+.story-leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.story-leaders:not(.on) { visibility: hidden; }
+.story-leaders path {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.7;
+}
+
+/* The words. They let a drag through to the logo behind them. */
+.story-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 118vh;
+  padding: 90px max(4vw, 20px) 60px 57%;
+  pointer-events: none;
+}
+.story-step > div { min-width: 0; }
+.story-step :is(a, button) { pointer-events: auto; }
+.story h1,
+.story h2 {
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.story h1 {
+  font-size: clamp(56px, min(8vw, 15vh), 132px);
+  line-height: 0.98;
+}
+.story h1 span { display: block; }
+.story h2 { font-size: clamp(44px, 6.4vw, 104px); }
+.story-sub {
+  margin-top: 26px;
+  max-width: 30ch;
+  color: #d5d8e8;
+  font-size: clamp(18px, 1.5vw, 23px);
+  line-height: 1.45;
+}
+.story-note {
+  margin-top: 18px;
+  max-width: 44ch;
+  color: #a9aec6;
+  font-size: 16px;
+}
+.story-go {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 26px;
+  font-size: 17px;
+  font-weight: 500;
+}
+.story-sub + .story-go { margin-top: 32px; }
+.story-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 30px;
+  margin-top: 26px;
+}
+.story-link {
+  font-size: 18px;
+  line-height: 44px;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+  transition: text-decoration-color 0.25s;
+}
+.story-link span {
+  display: inline-block;
+  margin-left: 9px;
+  transition: translate 0.25s;
+}
+/* The play button's own padding would set it in from the words above. */
+.story-links > .film-btn:first-child { margin-left: -20px; }
+@media (max-width: 1000px) {
+  .story-links > .film-btn { margin-left: -20px; }
+}
+.story-link:hover { text-decoration-color: #fff; }
+.story-link:hover span { translate: 4px; }
+.story :is(a, button):focus-visible {
+  outline: 2px solid #8fb0ff;
+  outline-offset: 4px;
+}
+
+.story-open {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-left: calc(50% + clamp(24px, 3.4vw, 60px));
+}
+.story-stack {
+  align-items: flex-start;
+  /* The step's middle sits at the screen's, so its top is 9vh above it;
+     then clear the header. */
+  padding-top: calc(9vh + 114px);
+  padding-left: 60%;
+}
+.story-stack h2 { font-size: clamp(34px, 3.6vw, 56px); }
+.story-close h2 {
+  font-size: clamp(38px, 4.6vw, 74px);
+  line-height: 1.06;
+}
+
+/* On a computer each name stands level with its plate (home3d/scene.ts
+   moves it there); on a phone, and without the 3D, they are a list. */
+.story-call b {
+  display: block;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+.story-call span {
+  color: #a9aec6;
+  font-size: 16px;
+}
+@media (min-width: 820px) {
+  .story:not([data-mode="flat"], [data-mode="lost"]) .story-call {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: min(30ch, 34vw);
+    opacity: 0;
+  }
+  .story:not([data-mode="flat"], [data-mode="lost"]) .story-call:not(.on) { visibility: hidden; }
+  .story:is([data-mode="flat"], [data-mode="lost"]) .story-call { margin-top: 22px; }
+}
+
+/* Without the 3D there is nothing to wait for between the steps. */
+.story[data-mode="flat"] .story-step:not(.story-open) {
+  min-height: 0;
+  padding-block: 9vh;
+}
+
+@media (max-width: 819px) {
+  .story-step,
+  .story-open,
+  .story-stack {
+    align-items: flex-end;
+    min-height: 118svh;
+    padding: 56svh 20px 15svh;
+    background: linear-gradient(transparent 48%, rgb(0 0 0 / 0.8) 66%, rgb(0 0 0 / 0.87));
+  }
+  .story-open {
+    min-height: 100svh;
+    padding-top: 46svh;
+  }
+  .story-open > div {
+    border-left: 1.5px solid #fff;
+    padding-left: 20px;
+  }
+  .story-flat {
+    left: 50%;
+    top: 29%;
+    width: 60vw;
+  }
+  .story[data-mode="flat"] .story-step:not(.story-open) { background: rgb(0 0 0 / 0.8); }
+  .story h1 { font-size: clamp(46px, 14vw, 66px); }
+  .story h2 { font-size: clamp(40px, 13vw, 52px); }
+  .story-close h2 { font-size: clamp(32px, 10vw, 44px); }
+  .story-sub { margin-top: 16px; }
+  .story-sub + .story-go,
+  .story-links { margin-top: 20px; }
+  .story-stack h2 { font-size: 44px; }
+  .story-stack ul { margin-top: 16px; }
+  .story-call {
+    display: grid;
+    grid-template-columns: 7.2em 1fr;
+    align-items: baseline;
+    gap: 0 8px;
+    padding: 9px 0;
+    border-top: 1px solid rgb(255 255 255 / 0.22);
+  }
+  .story-call b { font-size: 20px; }
+  .story-call span { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story * { transition: none !important; }
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.site-nav { font-family: var(--font-display); }
+.site-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--color-st-text);
+  font-size: 18px;
+  white-space: nowrap;
+}
+.site-name img { width: 40px; }
+.site-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 clamp(10px, 1.2vw, 18px);
+  color: var(--color-st-text-muted);
+  font-size: 16px;
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+.site-nav-link:hover,
+.site-nav-link[aria-expanded="true"] { color: var(--color-st-text); }
+.site-nav-link svg { transition: rotate 0.25s; }
+.site-nav-link[aria-expanded="true"] svg { rotate: 180deg; }
+
+.make-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  border-bottom: 1px solid var(--color-st-border);
+  background: var(--color-st-bg);
+  box-shadow: 0 30px 50px -30px rgb(var(--st-shadow) / 0.35);
+  font-family: var(--font-display);
+}
+.make-panel > ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 32px;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 26px 0 30px;
+}
+.make-panel > ul > li { border-left: 1px solid rgb(var(--st-hi) / 0.3); padding-left: 20px; }
+.make-panel b {
+  display: block;
+  color: var(--color-st-text);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.make-panel p {
+  margin: 2px 0 10px;
+  color: var(--color-st-text-muted);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.make-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--color-st-text);
+  font-size: 16px;
+  text-underline-offset: 6px;
+}
+.make-panel a:hover { text-decoration: underline; }
+@media (max-width: 79rem) {
+  .make-panel > ul { margin-inline: 2rem; }
+}
+
+/* ── Footer: the business card, and how to reach StarTech ─────────────── */
+.site-foot-card {
+  display: grid;
+  grid-template-columns: minmax(0, 660px) minmax(0, 1fr);
+  gap: 48px clamp(40px, 6vw, 96px);
+  align-items: center;
+  padding: clamp(28px, 4vw, 56px) 0 clamp(36px, 4vw, 60px);
+  font-family: var(--font-display);
+}
+.site-foot-line {
+  max-width: 20ch;
+  font-size: clamp(24px, 2.3vw, 34px);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  word-break: auto-phrase;
+}
+@media (max-width: 899px) {
+  .site-foot-card { grid-template-columns: minmax(0, 1fr); }
+  .site-foot-line { max-width: 26ch; }
+}

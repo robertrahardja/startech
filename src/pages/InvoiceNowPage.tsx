@@ -3,6 +3,7 @@ import Link from "../components/solutions/Link";
 import InvoiceNowDemo from "../components/invoicenow/InvoiceNowDemo";
 import { useInView } from "../hooks/useInView";
 import { useI18n } from "../i18n";
+import { Actions, PageIntro } from "../components/suite/ui";
 
 /**
  * /invoicenow: what InvoiceNow is, who must use it and when (from IRAS), the
@@ -38,40 +39,16 @@ export default function InvoiceNowPage() {
   return (
     <>
       {/* Hero and the offer in one line */}
-      <section className="relative pt-32 pb-14 sm:pt-40 sm:pb-16">
-        <div className="mx-auto max-w-7xl px-6 sm:px-8">
-          <div className="max-w-3xl">
-            <SectionLabel>{m.eyebrow}</SectionLabel>
-            <h1 className="font-display text-4xl leading-[1.1] tracking-[-0.03em] text-st-text sm:text-5xl md:text-6xl">
-              {m.headline}
-            </h1>
-            <p className="mt-6 max-w-2xl text-[16px] leading-[1.7] text-st-text-muted sm:text-[17px]">
-              {m.lead}
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href="#demo"
-                className="hero-btn-primary inline-flex min-h-[46px] items-center justify-center rounded-xl px-6 py-3 text-[13px] font-normal tracking-wide text-st-text"
-              >
-                {m.ctaDemo}
-              </a>
-              <Link
-                href="/flyer"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-st-border px-6 py-3 text-[13px] font-normal tracking-wide text-st-text-muted transition-colors duration-300 hover:border-st-border-hover hover:text-st-text"
-              >
-                {m.ctaFlyer}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageIntro model="invoice" eyebrow={m.eyebrow} title={m.headline.replace("e-", "e-\u2060")} intro={m.lead}>
+        <Actions primary={{ href: "#demo", label: m.ctaDemo }} secondary={{ href: "/flyer", label: m.ctaFlyer }} />
+      </PageIntro>
 
       {/* What it is */}
       <section className="relative py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <Reveal>
             <SectionLabel>{m.whatEyebrow}</SectionLabel>
-            <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.03em] text-st-text sm:text-4xl">
+            <h2 className="font-display text-3xl leading-[1.15] tracking-[-0.03em] text-st-text sm:text-4xl md:text-5xl">
               {m.whatTitle}
             </h2>
             <ol className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -94,7 +71,7 @@ export default function InvoiceNowPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <Reveal className="max-w-4xl">
             <SectionLabel>{m.whoEyebrow}</SectionLabel>
-            <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.03em] text-st-text sm:text-4xl">
+            <h2 className="font-display text-3xl leading-[1.15] tracking-[-0.03em] text-st-text sm:text-4xl md:text-5xl">
               {m.whoTitle}
             </h2>
             <p className="mt-4 text-[15px] leading-[1.7] text-st-text-muted">{m.whoIntro}</p>
@@ -127,7 +104,7 @@ export default function InvoiceNowPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <Reveal className="card rounded-2xl p-7 sm:p-10">
             <SectionLabel>{m.offerEyebrow}</SectionLabel>
-            <h2 className="font-display max-w-3xl text-3xl leading-[1.2] tracking-[-0.03em] text-st-text sm:text-4xl">
+            <h2 className="font-display max-w-3xl text-3xl leading-[1.15] tracking-[-0.03em] text-st-text sm:text-4xl md:text-5xl">
               {m.offerTitle}
             </h2>
             <p className="mt-4 max-w-2xl text-[15px] leading-[1.7] text-st-text-muted">{m.offerBody}</p>
@@ -150,7 +127,7 @@ export default function InvoiceNowPage() {
       <section id="demo" className="relative scroll-mt-24 py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <SectionLabel>{m.demoEyebrow}</SectionLabel>
-          <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.03em] text-st-text sm:text-4xl">
+          <h2 className="font-display text-3xl leading-[1.15] tracking-[-0.03em] text-st-text sm:text-4xl md:text-5xl">
             {m.demoTitle}
           </h2>
           <p className="mt-4 max-w-2xl text-[15px] leading-[1.7] text-st-text-muted">{m.demoIntro}</p>
@@ -163,7 +140,7 @@ export default function InvoiceNowPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <Reveal>
             <SectionLabel>{m.nextEyebrow}</SectionLabel>
-            <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.03em] text-st-text sm:text-4xl">
+            <h2 className="font-display text-3xl leading-[1.15] tracking-[-0.03em] text-st-text sm:text-4xl md:text-5xl">
               {m.nextTitle}
             </h2>
             <ol className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -186,7 +163,7 @@ export default function InvoiceNowPage() {
       <section className="relative pt-14 pb-24 sm:pt-16 sm:pb-28">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <Reveal className="card rounded-2xl p-7 sm:p-10">
-            <h2 className="font-display max-w-3xl text-3xl leading-[1.2] tracking-[-0.03em] text-st-text sm:text-4xl">
+            <h2 className="font-display max-w-3xl text-3xl leading-[1.15] tracking-[-0.03em] text-st-text sm:text-4xl md:text-5xl">
               {m.ctaTitle}
             </h2>
             <p className="mt-4 max-w-2xl text-[15px] leading-[1.7] text-st-text-muted">{m.ctaBody}</p>

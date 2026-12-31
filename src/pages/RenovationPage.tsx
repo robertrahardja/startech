@@ -18,15 +18,7 @@ export default function RenovationPage() {
         eyebrow={r.eyebrow}
         title={r.headline}
         intro={r.intro}
-        aside={
-          <a href="#demo" className="explorer-hero group relative flex flex-col items-center" aria-label={tr("Try the live demo")}>
-            <img src="/demos/renovation/poster.webp" alt={tr("A sample kitchen plan with cabinets, shown in plan and in 3D")} className="for-dark relative z-10 w-full" />
-            <img src="/demos/renovation/poster-light.webp" alt={tr("A sample kitchen plan with cabinets, shown in plan and in 3D")} className="for-light relative z-10 w-full" />
-            <span className="relative z-20 mt-3 whitespace-nowrap rounded-full border border-st-border bg-st-bg/70 px-4 py-1.5 text-[12px] tracking-wide text-st-text-muted backdrop-blur transition-colors group-hover:text-st-text">
-              {tr("Live demo below")}
-            </span>
-          </a>
-        }
+        model="renovation"
       >
         <PageActions secondary={{ href: "#demo", label: tr("Try the live demo") }} />
       </PageIntro>
@@ -91,7 +83,7 @@ export default function RenovationPage() {
           ))}
         </ol>
         <div className="mt-10">
-          <ArrowLink href="/3d">{tr("3D and CAD: drawings and interactive 3D models")}</ArrowLink>
+          <ArrowLink href="/3d">{tr("3D drawings, models and explainers")}</ArrowLink>
         </div>
       </Section>
 

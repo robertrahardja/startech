@@ -11,13 +11,16 @@ import type { Messages } from "./en";
  */
 export const ko: Messages = {
   nav: {
+    make: "제작 분야",
     work: "사례",
     suite: "StarTech Suite",
+    sites: "StarTech Sites",
+    marketing: "마케팅",
     grants: "보조금",
     custom: "맞춤 개발",
-    "3d": "3D·CAD",
+    "3d": "3D",
+    all3d: "3D 모두 보기",
     animation: "애니메이션",
-    explainers: "3D 설명 자료",
     bookPreview: "미리보기 예약",
     solutions: "솔루션",
     industries: "산업",
@@ -34,7 +37,7 @@ export const ko: Messages = {
 
   // The tagline beside the logo in the menu and the footer.
   brand: {
-    tagline: "일하는 방식에 맞춘 업무용 소프트웨어.",
+    tagline: "맞춤 소프트웨어, 웹사이트, 3D, 영상을 일하는 방식에 맞춰 만듭니다.",
   },
 
   // Shown above a page whose content is written in English only so far.
@@ -674,7 +677,6 @@ export const ko: Messages = {
   },
 
   footer: {
-    location: "싱가포르",
     rights: "StarTech Innovation Pte. Ltd.",
   },
 

@@ -9,8 +9,8 @@
 <meta name="description" content="An interactive 3D map of StarTech Suite: shared records in the middle, core services around them, eight modules on the outer ring. Pick a flow to watch data, money and messages move between them.">
 <style>
 @font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Instrument Serif";src:url(/fonts/instrument-serif-latin.woff2) format("woff2");font-display:swap}
-:root{color-scheme:dark;--bg:#07070c;--ink:#f2f3f6;--dim:#9aa0ad;--line:#262633;--blue:#6d86ff;--gold:#e0b25a;--green:#4cd18a;--panel:#0a0a11;--chip:rgba(10,10,16,.74);--chip2:rgba(10,10,16,.84);--core:#c4c8d2;--card:#1c1c28;--on:#fff}
+@font-face{font-family:Outfit;src:url(/fonts/outfit-latin.woff2) format("woff2");font-weight:100 900;size-adjust:86%;font-display:swap}
+:root{color-scheme:dark;--bg:#07070c;--ink:#f2f3f6;--dim:#9aa0ad;--line:#2a3468;--blue:#6d86ff;--gold:#e0b25a;--green:#4cd18a;--panel:#0a0a11;--chip:rgba(10,10,16,.74);--chip2:rgba(10,10,16,.84);--core:#c4c8d2;--card:#1c1c28;--on:#fff}
 :root[data-theme=light]{color-scheme:light;--bg:#f3f1fa;--ink:#17142f;--dim:#575272;--line:#d9d4ec;--blue:#3557ea;--gold:#8a6211;--green:#12804c;--panel:#ffffff;--chip:rgba(255,255,255,.86);--chip2:rgba(255,255,255,.92);--core:#3f3a5c;--card:#f1eef9;--on:#17142f}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
@@ -26,7 +26,7 @@ canvas:active{cursor:grabbing}
 .lab.sel{border-color:var(--c);color:var(--on)}
 .lab.dim{opacity:.3}
 header{position:absolute;left:22px;top:16px;right:22px;pointer-events:none}
-h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(24px,3vw,36px);margin:0;line-height:1.05;letter-spacing:-.01em}
+h1{font-family:Outfit,Inter,sans-serif;font-weight:400;font-size:clamp(24px,3vw,36px);margin:0;line-height:1.05;letter-spacing:-.01em}
 header p{margin:6px 0 0;color:var(--dim);max-width:560px;font-size:13px}
 #bottom{position:absolute;left:22px;right:22px;bottom:18px;display:flex;gap:14px;align-items:flex-end;justify-content:space-between;pointer-events:none}
 #cap{flex:1;max-width:640px;background:var(--chip2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;backdrop-filter:blur(6px);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
@@ -47,7 +47,7 @@ aside{border-left:1px solid var(--line);display:flex;flex-direction:column;min-h
 .flow span{flex:1}
 .flow small{color:var(--dim);font-size:11px}
 #info{padding:16px;overflow:auto;flex:1;min-height:0}
-#info h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;margin:0 0 6px;line-height:1.05}
+#info h3{font-family:Outfit,Inter,sans-serif;font-weight:400;font-size:28px;margin:0 0 6px;line-height:1.05}
 #info p{margin:0 0 12px;color:var(--core)}
 #info dl{margin:0 0 12px;display:grid;grid-template-columns:76px 1fr;gap:5px 10px;font-size:13px}
 #info dt{color:var(--dim)}#info dd{margin:0}

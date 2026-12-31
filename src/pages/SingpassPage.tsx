@@ -5,6 +5,7 @@ import FapiDemo from "../components/singpass/FapiDemo";
 import StagingLogin from "../components/singpass/StagingLogin";
 import { useInView } from "../hooks/useInView";
 import { useI18n } from "../i18n";
+import { Actions, PageIntro } from "../components/suite/ui";
 
 /**
  * /singpass: the Singpass FAPI 2.0 deadline in plain words, a working
@@ -39,45 +40,21 @@ export default function SingpassPage() {
   return (
     <>
       {/* The deadline */}
-      <section className="relative pt-32 pb-14 sm:pt-40 sm:pb-16">
-        <div className="mx-auto max-w-7xl px-6 sm:px-8">
-          <Reveal className="max-w-3xl">
-            <SectionLabel>{s.eyebrow}</SectionLabel>
-            <h1 className="font-display text-4xl leading-[1.1] tracking-[-0.03em] text-st-text sm:text-5xl md:text-6xl">
-              {s.title}
-            </h1>
-            <p className="mt-6 max-w-2xl text-[16px] leading-[1.7] text-st-text-muted sm:text-[17px]">
-              {s.intro}
-            </p>
-            <p className="mt-4 text-[13px] text-st-text-muted">
-              <a href={SINGPASS_DOCS} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-[44px] items-center ${EXTERNAL}`}>
-                {s.source} ↗
-              </a>
-            </p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <a
-                href="#contact"
-                className="hero-btn-primary inline-flex min-h-[46px] items-center justify-center rounded-xl px-6 py-3 text-[13px] font-normal tracking-wide text-st-text"
-              >
-                {s.ctaCheck}
-              </a>
-              <a
-                href="#demo"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-st-border px-6 py-3 text-[13px] font-normal tracking-wide text-st-text-muted transition-colors duration-300 hover:border-st-border-hover hover:text-st-text"
-              >
-                {s.ctaDemo}
-              </a>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <PageIntro model="lock" eyebrow={s.eyebrow} title={s.title} intro={s.intro}>
+        <p className="mt-2 text-[14px] text-st-text-muted">
+          <a href={SINGPASS_DOCS} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-[44px] items-center ${EXTERNAL}`}>
+            {s.source} ↗
+          </a>
+        </p>
+        <Actions primary={{ href: "#contact", label: s.ctaCheck }} secondary={{ href: "#demo", label: s.ctaDemo }} />
+      </PageIntro>
 
       {/* What changes */}
       <section className="relative py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <Reveal>
             <SectionLabel>{s.changesEyebrow}</SectionLabel>
-            <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.03em] text-st-text sm:text-4xl">
+            <h2 className="font-display text-3xl leading-[1.15] tracking-[-0.03em] text-st-text sm:text-4xl md:text-5xl">
               {s.changesTitle}
             </h2>
             <ol className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -135,7 +112,7 @@ export default function SingpassPage() {
       <section id="demo" className="relative scroll-mt-24 py-14 sm:py-16">
         <div className="mx-auto max-w-5xl px-6 sm:px-8">
           <SectionLabel>{s.demoEyebrow}</SectionLabel>
-          <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.03em] text-st-text sm:text-4xl">
+          <h2 className="font-display text-3xl leading-[1.15] tracking-[-0.03em] text-st-text sm:text-4xl md:text-5xl">
             {s.demoTitle}
           </h2>
           <p className="mt-4 max-w-3xl text-[14.5px] leading-[1.7] text-st-text-muted">{s.demoIntro}</p>
@@ -154,7 +131,7 @@ export default function SingpassPage() {
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <Reveal className="card rounded-2xl p-7 sm:p-10">
             <SectionLabel>{s.offerEyebrow}</SectionLabel>
-            <h2 className="font-display max-w-3xl text-3xl leading-[1.2] tracking-[-0.03em] text-st-text sm:text-4xl">
+            <h2 className="font-display max-w-3xl text-3xl leading-[1.15] tracking-[-0.03em] text-st-text sm:text-4xl md:text-5xl">
               {s.offerTitle}
             </h2>
             <ol className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
@@ -178,7 +155,7 @@ export default function SingpassPage() {
               </a>
               <Link
                 href="/flyer"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-st-border px-6 py-3 text-[13px] font-normal tracking-wide text-st-text-muted transition-colors duration-300 hover:border-st-border-hover hover:text-st-text"
+                className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-st-border px-6 py-3 text-[13px] font-normal tracking-wide text-st-text-muted transition-colors duration-300 hover:border-st-border-hover hover:text-st-text"
               >
                 {s.otherWork}
               </Link>

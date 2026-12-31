@@ -5,7 +5,6 @@ import ScrollProgress from "./components/ScrollProgress";
 import AskButton from "./components/AskButton";
 import StickyCta from "./components/StickyCta";
 import Footer from "./components/Footer";
-import SplashScreen from "./components/SplashScreen";
 import { useCurrentPage } from "./lib/router";
 import { pageMeta } from "./lib/pageMeta";
 import type { Page } from "./lib/routes";
@@ -63,9 +62,9 @@ const TITLED_FROM_META = new Set<Page["type"]>([
   "solution-page",
 ]);
 
-/** Keeps the page height stable while a route chunk is fetched. */
+/** Holds the black of the page's opening while a route chunk is fetched. */
 function RouteFallback() {
-  return <div className="min-h-[60vh]" aria-hidden="true" />;
+  return <div className="min-h-screen bg-black" aria-hidden="true" />;
 }
 
 export default function App() {
@@ -108,7 +107,6 @@ export default function App() {
   return (
     <I18nProvider locale={locale} englishOnly={meta.englishOnly}>
     <div className="min-h-screen bg-st-bg text-st-text">
-      {page.type === "home" && <SplashScreen />}
       <ScrollProgress />
       <LanguageHint />
       <Nav onAskAi={openChat} />

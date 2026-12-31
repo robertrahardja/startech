@@ -3,7 +3,7 @@
  * Lazy-loaded via dynamic import() — zero impact on initial bundle.
  */
 
-const GOLD = [212, 168, 83] as const; // #d4a853
+const ACCENT = [116, 70, 184] as const; // the logo's violet, dark enough for paper
 const DARK = [40, 40, 45] as const;
 const GRAY = [120, 120, 130] as const;
 const WHITE = [255, 255, 255] as const;
@@ -110,7 +110,7 @@ function addHeader(doc: import("jspdf").jsPDF, title: string, subtitle?: string)
   const pageW = doc.internal.pageSize.getWidth();
 
   // Gold accent line
-  doc.setDrawColor(...GOLD);
+  doc.setDrawColor(...ACCENT);
   doc.setLineWidth(1.5);
   doc.line(20, 18, 60, 18);
 
@@ -163,7 +163,7 @@ function addFooter(doc: import("jspdf").jsPDF) {
 function addSectionTitle(doc: import("jspdf").jsPDF, y: number, text: string): number {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(12);
-  doc.setTextColor(...GOLD);
+  doc.setTextColor(...ACCENT);
   doc.text(text, 20, y);
   return y + 8;
 }
@@ -189,7 +189,7 @@ function addBulletList(doc: import("jspdf").jsPDF, y: number, items: string[], i
   doc.setTextColor(...BLACK);
   const maxW = doc.internal.pageSize.getWidth() - indent - 20;
   for (const item of items) {
-    doc.setTextColor(...GOLD);
+    doc.setTextColor(...ACCENT);
     doc.text("•", indent - 5, y);
     doc.setTextColor(...BLACK);
     const lines = doc.splitTextToSize(item, maxW);
@@ -251,7 +251,7 @@ function invoiceScanner(doc: import("jspdf").jsPDF, autoTable: any, r: Record<st
     body: items.map((i: any) => [i.description, i.quantity, i.unit_price.toFixed(2), i.amount.toFixed(2)]),
     margin: { left: 20, right: 20 },
     styles: { fontSize: 10, cellPadding: 3 },
-    headStyles: { fillColor: [...GOLD], textColor: [...WHITE], fontStyle: "bold" },
+    headStyles: { fillColor: [...ACCENT], textColor: [...WHITE], fontStyle: "bold" },
     alternateRowStyles: { fillColor: [248, 248, 248] },
   });
 
@@ -264,7 +264,7 @@ function invoiceScanner(doc: import("jspdf").jsPDF, autoTable: any, r: Record<st
   doc.setTextColor(...GRAY);
   doc.text("GST:", pageW - 70, y); doc.setTextColor(...BLACK); doc.text((r.gst as number).toFixed(2), pageW - 20, y, { align: "right" }); y += 6;
   doc.setFont("helvetica", "bold"); doc.setFontSize(12);
-  doc.setTextColor(...GOLD);
+  doc.setTextColor(...ACCENT);
   doc.text("Total:", pageW - 70, y); doc.setTextColor(...BLACK); doc.text((r.total as number).toFixed(2), pageW - 20, y, { align: "right" });
 }
 
@@ -310,7 +310,7 @@ function quotationGenerator(doc: import("jspdf").jsPDF, autoTable: any, r: Recor
     body: items.map((i: any) => [i.description, i.quantity, i.unit_price.toFixed(2), i.amount.toFixed(2)]),
     margin: { left: 20, right: 20 },
     styles: { fontSize: 10, cellPadding: 3 },
-    headStyles: { fillColor: [...GOLD], textColor: [...WHITE], fontStyle: "bold" },
+    headStyles: { fillColor: [...ACCENT], textColor: [...WHITE], fontStyle: "bold" },
     alternateRowStyles: { fillColor: [248, 248, 248] },
   });
 
@@ -320,7 +320,7 @@ function quotationGenerator(doc: import("jspdf").jsPDF, autoTable: any, r: Recor
   doc.setTextColor(...GRAY); doc.text("Subtotal:", pageW - 70, y); doc.setTextColor(...BLACK); doc.text((r.subtotal as number).toFixed(2), pageW - 20, y, { align: "right" }); y += 6;
   doc.setTextColor(...GRAY); doc.text("GST (9%):", pageW - 70, y); doc.setTextColor(...BLACK); doc.text((r.gst as number).toFixed(2), pageW - 20, y, { align: "right" }); y += 6;
   doc.setFont("helvetica", "bold"); doc.setFontSize(12);
-  doc.setTextColor(...GOLD); doc.text("Total:", pageW - 70, y); doc.setTextColor(...BLACK); doc.text((r.total as number).toFixed(2), pageW - 20, y, { align: "right" });
+  doc.setTextColor(...ACCENT); doc.text("Total:", pageW - 70, y); doc.setTextColor(...BLACK); doc.text((r.total as number).toFixed(2), pageW - 20, y, { align: "right" });
   y += 12;
   y = checkPageBreak(doc, y, 20);
   doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(...GRAY);
@@ -364,7 +364,7 @@ function inventoryTracker(doc: import("jspdf").jsPDF, autoTable: any, r: Record<
     ]),
     margin: { left: 20, right: 20 },
     styles: { fontSize: 9, cellPadding: 2.5 },
-    headStyles: { fillColor: [...GOLD], textColor: [...WHITE], fontStyle: "bold" },
+    headStyles: { fillColor: [...ACCENT], textColor: [...WHITE], fontStyle: "bold" },
     alternateRowStyles: { fillColor: [248, 248, 248] },
     didParseCell(data: any) {
       if (data.section === "body" && data.column.index === 5) {
@@ -434,7 +434,7 @@ function employeeOnboarding(doc: import("jspdf").jsPDF, autoTable: any, r: Recor
     body: checklist.map((c: any) => [c.task, c.owner, c.due_by, c.category]),
     margin: { left: 20, right: 20 },
     styles: { fontSize: 9, cellPadding: 2.5 },
-    headStyles: { fillColor: [...GOLD], textColor: [...WHITE], fontStyle: "bold" },
+    headStyles: { fillColor: [...ACCENT], textColor: [...WHITE], fontStyle: "bold" },
     alternateRowStyles: { fillColor: [248, 248, 248] },
   });
 }
@@ -473,7 +473,7 @@ function complianceChecker(doc: import("jspdf").jsPDF, autoTable: any, r: Record
     body: findings.map((f: any) => [f.severity.toUpperCase(), f.issue, f.regulation, f.suggestion]),
     margin: { left: 20, right: 20 },
     styles: { fontSize: 8.5, cellPadding: 3 },
-    headStyles: { fillColor: [...GOLD], textColor: [...WHITE], fontStyle: "bold" },
+    headStyles: { fillColor: [...ACCENT], textColor: [...WHITE], fontStyle: "bold" },
     alternateRowStyles: { fillColor: [248, 248, 248] },
     columnStyles: { 0: { cellWidth: 22 }, 1: { cellWidth: 45 } },
     didParseCell(data: any) {
@@ -520,7 +520,7 @@ function trainingContent(doc: import("jspdf").jsPDF, autoTable: any, r: Record<s
         ]),
         margin: { left: 20, right: 20 },
         styles: { fontSize: 8, cellPadding: 2.5 },
-        headStyles: { fillColor: [...GOLD], textColor: [...WHITE], fontStyle: "bold" },
+        headStyles: { fillColor: [...ACCENT], textColor: [...WHITE], fontStyle: "bold" },
         columnStyles: { 0: { cellWidth: 50 } },
       });
       y = (doc as any).lastAutoTable.finalY + 10;
@@ -546,7 +546,7 @@ function financialReport(doc: import("jspdf").jsPDF, autoTable: any, r: Record<s
     ]],
     margin: { left: 20, right: 20 },
     styles: { fontSize: 10, cellPadding: 4, halign: "center" },
-    headStyles: { fillColor: [...GOLD], textColor: [...WHITE], fontStyle: "bold" },
+    headStyles: { fillColor: [...ACCENT], textColor: [...WHITE], fontStyle: "bold" },
   });
   y = (doc as any).lastAutoTable.finalY + 10;
 
@@ -560,7 +560,7 @@ function financialReport(doc: import("jspdf").jsPDF, autoTable: any, r: Record<s
       body: metrics.map((m: any) => [m.metric, m.value, m.assessment.toUpperCase()]),
       margin: { left: 20, right: 20 },
       styles: { fontSize: 10, cellPadding: 3 },
-      headStyles: { fillColor: [...GOLD], textColor: [...WHITE], fontStyle: "bold" },
+      headStyles: { fillColor: [...ACCENT], textColor: [...WHITE], fontStyle: "bold" },
       didParseCell(data: any) {
         if (data.section === "body" && data.column.index === 2) {
           const val = data.cell.raw as string;

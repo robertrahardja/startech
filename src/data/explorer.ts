@@ -1,5 +1,5 @@
 /**
- * /3d: 3D and CAD (Robert, 28 Dec 2026: "1 ok 2 ok 3 build all and offer",
+ * /3d: 3D (Robert, 28 Dec 2026: "1 ok 2 ok 3 build all and offer",
  * on the note gtm/buyers/3d-cad-clients-2026-12/
  * engineering-suite-question.md in startech_marketing). One page for every
  * kind of drawing and model, grouped by what the client gets, each with a
@@ -10,10 +10,10 @@
  * Plain, professional, no prices.
  */
 export const EXPLORER = {
-  eyebrow: "3D and CAD",
+  eyebrow: "3D",
   headline: "Drawings and 3D models, made from your design.",
   intro:
-    "StarTech makes dimensioned drawings, cutting files, take-apart 3D models, spare-parts catalogues, circuit boards, building models and force studies from your design. Each sample opens live in your browser.",
+    "StarTech makes dimensioned drawings, cutting files, take-apart 3D models, spare-parts catalogues, circuit boards, building models and force studies from your design, and explainers for what is hard to picture. Each sample opens live in your browser.",
   samples: {
     title: "Try a sample, then see the files you get.",
   },
@@ -71,7 +71,7 @@ export const EXPLORER = {
 };
 
 export const EXPLORER_FORM = {
-  label: "3D and CAD",
+  label: "3D",
   title: "Tell us what you need made.",
   subtitle: "Say what it is and what files you have. Robert replies within one working day.",
   placeholder: "What is it: a part, a product, a board or a building? What files or drawings do you have?",

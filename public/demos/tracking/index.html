@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 <style>
 @font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Instrument Serif";src:url(/fonts/instrument-serif-latin.woff2) format("woff2");font-display:swap}
-:root{color-scheme:dark;--bg:#07070c;--card:#16161f;--card2:#1e1e2a;--ink:#fff;--dim:#c2c2cc;--faint:#9b9bab;--line:#2a2a38;--blue:#5b8dfb;--pink:#e19cdc;--gold:#d4a853;--green:#4cd18a;--on:#07070c;--risk:rgba(212,168,83,.12);--sel:rgba(91,141,251,.14);--shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+@font-face{font-family:Outfit;src:url(/fonts/outfit-latin.woff2) format("woff2");font-weight:100 900;size-adjust:86%;font-display:swap}
+:root{color-scheme:dark;--bg:#07070c;--card:#0e1433;--card2:#151c48;--ink:#fff;--dim:#c2c2cc;--faint:#9b9bab;--line:#2a3468;--blue:#5b8dfb;--pink:#e19cdc;--gold:#d4a853;--green:#4cd18a;--on:#07070c;--risk:rgba(212,168,83,.12);--sel:rgba(91,141,251,.14);--shadow:0 30px 60px -30px rgba(0,0,0,.8)}
 :root[data-theme=light]{color-scheme:light;--bg:#f8f7fc;--card:#fff;--card2:#f1eff8;--ink:#17142f;--dim:#575272;--faint:#6c6788;--line:#dedaee;--blue:#3557ea;--pink:#b13f8f;--gold:#8a6211;--green:#12804c;--on:#fff;--risk:rgba(138,98,17,.09);--sel:rgba(53,87,234,.09);--shadow:0 30px 60px -32px rgba(60,40,140,.35)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -21,14 +21,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 [hidden]{display:none!important}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 ul,ol{list-style:none}
-.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.serif{font-family:Outfit,Inter,sans-serif;font-weight:400;letter-spacing:-.01em}
 
 #app{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%}
 
 /* ---------- top bar */
 #top{display:flex;align-items:center;gap:10px 18px;padding:10px 18px;border-bottom:1px solid var(--line)}
 .brand{flex:1 1 0;display:flex;flex-direction:column;gap:3px}
-h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+h1{font-family:Outfit,Inter,sans-serif;font-weight:400;font-size:28px;line-height:1;letter-spacing:-.01em;white-space:nowrap}
 .cap{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);white-space:nowrap}
 .sample{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:var(--dim)}
 #clock{font-variant-numeric:tabular-nums}
@@ -71,7 +71,7 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;l
 /* ---------- customer's link */
 #v-customer{grid-template-columns:minmax(0,400px) auto;justify-content:center;align-items:center;gap:56px;padding:22px 28px;overflow:auto}
 #explain .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
-#explain h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:38px;line-height:1.05;letter-spacing:-.01em;margin-bottom:14px}
+#explain h2{font-family:Outfit,Inter,sans-serif;font-weight:400;font-size:38px;line-height:1.05;letter-spacing:-.01em;margin-bottom:14px}
 #explain p{color:var(--dim);margin-bottom:14px;font-size:15px}
 #explain ul{margin:0 0 22px;display:grid;gap:8px}
 #explain li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
@@ -88,7 +88,7 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;l
 #sheet{flex:0 1 auto;max-height:56%;overflow:auto;padding:16px 18px 28px;border-top:1px solid var(--line);background:var(--bg);overscroll-behavior:contain}
 .eta-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .eta-label{font-size:12.5px;color:var(--dim)}
-#c-eta{font-family:"Instrument Serif",Georgia,serif;font-size:44px;line-height:1.2;margin-bottom:-4px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#c-eta{font-family:Outfit,Inter,sans-serif;font-size:44px;line-height:1.2;margin-bottom:-4px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
 #c-in{font-size:13px;color:var(--dim);text-align:right;white-space:nowrap}
 #c-in b{display:block;font-size:20px;color:var(--ink);font-weight:600;line-height:1.15}
 #c-late{margin-top:8px;font-size:13px;color:var(--gold);font-weight:500}
@@ -141,7 +141,7 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;l
 #side{grid-area:side;border-left:1px solid var(--line)}
 .pbody{display:flex;flex-direction:column;min-height:0;flex:1;transition:opacity .22s}
 .phead{display:flex;align-items:center;gap:10px;padding:10px 8px 6px 16px;min-height:58px}
-.phead h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:26px;line-height:1;flex:none}
+.phead h2{font-family:Outfit,Inter,sans-serif;font-weight:400;font-size:26px;line-height:1;flex:none}
 .phead span{flex:1;text-align:right;font-size:12.5px;color:var(--dim);white-space:nowrap}
 .fold{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-content:center;color:var(--dim)}
 .fold:hover{color:var(--ink);background:var(--sel)}
@@ -202,7 +202,7 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;l
 .back{min-height:40px;color:var(--dim);font-weight:500;display:inline-flex;align-items:center;gap:6px;margin-bottom:6px}
 .back:hover{color:var(--ink)}
 .kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.detail h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;line-height:1.05;margin:4px 0 2px}
+.detail h3{font-family:Outfit,Inter,sans-serif;font-weight:400;font-size:30px;line-height:1.05;margin:4px 0 2px}
 .detail .where{color:var(--dim);margin-bottom:12px}
 .detail dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin-bottom:14px;font-size:13.5px}
 .detail dt{color:var(--dim)}
