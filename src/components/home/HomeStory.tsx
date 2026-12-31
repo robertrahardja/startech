@@ -97,8 +97,13 @@ export default function HomeStory() {
           <ul>
             {MAKES.map((make) => (
               <li key={make.id} className="story-call">
-                <b>{make.name}</b>
-                <span>{make.line}</span>
+                <Link href={make.pages[0].href}>
+                  <b>
+                    {make.name}
+                    <i aria-hidden="true">{"\u00a0"}→</i>
+                  </b>
+                  <span>{make.line}</span>
+                </Link>
               </li>
             ))}
           </ul>

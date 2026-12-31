@@ -185,17 +185,30 @@
 }
 
 /* On a computer each name stands level with its plate (home3d/scene.ts
-   moves it there); on a phone, and without the 3D, they are a list. */
+   moves it there); on a phone, and without the 3D, they are a list. Each
+   opens its page, the same one as in the menu. */
+.story-call a { display: block; }
 .story-call b {
   display: block;
   font-size: 30px;
   font-weight: 400;
   line-height: 1.15;
 }
+.story-call i {
+  position: relative;
+  left: 0;
+  color: #8fa9ff;
+  font-style: normal;
+  white-space: nowrap;
+  transition: left 0.25s;
+}
 .story-call span {
   color: #a9aec6;
   font-size: 16px;
+  transition: color 0.25s;
 }
+.story-call a:hover i { left: 5px; }
+.story-call a:is(:hover, :active) span { color: #fff; }
 @media (min-width: 820px) {
   .story:not([data-mode="flat"], [data-mode="lost"]) .story-call {
     position: fixed;
@@ -245,14 +258,16 @@
   .story-links { margin-top: 20px; }
   .story-stack h2 { font-size: 44px; }
   .story-stack ul { margin-top: 16px; }
-  .story-call {
+  .story-call { border-top: 1px solid rgb(255 255 255 / 0.22); }
+  .story-call a {
     display: grid;
     grid-template-columns: 7.2em 1fr;
     align-items: baseline;
     gap: 0 8px;
+    min-height: 44px;
     padding: 9px 0;
-    border-top: 1px solid rgb(255 255 255 / 0.22);
   }
+  .story-call a:active { background: rgb(255 255 255 / 0.08); }
   .story-call b { font-size: 20px; }
   .story-call span { font-size: 15px; }
 }

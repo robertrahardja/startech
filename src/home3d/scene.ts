@@ -239,7 +239,8 @@ export function startStory({ canvas, steps, callouts, leaders, onLive, onLost }:
     wave.uniforms.step.value = position;
 
     // The names beside the stack, each level with its plate.
-    const naming = !phone && position > 0.55 && position < 1.5;
+    // They are links, so they are there only while they can be seen.
+    const naming = !phone && Math.abs(position - 1) < 0.37;
     showNames(naming);
     if (naming) {
       const fade = String(clamp(1 - Math.abs(position - 1) * 2.6, 0, 1));
