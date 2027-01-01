@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { AnimeTurn } from "../components/suite/AnimeTurn";
 import Opening from "../components/suite/Opening";
 import { ContactFold } from "../components/suite/ContactFold";
 import { FilmDialog } from "../components/suite/FilmButton";
@@ -25,8 +26,8 @@ import { useSuite, useTr } from "../i18n/suiteText";
 const MADE_WITH = "Blender · Manim · HyperFrames";
 
 function useFilms(): Record<AnimationFilmKey, Film> {
-  const { HUB_FILM, DEMOS_FILM, FILM, CARTOON_FILM, KEEPER_FILM } = useSuite();
-  return { hub: HUB_FILM, demos: DEMOS_FILM, about: FILM, cartoon: CARTOON_FILM, keeper: KEEPER_FILM };
+  const { HUB_FILM, DEMOS_FILM, FILM, CARTOON_FILM, KEEPER_FILM, PLANE_FILM } = useSuite();
+  return { hub: HUB_FILM, demos: DEMOS_FILM, about: FILM, cartoon: CARTOON_FILM, keeper: KEEPER_FILM, plane: PLANE_FILM };
 }
 
 /** The small ruled label used above headings across the site. */
@@ -261,6 +262,56 @@ function Cartoons({ film }: { film: Film }) {
   );
 }
 
+/**
+ * Anime: the film as a wide screen and, standing in front of its edge, the
+ * film's character, which turns when dragged. On a phone the character stands
+ * below the film.
+ */
+function Anime({ film }: { film: Film }) {
+  const { ANIMATION } = useSuite();
+  const tr = useTr();
+  const { locale } = useI18n();
+  const [open, setOpen] = useState(false);
+  const a = ANIMATION.anime;
+  const src = filmSources(film, locale);
+  return (
+    <section id="anime" className="anime relative py-8 sm:py-12">
+      <div className="mx-auto max-w-7xl px-6 sm:px-8">
+        <Label>{a.label}</Label>
+        <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-14">
+          <h2 className="font-display text-[1.85rem] leading-[1.12] tracking-[-0.03em] text-st-text sm:text-[2.6rem]" style={{ textWrap: "balance" }}>
+            <Accented text={a.title} accent={tr(ANIMATION_KEY.anime)} />
+          </h2>
+          <p className="text-[15px] leading-[1.6] text-st-text-muted lg:pb-1.5">{a.intro}</p>
+        </div>
+        <div className="anime-set">
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-haspopup="dialog"
+            aria-label={`${tr("Play the film")}: ${a.film.title} (${src.length})`}
+            className="anime-film film-poster group"
+          >
+            <img src={src.poster.wide} alt={a.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]" />
+            <span aria-hidden="true" className="anime-film-shade absolute inset-0" />
+            <span className="absolute inset-x-0 bottom-0 flex items-center gap-3.5 p-3.5 sm:gap-5 sm:p-7">
+              <PlayDisc />
+              <span className="min-w-0">
+                <span className="block font-display text-lg leading-tight text-white sm:text-2xl">{a.film.title}</span>
+                <span className="mt-0.5 block text-[12.5px] text-white/80">
+                  {a.film.kind} · {src.length}
+                </span>
+              </span>
+            </span>
+          </button>
+          <AnimeTurn label={a.turnLabel} hint={a.turnHint} />
+        </div>
+      </div>
+      {open && <FilmDialog film={film} onClose={() => setOpen(false)} />}
+    </section>
+  );
+}
+
 export default function AnimationPage() {
   const { ANIMATION, ANIMATION_FORM } = useSuite();
   const tr = useTr();
@@ -287,6 +338,8 @@ export default function AnimationPage() {
         </p>
         <Actions primary={{ href: "#contact", label: ANIMATION.cta.button }} secondary={{ href: "#films", label: ANIMATION.films.label }} />
       </Opening>
+
+      <Anime film={films.plane} />
 
       {/* The other films. */}
       <section id="films" className="relative py-6 sm:py-8">
@@ -329,7 +382,7 @@ export default function AnimationPage() {
           <div className="mt-5 flex flex-col gap-1 md:flex-row md:items-center md:justify-between md:gap-8">
             <ArrowLink href="/3d">{ANIMATION.threeD}</ArrowLink>
             <p className="text-[11.5px] leading-[1.5] text-st-text-muted md:max-w-md md:text-right">
-              {tr("Made with")} {MADE_WITH}. {ANIMATION.creditKeeper} {ANIMATION.credit}
+              {tr("Made with")} {MADE_WITH}. {ANIMATION.creditKeeper} {ANIMATION.credit} {ANIMATION.creditAnime}
             </p>
           </div>
         </div>

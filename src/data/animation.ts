@@ -9,7 +9,7 @@
  */
 
 /** Which film a card plays (data/film.ts), or none for a card still in production. */
-export type AnimationFilmKey = "hub" | "demos" | "about" | "cartoon" | "keeper";
+export type AnimationFilmKey = "hub" | "demos" | "about" | "cartoon" | "keeper" | "plane";
 
 export interface AnimationCard {
   /** Absent: a film in production, shown as a placeholder (no fake content). */
@@ -27,6 +27,17 @@ export const ANIMATION = {
     "Commission short animated films, product and explainer animation, cinematic story shorts, LED-wall and event visuals, and motion graphics.",
   /** The film in the hero: Keeper, the first cinematic short. */
   hero: { title: "Keeper", kind: "Cinematic story short, in an anime style", line: "A storm, the last lighthouse, and the small robot left to keep it." },
+  /** Anime (Robert, 1 Jan 2027: "I want the anime in part of the website").
+   *  The character beside the film can be turned by hand (AnimeTurn.tsx). */
+  anime: {
+    label: "Anime",
+    title: "Anime films, with a character of your own.",
+    intro: "The same face, hair and clothes in every shot, so a launch film, a campaign and a series can share one lead.",
+    film: { title: "Paper plane", kind: "Sample anime film" },
+    alt: "Paper plane, a sample anime film: at sunset, a boy in an orange hoodie looks out over the city from a rooftop",
+    turnLabel: "The film's character: turn it to see every side",
+    turnHint: "Drag to turn the character",
+  },
   films: {
     label: "Sample films",
     cards: [
@@ -75,6 +86,10 @@ export const ANIMATION = {
   /** CC BY 4.0 asks for this credit wherever the film is shown. */
   credit: "Music in “Products, taken apart”: “Clean Soul” by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.",
   creditKeeper: "Music in “Keeper”: “Five Armies” by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.",
+  /** Both credits are conditions of use: the piano recordings (CC BY 3.0) and
+   *  the movement library (the sentence CMU asks for, word for word). */
+  creditAnime:
+    "Piano in “Paper plane”: Salamander Grand Piano by Alexander Holm, licensed under CC BY 3.0. Movement: the data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.",
 };
 
 export const ANIMATION_FORM = {

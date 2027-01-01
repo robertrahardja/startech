@@ -884,5 +884,15 @@
  "Design and manufacture": "설계 및 제조",
  "Service and support": "서비스 및 지원",
  "Education and training": "교육 및 훈련",
- "What would you like drawn, modelled or explained?": "어떤 도면, 모델, 설명 자료가 필요하신가요?"
+ "What would you like drawn, modelled or explained?": "어떤 도면, 모델, 설명 자료가 필요하신가요?",
+ "Paper plane": "종이비행기",
+ "Anime": "애니메이션",
+ "Anime films, with a character of your own.": "우리만의 캐릭터로 만드는 애니메이션 영상.",
+ "a character of your own": "우리만의 캐릭터",
+ "The same face, hair and clothes in every shot, so a launch film, a campaign and a series can share one lead.": "얼굴도 머리도 옷도 모든 장면에서 똑같습니다. 출시 영상, 캠페인, 시리즈를 한 명의 주인공으로 이어 갈 수 있습니다.",
+ "Sample anime film": "애니메이션 샘플 작품",
+ "Paper plane, a sample anime film: at sunset, a boy in an orange hoodie looks out over the city from a rooftop": "애니메이션 샘플 작품 ‘종이비행기’: 해 질 녘 옥상에서 주황색 후드티를 입은 소년이 도시를 바라보는 장면",
+ "The film's character: turn it to see every side": "영상 속 캐릭터: 돌려서 모든 방향에서 볼 수 있습니다",
+ "Drag to turn the character": "드래그해서 캐릭터를 돌려 보세요",
+ "Piano in “Paper plane”: Salamander Grand Piano by Alexander Holm, licensed under CC BY 3.0. Movement: the data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.": "‘종이비행기’ 피아노: Salamander Grand Piano(Alexander Holm), CC BY 3.0 라이선스. 움직임 데이터: The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
 }

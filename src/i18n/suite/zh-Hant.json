@@ -884,5 +884,15 @@
  "Design and manufacture": "設計與製造",
  "Service and support": "服務與支援",
  "Education and training": "教育與培訓",
- "What would you like drawn, modelled or explained?": "您需要繪製、建模或講解什麼？"
+ "What would you like drawn, modelled or explained?": "您需要繪製、建模或講解什麼？",
+ "Paper plane": "紙飛機",
+ "Anime": "動漫",
+ "Anime films, with a character of your own.": "動漫影片，主角由您專屬。",
+ "a character of your own": "主角由您專屬",
+ "The same face, hair and clothes in every shot, so a launch film, a campaign and a series can share one lead.": "每個鏡頭裡，臉、髮型和衣服都一樣。發表影片、宣傳活動和系列短片，可以共用同一個主角。",
+ "Sample anime film": "動漫樣片",
+ "Paper plane, a sample anime film: at sunset, a boy in an orange hoodie looks out over the city from a rooftop": "動漫樣片《紙飛機》：日落時分，穿橙色連帽上衣的男孩在天台上眺望城市",
+ "The film's character: turn it to see every side": "影片中的角色：轉動即可從各個角度觀看",
+ "Drag to turn the character": "拖曳即可轉動角色",
+ "Piano in “Paper plane”: Salamander Grand Piano by Alexander Holm, licensed under CC BY 3.0. Movement: the data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.": "《紙飛機》鋼琴：Salamander Grand Piano，Alexander Holm，CC BY 3.0 授權。動作資料：The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
 }

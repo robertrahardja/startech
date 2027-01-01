@@ -52,4 +52,6 @@ export const ANIMATION_KEY: Record<string, string> = {
   commission: "Every version comes from the same scenes",
   /** Set in italic gold in the cartoon heading. */
   cartoons: "without a word",
+  /** The same, in the anime heading. */
+  anime: "a character of your own",
 };

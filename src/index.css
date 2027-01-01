@@ -1363,6 +1363,29 @@
   .cartoon-frame .film-disc { animation-duration: 4.2s; }
   .cartoon-frame .film-disc::before { display: none; }
   .cartoon-use-icon { color: var(--color-st-gold-light); }
+  /* /animation anime: the film as a wide screen, and its character standing in
+     front of the screen's right edge (AnimeTurn.tsx). */
+  .anime { isolation: isolate; }
+  .anime::before {
+    content: ""; position: absolute; z-index: -1; inset: 18% 0 0;
+    background:
+      radial-gradient(46% 52% at 78% 62%, rgb(240 166 122 / 0.20), transparent 72%),
+      radial-gradient(50% 56% at 30% 58%, rgb(109 104 220 / 0.20), transparent 72%);
+  }
+  .anime-set { position: relative; margin-top: 1.5rem; }
+  .anime-film { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 1rem; text-align: left; }
+  .anime-film-shade { background: linear-gradient(to top, rgb(14 10 36 / 0.72), rgb(14 10 36 / 0.10) 38%, transparent 60%); }
+  .anime-turn { position: relative; margin: 0.5rem auto 0; width: min(100%, 300px); }
+  .anime-turn-canvas { display: block; width: 100%; aspect-ratio: 0.62; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; border-radius: 1rem; }
+  .anime-turn-canvas:active { cursor: grabbing; }
+  .anime-turn-canvas:focus-visible { outline: 2px solid #6d86ff; outline-offset: 2px; }
+  .anime-turn-hint { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 0.35rem; font-size: 12.5px; color: var(--color-st-text-muted); }
+  @media (min-width: 820px) {
+    .anime-set { padding-bottom: 4.25rem; }
+    .anime-film { width: 84%; border-radius: 1.25rem; }
+    .anime-turn { position: absolute; right: 0; bottom: 0; margin: 0; width: 33%; }
+    .anime-turn-canvas { aspect-ratio: 0.66; }
+  }
   /* /explainers: the heart, and its tracing (HeartStage.tsx). --heart is the
      tracing's red, 7:1 on the dark page and 5.6:1 on the light one. */
   :root { --heart: #ff6f91; }

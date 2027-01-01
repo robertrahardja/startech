@@ -80,6 +80,19 @@ export const KEEPER_FILM: Film = {
   landscapeOnly: true,
 };
 
+/** "Paper plane" (1 Jan 2027), the first anime film with a person as its
+ *  lead; the anime section of /animation. Wordless, our own music, 16:9 only.
+ *  Film: startech_characters examples/rooftop; music: startech_marketing
+ *  gtm/channels/video/anime/score.py. */
+export const PLANE_FILM: Film = {
+  title: "Paper plane",
+  dir: "/videos/paper-plane",
+  langs: ["en"],
+  wideLangs: ["en"],
+  wordless: true,
+  landscapeOnly: true,
+};
+
 /** The Suite series (approved 30 Nov 2026), keyed like PAGE_VIDEOS. */
 export const PAGE_FILMS: Record<string, Film> = {
   suite: { title: "StarTech Suite", dir: "/videos/p00-suite", langs: ALL, wideLangs: ALL },
@@ -106,6 +119,7 @@ const FILM_LENGTHS: Record<string, Record<string, string>> = {
   "/videos/g03-charities": { en: "1:10", es: "1:20", ja: "1:36", ko: "1:23", pt: "1:23", "zh-Hans": "1:17", "zh-Hant": "1:17" },
   "/videos/hub-sample": { en: "0:53" },
   "/videos/keeper": { en: "0:49" },
+  "/videos/paper-plane": { en: "0:21" },
   "/videos/p00-suite": { en: "1:01", es: "1:09", ja: "1:20", ko: "1:15", pt: "1:07", "zh-Hans": "1:05", "zh-Hant": "1:06" },
   "/videos/p01-assist": { en: "0:57", es: "1:05", ja: "1:13", ko: "1:06", pt: "1:06", "zh-Hans": "1:03", "zh-Hant": "1:04" },
   "/videos/p02-care": { en: "0:59", es: "1:04", ja: "1:18", ko: "1:08", pt: "1:06", "zh-Hans": "1:05", "zh-Hant": "1:01" },
