@@ -46,6 +46,9 @@ export default function rosters(): Model {
   const at = clock(8.5, 5.6);
   return {
     content,
+    links: [
+      { object: week.group, href: "#includes-3" },
+    ],
     tall: 0.65,
     update: (time, focus) => {
       const t = at(time);

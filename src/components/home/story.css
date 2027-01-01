@@ -57,6 +57,7 @@
   touch-action: pan-y;
 }
 .story-stage canvas.turns { cursor: grab; }
+.story-stage canvas.linked { cursor: pointer; }
 .story-stage canvas.dragging { cursor: grabbing; }
 .story[data-mode="live"] canvas { opacity: 1; }
 

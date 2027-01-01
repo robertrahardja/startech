@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import type { PartLink } from "./links";
 
 /** Shapes, materials and small maths the home page's 3D parts share. */
 
@@ -18,6 +19,8 @@ export const brandAt = (t: number) =>
 export interface Plate {
   content: THREE.Group;
   update: (time: number, focus: number) => void;
+  /** Parts that lead somewhere when tapped or clicked. */
+  links?: PartLink[];
 }
 
 export const PLATE = { width: 4.2, depth: 2.9 };

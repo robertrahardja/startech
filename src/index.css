@@ -194,6 +194,12 @@
     section[id] {
       scroll-snap-align: start;
     }
+
+    /* A card or line that a link leads to, or the nearest section would pull
+       the page away from it. */
+    :target {
+      scroll-snap-align: start;
+    }
   }
 
   html {

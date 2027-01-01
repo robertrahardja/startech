@@ -42,7 +42,7 @@ export default function RenovationPage() {
         <SectionHead label={tr("What you get")} title={r.get.title} />
         <div className="mt-10 grid grid-cols-1 gap-3 lg:grid-cols-3">
           {r.get.items.map((item, i) => (
-            <Reveal as="article" key={item.title} className="card flex flex-col rounded-2xl p-6 sm:p-8">
+            <Reveal as="article" key={item.title} id={`get-${i + 1}`} className="model-target card flex flex-col rounded-2xl p-6 sm:p-8">
               <span className="font-display text-5xl leading-none text-st-gold-light/80">0{i + 1}</span>
               <h3 className="mt-6 font-display text-3xl leading-tight tracking-[-0.02em] text-st-text">{item.title}</h3>
               <p className="mt-3 text-[15px] leading-[1.7] text-st-text-muted">{item.body}</p>

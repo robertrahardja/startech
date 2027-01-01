@@ -77,6 +77,10 @@ export default function dispatch(): Model {
   const now = clock(9, 6.6);
   return {
     content,
+    links: [
+      { object: town.group, href: "#demo" },
+      { object: list.group, href: "#includes-1" },
+    ],
     tall: 0.85,
     update: (time, focus) => {
       const t = now(time);

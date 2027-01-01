@@ -5,6 +5,7 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { LAST, positionOf, viewAt } from "./journey";
 import { PLATE, clamp, lerp, smoothstep, type Gaps } from "./kit";
+import { partLinks, pressed, type PartLink } from "./links";
 import { createLogo } from "./logo";
 import { filmsPlate } from "./plateFilms";
 import { softwarePlate } from "./plateSoftware";
@@ -28,6 +29,8 @@ export interface StoryParts {
   /** The four names beside the stack, and the lines drawn to them. */
   callouts: HTMLElement[];
   leaders: SVGSVGElement;
+  /** Opens the page or section a part of a model stands for. */
+  go: (href: string) => void;
   /** Told when the first picture is up, and if the graphics ever stop. */
   onLive: () => void;
   onLost: () => void;
@@ -40,7 +43,7 @@ const MODEL_HEIGHT = [1.0, 0.95, 1.35, 2.0];
 /** Pixels drawn per frame at most: a 5K screen is drawn a little softer. */
 const PIXELS = 4.4e6;
 
-export function startStory({ canvas, steps, callouts, leaders, onLive, onLost }: StoryParts): () => void {
+export function startStory({ canvas, steps, callouts, leaders, go, onLive, onLost }: StoryParts): () => void {
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const touch = window.matchMedia("(pointer: coarse)").matches;
 
@@ -76,9 +79,10 @@ export function startStory({ canvas, steps, callouts, leaders, onLive, onLost }:
   const threeD = threeDPlate();
   const plates = [softwarePlate(), websitesPlate(), threeD, films].map((plate) => {
     const group = new THREE.Group();
-    group.add(plate.content, ...plateBase());
+    const base = plateBase();
+    group.add(plate.content, ...base);
     scene.add(group);
-    return { ...plate, group };
+    return { ...plate, group, base: base[0] };
   });
 
   // ── Size and quality ──────────────────────────────────────────────────
@@ -127,10 +131,34 @@ export function startStory({ canvas, steps, callouts, leaders, onLive, onLost }:
   let dragX = 0;
   let turned = 0;
   let speed = 0;
+  let position = positionOf(steps);
+  let started = 0;
+  // A tap or click on a part opens its page. In the stack a plate itself
+  // leads to its own step below; on a phone the parts are too small there to
+  // tell apart, so everything on a plate does.
+  const parts = partLinks(canvas, camera);
+  const press = pressed();
+  type Target = PartLink & { step?: number };
+  const closeUps: Target[] = plates.map(({ base }, k) => ({ object: base, href: "", step: k + 2 }));
+  const wholes: Target[] = plates.map(({ group }, k) => ({ object: group, href: "", step: k + 2 }));
+  const inStack: Target[] = [...closeUps, ...plates.flatMap(({ links = [] }) => links)];
+  const targets = (): Target[] => {
+    const step = Math.round(position);
+    if (!started || Math.abs(position - step) > 0.37) return [];
+    if (step === 1) return phone ? wholes : inStack;
+    return plates[step - 2]?.links ?? [];
+  };
+  const onHover = (e: PointerEvent) => {
+    if (e.pointerType === "touch" || dragging) return;
+    const target = parts.at(e.clientX, e.clientY, targets());
+    parts.hover(target, target?.step === undefined);
+  };
+  const onLeave = () => parts.hover(null);
   const onMove = (e: PointerEvent) => {
     if (e.pointerType !== "touch") pointer.set((e.clientX / width) * 2 - 1, (e.clientY / height) * 2 - 1);
   };
   const onDown = (e: PointerEvent) => {
+    press.down(e);
     dragging = true;
     dragX = e.clientX;
     canvas.setPointerCapture(e.pointerId);
@@ -143,9 +171,14 @@ export function startStory({ canvas, steps, callouts, leaders, onLive, onLost }:
     turned += by;
     speed = by * 60;
   };
-  const onUp = () => {
+  const onUp = (e: PointerEvent) => {
     dragging = false;
     canvas.classList.remove("dragging");
+    const target = press.tapped(e) ? parts.at(e.clientX, e.clientY, targets()) : null;
+    if (!target) return;
+    if (target.step === undefined) go(target.href);
+    // Each step rests with its middle at the screen's.
+    else steps[target.step].scrollIntoView({ block: "center" });
   };
 
   const showNames = (on: boolean) => {
@@ -154,7 +187,6 @@ export function startStory({ canvas, steps, callouts, leaders, onLive, onLost }:
   };
 
   // ── One frame ─────────────────────────────────────────────────────────
-  let position = positionOf(steps);
   const spot = new THREE.Vector3();
   const frame = (time: number, dt: number) => {
     const goal = positionOf(steps);
@@ -213,6 +245,7 @@ export function startStory({ canvas, steps, callouts, leaders, onLive, onLost }:
     ticks.visible = marks > 0.01;
     ticks.rotation.y = yaw;
 
+    parts.settle();
     plates.forEach((plate, k) => {
       const shown = clamp(view.plates * 1.35 - 0.108 * k, 0, 1);
       const focus = view.focus[k];
@@ -227,6 +260,9 @@ export function startStory({ canvas, steps, callouts, leaders, onLive, onLost }:
       gaps.value[k].set(view.plateY[k] - 0.05, view.plateY[k] + MODEL_HEIGHT[k], smoothstep(focus, 0.2, 0.9));
       if (plate.group.visible && plate.content.visible) plate.update(still ? 3 : time, focus);
     });
+
+    parts.raise();
+    if (!targets().length) parts.hover(null);
 
     const most = Math.max(...view.focus);
     const lit = most > 0.1 ? view.plateY[view.focus.indexOf(most)] : view.lookAt;
@@ -271,7 +307,6 @@ export function startStory({ canvas, steps, callouts, leaders, onLive, onLost }:
   };
 
   // ── The loop: runs only while the opening is on screen ────────────────
-  let started = 0;
   let last = 0;
   let measured = 0;
   let slow = 0;
@@ -317,6 +352,8 @@ export function startStory({ canvas, steps, callouts, leaders, onLive, onLost }:
   canvas.addEventListener("pointermove", onDrag);
   canvas.addEventListener("pointerup", onUp);
   canvas.addEventListener("pointercancel", onUp);
+  canvas.addEventListener("pointermove", onHover);
+  canvas.addEventListener("pointerleave", onLeave);
   canvas.addEventListener("webglcontextlost", lost);
   canvas.addEventListener("webglcontextrestored", onLive);
   /** Builds the shaders off the main thread, so the page never freezes. */
@@ -340,6 +377,8 @@ export function startStory({ canvas, steps, callouts, leaders, onLive, onLost }:
     canvas.removeEventListener("pointermove", onDrag);
     canvas.removeEventListener("pointerup", onUp);
     canvas.removeEventListener("pointercancel", onUp);
+    canvas.removeEventListener("pointermove", onHover);
+    canvas.removeEventListener("pointerleave", onLeave);
     canvas.removeEventListener("webglcontextlost", lost);
     canvas.removeEventListener("webglcontextrestored", onLive);
     scene.traverse((o) => {

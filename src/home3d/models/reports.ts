@@ -50,6 +50,7 @@ export default function reports(): Model {
   const total = (tube.index as THREE.BufferAttribute).count;
   return {
     content,
+    links: [sales, share, trend, score].map(({ group }) => ({ object: group, href: "#includes-1" })),
     tall: 1.0,
     update: (time, focus) => {
       const t = at(time);

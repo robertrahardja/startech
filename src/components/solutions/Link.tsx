@@ -1,5 +1,6 @@
 import type { ReactNode, MouseEvent } from "react";
 import { useI18n } from "../../i18n";
+import { navigate } from "../../lib/navigate";
 
 interface LinkProps {
   href: string;
@@ -75,25 +76,7 @@ export default function Link({
 
     e.preventDefault();
     onClick?.();
-
-    // Navigate to the path if it changed
-    if (!samePage) {
-      window.history.pushState({}, "", href_);
-      window.dispatchEvent(new PopStateEvent("popstate"));
-    }
-
-    if (hash) {
-      // Scroll to hash target after a micro-delay so the page renders first
-      requestAnimationFrame(() => {
-        const el = document.querySelector(hash);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth" });
-        }
-      });
-    } else {
-      // Scroll to top on plain path navigation
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
+    navigate(href_);
   }
 
   return (

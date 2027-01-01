@@ -50,6 +50,7 @@ export default function words(): Model {
   const at = clock(8, 5);
   return {
     content,
+    links: [card, open, close].map((object) => ({ object, href: "#start" })),
     tall: 0.8,
     update: (time, focus) => {
       const t = at(time);

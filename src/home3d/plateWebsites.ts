@@ -247,6 +247,11 @@ export function websitesPlate(): Plate {
 
   return {
     content,
+    // The page, then post, video, map and visitors, as in MARKETING.items.
+    links: [
+      { object: page, href: "/suite/sites#includes" },
+      ...tiles.map(({ tile }, i) => ({ object: tile, href: `/suite/sites#marketing-${i + 1}` })),
+    ],
     update: (time, focus) => {
       const t = (time + OFFSET) % ROUND;
       const leaving = 1 - smoothstep(t, ROUND - 0.7, ROUND - 0.2);

@@ -73,6 +73,11 @@ export default function bookings(): Model {
   const at = clock(9, 6);
   return {
     content,
+    links: [
+      { object: week.group, href: "#includes-1" },
+      { object: mobile, href: "#includes-2" },
+      { object: door.group, href: "#includes-3" },
+    ],
     tall: 0.75,
     update: (time, focus) => {
       const t = at(time);

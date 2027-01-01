@@ -70,6 +70,10 @@ export default function transport(): Model {
   const at = clock(10, 7);
   return {
     content,
+    links: [
+      { object: land.group, href: "/suite/fleet#demo" },
+      { object: trips.group, href: "/suite/dispatch" },
+    ],
     tall: 1.1,
     update: (time, focus) => {
       const t = at(time);

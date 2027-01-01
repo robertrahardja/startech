@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { brandAt, navy, printed, slab, smoothstep } from "../kit";
 import type { Model } from "../stage";
 import { SOLUTION_ICONS } from "../../components/solutions/icons";
+import { SOLUTIONS } from "../../components/solutions/solutionsData";
 
 const SIZE = 0.72;
 const ROWS = [4, 5, 4];
@@ -47,11 +48,12 @@ export default function demos(chosen?: string): Model {
         sign.material.color.lerpColors(pale, WHITE, f);
       };
       front(0);
-      return { group, x, z: group.position.z, mine, front };
+      return { group, slug: SOLUTIONS.find((s) => s.icon === name)?.slug ?? "", x, z: group.position.z, mine, front };
     }),
   );
   return {
     content,
+    links: tiles.map(({ group, mine, slug }) => ({ object: group, href: mine ? "#try-it" : `/solutions/${slug}` })),
     tall: chosen ? 0.95 : 0.8,
     update: (time, focus) => {
       const turn = time / TURN;

@@ -76,7 +76,7 @@ export default function FlyerPage() {
       </section>
 
       {/* 3. Try before you commit */}
-      <section className="relative py-16 sm:py-20">
+      <section id="demos" className="relative py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <Reveal>
             <SectionLabel>{f.demosEyebrow}</SectionLabel>
@@ -126,7 +126,7 @@ export default function FlyerPage() {
       </section>
 
       {/* 4. The offer */}
-      <section className="relative py-16 sm:py-20">
+      <section id="offer" className="relative py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <Reveal className="card rounded-2xl p-7 sm:p-10">
             <SectionLabel>{f.offerEyebrow}</SectionLabel>

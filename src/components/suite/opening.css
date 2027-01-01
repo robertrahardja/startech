@@ -255,3 +255,15 @@
 @media (max-width: 819px) {
   .opening.opening-band .opening-grid { padding: 40px 24px 150px; }
 }
+
+/* A card or line that a part of a page's model leads to: clear of the header,
+   and outlined for a moment, so the reader sees which one it is. */
+.model-target { scroll-margin-top: 7rem; }
+.model-target:target { animation: model-target 2.4s ease-out; }
+@keyframes model-target {
+  0%, 45% { box-shadow: 0 0 0 2px var(--color-st-blue-light); }
+  100% { box-shadow: 0 0 0 2px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .model-target:target { animation: none; box-shadow: 0 0 0 2px var(--color-st-blue-light); }
+}

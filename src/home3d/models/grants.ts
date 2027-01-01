@@ -40,6 +40,11 @@ export default function grants(only?: string): Model {
   const at = clock(8, 4);
   return {
     content,
+    links: [
+      // /charities shows its own grants further down the same page.
+      ...stacks.map(({ base, paid }) => ({ object: base.group, href: only ? "#grants" : paid === 5 ? "#grant-edge" : "#grant-tss" })),
+      ...parts.map(({ part }, i) => ({ object: part.group, href: ["/suite/bookings", "/suite/care", "/suite/assist"][i] })),
+    ],
     tall: 1.95,
     pitch: 0.5,
     update: (time, focus) => {

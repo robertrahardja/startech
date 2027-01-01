@@ -83,13 +83,13 @@ export default function ModulePage({ module }: { module: SuiteModule }) {
 
       {WITH_TRACKING_DEMO.has(m.slug) && <TrackingDemo board={m.slug === "fleet"} />}
 
-      <Section>
+      <Section id="includes">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-14">
           <Reveal className="card min-w-0 rounded-2xl p-6 sm:p-8">
             <h2 className="font-display text-3xl leading-[1.2] tracking-[-0.02em] text-st-text">{tr("What version 1 includes")}</h2>
             <ol className="mt-6 space-y-4">
               {m.version1.map((item, i) => (
-                <li key={item} className="flex items-start gap-4">
+                <li key={item} id={`includes-${i + 1}`} className="model-target flex items-start gap-4 rounded-lg">
                   <span className="gradient-text w-6 shrink-0 font-display text-lg leading-[1.5]">{i + 1}</span>
                   <span className="min-w-0 text-[14.5px] leading-[1.7] text-st-text-muted"><ProductText>{item}</ProductText></span>
                 </li>
@@ -148,8 +148,8 @@ function Marketing() {
     <Section id="marketing">
       <SectionHead label={MARKETING.label} title={MARKETING.title} sub={MARKETING.sub} />
       <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {MARKETING.items.map((item) => (
-          <Reveal key={item.title} className="card min-w-0 rounded-2xl p-6">
+        {MARKETING.items.map((item, i) => (
+          <Reveal key={item.title} id={`marketing-${i + 1}`} className="model-target card min-w-0 rounded-2xl p-6">
             <h3 className="font-display text-xl leading-[1.3] text-st-text">{item.title}</h3>
             <p className="mt-3 text-[14.5px] leading-[1.7] text-st-text-muted">{item.body}</p>
           </Reveal>

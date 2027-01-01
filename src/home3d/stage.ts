@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { clamp, lerp, smoothstep, type Gaps, type Plate } from "./kit";
+import { partLinks, pressed, type PartLink } from "./links";
 import { plateBase, ruler, studio } from "./studio";
 
 /** A page's model, as the files in models/ make it. */
@@ -8,15 +9,13 @@ export interface Model extends Plate {
   tall?: number;
   yaw?: number;
   pitch?: number;
-  /** Parts that lead to their place on the page when tapped or clicked. */
-  links?: { object: THREE.Object3D; href: string }[];
-  /** Which link the mouse is over, -1 for none, so the part can lift. */
-  hover?: (index: number) => void;
 }
 
 interface StageParts {
   canvas: HTMLCanvasElement;
   model: Model;
+  /** Opens a link's page or section. */
+  go: (href: string) => void;
   onLive: () => void;
   onLost: () => void;
 }
@@ -29,9 +28,9 @@ const PIXELS = 1.9e6;
  * on the business card's ruler line, over the still wave (Opening.tsx). It
  * can be dragged round, tilts as the page scrolls, and rests off screen.
  * A model's links: a tap or click on the part (moving less than a fingertip,
- * so a drag still only turns it) goes to its place on the page.
+ * so a drag still only turns it) opens the page or section it stands for.
  */
-export function startStage({ canvas, model, onLive, onLost }: StageParts): () => void {
+export function startStage({ canvas, model, go, onLive, onLost }: StageParts): () => void {
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -68,51 +67,18 @@ export function startStage({ canvas, model, onLive, onLost }: StageParts): () =>
     camera.aspect = width / height;
   };
 
-  // Each link's box in the world, the part and everything standing on it: a
-  // big target for a finger, and cheap to test against.
   const links = model.links ?? [];
-  const ray = new THREE.Raycaster();
-  const spot = new THREE.Vector2();
-  const box = new THREE.Box3();
-  const hit = new THREE.Vector3();
+  const parts = partLinks(canvas, camera);
+  const press = pressed();
   let drawn = false;
-  const linkAt = (x: number, y: number) => {
-    if (!links.length || !drawn) return -1;
-    const rect = canvas.getBoundingClientRect();
-    spot.set(((x - rect.left) / rect.width) * 2 - 1, -((y - rect.top) / rect.height) * 2 + 1);
-    ray.setFromCamera(spot, camera);
-    let nearest = -1;
-    let closest = Infinity;
-    links.forEach(({ object }, i) => {
-      if (!ray.ray.intersectBox(box.setFromObject(object), hit)) return;
-      const far = hit.distanceTo(ray.ray.origin);
-      if (far < closest) [nearest, closest] = [i, far];
-    });
-    return nearest;
-  };
-  const go = (href: string) => {
-    const target = document.querySelector<HTMLElement>(href);
-    if (!target) return;
-    // The browser scrolls there (smoothly, unless motion is reduced) and the
-    // back button returns; the same hash again would not move, so scroll.
-    if (window.location.hash === href) target.scrollIntoView();
-    else window.location.hash = href;
-  };
-  let hovered = -1;
-  const setHover = (i: number) => {
-    if (i === hovered) return;
-    hovered = i;
-    canvas.classList.toggle("linked", i >= 0);
-    model.hover?.(i);
-  };
+  const linkAt = (e: PointerEvent): PartLink | null => (drawn && links.length ? parts.at(e.clientX, e.clientY, links) : null);
   const onHover = (e: PointerEvent) => {
-    if (e.pointerType !== "touch" && !dragging) setHover(linkAt(e.clientX, e.clientY));
+    if (e.pointerType !== "touch" && !dragging) parts.hover(linkAt(e));
   };
-  const onLeave = () => setHover(-1);
+  const onLeave = () => parts.hover(null);
 
   const pointer = new THREE.Vector2();
   const eased = new THREE.Vector2();
-  let pressed: { x: number; y: number; at: number } | null = null;
   let dragging = false;
   let dragX = 0;
   let turned = 0;
@@ -121,7 +87,7 @@ export function startStage({ canvas, model, onLive, onLost }: StageParts): () =>
     if (e.pointerType !== "touch") pointer.set((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1);
   };
   const onDown = (e: PointerEvent) => {
-    pressed = { x: e.clientX, y: e.clientY, at: e.timeStamp };
+    press.down(e);
     if (still) return;
     dragging = true;
     dragX = e.clientX;
@@ -135,20 +101,19 @@ export function startStage({ canvas, model, onLive, onLost }: StageParts): () =>
     turned += speed;
   };
   const onUp = (e: PointerEvent) => {
-    const tap =
-      e.type === "pointerup" && pressed && Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y) < 10 && e.timeStamp - pressed.at < 600;
-    pressed = null;
     dragging = false;
     canvas.classList.remove("dragging");
-    const i = tap ? linkAt(e.clientX, e.clientY) : -1;
-    if (i < 0) return;
+    const link = press.tapped(e) ? linkAt(e) : null;
+    if (!link) return;
     speed = 0;
-    go(links[i].href);
+    go(link.href);
   };
 
   const draw = (time: number) => {
     const arrived = still ? 1 : smoothstep(time, 0.1, 1.7);
+    parts.settle();
     model.update(still ? 3 : time, arrived);
+    parts.raise();
     if (!dragging) {
       turned = turned * 0.985 + speed;
       speed *= 0.93;

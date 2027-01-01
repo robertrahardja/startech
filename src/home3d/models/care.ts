@@ -73,6 +73,12 @@ export default function care(): Model {
   const at = clock(9, 6);
   return {
     content,
+    links: [
+      { object: drawer.group, href: "#includes-1" },
+      { object: record.group, href: "#includes-2" },
+      { object: visit.group, href: "#includes-3" },
+      { object: signed.group, href: "#includes-3" },
+    ],
     tall: 1.35,
     update: (time, focus) => {
       const t = at(time);

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../../i18n";
 import { useSuite, useTr } from "../../i18n/suiteText";
+import { navigate } from "../../lib/navigate";
 import { SLOGAN } from "../../lib/site";
 import Link from "../solutions/Link";
 import { FilmButton, WatchButton } from "../suite/FilmButton";
@@ -19,7 +20,12 @@ import { ProductText } from "../suite/ProductText";
  * Styles: story.css. Always on the card's black, in both themes.
  */
 export default function HomeStory() {
-  const { t } = useI18n();
+  const { t, path } = useI18n();
+  // The models' parts open pages in the visitor's language.
+  const localise = useRef(path);
+  useEffect(() => {
+    localise.current = path;
+  }, [path]);
   const { HOME, MAKES, KEEPER_FILM } = useSuite();
   const tr = useTr();
   const story = HOME.story;
@@ -49,6 +55,7 @@ export default function HomeStory() {
           leaders: leaders.current,
           steps: [...root.current.querySelectorAll<HTMLElement>(".story-step")],
           callouts: [...root.current.querySelectorAll<HTMLElement>(".story-call")],
+          go: (href) => navigate(localise.current(href)),
           onLive: () => setMode("live"),
           onLost: () => setMode("lost"),
         });

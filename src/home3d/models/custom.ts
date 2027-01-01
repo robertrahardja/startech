@@ -46,6 +46,10 @@ export default function custom(): Model {
   const now = clock(8, 2.2);
   return {
     content,
+    links: [
+      ...ready.map(({ group }, i) => ({ object: group, href: ["/suite/bookings", "/suite/dispatch", "/suite/dispatch#includes-3"][i] })),
+      { object: place, href: "#build" },
+    ],
     tall: 1.15,
     update: (time, focus) => {
       const t = now(time);

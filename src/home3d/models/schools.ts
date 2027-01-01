@@ -58,6 +58,11 @@ export default function schools(): Model {
   const at = clock(9, 6.4);
   return {
     content,
+    links: [
+      { object: room.group, href: "#offer" },
+      { object: signs.group, href: "/suite/bookings" },
+      { object: times.group, href: "/suite/rosters" },
+    ],
     tall: 1.1,
     update: (time, focus) => {
       const t = at(time);

@@ -66,6 +66,11 @@ export default function lock(): Model {
   const now = clock(8, 5.2);
   return {
     content,
+    links: [
+      { object: user.group, href: "#demo" },
+      { object: pad, href: "#changes" },
+      { object: site.group, href: "#offer" },
+    ],
     tall: 1.75,
     pitch: 0.42,
     yaw: 0.42,

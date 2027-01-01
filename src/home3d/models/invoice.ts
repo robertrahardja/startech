@@ -61,6 +61,12 @@ export default function invoice(): Model {
   const at = clock(8.5, 6);
   return {
     content,
+    links: [
+      { object: you.group, href: "#demo" },
+      { object: them.group, href: "#what" },
+      { object: hub, href: "#what" },
+      { object: tax.group, href: "#who" },
+    ],
     tall: 0.95,
     update: (time, focus) => {
       const t = at(time);

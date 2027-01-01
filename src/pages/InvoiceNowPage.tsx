@@ -44,7 +44,7 @@ export default function InvoiceNowPage() {
       </PageIntro>
 
       {/* What it is */}
-      <section className="relative py-14 sm:py-16">
+      <section id="what" className="relative py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <Reveal>
             <SectionLabel>{m.whatEyebrow}</SectionLabel>
@@ -67,7 +67,7 @@ export default function InvoiceNowPage() {
       </section>
 
       {/* Who must use it, and when */}
-      <section className="relative py-14 sm:py-16">
+      <section id="who" className="relative py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <Reveal className="max-w-4xl">
             <SectionLabel>{m.whoEyebrow}</SectionLabel>

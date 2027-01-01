@@ -41,7 +41,7 @@ export default function GrantsPage() {
       <Section id="which">
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
           {GRANTS.map((grant) => (
-            <Reveal as="article" key={grant.id} className="card flex flex-col rounded-2xl p-6 sm:p-8">
+            <Reveal as="article" key={grant.id} id={`grant-${grant.id}`} className="model-target card flex flex-col rounded-2xl p-6 sm:p-8">
               <div className="text-[11px] font-medium tracking-[0.16em] uppercase text-st-gold-light/80"><ProductText>{grant.who}</ProductText></div>
               <div className="gradient-text mt-3 font-display text-5xl leading-none tracking-[-0.02em]">{grant.rate}</div>
               <h2 className="mt-4 font-display text-2xl leading-[1.25] tracking-[-0.02em] text-st-text"><ProductText>{grant.name}</ProductText></h2>

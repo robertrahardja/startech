@@ -50,7 +50,7 @@ export default function SingpassPage() {
       </PageIntro>
 
       {/* What changes */}
-      <section className="relative py-14 sm:py-16">
+      <section id="changes" className="relative py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <Reveal>
             <SectionLabel>{s.changesEyebrow}</SectionLabel>
@@ -127,7 +127,7 @@ export default function SingpassPage() {
       </section>
 
       {/* The offer */}
-      <section className="relative py-14 sm:py-16">
+      <section id="offer" className="relative py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <Reveal className="card rounded-2xl p-7 sm:p-10">
             <SectionLabel>{s.offerEyebrow}</SectionLabel>

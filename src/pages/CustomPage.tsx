@@ -34,8 +34,8 @@ export default function CustomPage() {
 
       <Section>
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-          {blocks.map((block) => (
-            <Reveal as="article" key={block.title} className="card flex flex-col rounded-2xl p-6 sm:p-10">
+          {blocks.map((block, i) => (
+            <Reveal as="article" key={block.title} id={i ? "build" : "customised"} className="model-target card flex flex-col rounded-2xl p-6 sm:p-10">
               <h2 className="font-display text-4xl leading-tight tracking-[-0.02em] text-st-text"><ProductText>{block.title}</ProductText></h2>
               <p className="mt-3 text-[15px] leading-[1.7] text-st-text-muted"><ProductText>{block.body}</ProductText></p>
               <Bullets items={block.points} className="mt-6 flex-1" />

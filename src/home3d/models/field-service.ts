@@ -53,6 +53,11 @@ export default function fieldService(): Model {
   const legs = [[0, TIMES[0]], [TIMES[0] + 0.9, TIMES[1]], [TIMES[1] + 0.9, TIMES[2]], [TIMES[2] + 0.9, 7]];
   return {
     content,
+    links: [
+      { object: street.group, href: "/suite/dispatch#demo" },
+      { object: jobs.group, href: "/suite/dispatch" },
+      { object: billing.group, href: "/suite/dispatch#includes-3" },
+    ],
     tall: 1.15,
     update: (time, focus) => {
       const t = at(time);

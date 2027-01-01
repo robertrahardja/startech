@@ -247,8 +247,11 @@ export function softwarePlate(): Plate {
 
   const here = new THREE.Vector3();
   const ahead = new THREE.Vector3();
+  // In the order of WAY. The customer's record is what every part shares.
+  const pages = ["/suite/bookings", "/suite#how-it-works", "/suite/dispatch", "/suite/fleet", "/suite/dispatch#includes-3", "/suite/reports"];
   return {
     content,
+    links: tiles.map(({ tile }, i) => ({ object: tile, href: pages[i] })),
     update: (time, focus) => {
       const t = (time + OFFSET) % ROUND;
       const leaving = 1 - smoothstep(t, ROUND - 0.7, ROUND - 0.2);

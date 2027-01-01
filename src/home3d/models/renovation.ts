@@ -89,6 +89,11 @@ export default function renovation(): Model {
   const at = clock(9, 6);
   return {
     content,
+    links: [
+      { object: plan, href: "#get-1" },
+      { object: list.group, href: "#get-2" },
+      { object: quote.group, href: "#get-3" },
+    ],
     tall: 0.85,
     update: (time, focus) => {
       const t = at(time);

@@ -72,6 +72,13 @@ export default function spreadsheet(): Model {
   const at = clock(8.5, 3.0);
   return {
     content,
+    links: [
+      { object: page, href: "#offer" },
+      ...tiles.map(({ group }, i) => ({
+        object: group,
+        href: ["/solutions/inventory-tracker", "#demos", "/solutions/invoice-scanner", "/solutions/financial-report-builder"][i],
+      })),
+    ],
     tall: 1.0,
     update: (time, focus) => {
       const t = at(time);

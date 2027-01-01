@@ -40,6 +40,7 @@ export default function letter(): Model {
   const at = clock(8, 4.4);
   return {
     content,
+    links: [post, ...quarters.map(({ q }) => q.group)].map((object) => ({ object, href: "#start" })),
     tall: 2.6,
     pitch: 0.4,
     update: (time, focus) => {

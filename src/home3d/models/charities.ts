@@ -51,6 +51,12 @@ export default function charities(): Model {
   const at = clock(9, 6.4);
   return {
     content,
+    links: [
+      { object: place.group, href: "#offer" },
+      { object: signs.group, href: "/suite/bookings" },
+      { object: cases.group, href: "/suite/care" },
+      { object: answers.group, href: "/suite/assist" },
+    ],
     tall: 0.95,
     update: (time, focus) => {
       const t = at(time);

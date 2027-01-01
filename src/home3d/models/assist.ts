@@ -53,6 +53,10 @@ export default function assist(): Model {
   const at = clock(9, 6.2);
   return {
     content,
+    links: [
+      { object: files.group, href: "#includes-1" },
+      { object: chat.group, href: "#includes-2" },
+    ],
     tall: 0.8,
     update: (time, focus) => {
       const t = at(time);

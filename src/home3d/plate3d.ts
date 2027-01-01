@@ -158,8 +158,6 @@ const drawing: Draw = (g, w, h) => {
  */
 export function threeDPlate(): Plate & {
   loadSamples: (prepare: (o: THREE.Object3D) => Promise<unknown>) => void;
-  links: { object: THREE.Object3D; href: string }[];
-  hover: (index: number) => void;
 } {
   const content = new THREE.Group();
   // The drawing and its gear, as one link.
@@ -215,11 +213,6 @@ export function threeDPlate(): Plate & {
   ];
   let samples: Awaited<ReturnType<typeof loadSamples>> | null = null;
   let asked = false;
-  // On /3d each part leads to its sample (ProductExplorerPage.tsx), and the
-  // one under the mouse lifts a little: drawing, heart, board, building.
-  let hovered = -1;
-  const lift = [0, 0, 0, 0];
-
   const steel = paint("#aeb6d2", 0.34, 0.72);
 
   const pitch = (MODULE * RING) / 2;
@@ -271,14 +264,11 @@ export function threeDPlate(): Plate & {
   return {
     content,
     links: [
-      { object: drawn, href: "#drawings" },
-      { object: tiles[0], href: "#explainers" },
-      { object: tiles[1], href: "#boards" },
-      { object: tiles[2], href: "#buildings" },
+      { object: drawn, href: "/3d#drawings" },
+      { object: tiles[0], href: "/3d#explainers" },
+      { object: tiles[1], href: "/3d#boards" },
+      { object: tiles[2], href: "/3d#buildings" },
     ],
-    hover: (i) => {
-      hovered = i;
-    },
     loadSamples: (prepare) => {
       if (asked) return;
       asked = true;
@@ -324,10 +314,8 @@ export function threeDPlate(): Plate & {
         planet.rotation.z = at + Math.PI - ((2 * Math.PI) / PLANET) * (0.5 - phase);
       });
 
-      lift.forEach((was, i) => (lift[i] = was + ((hovered === i ? 0.07 : 0) - was) * 0.14));
-      drawn.position.y = lift[0];
       tiles.forEach((group, i) => {
-        group.position.y = 0.02 + (0.05 + 0.03 * (i % 2)) * focus + Math.sin(time * 0.8 + i * 1.7) * 0.01 * focus + lift[i + 1];
+        group.position.y = 0.02 + (0.05 + 0.03 * (i % 2)) * focus + Math.sin(time * 0.8 + i * 1.7) * 0.01 * focus;
       });
       if (samples) {
         samples.beat(time);

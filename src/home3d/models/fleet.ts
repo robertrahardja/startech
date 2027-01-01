@@ -35,6 +35,10 @@ export default function fleet(): Model {
   const at = clock(8, 1.9);
   return {
     content,
+    links: stands.flatMap(({ stand, card }) => [
+      { object: stand.group, href: "#includes-1" },
+      { object: card.group, href: "#includes-3" },
+    ]),
     tall: 0.95,
     update: (time, focus) => {
       const t = at(time);

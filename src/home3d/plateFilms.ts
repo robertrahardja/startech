@@ -95,6 +95,7 @@ export function filmsPlate(renderer: THREE.WebGLRenderer): Plate & { loadFilm: (
 
   return {
     content,
+    links: [{ object: content, href: "/animation" }],
     loadFilm,
     update: (time) => {
       lamp.intensity = 1.5 * (0.85 + 0.15 * Math.sin(time * 2.1));

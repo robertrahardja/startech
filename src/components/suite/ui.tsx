@@ -30,10 +30,12 @@ function SectionLabel({ children }: { children: ReactNode }) {
 
 /** Fades its children in once they scroll into view. */
 export function Reveal({
+  id,
   className = "",
   children,
   as: Tag = "div",
 }: {
+  id?: string;
   className?: string;
   children: ReactNode;
   as?: "div" | "li" | "article";
@@ -41,6 +43,7 @@ export function Reveal({
   const [ref, isInView] = useInView({ threshold: 0.1 });
   return (
     <Tag
+      id={id}
       ref={ref as React.RefObject<HTMLDivElement & HTMLLIElement>}
       className={`${className} ${isInView ? "reveal visible" : "reveal"}`}
     >

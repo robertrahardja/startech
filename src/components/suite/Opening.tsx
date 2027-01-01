@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { ModelName } from "../../home3d/models";
+import { useI18n } from "../../i18n";
+import { navigate } from "../../lib/navigate";
 
 /**
  * The first screen of every page but the homepage: the homepage's black, blue
@@ -33,6 +35,12 @@ export default function Opening({
 }) {
   const [mode, setMode] = useState<"wait" | "live" | "flat">("wait");
   const canvas = useRef<HTMLCanvasElement>(null);
+  // The model's parts open pages in the visitor's language.
+  const { path } = useI18n();
+  const localise = useRef(path);
+  useEffect(() => {
+    localise.current = path;
+  }, [path]);
 
   useEffect(() => {
     if (!model) return;
@@ -55,6 +63,7 @@ export default function Opening({
         stop = startStage({
           canvas: canvas.current,
           model: make(detail),
+          go: (href) => navigate(href.startsWith("#") ? href : localise.current(href)),
           onLive: () => setMode("live"),
           onLost: () => setMode("flat"),
         });
