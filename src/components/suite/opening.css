@@ -61,6 +61,7 @@
   touch-action: pan-y;
 }
 .opening-stage canvas.dragging { cursor: grabbing; }
+.opening-stage canvas.linked:not(.dragging) { cursor: pointer; }
 .opening[data-mode="live"] canvas { opacity: 1; }
 
 /* The words let a drag through to the model behind them. */
@@ -180,22 +181,59 @@
 
 /* /3d: the jump links under the opening's button, one for each part of the
    page, in the client's order (make it, sell and service it, explain it). */
+.need-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 600px;
+}
 .need-chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid rgb(255 255 255 / 0.24);
-  border-radius: 999px;
-  background: rgb(0 0 0 / 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 78px;
+  padding: 11px 13px 12px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 14px;
+  background: rgb(6 8 20 / 0.55);
+  backdrop-filter: blur(6px);
   color: #d5d8e8;
-  font-size: 15px;
+  font-size: 13.5px;
+  line-height: 1.28;
   transition: border-color 0.25s, color 0.25s, background-color 0.25s;
 }
+.need-chip-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+.need-num { color: #9fb0ea; }
+.need-arrow { color: rgb(255 255 255 / 0.45); transition: transform 0.25s, color 0.25s; }
+.need-name { text-wrap: balance; }
 .need-chip:hover {
-  border-color: rgb(255 255 255 / 0.7);
+  border-color: rgb(255 255 255 / 0.6);
   color: #fff;
   background: rgb(255 255 255 / 0.07);
+}
+.need-chip:hover .need-arrow { color: #fff; transform: translateY(2px); }
+.need-chip:focus-visible { outline: 2px solid #9fb0ea; outline-offset: 2px; }
+@media (max-width: 419px) {
+  .need-chip { font-size: 13px; padding: 10px 11px 11px; }
+}
+/* Too narrow for three across (the oldest small phones): an even list of
+   three rows instead, number, name and arrow on one line. */
+@media (max-width: 359px) {
+  .need-index { grid-template-columns: 1fr; gap: 6px; }
+  .need-chip { flex-direction: row; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; }
+  .need-chip-top { display: contents; }
+  .need-name { order: 1; flex: 1; }
+  .need-arrow { order: 2; }
+}
+@media (min-width: 640px) {
+  .need-chip { font-size: 14.5px; padding: 13px 15px 14px; }
 }
 
 /* /3d: the heart's band, the /explainers opening kept whole in the middle

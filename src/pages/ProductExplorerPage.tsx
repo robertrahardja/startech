@@ -16,9 +16,9 @@ import { useSuite, useTr } from "../i18n/suiteText";
  * gtm/buyers/3d-cad-clients-2026-12, "What the clients want"). So the page
  * runs in that order, and the opening's three links jump to each part:
  *
- *   To make it              drawings, circuit boards, force studies
- *   To sell and service it  spare parts, building models, live maps
- *   To explain it           the beating heart, live on the page with no
+ *   Design and manufacture  drawings, circuit boards, force studies
+ *   Service and support     spare parts, building models, live maps
+ *   Education and training  the beating heart, live on the page with no
  *                           click, then take-apart models, films, cartoons
  *
  * then who checks, how it works, and the contact. Every sample is visible at
@@ -81,12 +81,16 @@ interface Sample {
 
 /** A section heading that is always shown (no fade-in): this page's
  *  headings are what a visitor scans to find their way. */
-function Head({ label, title, level = 2 }: { label: string; title: string; level?: 2 | 3 }) {
+/** The page's three parts, in the order a client meets them. */
+const NEEDS = ["make", "service", "explain"] as const;
+
+function Head({ label, title, level = 2, number }: { label: string; title: string; level?: 2 | 3; number?: string }) {
   const H = level === 2 ? "h2" : "h3";
   return (
     <div className="min-w-0">
       <div className="mb-4 flex items-center gap-3">
         <span className="brand-rule h-px w-10 shrink-0" />
+        {number && <span className="text-[11px] font-medium tracking-[0.14em] text-st-blue-light tabular-nums">{number}</span>}
         <span className="product-calm text-[11px] font-medium tracking-[0.2em] text-st-text-muted uppercase sm:text-[10px] sm:tracking-[0.22em]">{label}</span>
       </div>
       <H className={`font-display leading-[1.12] tracking-[-0.03em] text-st-text ${level === 2 ? "text-3xl sm:text-4xl md:text-[2.75rem]" : "text-2xl sm:text-3xl"}`} style={{ textWrap: "balance" }}>
@@ -96,11 +100,12 @@ function Head({ label, title, level = 2 }: { label: string; title: string; level
   );
 }
 
-/** The heading of one of the page's three parts, with its one line beside it. */
-function NeedHead({ need }: { need: { label: string; title: string; sub: string } }) {
+/** The heading of one of the page's three parts, numbered as in the
+ *  opening's index, with its one line beside it. */
+function NeedHead({ need, number }: { need: { label: string; title: string; sub: string }; number: string }) {
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
-      <Head label={need.label} title={need.title} />
+      <Head label={need.label} title={need.title} number={number} />
       <p className="max-w-xl text-[15px] leading-[1.7] text-st-text-muted sm:text-[16px] lg:pb-1">
         <ProductText>{need.sub}</ProductText>
       </p>
@@ -204,7 +209,7 @@ function SourceLink({ href, children }: { href: string; children: ReactNode }) {
 
 /**
  * The explainer: the /explainers opening, kept whole as a black band inside
- * "To explain it". The heart beats and turns on the page itself, no click
+ * "Education and training". The heart beats and turns on the page itself, no click
  * needed; its tracing runs along the foot of the band in step with it.
  */
 function HeartBand() {
@@ -362,18 +367,23 @@ export default function ProductExplorerPage() {
     <EnglishPage>
       <PageIntro eyebrow={EXPLORER.eyebrow} title={EXPLORER.headline} intro={EXPLORER.intro} model="3d">
         <Actions primary={{ href: "#contact", label: EXPLORER.cta.button }} />
-        {/* The three parts of the page, in the client's order. */}
-        <nav aria-label={tr("On this page")} className="mt-6 flex flex-wrap gap-2">
-          {(["make", "service", "explain"] as const).map((k) => (
+        {/* The three parts of the page, in the client's order: an even row of
+            three at every width, never two and one left over. */}
+        <nav aria-label={tr("On this page")} className="need-index mt-7">
+          {NEEDS.map((k, i) => (
             <a key={k} href={`#${k}`} className="need-chip">
-              {needs[k].label}
+              <span className="need-chip-top" aria-hidden="true">
+                <span className="need-num tabular-nums">{`0${i + 1}`}</span>
+                <span className="need-arrow">↓</span>
+              </span>
+              <span className="need-name">{needs[k].label}</span>
             </a>
           ))}
         </nav>
       </PageIntro>
 
       <Section id="make" className="scroll-mt-16 !pb-8 sm:!pb-10">
-        <NeedHead need={needs.make} />
+        <NeedHead need={needs.make} number="01" />
         <Cards samples={make} />
         <div className="mt-6">
           <ArrowLink href="/renovation">{tr("For renovation firms: 3D drawings, cutting list and quote")}</ArrowLink>
@@ -381,12 +391,12 @@ export default function ProductExplorerPage() {
       </Section>
 
       <Section id="service" className="scroll-mt-16 !py-8 sm:!py-10">
-        <NeedHead need={needs.service} />
+        <NeedHead need={needs.service} number="02" />
         <Cards samples={service} />
       </Section>
 
       <Section id="explain" className="scroll-mt-16 !pt-8 !pb-10 sm:!pt-10 sm:!pb-12">
-        <NeedHead need={needs.explain} />
+        <NeedHead need={needs.explain} number="03" />
       </Section>
       <HeartBand />
       <Section className="!pt-12 !pb-8 sm:!pt-16 sm:!pb-10">

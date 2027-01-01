@@ -156,20 +156,27 @@ const drawing: Draw = (g, w, h) => {
  * heart. The sun drives three planets inside a fixed ring; the carrier on top
  * turns at the true ratio, 18 / (18 + 48). `loadSamples` fetches the copies.
  */
-export function threeDPlate(): Plate & { loadSamples: (prepare: (o: THREE.Object3D) => Promise<unknown>) => void } {
+export function threeDPlate(): Plate & {
+  loadSamples: (prepare: (o: THREE.Object3D) => Promise<unknown>) => void;
+  links: { object: THREE.Object3D; href: string }[];
+  hover: (index: number) => void;
+} {
   const content = new THREE.Group();
+  // The drawing and its gear, as one link.
+  const drawn = new THREE.Group();
+  content.add(drawn);
   const paper = new THREE.Group();
   const sheet = printed(SHEET.width, SHEET.depth, drawing, 440);
   sheet.position.y = 0.034;
   paper.add(slab(SHEET.width, SHEET.depth, 0.03, 0.05, paint("#d5daf0", 0.6), 0.006), sheet);
   paper.position.set(SHEET.x, 0.02, 0);
-  content.add(paper);
+  drawn.add(paper);
 
   const set = new THREE.Group();
   set.rotation.x = -Math.PI / 2;
   set.scale.setScalar(SHRINK);
   set.position.set(SHEET.x, 0, SHEET.gear);
-  content.add(set);
+  drawn.add(set);
 
   // Four thin lines from the drawing up to the gear.
   const rise = [0, 1, 2, 3].map((i) => {
@@ -180,7 +187,7 @@ export function threeDPlate(): Plate & { loadSamples: (prepare: (o: THREE.Object
       new THREE.MeshBasicMaterial({ color: BRAND.blue }),
     );
     mesh.position.set(SHEET.x + r * Math.cos(a), 0.05, SHEET.gear + r * Math.sin(a));
-    content.add(mesh);
+    drawn.add(mesh);
     return mesh;
   });
 
@@ -208,6 +215,10 @@ export function threeDPlate(): Plate & { loadSamples: (prepare: (o: THREE.Object
   ];
   let samples: Awaited<ReturnType<typeof loadSamples>> | null = null;
   let asked = false;
+  // On /3d each part leads to its sample (ProductExplorerPage.tsx), and the
+  // one under the mouse lifts a little: drawing, heart, board, building.
+  let hovered = -1;
+  const lift = [0, 0, 0, 0];
 
   const steel = paint("#aeb6d2", 0.34, 0.72);
 
@@ -259,6 +270,15 @@ export function threeDPlate(): Plate & { loadSamples: (prepare: (o: THREE.Object
 
   return {
     content,
+    links: [
+      { object: drawn, href: "#drawings" },
+      { object: tiles[0], href: "#explainers" },
+      { object: tiles[1], href: "#boards" },
+      { object: tiles[2], href: "#buildings" },
+    ],
+    hover: (i) => {
+      hovered = i;
+    },
     loadSamples: (prepare) => {
       if (asked) return;
       asked = true;
@@ -304,8 +324,10 @@ export function threeDPlate(): Plate & { loadSamples: (prepare: (o: THREE.Object
         planet.rotation.z = at + Math.PI - ((2 * Math.PI) / PLANET) * (0.5 - phase);
       });
 
+      lift.forEach((was, i) => (lift[i] = was + ((hovered === i ? 0.07 : 0) - was) * 0.14));
+      drawn.position.y = lift[0];
       tiles.forEach((group, i) => {
-        group.position.y = 0.02 + (0.05 + 0.03 * (i % 2)) * focus + Math.sin(time * 0.8 + i * 1.7) * 0.01 * focus;
+        group.position.y = 0.02 + (0.05 + 0.03 * (i % 2)) * focus + Math.sin(time * 0.8 + i * 1.7) * 0.01 * focus + lift[i + 1];
       });
       if (samples) {
         samples.beat(time);

@@ -1,5 +1,5 @@
 /**
- * 3D explainers, the "To explain it" part of /3d (Robert, 30 Dec 2026: "Can
+ * 3D explainers, the "Education and training" part of /3d (Robert, 30 Dec 2026: "Can
  * this be put on the Startech website? Design well and announce. I don't want
  * the virus but the heart"). It had its own page, /explainers, until 1 Jan
  * 2027, when Robert asked for it inside /3d ("Otherwise its 2 clicks down");

@@ -17,24 +17,24 @@
  */
 export const EXPLORER = {
   eyebrow: "3D",
-  headline: "Drawings and 3D models for what you make, sell and explain.",
+  headline: "Drawings and 3D models for manufacturing, service and training.",
   intro:
     "Drawings and cutting files a workshop can use as they are, parts catalogues your customers can click, and 3D explainers that show how something works. Every sample runs live in your browser.",
   /** The page's three parts, in the order clients need them. The labels are
    *  also the opening's jump links. */
   needs: {
     make: {
-      label: "To make it",
+      label: "Design and manufacture",
       title: "Get it right before anything is cut.",
       sub: "One model gives the drawing, the cutting file and the 3D file, so the workshop, the buyer and you agree on the same thing.",
     },
     service: {
-      label: "To sell and service it",
+      label: "Service and support",
       title: "Help people find the right part.",
       sub: "Catalogues and models where every part, room and vehicle has its name, number and place.",
     },
     explain: {
-      label: "To explain it",
+      label: "Education and training",
       title: "Show how it works.",
       sub: "For patients, students, trainees and buyers: a model they can turn, open and stop, instead of only reading about it.",
     },
@@ -88,7 +88,7 @@ export const EXPLORER = {
     body: "StarTech draws, models and animates from your design and from published sources. Your engineer, architect or subject expert checks every drawing, figure and label before anything is made, built or published. StarTech does not sign off or certify designs.",
   },
   cta: {
-    title: "Have something to make, sell or explain?",
+    title: "What would you like drawn, modelled or explained?",
     sub: "Say what it is and what files you have. Robert replies within one working day.",
     button: "Ask for a quote",
   },
