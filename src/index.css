@@ -1326,15 +1326,9 @@
   }
   .film-soon::before { top: 8px; }
   .film-soon::after { bottom: 8px; }
-  /* /3d: a tab for each sample, with its cover */
-  .demo-tab { color: var(--color-st-text-muted); border-color: var(--color-st-border); transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease; }
-  .demo-tab:hover { color: var(--color-st-text); border-color: var(--color-st-border-hover); }
-  .demo-tab:focus-visible { outline: 2px solid #6d86ff; outline-offset: 2px; }
-  .demo-tab[aria-selected="true"] {
-    color: var(--color-st-bg);
-    border-color: var(--color-st-text);
-    background: var(--color-st-text);
-  }
+  /* /3d: a card for each sample, with its cover; the cover opens the demo too */
+  .sample-card > button:first-child { cursor: pointer; }
+  .sample-card > button:first-child img, .sample-card > span:first-child img { transition: transform 0.5s ease; }
   .who-fold > summary::-webkit-details-marker { display: none; }
   .who-fold > summary:focus-visible { outline: 2px solid #6d86ff; outline-offset: 2px; border-radius: 1rem; }
   /* /animation cartoons: a letterboxed still; violet is the one accent. On
@@ -1368,6 +1362,13 @@
   :root { --heart: #ff6f91; }
   :root[data-theme="light"] { --heart: #b8245c; }
   .heart-trace, .heart-time { color: var(--heart); }
+  /* The heart's frame takes the page's theme (demos/theme-sync.js), so its
+     colour scheme must match the page's, or Chrome paints it an opaque white
+     box in light mode (found 1 Jan 2027: the black opening sets dark). */
+  .heart-frame { color-scheme: dark; }
+  /* The opening is black in both themes: keep the bright tracing there. */
+  .opening-heart .heart-trace { color: #ff6f91; }
+  :root[data-theme="light"] .heart-frame { color-scheme: light; }
   .heart-slice path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
   .heart-slice-all { stroke: var(--color-st-text-muted); stroke-width: 1.5; opacity: 0.35; }
   .heart-slice-now { stroke: var(--heart); stroke-width: 2.5; }

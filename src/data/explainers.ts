@@ -1,15 +1,17 @@
 /**
- * /explainers: 3D explainers (Robert, 30 Dec 2026: "Can this be put on the
- * Startech website? Design well and announce. I don't want the virus but the
- * heart"). One live sample, the beating heart, then what StarTech makes for
- * clinics, teachers and product makers. Plain, professional, no prices, no
- * grants. It explains; it never diagnoses, treats or advises.
+ * 3D explainers, the "To explain it" part of /3d (Robert, 30 Dec 2026: "Can
+ * this be put on the Startech website? Design well and announce. I don't want
+ * the virus but the heart"). It had its own page, /explainers, until 1 Jan
+ * 2027, when Robert asked for it inside /3d ("Otherwise its 2 clicks down");
+ * /explainers now forwards to /3d#explainers (worker/index.ts). One live
+ * sample, the beating heart. Plain, professional, no prices, no grants. It
+ * explains; it never diagnoses, treats or advises.
  *
  * Rules for this page:
  * - Call them "3D explainers" (Robert, 30 Dec 2026: "Just say 3D explainers").
  * - Say what has and has not been checked. No doctor has reviewed the heart
  *   yet (`checked.status`): change that line only when one has signed.
- * - Every figure in FIGURES (pages/ExplainersPage.tsx) has a published source.
+ * - Every figure in FIGURES (pages/ProductExplorerPage.tsx) has a published source.
  * - The credit is required: BodyParts3D is CC BY 4.0.
  * The heart is built in the startech_ai repo; only
  * the finished files are here (public/demos/heart/).
@@ -51,41 +53,7 @@ export const EXPLAINERS = {
     ],
     sources: "Averages from MRI studies, give or take one standard deviation. The chamber and wall figures are for men.",
   },
-  uses: {
-    label: "What StarTech makes",
-    title: "For what is hard to picture.",
-    items: [
-      { title: "Clinics and hospitals", body: "Show people what is happening inside, on a tablet in the room or on a link they open at home." },
-      { title: "Teachers and trainers", body: "Let a class stop a heartbeat, turn it and open it, instead of only reading about it." },
-      { title: "Product makers", body: "Show where your product fits and what it does, on a model that moves." },
-    ],
-    formats: "From one model you can have an interactive page, a short film, still pictures and a printed handout.",
-  },
-  expert: {
-    title: "Your own expert has the last word.",
-    body: "StarTech builds from published sources, and gives your expert a checklist of every label, figure and source. Nothing goes live until they approve it. No personal records are needed.",
-  },
-  cta: {
-    title: "What do people find hard to picture?",
-    sub: "Name the subject, the process or the product. Robert replies within one working day.",
-    button: "Ask for a quote",
-  },
-  /** The seventh sample on /3d, beside the drawings and models. */
-  sample: {
-    label: "Explainers",
-    title: "Try it: a beating heart you can open.",
-    sub: "This heart beats at 75 a minute. Open it to watch the chambers and valves work. It is a sample for learning only, and no doctor has reviewed it yet.",
-    tips: ["Press Open the heart to see inside", "Tap a name to read what it does", "Press Slow motion to follow one beat", "Drag to turn, scroll or pinch to zoom"],
-    files: ["Interactive 3D page for your website", "Short explainer film", "Still pictures", "Printed handout"],
-    more: "More about explainers",
-  },
+  /** What one model can become, under the heart on /3d. */
+  formats: "From one model you can have an interactive page, a short film, still pictures and a printed handout.",
 };
 
-export const EXPLAINERS_FORM = {
-  label: "3D explainers",
-  title: "Tell us what you need to explain.",
-  subtitle: "Name the subject, the process or the product. Robert replies within one working day.",
-  placeholder: "What should it explain, and to whom? Where will they see it: in the clinic, in class, on your website? Who will check it?",
-  send: "Ask for a quote",
-  reassurance: "No charge and no commitment. Every quote is in writing, before any work starts.",
-};

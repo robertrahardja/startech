@@ -41,12 +41,12 @@ export function Demo3D({ src, poster, posterLight, title, cta, sub }: { src: str
   );
 }
 
-/** The cover of a demo, for its tab on /3d. `picture` replaces the demo's own. */
-export function DemoPicture({ src, picture }: { src: string; picture?: string }) {
+/** The cover of a demo, for its card on /3d. `picture` replaces the demo's own. */
+export function DemoPicture({ src, picture, className = "aspect-[4/3]" }: { src: string; picture?: string; className?: string }) {
   const dir = src.replace(/index\.html$/, "");
   const look = "absolute inset-0 h-full w-full object-contain p-1.5 transition-transform duration-500 group-hover:scale-[1.05]";
   return (
-    <span className="relative block aspect-[4/3] w-full overflow-hidden bg-[var(--st-demo-bg)]">
+    <span className={`relative block w-full overflow-hidden bg-[var(--st-demo-bg)] ${className}`}>
       <img src={picture ?? `${dir}poster.webp`} alt="" className={`for-dark ${look}`} />
       <img src={picture ?? `${dir}poster-light.webp`} alt="" className={`for-light ${look}`} />
     </span>

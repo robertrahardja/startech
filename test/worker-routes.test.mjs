@@ -154,7 +154,7 @@ test("/sitemap.xml lists translated pages in every language, English-only pages 
   assert.ok(locs.includes("https://startech-innovation.com/ja/flyer"));
   assert.ok(locs.includes("https://startech-innovation.com/zh-Hant/solutions/invoice-scanner"));
   // The homepage and the StarTech Suite pages, translated since 26 Dec 2026.
-  for (const route of ["/", "/suite", "/suite/fleet", "/industries/schools", "/grants", "/custom", "/3d", "/animation", "/explainers"]) {
+  for (const route of ["/", "/suite", "/suite/fleet", "/industries/schools", "/grants", "/custom", "/3d", "/animation"]) {
     assert.ok(locs.includes(`https://startech-innovation.com${route}`), route);
     assert.ok(locs.includes(`https://startech-innovation.com/ja${route === "/" ? "/" : route}`), route);
   }
@@ -162,11 +162,28 @@ test("/sitemap.xml lists translated pages in every language, English-only pages 
   assert.equal(new Set(locs).size, locs.length);
 });
 
+test("/explainers, now part of /3d, forwards to the heart there in every language", async () => {
+  const { movedTo } = await import("../worker/moved.ts");
+  assert.equal(movedTo("/explainers"), "/3d#explainers");
+  assert.equal(movedTo("/explainers/"), "/3d#explainers");
+  assert.equal(movedTo("/ja/explainers"), "/ja/3d#explainers");
+  assert.equal(movedTo("/zh-Hant/explainers"), "/zh-Hant/3d#explainers");
+  assert.equal(movedTo("/3d"), null);
+  assert.equal(movedTo("/en/explainers"), null);
+  assert.equal(movedTo("/explainers/heart"), null);
+});
+
+test("the worker answers an old /explainers link with a 301 and the security headers", async () => {
+  const { call } = setup();
+  const response = await call(new Request("https://www.startech-innovation.com/ja/explainers"));
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get("location"), "https://www.startech-innovation.com/ja/3d#explainers");
+  assert.ok(response.headers.get("x-content-type-options"));
+});
+
 test("a translated page under a locale names its own URL as canonical and announces every translation", async () => {
   const { headTags } = await import("../worker/locale-markup.ts");
   // The StarTech Suite pages were English-only until 26 Dec 2026.
-  // /explainers has its own link-preview picture; every other page shares one.
-  assert.match(headTags("/explainers").join("\n"), /og:image" content="[^"]+\/assets\/explainers\/share\.png"/);
   assert.match(headTags("/3d").join("\n"), /og:image" content="[^"]+\/assets\/startech-share\.jpg"/);
 
   const suite = headTags("/ja/suite/care").join("\n");

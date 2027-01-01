@@ -1023,8 +1023,8 @@ export const MARKETING = {
  * is one company"). The homepage's opening shows one step for each; the menu
  * and the footer list their pages. `pages[].id` is the page's name in the
  * catalogue (t.nav). 3D is one name with one link (Robert, 31 Dec 2026: "why
- * 3D and CAD then 3D Explainers? why separate"): /3d shows every sample, and
- * /explainers is reached from there.
+ * 3D and CAD then 3D Explainers? why separate"): /3d shows every sample,
+ * the heart explainer included since 1 Jan 2027 (/explainers forwards there).
  */
 export const MAKES = [
   {

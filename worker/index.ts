@@ -65,6 +65,7 @@ import {
 import { handleSubscribe } from "./subscribe";
 import { handleTestimonial } from "./testimonial";
 import { emailLinkPage } from "./email-links";
+import { movedTo } from "./moved";
 import { sitemapResponse } from "./sitemap";
 
 export { Mailer } from "./mailer-entrypoint";
@@ -190,6 +191,10 @@ export default {
     // the static assets, which would answer them with the SPA shell.
     const linked = await emailLinkPage(request, env, ctx, url.pathname);
     if (linked) return linked;
+
+    // Pages that became part of another keep working where they were shared.
+    const moved = movedTo(url.pathname);
+    if (moved) return withSecurityHeaders(Response.redirect(new URL(moved, url).href, 301));
 
     // Built from the route table rather than kept as a static file.
     if (url.pathname === "/sitemap.xml") {

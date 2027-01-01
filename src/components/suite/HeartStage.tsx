@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTr } from "../../i18n/suiteText";
 
 /**
- * The live heart in the first screen of /explainers, and the heart tracing that
+ * The live heart in the explainer band of /3d, and the heart tracing that
  * runs across the page in step with it. Both read the clock (one beat is
  * 0.8 s of Date.now), so they stay together without talking to each other.
  *
@@ -189,7 +189,7 @@ export function LiveHeart({ alt, paused, onPause, onOpen }: { alt: string; pause
           src="/demos/heart/hero.html"
           title={alt}
           tabIndex={-1}
-          className={`absolute inset-0 h-full w-full border-0 bg-transparent transition-opacity duration-500 ${ready ? "" : "pointer-events-none opacity-0"}`}
+          className={`heart-frame absolute inset-0 h-full w-full border-0 bg-transparent transition-opacity duration-500 ${ready ? "" : "pointer-events-none opacity-0"}`}
         />
       )}
       {ready && (

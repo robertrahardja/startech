@@ -14,7 +14,6 @@
 import { ANIMATION } from "../data/animation";
 import { RENOVATION } from "../data/demos";
 import { EXPLORER } from "../data/explorer";
-import { EXPLAINERS } from "../data/explainers";
 import { en } from "../i18n/en";
 import { SOLUTIONS } from "../components/solutions/solutionsData";
 import { CUSTOM, GRANTS_PAGE, INDUSTRIES, MODULES, SUITE_PAGE } from "../data/suite";
@@ -101,14 +100,6 @@ function pageMetaWithMarks(page: Page, tr: (english: string) => string): PageMet
       return { title: titled(tr("3D drawings, models and explainers")), description: leadSentences(tr(EXPLORER.intro)), route: "/3d", indexable: true };
     case "animation":
       return { title: titled(tr("Animation and films")), description: leadSentences(tr(ANIMATION.intro)), route: "/animation", indexable: true };
-    case "explainers":
-      return {
-        title: titled(tr("3D explainers")),
-        description: leadSentences(tr(EXPLAINERS.intro)),
-        route: "/explainers",
-        indexable: true,
-        shareImage: { path: "/assets/explainers/share.png", alt: "A beating heart you can open: 3D explainers by StarTech Innovation" },
-      };
     case "renovation":
       return { title: titled(tr("Renovation drawings and quotes")), description: leadSentences(tr(RENOVATION.intro)), route: "/renovation", indexable: true };
     case "solutions-index":
@@ -146,7 +137,6 @@ export const SUITE_ROUTES = [
   "/custom",
   "/3d",
   "/animation",
-  "/explainers",
   "/renovation",
 ];
 

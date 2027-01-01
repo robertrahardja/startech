@@ -20,7 +20,6 @@ export type Page =
   | { type: "custom" }
   | { type: "explorer" }
   | { type: "animation" }
-  | { type: "explainers" }
   | { type: "renovation" }
   | { type: "solutions-index" }
   | { type: "solution-page"; solution: Solution };
@@ -95,7 +94,7 @@ export function resolvePage(pathname: string): Page {
     return { type: "grants" };
   }
 
-  // 3D: drawings, models and explainers.
+  // 3D: drawings, models and explainers (/explainers forwards here: worker/index.ts).
   if (pathname === "/3d") {
     return { type: "explorer" };
   }
@@ -103,11 +102,6 @@ export function resolvePage(pathname: string): Page {
   // Animation and films: its own page, for brands, events and public spaces.
   if (pathname === "/animation") {
     return { type: "animation" };
-  }
-
-  // 3D explainers, with the beating heart that opens.
-  if (pathname === "/explainers") {
-    return { type: "explainers" };
   }
 
   // 3D drawings, cutting list and quote for renovation firms.

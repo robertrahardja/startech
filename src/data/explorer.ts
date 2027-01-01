@@ -2,20 +2,42 @@
  * /3d: 3D (Robert, 28 Dec 2026: "1 ok 2 ok 3 build all and offer",
  * on the note gtm/buyers/3d-cad-clients-2026-12/
  * engineering-suite-question.md in startech_marketing). One page for every
- * kind of drawing and model, grouped by what the client gets, each with a
- * live sample. Films moved to /animation the same day (data/animation.ts):
- * their buyers are brands and event clients, not engineers. Never
- * "engineering" services: StarTech has no professional engineer, so the
- * client's engineer checks the work (Professional Engineers Act s 15(6)).
- * Plain, professional, no prices.
+ * kind of drawing, model and explainer, each with a live sample. Films moved
+ * to /animation the same day (data/animation.ts): their buyers are brands and
+ * event clients, not engineers. Never "engineering" services: StarTech has no
+ * professional engineer, so the client's engineer checks the work
+ * (Professional Engineers Act s 15(6)). Plain, professional, no prices.
+ *
+ * 1 Jan 2027: /explainers merged in (Robert: "I like /explainers but it
+ * should be designed into /3d. Otherwise its 2 clicks down", "merge them but
+ * design well. Know the hierarchy from a client's pov"). The page is ordered
+ * by what clients pay to get done, from the client research (README "What
+ * the clients want"): make it right once, find the part, show how it works.
+ * Clients never ask for "3D"; they ask for one of these.
  */
 export const EXPLORER = {
   eyebrow: "3D",
-  headline: "Drawings and 3D models, made from your design.",
+  headline: "Drawings and 3D models for what you make, sell and explain.",
   intro:
-    "StarTech makes dimensioned drawings, cutting files, take-apart 3D models, spare-parts catalogues, circuit boards, building models and force studies from your design, and explainers for what is hard to picture. Each sample opens live in your browser.",
-  samples: {
-    title: "Try a sample, then see the files you get.",
+    "Drawings and cutting files a workshop can use as they are, parts catalogues your customers can click, and 3D explainers that show how something works. Every sample runs live in your browser.",
+  /** The page's three parts, in the order clients need them. The labels are
+   *  also the opening's jump links. */
+  needs: {
+    make: {
+      label: "To make it",
+      title: "Get it right before anything is cut.",
+      sub: "One model gives the drawing, the cutting file and the 3D file, so the workshop, the buyer and you agree on the same thing.",
+    },
+    service: {
+      label: "To sell and service it",
+      title: "Help people find the right part.",
+      sub: "Catalogues and models where every part, room and vehicle has its name, number and place.",
+    },
+    explain: {
+      label: "To explain it",
+      title: "Show how it works.",
+      sub: "For patients, students, trainees and buyers: a model they can turn, open and stop, instead of only reading about it.",
+    },
   },
   demo: {
     title: "Try it: a motor on a bracket, 18 parts.",
@@ -25,11 +47,13 @@ export const EXPLORER = {
   },
   /** The one link to /animation, where the films moved (28 Dec 2026). */
   films: {
-    title: "Animation and films",
+    label: "Animation and films",
+    title: "Turn the same model into a film.",
     body: "Product animation, explainer films, story shorts and LED-wall visuals have their own page.",
     link: "See animation and films",
   },
   maps: {
+    label: "See where it is now",
     title: "Live maps, for your customers and your team.",
     sub: "A tracking link your customer opens, and a dispatch board your team watches, on a 3D map of Singapore. It is part of StarTech Suite.",
     link: "Try the live tracking demo",
@@ -44,6 +68,8 @@ export const EXPLORER = {
       { title: "Medical and lab devices", body: "How a device goes together, for buyers, trainers and service teams." },
       { title: "Building owners and facility managers", body: "Building models with every room, door and area, ready to explore." },
       { title: "Distributors and spare parts", body: "Find the right part by clicking it, with its number and quantity." },
+      { title: "Clinics and hospitals", body: "Show people what is happening inside, on a tablet in the room or on a link they open at home." },
+      { title: "Teachers and trainers", body: "Let a class stop a heartbeat, turn it and open it, instead of only reading about it." },
     ],
   },
   how: {
@@ -55,12 +81,14 @@ export const EXPLORER = {
       { title: "Hand over", body: "You receive the files, or they go live on your site, on an agreed date." },
     ],
   },
+  /** Who checks: the client's engineer for drawings, their own expert for
+   *  an explainer (the two cards of /3d and /explainers, merged). */
   engineer: {
-    title: "Your engineer stays in charge.",
-    body: "StarTech draws, models and animates from your design and dimensions. Your engineer or architect checks every drawing, board and figure before anything is made or built. StarTech does not sign off or certify designs.",
+    title: "Your engineer or expert has the last word.",
+    body: "StarTech draws, models and animates from your design and from published sources. Your engineer, architect or subject expert checks every drawing, figure and label before anything is made, built or published. StarTech does not sign off or certify designs.",
   },
   cta: {
-    title: "Have a part, a product or a building to show?",
+    title: "Have something to make, sell or explain?",
     sub: "Say what it is and what files you have. Robert replies within one working day.",
     button: "Ask for a quote",
   },
@@ -74,7 +102,7 @@ export const EXPLORER_FORM = {
   label: "3D",
   title: "Tell us what you need made.",
   subtitle: "Say what it is and what files you have. Robert replies within one working day.",
-  placeholder: "What is it: a part, a product, a board or a building? What files or drawings do you have?",
+  placeholder: "What is it: a part, a product, a board, a building, or something to explain? What files or drawings do you have?",
   send: "Ask for a quote",
   reassurance: "No charge and no commitment. Every quote is in writing, before any work starts.",
 };
