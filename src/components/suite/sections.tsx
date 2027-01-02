@@ -10,6 +10,7 @@ import {
   type ModuleSlug,
 } from "../../data/suite";
 import { useSuite, useTr } from "../../i18n/suiteText";
+import { TESTIMONIALS } from "../../data/testimonials";
 import { FAQ_KEY, HOW_KEY, MODULE_KEY, WAY_KEY } from "../../data/keyPhrases";
 import { useReadingZone } from "../../hooks/useReadingZone";
 import { NoProductLinks, ProductText } from "./ProductText";
@@ -190,6 +191,30 @@ export function GrantsBand() {
         </Reveal>
       </div>
     </section>
+  );
+}
+
+/** What clients say, in the exact words they approved (English on every
+ *  language's page). */
+export function Testimonials() {
+  const { HOME } = useSuite();
+  return (
+    <Section id="testimonials">
+      <SectionHead label={HOME.testimonials.eyebrow} title={HOME.testimonials.title} />
+      {TESTIMONIALS.map((t) => (
+        <Reveal key={t.name} className="card mt-10 rounded-2xl p-6 sm:p-10">
+          <figure lang="en">
+            <blockquote className="max-w-4xl font-display text-xl leading-[1.5] tracking-[-0.01em] text-st-text sm:text-2xl">
+              “{t.quote}”
+            </blockquote>
+            <figcaption className="mt-6 border-t border-st-border pt-5 text-[14.5px] leading-[1.6] text-st-text-muted">
+              <span className="block font-medium text-st-text">{t.name}</span>
+              {t.role}, {t.company}
+            </figcaption>
+          </figure>
+        </Reveal>
+      ))}
+    </Section>
   );
 }
 

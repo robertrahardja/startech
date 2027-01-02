@@ -1100,6 +1100,10 @@ export const HOME = {
     line: "Singapore government grants, and who can apply, are explained on a separate page.",
     link: "Grants in Singapore",
   },
+  testimonials: {
+    eyebrow: "Testimonial",
+    title: "What a client says.",
+  },
   how: {
     eyebrow: "How StarTech works",
     title: "One person, from the first call to support.",

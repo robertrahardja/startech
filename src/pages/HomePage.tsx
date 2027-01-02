@@ -7,6 +7,7 @@ import {
   HowItWorks,
   IndustryTiles,
   ModuleCards,
+  Testimonials,
   WaysToBuy,
 } from "../components/suite/sections";
 import { ArrowLink, EnglishPage, Section, SectionHead, StatusNote } from "../components/suite/ui";
@@ -23,6 +24,7 @@ import { useSuite } from "../i18n/suiteText";
  *   Industries    the four industry pages
  *   Grants        one line and a link to /grants: no grant claims here
  *                 (Robert, 28 Dec 2026: true for every visitor)
+ *   Testimonials  approved client quotes (data/testimonials.ts)
  *   How           one person, data in Singapore, an agreed go-live date
  *   Work          the anonymised case studies, as proof of build skill
  *   FAQ           the questions people ask first
@@ -50,6 +52,7 @@ export default function HomePage() {
       <WaysToBuy id="ways" />
       <IndustryTiles />
       <GrantsBand />
+      <Testimonials />
       <HowItWorks id="how" />
       <CaseStudies header={HOME.work} />
       <Faq />
