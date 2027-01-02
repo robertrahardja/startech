@@ -133,7 +133,6 @@
   font-size: 17px;
   font-weight: 500;
 }
-.story-sub + .story-go { margin-top: 32px; }
 .story-links {
   display: flex;
   flex-wrap: wrap;
@@ -184,6 +183,282 @@
   font-size: clamp(38px, 4.6vw, 74px);
   line-height: 1.06;
 }
+
+/* A client's last sentence by the button, like a line from a letter. It opens
+   the rest. */
+.story-open { --at: calc(50% + clamp(24px, 3.4vw, 60px)); }
+.story-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 26px 36px;
+  margin-top: 32px;
+}
+.story-said,
+.story-words {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  /* Japanese, Korean and Chinese letters stay upright. */
+  font-synthesis: none;
+}
+.story-open [data-fly] {
+  display: inline-block;
+  transform-origin: 0 0;
+  white-space: nowrap;
+}
+.story-said {
+  flex: 1 1 340px;
+  max-width: 430px;
+  text-align: left;
+  cursor: pointer;
+}
+.story-key {
+  display: block;
+  position: relative;
+  color: #dfe2f0;
+  font-size: clamp(22px, 1.65vw, 26px);
+  line-height: 1.28;
+  text-wrap: balance;
+}
+.story-key::before {
+  content: open-quote;
+  position: absolute;
+  right: 100%;
+  margin-right: 0.08em;
+  color: #a9aec6;
+}
+.story-key::after { content: close-quote; }
+.story-by {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin-top: 10px;
+  color: #a9aec6;
+  font-size: 17px;
+  line-height: 1.3;
+}
+.story-by small { font-size: inherit; }
+/* The arrow is the site's own letter; the underline is a hairline. */
+.story-more {
+  color: #dfe2f0;
+  white-space: nowrap;
+}
+.story-more u {
+  position: relative;
+  text-decoration: none;
+}
+.story-more u::before,
+.story-more u::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+}
+.story-more u::before {
+  background: rgb(255 255 255 / 0.3);
+  transition: background 0.4s;
+}
+.story-more i {
+  display: inline-block;
+  font: 300 14px var(--font-display);
+  transition: translate 0.4s;
+}
+.story-key { transition: filter 0.4s; }
+.story-said:focus-visible .story-more u::before { background: #fff; }
+.story-said:focus-visible .story-more i { translate: 5px; }
+@media (hover: hover) {
+  .story-said:hover .story-key { filter: brightness(1.25); }
+  .story-said:hover .story-more u::before { background: #fff; }
+  .story-said:hover .story-more i { translate: 5px; }
+}
+/* One light, like the sun over gilt letters: across the sentence, then the
+   name, then along the line under "Read more" to its arrow. Then it rests. */
+@media (prefers-reduced-motion: no-preference) {
+  .story-key,
+  .story-by > :first-child,
+  .story-more u::after {
+    background: linear-gradient(105deg, var(--ink) 40%, #f2e4c4 47%, #fff 50%, #f2e4c4 53%, var(--ink) 60%) 90% 0 / 300% 100%;
+    animation: story-shine 9s 3s infinite backwards;
+  }
+  .story-key,
+  .story-by > :first-child {
+    background-clip: text;
+    color: transparent;
+  }
+  .story-key { --ink: #b9bfd9; }
+  .story-by > :first-child {
+    --ink: #a0a6c2;
+    animation-name: story-shine-name;
+  }
+  .story-more u::after {
+    --ink: transparent;
+    animation-name: story-shine-line;
+  }
+  .story-more i { animation: story-nudge 9s 3s infinite backwards; }
+}
+/* 90% to 10%: from just left of the words to just right of them. */
+@keyframes story-shine {
+  0% { background-position: 90% 0; animation-timing-function: cubic-bezier(0.35, 0.15, 0.65, 0.85); }
+  34%, 100% { background-position: 10% 0; }
+}
+@keyframes story-shine-name {
+  0%, 20% { background-position: 90% 0; animation-timing-function: cubic-bezier(0.35, 0.15, 0.65, 0.85); }
+  46%, 100% { background-position: 10% 0; }
+}
+@keyframes story-shine-line {
+  0%, 40% { background-position: 90% 0; animation-timing-function: cubic-bezier(0.35, 0.15, 0.65, 0.85); }
+  54%, 100% { background-position: 10% 0; }
+}
+@keyframes story-nudge {
+  0%, 48% { transform: none; animation-timing-function: ease-out; }
+  54% { transform: translateX(4px); animation-timing-function: ease-in-out; }
+  64%, 100% { transform: none; }
+}
+
+/* Opened: quiet words, then the one sentence that matters, a little larger
+   and thin. Name and "Close" share a line under a hairline. */
+.story-words {
+  position: absolute;
+  top: 50%;
+  right: max(4vw, 20px);
+  left: var(--at);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  max-width: 500px;
+  translate: 0 -50%;
+}
+.story-words blockquote {
+  grid-column: 1 / -1;
+  color: #b9bed4;
+  font-size: 21px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.story-words p + p {
+  margin-top: 26px;
+  color: #eef0fa;
+  font-size: clamp(29px, min(2.35vw, 4.6vh), 38px);
+  font-weight: 300;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+.story-words::before {
+  content: "";
+  grid-row: 2;
+  grid-column: 1 / -1;
+  height: 1px;
+  margin: 34px 0 18px;
+  background: rgb(255 255 255 / 0.18);
+  transform-origin: 0 50%;
+}
+.story-words em {
+  color: #eef0fa;
+  font-size: 23px;
+  line-height: 1.3;
+}
+.story-words small {
+  display: block;
+  color: #a9aec6;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.story-back {
+  position: relative;
+  color: #a9aec6;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 30px;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+.story-back:hover { color: #fff; }
+/* Easier to hit with a thumb. */
+.story-back::before {
+  content: "";
+  position: absolute;
+  inset: -12px -14px;
+}
+
+/* Japanese, Korean and Chinese letters fill their whole square, so they are
+   set smaller, with the names among them in the larger drawing. */
+:is(.story-said, .story-words):lang(ja, ko, zh) { font-family: "Cormorant Garamond Large", serif; }
+.story-key:lang(ja, ko, zh) {
+  font-size: clamp(17px, 1.3vw, 20px);
+  line-height: 1.5;
+}
+.story-by:lang(ja, ko, zh),
+.story-words small:lang(ja, ko, zh) { font-size: 14px; }
+.story-words p:lang(ja, ko, zh) {
+  font-size: 16px;
+  line-height: 1.75;
+}
+.story-words p + p:lang(ja, ko, zh) {
+  font-size: clamp(21px, 1.75vw, 27px);
+  line-height: 1.45;
+}
+.story-words em:lang(ja, ko, zh) { font-size: 18.5px; }
+.story-back:lang(ja, ko, zh) { font-size: 15px; }
+
+/* Closed, and on the way there: the flying words are already the line's. */
+.story-words {
+  visibility: hidden;
+  transition: visibility 0s 0.4s;
+}
+.story-words :is(p:first-child, small, button) {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.story-words::before {
+  scale: 0 1;
+  transition: scale 0.4s;
+}
+.story-words [data-fly] { opacity: 0; }
+.story-intro :is(h1, .story-sub, .story-act) { transition: opacity 0.9s 0.5s, visibility 0s 0.1s; }
+.story-key::before,
+.story-key::after,
+.story-by small,
+.story-more { transition: opacity 0.6s 0.9s; }
+
+/* Open: the slogan leaves, the line's words settle, the rest fades in. */
+.story-open[data-quoting] .story-intro :is(h1, .story-sub, .story-act) {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s, visibility 0s 0.5s;
+}
+.story-open[data-quoting] .story-said { visibility: hidden; }
+.story-open[data-quoting] .story-key::before,
+.story-open[data-quoting] .story-key::after,
+.story-open[data-quoting] .story-by small,
+.story-open[data-quoting] .story-more {
+  opacity: 0;
+  transition: none;
+}
+.story-open[data-quoting] .story-words {
+  visibility: visible;
+  transition: none;
+}
+.story-open[data-quoting] .story-words [data-fly] { opacity: 1; }
+.story-open[data-quoting] .story-words :is(p:first-child, small, button) {
+  opacity: 1;
+  transition: opacity 1.2s 0.9s, color 0.25s;
+}
+.story-open[data-quoting] .story-words::before {
+  scale: 1;
+  transition: scale 1.4s 0.7s cubic-bezier(0.3, 0, 0.1, 1);
+}
+/* Without the 3D, the picture behind goes down the same way. */
+.story-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+.story:has([data-quoting]) .story-stage::before { opacity: 0.68; }
+.story:is([data-mode="flat"], [data-mode="lost"]):has([data-quoting]) .story-flat { opacity: 0.4; }
 
 /* On a computer each name stands level with its plate (home3d/scene.ts
    moves it there); on a phone, and without the 3D, they are a list. Each
@@ -239,12 +514,41 @@
   }
   .story-open {
     min-height: 100svh;
-    padding-top: 46svh;
+    padding-top: 42svh;
   }
   .story-open > div {
     border-left: 1.5px solid #fff;
     padding-left: 20px;
   }
+  .story-open {
+    --at: 20px;
+    padding-bottom: 7.5svh;
+  }
+  .story-acts {
+    gap: 18px;
+    margin-top: 18px;
+  }
+  .story-key { font-size: 21px; }
+  .story-by { font-size: 16px; }
+  .story-words {
+    top: auto;
+    bottom: 7.5svh;
+    border-left: 1.5px solid #fff;
+    padding-left: 20px;
+    translate: none;
+  }
+  .story-words,
+  .story-open[data-quoting] .story-intro { border-color: rgb(255 255 255 / 0.25); }
+  .story-open .story-intro { transition: border-color 0.9s; }
+  .story-words blockquote {
+    font-size: clamp(17px, 2.3svh, 20px);
+    line-height: 1.42;
+  }
+  .story-words p + p {
+    margin-top: 16px;
+    font-size: clamp(23px, min(7vw, 3.4svh), 31px);
+  }
+  .story-words::before { margin: 20px 0 14px; }
   .story-flat {
     left: 50%;
     top: 29%;
@@ -255,7 +559,6 @@
   .story h2 { font-size: clamp(40px, 13vw, 52px); }
   .story-close h2 { font-size: clamp(32px, 10vw, 44px); }
   .story-sub { margin-top: 16px; }
-  .story-sub + .story-go,
   .story-links { margin-top: 20px; }
   .story-stack h2 { font-size: 44px; }
   .story-stack ul { margin-top: 16px; }

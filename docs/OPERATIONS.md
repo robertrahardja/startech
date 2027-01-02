@@ -210,6 +210,13 @@ and industry only, or do not publish) and agrees to see the final wording
 before it goes online, so nothing is published from the form itself. A
 hidden honeypot field drops bot submissions; the limit is 3 a minute.
 
+The published one is on the homepage's first screen: its last sentence, like
+a line from a letter (Cormorant Garamond). Opened, the whole takes the
+slogan's place, the light goes down and a small quotation mark stands in for
+the 3D logo. Its words are in `src/data/testimonials.ts`, exactly as the
+client approved them. The other languages translate them (in
+`src/i18n/suite/`), say so beside them, and keep every name as written.
+
 ## Outreach mail
 
 hq (`st-dasboard`) runs the outreach campaigns, but it cannot send mail:

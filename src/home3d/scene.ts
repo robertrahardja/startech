@@ -7,6 +7,7 @@ import { LAST, positionOf, viewAt } from "./journey";
 import { PLATE, clamp, lerp, smoothstep, type Gaps } from "./kit";
 import { partLinks, pressed, type PartLink } from "./links";
 import { createLogo } from "./logo";
+import { createQuoteMark } from "./quoteMark";
 import { filmsPlate } from "./plateFilms";
 import { softwarePlate } from "./plateSoftware";
 import { threeDPlate } from "./plate3d";
@@ -19,7 +20,8 @@ import { createWave } from "./wave";
  * engineering modern", matching his business card). The logo is drawn as an
  * engineering drawing and fills in; scrolling opens it along the card's white
  * line into four working models, one for each thing StarTech makes, and
- * closes it again. components/home/HomeStory.tsx has the words and loads this
+ * closes it again. While a client's words are open beside it, a small
+ * quotation mark takes its place. components/home/HomeStory.tsx has the words and loads this
  * file after the page.
  */
 export interface StoryParts {
@@ -29,6 +31,8 @@ export interface StoryParts {
   /** The four names beside the stack, and the lines drawn to them. */
   callouts: HTMLElement[];
   leaders: SVGSVGElement;
+  /** Whether the client's words are open. */
+  quoting: () => boolean;
   /** Opens the page or section a part of a model stands for. */
   go: (href: string) => void;
   /** Told when the first picture is up, and if the graphics ever stop. */
@@ -43,7 +47,7 @@ const MODEL_HEIGHT = [1.0, 0.95, 1.35, 2.0];
 /** Pixels drawn per frame at most: a 5K screen is drawn a little softer. */
 const PIXELS = 4.4e6;
 
-export function startStory({ canvas, steps, callouts, leaders, go, onLive, onLost }: StoryParts): () => void {
+export function startStory({ canvas, steps, callouts, leaders, quoting, go, onLive, onLost }: StoryParts): () => void {
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const touch = window.matchMedia("(pointer: coarse)").matches;
 
@@ -66,6 +70,8 @@ export function startStory({ canvas, steps, callouts, leaders, go, onLive, onLos
   const wave = createWave();
   const logo = createLogo();
   const logoAt = new THREE.Group();
+  const quote = createQuoteMark();
+  logo.spin.add(quote.group);
   logoAt.add(logo.spin);
   scene.add(wave.mesh, logoAt);
 
@@ -133,6 +139,8 @@ export function startStory({ canvas, steps, callouts, leaders, go, onLive, onLos
   let speed = 0;
   let position = positionOf(steps);
   let started = 0;
+  /** How far the logo has given way to the quotation mark, 0 to 1. */
+  let quoted = 0;
   // A tap or click on a part opens its page. In the stack a plate itself
   // leads to its own step below; on a phone the parts are too small there to
   // tell apart, so everything on a plate does.
@@ -226,10 +234,18 @@ export function startStory({ canvas, steps, callouts, leaders, go, onLive, onLos
       0,
     );
     logo.fill.value = still || time > 2.6 ? 9 : time < 0.9 ? -1.9 : lerp(-1.9, 1.9, smoothstep(time, 0.9, 2.5));
+    // While a client's words are open it fades out, a small quotation mark
+    // fades in, and everything else goes quiet.
+    const asked = quoting() ? 1 : 0;
+    quoted = still ? asked : quoted + clamp(asked - quoted, -dt / 1.5, dt / 1.5);
+    const shown = 1 - smoothstep(quoted, 0, 0.5);
+    const hush = smoothstep(quoted, 0, 1);
+    logo.show(shown);
+    quote.show(smoothstep(quoted, 0.5, 1));
     const facing = Math.cos(logo.spin.rotation.y) > 0.1 ? 1 : 0;
     logo.draw(
       (i) => (still ? 1 : time * 1.5 - i * 0.035),
-      (0.55 + 0.45 * opening) * (time > 2.5 || still ? 0.62 : 1) * clamp(1 - position * 1.6, 0, 1) * facing,
+      (0.55 + 0.45 * opening) * (time > 2.5 || still ? 0.62 : 1) * clamp(1 - position * 1.6, 0, 1) * shown * facing,
     );
 
     // The white line: beside the words at first, then down through the stack.
@@ -240,6 +256,7 @@ export function startStory({ canvas, steps, callouts, leaders, go, onLive, onLos
     axis.scale.y = Math.max(0.001, (top - bottom) * grown);
     axis.position.y = (top + bottom) / 2;
     axis.visible = axis.scale.y > 0.01;
+    axis.material.uniforms.opacity.value = lerp(1, 0.2, hush);
     const marks = 0.7 * clamp(view.spread * 1.4 - 0.3, 0, 1) * (1 - opening);
     ticks.material.uniforms.opacity.value = marks;
     ticks.visible = marks > 0.01;
@@ -270,7 +287,7 @@ export function startStory({ canvas, steps, callouts, leaders, go, onLive, onLos
     sun.target.position.set(0, lit, 0);
 
     wave.uniforms.time.value = still ? 4 : time;
-    wave.uniforms.glow.value = lerp(1, 0.5, clamp(position * 1.2, 0, 1)) * (position > LAST - 1 ? lerp(1, 1.7, position - LAST + 1) : 1);
+    wave.uniforms.glow.value = lerp(1, 0.5, clamp(position * 1.2, 0, 1)) * (position > LAST - 1 ? lerp(1, 1.7, position - LAST + 1) : 1) * lerp(1, 0.26, hush);
     wave.uniforms.pointer.value.copy(eased);
     wave.uniforms.step.value = position;
 

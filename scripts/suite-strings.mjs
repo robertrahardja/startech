@@ -18,12 +18,13 @@ import * as explorer from "../src/data/explorer.ts";
 import * as film from "../src/data/film.ts";
 import * as explainers from "../src/data/explainers.ts";
 import * as videos from "../src/data/videos.ts";
+import { TESTIMONIAL } from "../src/data/testimonials.ts";
 import * as keys from "../src/data/keyPhrases.ts";
 import { META_STRINGS } from "../src/lib/pageMeta.ts";
 import { collectStrings } from "../src/i18n/translateDeep.ts";
 
 const out = new Map();
-for (const [name, v] of Object.entries({ ...suite, ...explorer, ...demos, ...film, ...videos, ...animation, ...explainers })) {
+for (const [name, v] of Object.entries({ ...suite, ...explorer, ...demos, ...film, ...videos, ...animation, ...explainers, TESTIMONIAL })) {
   if (typeof v !== "function") collectStrings(v, name, out);
 }
 

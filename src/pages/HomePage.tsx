@@ -7,7 +7,6 @@ import {
   HowItWorks,
   IndustryTiles,
   ModuleCards,
-  Testimonials,
   WaysToBuy,
 } from "../components/suite/sections";
 import { ArrowLink, EnglishPage, Section, SectionHead, StatusNote } from "../components/suite/ui";
@@ -18,13 +17,13 @@ import { useSuite } from "../i18n/suiteText";
  * look of his business card), then StarTech Suite in detail (29 Nov 2026).
  * Copy and prices: data/suite.ts.
  *
- *   HomeStory     the slogan, then software, websites, 3D and films in 3D
+ *   HomeStory     the slogan (with a line from a client, which opens the rest),
+ *                 then software, websites, 3D and films in 3D
  *   Parts         the eight parts, each linking to its page
  *   Ways to buy   Ready, Customised, Custom build
  *   Industries    the four industry pages
  *   Grants        one line and a link to /grants: no grant claims here
  *                 (Robert, 28 Dec 2026: true for every visitor)
- *   Testimonials  approved client quotes (data/testimonials.ts)
  *   How           one person, data in Singapore, an agreed go-live date
  *   Work          the anonymised case studies, as proof of build skill
  *   FAQ           the questions people ask first
@@ -52,7 +51,6 @@ export default function HomePage() {
       <WaysToBuy id="ways" />
       <IndustryTiles />
       <GrantsBand />
-      <Testimonials />
       <HowItWorks id="how" />
       <CaseStudies header={HOME.work} />
       <Faq />

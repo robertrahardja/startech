@@ -15,6 +15,64 @@ interface Ink {
 }
 
 /**
+ * Shapes in the logo's glossy paint, seen as far as `fill` across them.
+ * `show` fades them as one: their nearest surface is found first, so nothing
+ * inside or behind them shows through.
+ */
+export function solid(shapes: THREE.BufferGeometry[], fill = { value: 9 }) {
+  const material = new THREE.MeshPhysicalMaterial({
+    vertexColors: true,
+    roughness: 0.2,
+    metalness: 0.12,
+    clearcoat: 1,
+    clearcoatRoughness: 0.04,
+    iridescence: 0.35,
+    iridescenceIOR: 1.4,
+    envMapIntensity: 1.05,
+    side: THREE.DoubleSide,
+    // Blends by opacity, but is sorted and drawn with the opaque things.
+    blending: THREE.CustomBlending,
+    blendSrcAlpha: THREE.OneFactor,
+  });
+  // It appears from left to right behind a bright cutting edge, and
+  // its rim glows a little so it never sinks into the black. (Without the
+  // max, rounding makes a bad pixel, which the bloom spreads over the screen.)
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.fill = fill;
+    shader.vertexShader = `varying float across;\n${shader.vertexShader.replace(
+      "#include <begin_vertex>",
+      "#include <begin_vertex>\nacross = position.x;",
+    )}`;
+    shader.fragmentShader = `varying float across;\nuniform float fill;\n${shader.fragmentShader
+      .replace("void main() {", "void main() {\nif (across > fill) discard;")
+      .replace(
+        "#include <emissivemap_fragment>",
+        `#include <emissivemap_fragment>
+        totalEmissiveRadiance += vColor.rgb * (.10 + .35 * pow(max(1. - abs(dot(normalize(vViewPosition), normal)), 0.), 2.5));
+        totalEmissiveRadiance += vec3(1.4, 1.6, 3.) * exp(-(fill - across) * 22.);`,
+      )}`;
+  };
+  const nearest = new THREE.MeshBasicMaterial({
+    colorWrite: false,
+    side: THREE.DoubleSide,
+    polygonOffset: true,
+    polygonOffsetFactor: 1,
+    polygonOffsetUnits: 1,
+  });
+  const group = new THREE.Group();
+  const masks = shapes.map((shape) => new THREE.Mesh(shape, nearest));
+  masks.forEach((mask) => (mask.renderOrder = -1));
+  group.add(...shapes.map((shape) => new THREE.Mesh(shape, material)), ...masks);
+  const show = (shown: number) => {
+    group.visible = shown > 0;
+    material.opacity = shown;
+    masks.forEach((mask) => (mask.visible = shown < 0.999));
+  };
+  show(1);
+  return { group, material, show };
+}
+
+/**
  * The logo as a solid, and the drawing it is built from: its circles, centre
  * lines and radii, in the logo file's own units. `fill` runs from -1.9 (only
  * the drawing) to past 1.7 (the whole solid).
@@ -33,35 +91,7 @@ export function createLogo() {
   body.setAttribute("color", new THREE.BufferAttribute(color, 3));
   body.setIndex(new THREE.BufferAttribute(new Uint16Array(bytes(TRIANGLES)), 1));
 
-  const material = new THREE.MeshPhysicalMaterial({
-    vertexColors: true,
-    roughness: 0.2,
-    metalness: 0.12,
-    clearcoat: 1,
-    clearcoatRoughness: 0.04,
-    iridescence: 0.35,
-    iridescenceIOR: 1.4,
-    envMapIntensity: 1.05,
-    side: THREE.DoubleSide,
-  });
-  // The solid appears from left to right behind a bright cutting edge, and
-  // its rim glows a little so it never sinks into the black.
-  material.onBeforeCompile = (shader) => {
-    shader.uniforms.fill = fill;
-    shader.vertexShader = `varying float across;\n${shader.vertexShader.replace(
-      "#include <begin_vertex>",
-      "#include <begin_vertex>\nacross = position.x;",
-    )}`;
-    shader.fragmentShader = `varying float across;\nuniform float fill;\n${shader.fragmentShader
-      .replace("void main() {", "void main() {\nif (across > fill) discard;")
-      .replace(
-        "#include <emissivemap_fragment>",
-        `#include <emissivemap_fragment>
-        totalEmissiveRadiance += vColor.rgb * (.10 + .35 * pow(1. - abs(dot(normalize(vViewPosition), normal)), 2.5));
-        totalEmissiveRadiance += vec3(1.4, 1.6, 3.) * exp(-(fill - across) * 22.);`,
-      )}`;
-  };
-  spin.add(new THREE.Mesh(body, material));
+  const shapes: THREE.BufferGeometry[] = [body];
 
   for (const [x, y, r] of DOTS) {
     const g = new THREE.SphereGeometry(r, 40, 28);
@@ -70,8 +100,11 @@ export function createLogo() {
     for (let i = 0; i < at.count; i++) brandAcross(x + at.getX(i)).toArray(dot, i * 3);
     g.translate(x, y, 0);
     g.setAttribute("color", new THREE.BufferAttribute(dot, 3));
-    spin.add(new THREE.Mesh(g, material));
+    shapes.push(g);
   }
+
+  const whole = solid(shapes, fill);
+  spin.add(whole.group);
 
   // The drawing.
   const drawing = new THREE.Group();
@@ -130,5 +163,5 @@ export function createLogo() {
     });
   };
 
-  return { spin, fill, draw };
+  return { spin, fill, draw, show: whole.show };
 }
